@@ -1,0 +1,202 @@
+<?php
+
+namespace App\Http\Controllers\admin;
+
+use App\Http\Controllers\Controller;
+use App\Imports\UniversityImport;
+use App\Models\Country;
+use App\Models\CourseCategory;
+use App\Models\CourseSpecialization;
+use App\Models\Destination;
+use App\Models\InstituteType;
+use App\Models\State;
+use App\Models\University;
+use Illuminate\Http\Request;
+use Maatwebsite\Excel\Facades\Excel;
+
+class UniversityC extends Controller
+{
+  public function index($id = null)
+  {
+    $rows = University::paginate(10);
+    $cp = $rows->currentPage();
+    $pp = $rows->perPage();
+    $i = ($cp - 1) * $pp + 1;
+
+    $instType = InstituteType::all();
+    $destinations = Destination::all();
+    $countries = Country::all();
+    $states = State::all();
+    if ($id != null) {
+      $sd = University::find($id);
+      if (!is_null($sd)) {
+        $ft = 'edit';
+        $url = url('admin/university/update/' . $id);
+        $title = 'Update';
+      } else {
+        return redirect('admin/university');
+      }
+    } else {
+      $ft = 'add';
+      $url = url('admin/university/store');
+      $title = 'Add New';
+      $sd = '';
+    }
+    $page_title = "University";
+    $page_route = "university";
+    $data = compact('rows', 'sd', 'ft', 'url', 'title', 'page_title', 'page_route','instType','countries','states','i','destinations');
+    return view('admin.university')->with($data);
+  }
+  public function store(Request $request)
+  {
+    // printArray($request->all());
+    // die;
+    $request->validate(
+      [
+        'name' => 'required|unique:universities,name',
+        'destination_id' => 'required',
+        'country' => 'required',
+        'institute_type_id' => 'required',
+        'seo_rating' => 'nullable|numeric',
+        'logo' => 'nullable|max:5000|mimes:jpg,jpeg,png,gif',
+        'banner' => 'nullable|max:5000|mimes:jpg,jpeg,png,gif'
+      ]
+    );
+    $field = new University;
+    if ($request->hasFile('logo')) {
+      $fileOriginalName = $request->file('logo')->getClientOriginalName();
+      $fileNameWithoutExtention = pathinfo($fileOriginalName, PATHINFO_FILENAME);
+      $file_name_slug = slugify($fileNameWithoutExtention);
+      $fileExtention = $request->file('logo')->getClientOriginalExtension();
+      $file_name = $file_name_slug . '_' . time() . '.' . $fileExtention;
+      $move = $request->file('logo')->move('university/', $file_name);
+      if ($move) {
+        $field->logo_name = $file_name;
+        $field->logo_path = 'university/' . $file_name;
+      } else {
+        session()->flash('emsg', 'Some problem occured. File not uploaded.');
+      }
+    }
+    if ($request->hasFile('banner')) {
+      $fileOriginalName = $request->file('banner')->getClientOriginalName();
+      $fileNameWithoutExtention = pathinfo($fileOriginalName, PATHINFO_FILENAME);
+      $file_name_slug = slugify($fileNameWithoutExtention);
+      $fileExtention = $request->file('banner')->getClientOriginalExtension();
+      $file_name = $file_name_slug . '_' . time() . '.' . $fileExtention;
+      $move = $request->file('banner')->move('university/', $file_name);
+      if ($move) {
+        $field->banner_name = $file_name;
+        $field->banner_path = 'university/' . $file_name;
+      } else {
+        session()->flash('emsg', 'Some problem occured. File not uploaded.');
+      }
+    }
+    $field->name = $request['name'];
+    $field->slug = slugify($request['name']);
+    $field->destination_id = $request['destination_id'];
+    $field->address = $request['address'];
+    $field->city = $request['city'];
+    $field->city_slug = slugify($request['city']);
+    $field->state = $request['state'];
+    $field->state_slug = slugify($request['state']);
+    $field->country = $request['country'];
+    $field->institute_type_id = $request['institute_type_id'];
+    $field->founded = $request['founded'];
+    $field->university_rank = $request['university_rank'];
+    $field->meta_title = $request['meta_title'];
+    $field->meta_keyword = $request['meta_keyword'];
+    $field->meta_description = $request['meta_description'];
+    $field->page_content = $request['page_content'];
+    $field->seo_rating = $request['seo_rating'];
+    $field->save();
+    session()->flash('smsg', 'New record has been added successfully.');
+    return redirect('admin/university');
+  }
+  public function delete($id)
+  {
+    //echo $id;
+    echo $result = University::find($id)->delete();
+  }
+  public function update($id, Request $request)
+  {
+    $request->validate(
+      [
+        'name' => 'required|unique:universities,name,'.$id,
+        'destination_id' => 'required',
+        'country' => 'required',
+        'institute_type_id' => 'required',
+        'seo_rating' => 'nullable|numeric',
+        'logo' => 'nullable|max:5000|mimes:jpg,jpeg,png,gif',
+        'banner' => 'nullable|max:5000|mimes:jpg,jpeg,png,gif'
+      ]
+    );
+
+    $field = University::find($id);
+    if ($request->hasFile('logo')) {
+      $fileOriginalName = $request->file('logo')->getClientOriginalName();
+      $fileNameWithoutExtention = pathinfo($fileOriginalName, PATHINFO_FILENAME);
+      $file_name_slug = slugify($fileNameWithoutExtention);
+      $fileExtention = $request->file('logo')->getClientOriginalExtension();
+      $file_name = $file_name_slug . '_' . time() . '.' . $fileExtention;
+      $move = $request->file('logo')->move('uploads/university/', $file_name);
+      if ($move) {
+        $field->logo_name = $file_name;
+        $field->logo_path = 'uploads/university/' . $file_name;
+      } else {
+        session()->flash('emsg', 'Some problem occured. File not uploaded.');
+      }
+    }
+    if ($request->hasFile('banner')) {
+      $fileOriginalName = $request->file('banner')->getClientOriginalName();
+      $fileNameWithoutExtention = pathinfo($fileOriginalName, PATHINFO_FILENAME);
+      $file_name_slug = slugify($fileNameWithoutExtention);
+      $fileExtention = $request->file('banner')->getClientOriginalExtension();
+      $file_name = $file_name_slug . '_' . time() . '.' . $fileExtention;
+      $move = $request->file('banner')->move('uploads/university/', $file_name);
+      if ($move) {
+        $field->banner_name = $file_name;
+        $field->banner_path = 'uploads/university/' . $file_name;
+      } else {
+        session()->flash('emsg', 'Some problem occured. File not uploaded.');
+      }
+    }
+    $field->name = $request['name'];
+    $field->slug = slugify($request['name']);
+    $field->destination_id = $request['destination_id'];
+    $field->address = $request['address'];
+    $field->city = $request['city'];
+    $field->city_slug = slugify($request['city']);
+    $field->state = $request['state'];
+    $field->state_slug = slugify($request['state']);
+    $field->country = $request['country'];
+    $field->institute_type_id = $request['institute_type_id'];
+    $field->founded = $request['founded'];
+    $field->university_rank = $request['university_rank'];
+    $field->meta_title = $request['meta_title'];
+    $field->meta_keyword = $request['meta_keyword'];
+    $field->meta_description = $request['meta_description'];
+    $field->page_content = $request['page_content'];
+    $field->seo_rating = $request['seo_rating'];
+    $field->save();
+    session()->flash('smsg', 'Record has been updated successfully.');
+    return redirect('admin/university');
+  }
+  public function Import(Request $request)
+  {
+    // printArray($data->all());
+    // die;
+    $request->validate([
+      'file' => 'required|mimes:xlsx,csv,xls'
+    ]);
+    $file = $request->file;
+    if ($file) {
+      try {
+        $result = Excel::import(new UniversityImport, $file);
+        // session()->flash('smsg', 'Data has been imported succesfully.');
+        return redirect('admin/university');
+      } catch (\Exception $ex) {
+        dd($ex);
+      }
+    }
+  }
+}
