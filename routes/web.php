@@ -118,7 +118,6 @@ Route::get('/contact', [ContactFc::class, 'index']);
 Route::post('/contact', [ContactFc::class, 'submitInquiry']);
 Route::get('/terms-of-use', [HomeFc::class, 'termsConditions']);
 Route::get('/privacy-disclaimer', [HomeFc::class, 'privacyPolicy']);
-Route::get('/sign-up', [StudentLoginFc::class, 'signUp']);
 Route::get('/cities', [DestinationFc::class, 'destinationList']);
 
 $destinations = Destination::where(['status' => 1])->get();
@@ -187,6 +186,40 @@ $blogs = Blog::all();
 foreach ($blogs as $row) {
   Route::get('/'.$row->slug, [BlogFc::class, 'blogdetail']);
 }
+
+/* STUDENT ROUTES BEFORE LOGIN */
+Route::middleware(['studentLoggedOut'])->group(function () {
+  Route::get('/sign-up', [StudentLoginFc::class, 'signup']);
+  Route::post('/signup', [StudentLoginFc::class, 'register']);
+  Route::get('/sign-in', [StudentLoginFc::class, 'login']);
+  Route::post('/login', [StudentLoginFc::class, 'signin']);
+  Route::get('/confirmed-email', [StudentLoginFc::class, 'confirmedEmail']);
+  Route::post('/submit-email-otp', [StudentLoginFc::class, 'submitOtp']);
+  Route::get('/forget-password', [StudentLoginFc::class, 'viewForgetPassword']);
+  Route::post('/forget-password', [StudentLoginFc::class, 'forgetPassword']);
+  Route::get('/forget-password/email-sent', [StudentLoginFc::class, 'emailSent']);
+  Route::get('/email-login', [StudentLoginFc::class, 'emailLogin']);
+  Route::get('/password/reset', [StudentLoginFc::class, 'viewResetPassword']);
+  Route::post('/reset-password', [StudentLoginFc::class, 'resetPassword']);
+  Route::get('/account/invalid_link', [StudentLoginFc::class, 'invalidLink']);
+});
+/* STUDENT ROUTES AFTER LOGIN */
+Route::middleware(['studentLoggedIn'])->group(function () {
+  Route::prefix('/student')->group(function () {
+    Route::prefix('profile')->group(function () {
+        Route::get('', [StudentFc::class, 'profile']);
+        Route::get('/success', [StudentFc::class, 'success']);
+        Route::get('/edit', [StudentFc::class, 'editProfile']);
+        Route::post('/update', [StudentFc::class, 'updateProfile']);
+        Route::get('/change-password', [StudentFc::class, 'viewChangePassword']);
+        Route::post('/change-password', [StudentFc::class, 'changePassword']);
+    });
+    Route::get('/logout', function () {
+        session()->forget('student_id');
+        return redirect('login');
+    });
+  });
+});
 
 /* ADMIN ROUTES BEFORE LOGIN */
 Route::middleware(['adminLoggedOut'])->group(function () {
