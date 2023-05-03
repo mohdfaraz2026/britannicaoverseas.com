@@ -8,12 +8,13 @@ use App\Models\CourseCategory;
 use App\Models\Level;
 use App\Models\Student;
 use Illuminate\Http\Request;
+use Mail;
 
 class StudentLoginFc extends Controller
 {
   public function signUp(Request $request)
   {
-    $url = url('student/sign-up');
+    $url = url('sign-up');
     $phonecodes = Country::orderBy('phonecode', 'ASC')->where('phonecode', '!=', 0)->get();
     $levels = Level::groupBy('level')->orderBy('level', 'ASC')->get();
     $course_categories = CourseCategory::orderBy('category_name','asc')->get();
@@ -61,7 +62,7 @@ class StudentLoginFc extends Controller
     $dd = ['to' => $data['email'], 'to_name' => $data['name'], 'subject' => 'OTP'];
 
     $chk = Mail::send(
-      'front.mailtemplate.send-otp',
+      'mails.send-otp',
       $emaildata,
       function ($message) use ($dd) {
         $message->to($dd['to'], $dd['to_name']);
@@ -72,17 +73,13 @@ class StudentLoginFc extends Controller
     if ($chk == false) {
       $emsg = response()->Fail('Sorry! Please try again latter');
       session()->flash('emsg', $emsg);
-      return redirect('signup');
+      return redirect('sign-up');
     } else {
       $field->save();
       session()->flash('smsg', 'An OTP has been send to your registered email address.');
       $data->session()->put('last_id', $field->id);
       return redirect('confirmed-email');
     }
-  }
-  public function login()
-  {
-    return view('front.student.login');
   }
   public function confirmedEmail()
   {
@@ -118,13 +115,18 @@ class StudentLoginFc extends Controller
         $result->source = 'signup';
         $result->save();
         session()->flash('smsg', 'Email verified. Succesfully logged in.');
+        $data->session()->put('studentLoggedIn', true);
         $data->session()->put('student_id', $data->session()->get('last_id'));
-        return redirect('profile');
+        return redirect('student/profile');
       }
     } else {
       session()->flash('emsg', 'Enter incorrect OTP');
       return redirect('confirmed-email');
     }
+  }
+  public function login()
+  {
+    return view('front.student.login');
   }
   public function signin(Request $data)
   {
@@ -149,7 +151,7 @@ class StudentLoginFc extends Controller
           $data->session()->put('student_id', $field->id);
           $data->session()->put('student_name', $field->name);
           if ($data['back_to'] == 'profile') {
-            return redirect('profile');
+            return redirect('student/profile');
           } else {
             return redirect($data['back_to']);
           }
@@ -169,7 +171,7 @@ class StudentLoginFc extends Controller
         $dd = ['to' => $field->email, 'to_name' => $field->name, 'subject' => 'Email OTP'];
 
         $result = Mail::send(
-          'front.mailtemplate.send-otp',
+          'mails.send-otp',
           $emaildata,
           function ($message) use ($dd) {
             $message->to($dd['to'], $dd['to_name']);
@@ -196,7 +198,7 @@ class StudentLoginFc extends Controller
   {
     $emaildata = ['name' => 'Mohd Faraz', 'otp' => '1278'];
     $dd = ['to' => 'farazahmad280@gmail.com', 'subject' => 'OTP'];
-    Mail::send('front.mailtemplate.send-otp', $emaildata, function ($message) use ($dd) {
+    Mail::send('mails.send-otp', $emaildata, function ($message) use ($dd) {
       $message->to($dd['to']);
       $message->from('info@mudraeducation.org', 'Mudra Education');
       $message->subject($dd['subject']);
@@ -226,7 +228,7 @@ class StudentLoginFc extends Controller
       $dd = ['to' => $data['email'], 'to_name' => $field->name, 'subject' => 'Password Reset'];
 
       $chk = Mail::send(
-        'front.mailtemplate.forget-password-link',
+        'mails.forget-password-link',
         $emaildata,
         function ($message) use ($dd) {
           $message->to($dd['to'], $dd['to_name']);
@@ -282,7 +284,7 @@ class StudentLoginFc extends Controller
         $field->save();
         session()->flash('smsg', 'Succesfully logged in');
         $request->session()->put('student_id', $field->id);
-        return redirect('profile');
+        return redirect('student/profile');
       }
     }
   }
@@ -338,7 +340,7 @@ class StudentLoginFc extends Controller
         $field->save();
         session()->flash('smsg', 'Succesfully logged in');
         $request->session()->put('student_id', $field->id);
-        return redirect('profile');
+        return redirect('student/profile');
       }
     }
   }

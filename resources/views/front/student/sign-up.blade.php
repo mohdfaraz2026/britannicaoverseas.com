@@ -121,14 +121,14 @@
                     </div>
                   </div>
                   <div class="form-group">
-                    <select name="qualification" id="qualification" class="form-control bg-white">
-                      <option value="">Qualification</option>
+                    <select name="current_qualification_level" id="current_qualification_level" class="form-control bg-white">
+                      <option value="">Qualification Level</option>
                       @foreach ($levels as $row)
-                        <option value="{{ $row->level }}" {{ old('qualification') && old('qualification') == $row->level ? 'Selected' : '' }}>{{ $row->level }}</option>
+                        <option value="{{ $row->level }}" {{ old('current_qualification_level') && old('current_qualification_level') == $row->level ? 'Selected' : '' }}>{{ $row->level }}</option>
                       @endforeach
                     </select>
                     <span class="text-danger">
-                      @error('qualification')
+                      @error('current_qualification_level')
                         {{ $message }}
                       @enderror
                     </span>
@@ -164,7 +164,9 @@
                       <input name="confirm_password" id="confirm_password" type="password" class="form-control bg-white b-0 b-l" placeholder="Confirm Password">
                     </div>
                   </div>
-                  <div class="form-group"><a href="registration-application.html" class="btn btn_apply w-100">Sign Up</a></div>
+                  <div class="form-group">
+                    <button type="submit" class="btn btn_apply w-100">Sign Up</button>
+                  </div>
                   <div class="form-group text-center mb-0">
                     Are you a already member? &nbsp;&nbsp; <a href="sign-in.html" class="theme-cl">Sign In</a>
                   </div>

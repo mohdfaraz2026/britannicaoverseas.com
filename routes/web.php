@@ -34,6 +34,7 @@ use App\Http\Controllers\front\ServiceFc;
 use App\Http\Controllers\front\UniversityCourseListFc;
 use App\Http\Controllers\front\UniversityFc;
 use App\Http\Controllers\front\UniversityProfileFc;
+use App\Http\Controllers\student\StudentFc;
 use App\Http\Controllers\student\StudentLoginFc;
 use App\Models\Blog;
 use App\Models\BlogCategory;
@@ -190,7 +191,7 @@ foreach ($blogs as $row) {
 /* STUDENT ROUTES BEFORE LOGIN */
 Route::middleware(['studentLoggedOut'])->group(function () {
   Route::get('/sign-up', [StudentLoginFc::class, 'signup']);
-  Route::post('/signup', [StudentLoginFc::class, 'register']);
+  Route::post('/sign-up', [StudentLoginFc::class, 'register']);
   Route::get('/sign-in', [StudentLoginFc::class, 'login']);
   Route::post('/login', [StudentLoginFc::class, 'signin']);
   Route::get('/confirmed-email', [StudentLoginFc::class, 'confirmedEmail']);
