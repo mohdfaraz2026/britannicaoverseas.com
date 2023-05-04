@@ -14,10 +14,8 @@
     <div class="container">
       <div class="row justify-content-center">
         <div class="col-lg-12 col-md-12">
-
           <div class="row no-gutters position-relative log_rads">
-            <div class="d-none d-md-block col-lg-6 col-md-5 bg-cover"
-              style="background:#1f2431 url({{ url('/front/') }}/assets/img/log.png)no-repeat;">
+            <div class="d-none d-md-block col-lg-6 col-md-5 bg-cover" style="background:#1f2431 url({{ url('/front/') }}/assets/img/log.png)no-repeat;">
               <div class="lui_9okt6">
                 <div class="_loh_revu97">
                   <div id="reviews-login">
@@ -83,8 +81,7 @@
                   <div class="form-group">
                     <div class="input-group">
                       <div class="input-icon"><span class="ti-email"></span></div>
-                      <input type="email" name="email" class="form-control bg-white b-0 b-l"
-                        placeholder="Your email address" value="{{ old('email') }}">
+                      <input type="email" name="email" class="form-control bg-white b-0 b-l" placeholder="Your email address" value="{{ old('email') }}">
                     </div>
                   </div>
 
@@ -92,11 +89,9 @@
                     <div class="input-group">
                       <div class="input-icon">
                         <span id="password_icon_show" class="ti-eye" onclick="showPassword('password')"></span>
-                        <span id="password_icon_hide" class="ti-eye hide-this"
-                          onclick="hidePassword('password')"></span>
+                        <span id="password_icon_hide" class="ti-eye hide-this" onclick="hidePassword('password')"></span>
                       </div>
-                      <input type="password" class="form-control bg-white b-0 b-l" placeholder="Your password"
-                        id="password" name="password">
+                      <input type="password" class="form-control bg-white b-0 b-l" placeholder="Your password" id="password" name="password">
                     </div>
                   </div>
 
@@ -138,6 +133,7 @@
     $("#" + id + '_icon_show').hide();
     $("#" + id + '_icon_hide').show();
   }
+
   function hidePassword(id) {
     $("#" + id).attr('type', 'password');
     $("#" + id + '_icon_show').show();

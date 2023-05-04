@@ -13,19 +13,21 @@
       @include('front.student.profile-sidebar')
       <div class=" col-lg-9 col-md-9 col-sm-12">
 
+        <!-- NOTIFICATION FIELD START -->
+        <x-FrontResultNotification></x-FrontResultNotification>
+        <!-- NOTIFICATION FIELD END -->
+
         <div class="proHead" id="myHeader">
           <ul class="links scrollTo hor-scrlbar" data-gssticky="1">
             <li class="active"><a href="#PerInfo">General Information <i class="fa fa-check-circle green"></i><i class="fa fa-exclamation-circle red"></i></a></li>
             <li class=""><a href="#EduSummary">Education History <i class="fa fa-check-circle green"></i></a></li>
             <li class=""><a href="#TestScores">Test Scores <i class="fa fa-check-circle green"></i></a></li>
-            <li class=""><a href="#BackInfo">Background Information <i class="fa fa-check-circle green"></i></a></li>
+            <li class=""><a href="#BackInfo">Background Information <i class="fa fa-check-circle green"></i></a>
+            </li>
             <li class=""><a href="#UplodDoc">Upload Documents <i class="fa fa-check-circle green"></i></a></li>
           </ul>
         </div>
-        <!--div class="proContent noti"><i class="fa fa-bell"></i> Please enter your information accurately and correctly. All fields will be sent to the selected school upon submission of your application on ApplyBoard. <span class="fa fa-close close"></span></div>
-          <div class="proContent noti"><h2>Profile Complete!</h2></div>
 
-          <div class="notiBlank"><h3>Registration Date: January 2nd, 2022</h3></div-->
         <div class="infoContent mt-3" id="PerInfo">
           <div class="row">
             <div class="col-md-12">
@@ -63,7 +65,8 @@
               </select>
             </div>
             <div class="col-md-4">
-              <label>Passport Number <i class="fa fa-info-circle" title="We collect your passport information for identity verification purposes, your school or program of interest may require this information to process your application. If applicable, it may also be used for processing your visa."></i> <span class="red">*</span></label>
+              <label>Passport Number <i class="fa fa-info-circle" title="We collect your passport information for identity verification purposes, your school or program of interest may require this information to process your application. If applicable, it may also be used for processing your visa."></i>
+                <span class="red">*</span></label>
               <input placeholder="Passport Number..." value="" required="">
             </div>
             <div class="col-md-4">
@@ -71,7 +74,8 @@
               <input type="date" placeholder="Passport Expiry Date..." value="" required="">
             </div>
             <div class="col-md-2">
-              <label>Marital Status <i class="fa fa-info-circle" title="We collect your passport information for identity verification purposes, your school or program of interest may require this information to process your application. If applicable, it may also be used for processing your visa."></i> <span class="red">*</span></label>
+              <label>Marital Status <i class="fa fa-info-circle" title="We collect your passport information for identity verification purposes, your school or program of interest may require this information to process your application. If applicable, it may also be used for processing your visa."></i>
+                <span class="red">*</span></label>
               <select name="">
                 <option value="">Select</option>
                 <option value="">Single</option>
@@ -91,9 +95,11 @@
                 Address Detail
                 <span>
                   <svg width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-                    <path fill-rule="evenodd" clip-rule="evenodd" d="M11 17h2v-6h-2v6zm1-15C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zM11 9h2V7h-2v2z"></path>
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M11 17h2v-6h-2v6zm1-15C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zM11 9h2V7h-2v2z">
+                    </path>
                   </svg>
-                  Please make sure to enter the student's residential address. Organization address will not be accepted.
+                  Please make sure to enter the student's residential address. Organization address will not be
+                  accepted.
                 </span>
               </h2>
             </div>
@@ -137,7 +143,8 @@
               <label>Phone Number <span class="red">*</span></label>
               <input placeholder="Enter Phone Number..." value="" required="">
             </div>
-            <div class="col-md-12"><button class="saveBtn">Save</button><button class="cancelBtn">Cancel</button></div>
+            <div class="col-md-12"><button class="saveBtn">Save</button><button class="cancelBtn">Cancel</button>
+            </div>
           </div>
         </div>
         <div class="infoContent" id="EduSummary">
@@ -183,7 +190,8 @@
               <label class="hideM">&nbsp;</label>
               <label class="checkRyt" style="margin-top:10px!important">Graduated from most recent school <input type="checkbox" value="3"><span class="checkmark"></span></label>
             </div>
-            <div class="col-md-12"><button class="saveBtn">Save</button><button class="cancelBtn">Cancel</button></div>
+            <div class="col-md-12"><button class="saveBtn">Save</button><button class="cancelBtn">Cancel</button>
+            </div>
           </div>
         </div>
         <div class="infoContent" id="SchAtd">
@@ -244,7 +252,8 @@
               <label>
                 Graduation Date <span class="red">*</span>
                 <svg width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="fill:#323847; position: absolute; margin-left:4px;">
-                  <path fill-rule="evenodd" clip-rule="evenodd" d="M11 17h2v-6h-2v6zm1-15C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zM11 9h2V7h-2v2z"></path>
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M11 17h2v-6h-2v6zm1-15C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zM11 9h2V7h-2v2z">
+                  </path>
                 </svg>
               </label>
               <input type="date" placeholder="Select Date..." value="" required="">
@@ -252,7 +261,8 @@
             <div class="clearfix"></div>
             <div class="col-md-4">
               <label style="margin-top:0px!important"></label>
-              <label class="checkRyt" style="margin-top:0px!important">I have the physical certificate for this degree <input type="checkbox" value="3"><span class="checkmark"></span></label>
+              <label class="checkRyt" style="margin-top:0px!important">I have the physical certificate for this degree
+                <input type="checkbox" value="3"><span class="checkmark"></span></label>
             </div>
             <div class="clearfix"></div>
             <div class="col-md-12" style="margin-top:40px">
@@ -274,7 +284,8 @@
               <label>Postal/Zip Code</label>
               <input placeholder="Enter Postal/Zip Code..." value="" required="">
             </div>
-            <div class="col-md-12"><button class="saveBtn">Save</button><button class="cancelBtn">Cancel</button></div>
+            <div class="col-md-12"><button class="saveBtn">Save</button><button class="cancelBtn">Cancel</button>
+            </div>
           </div>
           <div class="row SchAtdResult">
             <div class="col-md-4 black">
@@ -284,13 +295,15 @@
             <div class="col-md-8 light">
               <h3>
                 <svg role="img" width="18" height="18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="fill:#58BE91; margin-right:5px">
-                  <path fill-rule="evenodd" clip-rule="evenodd" d="M19.707 6.293a1 1 0 010 1.414L9 18.414l-4.707-4.707a1 1 0 111.414-1.414L9 15.586l9.293-9.293a1 1 0 011.414 0z"></path>
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M19.707 6.293a1 1 0 010 1.414L9 18.414l-4.707-4.707a1 1 0 111.414-1.414L9 15.586l9.293-9.293a1 1 0 011.414 0z">
+                  </path>
                 </svg>
                 <b>Graduated from Institution</b> January 2, 2021
               </h3>
               <h3>
                 <svg role="img" width="18" height="18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="fill:#58BE91; margin-right:5px">
-                  <path fill-rule="evenodd" clip-rule="evenodd" d="M19.707 6.293a1 1 0 010 1.414L9 18.414l-4.707-4.707a1 1 0 111.414-1.414L9 15.586l9.293-9.293a1 1 0 011.414 0z"></path>
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M19.707 6.293a1 1 0 010 1.414L9 18.414l-4.707-4.707a1 1 0 111.414-1.414L9 15.586l9.293-9.293a1 1 0 011.414 0z">
+                  </path>
                 </svg>
                 <b>Level:</b> 3-Year Bachelors Degree
               </h3>
@@ -302,7 +315,8 @@
                 India
               </h3>
             </div>
-            <div class="col-md-12"><button class="saveBtn">Expand</button><button class="deleteBtn">Delete</button></div>
+            <div class="col-md-12"><button class="saveBtn">Expand</button><button class="deleteBtn">Delete</button>
+            </div>
             <div class="col-md-12 bdr"></div>
           </div>
           <div class="row SchAtdResult">
@@ -313,13 +327,15 @@
             <div class="col-md-8 light">
               <h3>
                 <svg role="img" width="18" height="18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="fill:#58BE91; margin-right:5px">
-                  <path fill-rule="evenodd" clip-rule="evenodd" d="M19.707 6.293a1 1 0 010 1.414L9 18.414l-4.707-4.707a1 1 0 111.414-1.414L9 15.586l9.293-9.293a1 1 0 011.414 0z"></path>
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M19.707 6.293a1 1 0 010 1.414L9 18.414l-4.707-4.707a1 1 0 111.414-1.414L9 15.586l9.293-9.293a1 1 0 011.414 0z">
+                  </path>
                 </svg>
                 <b>Graduated from Institution</b> January 2, 2021
               </h3>
               <h3>
                 <svg role="img" width="18" height="18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="fill:#58BE91; margin-right:5px">
-                  <path fill-rule="evenodd" clip-rule="evenodd" d="M19.707 6.293a1 1 0 010 1.414L9 18.414l-4.707-4.707a1 1 0 111.414-1.414L9 15.586l9.293-9.293a1 1 0 011.414 0z"></path>
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M19.707 6.293a1 1 0 010 1.414L9 18.414l-4.707-4.707a1 1 0 111.414-1.414L9 15.586l9.293-9.293a1 1 0 011.414 0z">
+                  </path>
                 </svg>
                 <b>Level:</b> 3-Year Bachelors Degree
               </h3>
@@ -331,7 +347,8 @@
                 India
               </h3>
             </div>
-            <div class="col-md-12"><button class="saveBtn">Expand</button><button class="deleteBtn">Delete</button></div>
+            <div class="col-md-12"><button class="saveBtn">Expand</button><button class="deleteBtn">Delete</button>
+            </div>
             <div class="col-md-12 bdr"></div>
           </div>
           <div class="row SchAtdResult">
@@ -342,13 +359,15 @@
             <div class="col-md-8 light">
               <h3>
                 <svg role="img" width="18" height="18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="fill:#58BE91; margin-right:5px">
-                  <path fill-rule="evenodd" clip-rule="evenodd" d="M19.707 6.293a1 1 0 010 1.414L9 18.414l-4.707-4.707a1 1 0 111.414-1.414L9 15.586l9.293-9.293a1 1 0 011.414 0z"></path>
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M19.707 6.293a1 1 0 010 1.414L9 18.414l-4.707-4.707a1 1 0 111.414-1.414L9 15.586l9.293-9.293a1 1 0 011.414 0z">
+                  </path>
                 </svg>
                 <b>Graduated from Institution</b> January 2, 2021
               </h3>
               <h3>
                 <svg role="img" width="18" height="18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="fill:#58BE91; margin-right:5px">
-                  <path fill-rule="evenodd" clip-rule="evenodd" d="M19.707 6.293a1 1 0 010 1.414L9 18.414l-4.707-4.707a1 1 0 111.414-1.414L9 15.586l9.293-9.293a1 1 0 011.414 0z"></path>
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M19.707 6.293a1 1 0 010 1.414L9 18.414l-4.707-4.707a1 1 0 111.414-1.414L9 15.586l9.293-9.293a1 1 0 011.414 0z">
+                  </path>
                 </svg>
                 <b>Level:</b> 3-Year Bachelors Degree
               </h3>
@@ -360,7 +379,8 @@
                 India
               </h3>
             </div>
-            <div class="col-md-12"><button class="saveBtn">Expand</button><button class="deleteBtn">Delete</button></div>
+            <div class="col-md-12"><button class="saveBtn">Expand</button><button class="deleteBtn">Delete</button>
+            </div>
             <div class="col-md-12 bdr"></div>
           </div>
           <div class="row SchAtdResult">
@@ -371,13 +391,15 @@
             <div class="col-md-8 light">
               <h3>
                 <svg role="img" width="18" height="18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="fill:#58BE91; margin-right:5px">
-                  <path fill-rule="evenodd" clip-rule="evenodd" d="M19.707 6.293a1 1 0 010 1.414L9 18.414l-4.707-4.707a1 1 0 111.414-1.414L9 15.586l9.293-9.293a1 1 0 011.414 0z"></path>
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M19.707 6.293a1 1 0 010 1.414L9 18.414l-4.707-4.707a1 1 0 111.414-1.414L9 15.586l9.293-9.293a1 1 0 011.414 0z">
+                  </path>
                 </svg>
                 <b>Graduated from Institution</b> January 2, 2021
               </h3>
               <h3>
                 <svg role="img" width="18" height="18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="fill:#58BE91; margin-right:5px">
-                  <path fill-rule="evenodd" clip-rule="evenodd" d="M19.707 6.293a1 1 0 010 1.414L9 18.414l-4.707-4.707a1 1 0 111.414-1.414L9 15.586l9.293-9.293a1 1 0 011.414 0z"></path>
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M19.707 6.293a1 1 0 010 1.414L9 18.414l-4.707-4.707a1 1 0 111.414-1.414L9 15.586l9.293-9.293a1 1 0 011.414 0z">
+                  </path>
                 </svg>
                 <b>Level:</b> 3-Year Bachelors Degree
               </h3>
@@ -389,7 +411,8 @@
                 India
               </h3>
             </div>
-            <div class="col-md-12"><button class="saveBtn">Expand</button><button class="deleteBtn">Delete</button></div>
+            <div class="col-md-12"><button class="saveBtn">Expand</button><button class="deleteBtn">Delete</button>
+            </div>
             <div class="col-md-12"><button class="schAtdBtn">Add Attended School<i class="fa fa-plus css-1a2afmv"></i></button></div>
           </div>
         </div>
@@ -430,9 +453,12 @@
               <input type="number" placeholder="Writing" value="" required="">
             </div>
             <div class="col-md-12">
-              <p style="font-size:16px; margin-top:15px">Note: You will be able to apply for conditional admission by enrolling in an ESL program if the academic program does not accept delayed submission of English Language Proficiency scores.</p>
+              <p style="font-size:16px; margin-top:15px">Note: You will be able to apply for conditional admission by
+                enrolling in an ESL program if the academic program does not accept delayed submission of English
+                Language Proficiency scores.</p>
             </div>
-            <div class="col-md-12"><button class="saveBtn">Save</button><button class="cancelBtn">Cancel</button></div>
+            <div class="col-md-12"><button class="saveBtn">Save</button><button class="cancelBtn">Cancel</button>
+            </div>
           </div>
         </div>
         <div class="infoContent" id="AddQuali">
@@ -491,7 +517,8 @@
               <input type="number" placeholder="Score" value="" required="">
               <input type="number" placeholder="Rank %" value="" required="" style="margin-top:-1px">
             </div>
-            <div class="col-md-12"><button class="saveBtn">Save</button><button class="cancelBtn">Cancel</button></div>
+            <div class="col-md-12"><button class="saveBtn">Save</button><button class="cancelBtn">Cancel</button>
+            </div>
           </div>
         </div>
         <div class="infoContent" id="BackInfo">
@@ -500,7 +527,8 @@
               <h2>Background Information</h2>
             </div>
             <div class="col-md-6">
-              <label>Have you been refused a visa from Canada, the USA, the United Kingdom, New Zealand or Australia? <i class="fa fa-info-circle" title="The schools listed share biometric information. Hence, visa refusal from these countries might result in a low visa chance approval rate."></i> <span class="red">*</span></label>
+              <label>Have you been refused a visa from Canada, the USA, the United Kingdom, New Zealand or Australia? <i class="fa fa-info-circle" title="The schools listed share biometric information. Hence, visa refusal from these countries might result in a low visa chance approval rate."></i>
+                <span class="red">*</span></label>
               <select name="">
                 <option value="">Select</option>
                 <option value="">Yes</option>
@@ -519,14 +547,16 @@
               <label>If you answered "Yes" to any of the questions above, please provide more details below: <span class="red">*</span></label>
               <textarea placeholder="Provide details..." required="" rows="3"></textarea>
             </div>
-            <div class="col-md-12"><button class="saveBtn">Save</button><button class="cancelBtn">Cancel</button></div>
+            <div class="col-md-12"><button class="saveBtn">Save</button><button class="cancelBtn">Cancel</button>
+            </div>
           </div>
         </div>
         <div class="infoContent" id="UplodDoc">
           <div class="row">
             <div class="col-md-12">
               <h2>Upload Documents</h2>
-              <div class="slogan" style="margin-top:10px">The acceptable formats of the photocopy are .PDF, .JPEG or .PNG</div>
+              <div class="slogan" style="margin-top:10px">The acceptable formats of the photocopy are .PDF, .JPEG or
+                .PNG</div>
             </div>
             <div class="col-md-6">
               <label>Document Name</label>
@@ -540,12 +570,13 @@
                   <div class="saveBtn image-preview-input">
                     <span class="fa fa-folder-open"></span>
                     <span class="image-preview-input-title">Browse</span>
-                    <input type="file" accept="image/png, image/jpeg, image/gif" name="input-file-preview"/>
+                    <input type="file" accept="image/png, image/jpeg, image/gif" name="input-file-preview" />
                   </div>
                 </span>
               </div>
             </div>
-            <div class="col-md-12"><button class="saveBtn">Save</button><button class="cancelBtn">Cancel</button></div>
+            <div class="col-md-12"><button class="saveBtn">Save</button><button class="cancelBtn">Cancel</button>
+            </div>
           </div>
         </div>
       </div>
@@ -555,91 +586,90 @@
 <!-- Content -->
 <script>
   jQuery(document).ready(function($) {
-  $(function() {
-  $(".scrollTo a").click(function(e) {
-  var destination = $(this).attr('href');
-  $(".scrollTo li").removeClass('active');
-  $(this).parent().addClass('active');
+    $(function() {
+      $(".scrollTo a").click(function(e) {
+        var destination = $(this).attr('href');
+        $(".scrollTo li").removeClass('active');
+        $(this).parent().addClass('active');
 
-  $('html, body').animate({
-  scrollTop: $(destination).offset().top - 90
-  }, 500);
-  });
-  });
-  var totalHeight = $('#myHeader').height() + $('.proHead').height();
-  $(window).scroll(function() {
-  if ($(this).scrollTop() > totalHeight) {
-  $('.proHead').addClass('sticky');
-  } else {
-  $('.proHead').removeClass('sticky');
-  }
-  })
+        $('html, body').animate({
+          scrollTop: $(destination).offset().top - 90
+        }, 500);
+      });
+    });
+    var totalHeight = $('#myHeader').height() + $('.proHead').height();
+    $(window).scroll(function() {
+      if ($(this).scrollTop() > totalHeight) {
+        $('.proHead').addClass('sticky');
+      } else {
+        $('.proHead').removeClass('sticky');
+      }
+    })
   });
 </script>
 <script>
-  $(document).on('click', '#close-preview', function(){
-  $('.image-preview').popover('hide');
-  // Hover befor close the preview
-  $('.image-preview').hover(
-  function () {
-     $('.image-preview').popover('show');
-  },
-   function () {
-     $('.image-preview').popover('hide');
-  }
-  );
+  $(document).on('click', '#close-preview', function() {
+    $('.image-preview').popover('hide');
+    // Hover befor close the preview
+    $('.image-preview').hover(
+      function() {
+        $('.image-preview').popover('show');
+      },
+      function() {
+        $('.image-preview').popover('hide');
+      }
+    );
   });
 
   $(function() {
-  // Create the close button
-  var closebtn = $('<button/>', {
-  type:"button",
-  text: 'x',
-  id: 'close-preview',
-  style: 'font-size: initial;',
-  });
-  closebtn.attr("class","close pull-right");
-  // Set the popover default content
-  $('.image-preview').popover({
-  trigger:'manual',
-  html:true,
-  title: "<strong>Preview</strong>"+$(closebtn)[0].outerHTML,
-  content: "There's no image",
-  placement:'bottom'
-  });
-  // Clear event
-  $('.image-preview-clear').click(function(){
-  $('.image-preview').attr("data-content","").popover('hide');
-  $('.image-preview-filename').val("");
-  $('.image-preview-clear').hide();
-  $('.image-preview-input input:file').val("");
-  $(".image-preview-input-title").text("Browse");
-  });
-  // Create the preview image
-  $(".image-preview-input input:file").change(function (){
-  var img = $('<img/>', {
-  id: 'dynamic',
-  width:250,
-  height:200
-  });
-  var file = this.files[0];
-  var reader = new FileReader();
-  // Set preview image into the popover data-content
-  reader.onload = function (e) {
-  $(".image-preview-input-title").text("Change");
-  $(".image-preview-clear").show();
-  $(".image-preview-filename").val(file.name);
-  img.attr('src', e.target.result);
-  $(".image-preview").attr("data-content",$(img)[0].outerHTML).popover("show");
-  }
-  reader.readAsDataURL(file);
-  });
+    // Create the close button
+    var closebtn = $('<button/>', {
+      type: "button",
+      text: 'x',
+      id: 'close-preview',
+      style: 'font-size: initial;',
+    });
+    closebtn.attr("class", "close pull-right");
+    // Set the popover default content
+    $('.image-preview').popover({
+      trigger: 'manual',
+      html: true,
+      title: "<strong>Preview</strong>" + $(closebtn)[0].outerHTML,
+      content: "There's no image",
+      placement: 'bottom'
+    });
+    // Clear event
+    $('.image-preview-clear').click(function() {
+      $('.image-preview').attr("data-content", "").popover('hide');
+      $('.image-preview-filename').val("");
+      $('.image-preview-clear').hide();
+      $('.image-preview-input input:file').val("");
+      $(".image-preview-input-title").text("Browse");
+    });
+    // Create the preview image
+    $(".image-preview-input input:file").change(function() {
+      var img = $('<img/>', {
+        id: 'dynamic',
+        width: 250,
+        height: 200
+      });
+      var file = this.files[0];
+      var reader = new FileReader();
+      // Set preview image into the popover data-content
+      reader.onload = function(e) {
+        $(".image-preview-input-title").text("Change");
+        $(".image-preview-clear").show();
+        $(".image-preview-filename").val(file.name);
+        img.attr('src', e.target.result);
+        $(".image-preview").attr("data-content", $(img)[0].outerHTML).popover("show");
+      }
+      reader.readAsDataURL(file);
+    });
   });
 </script>
 <script>
-  $("#upload").click(function(){
-  $("#upload-file").trigger('click');
+  $("#upload").click(function() {
+    $("#upload-file").trigger('click');
   });
-
 </script>
 @endsection

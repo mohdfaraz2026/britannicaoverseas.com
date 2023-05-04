@@ -25,7 +25,7 @@
             <td valign="top" class="content" style="background:white;padding:20px 35px 10px 35px;">
               <h3>Hello {{ $name }}, </h3>
               <p style="text-align: justify">
-                Your account has been created on <a href="https://ieltspractice.britannicaoverseas.com/">IELTS
+                Your account has been created on <a href="{{ url('/') }}/">IELTS
                   Practice</a>. Login
                 details are as follows :
                 <br>
@@ -33,7 +33,7 @@
                 Email : <b>{{ $email }}</b><br>
                 Password : <b>{{ $password }}</b><br>
                 <br>
-                Click <a href="https://ieltspractice.britannicaoverseas.com/counsellor/login">here</a> to login.
+                Click <a href="{{ url('/') }}/counsellor/login">here</a> to login.
                 <br>
                 <br>
                 <br>

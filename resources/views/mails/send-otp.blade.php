@@ -13,11 +13,10 @@
       <td valign="top" style="display:block;clear:both;margin:0 auto;max-width:580px;">
         <table border="0" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;">
           <tr>
-            <td valign="top" align="center" class="masthead"
-              style="padding:20px 0;background:#03618c;color:white;">
+            <td valign="top" align="center" class="masthead" style="padding:20px 0;background:#03618c;color:white;">
               <h1 style="font-size:32px;margin:0 auto;max-width:90%;line-height:1.25;">
-                <a href="https://mudraeducation.org" target="_blank" style="text-decoration:none;color:#ffffff;">Mudra
-                  Education</a>
+                <a href="{{ url('/') }}" target="_blank" style="text-decoration:none;color:#ffffff;">{{
+                  config('app.name'); }}</a>
                 <p style="margin-bottom:0;line-height:12px;font-weight:normal;margin-top:15px;font-size:18px;"></p>
               </h1>
             </td>
@@ -32,7 +31,7 @@
                 <br>
                 <br>
                 In case of any queries, feel free to contact us at <span
-                  style="color: #fcb709;font-weight:bold">info@mudraeducation.org</span>
+                  style="color: #fcb709;font-weight:bold">info@britannicaoverseas.com</span>
               </p>
               <hr>
               <p style="text-align: justify">
@@ -42,8 +41,7 @@
             </td>
           </tr>
           <tr>
-            <td valign="top" align="center" class="masthead"
-              style="padding:20px 0;background:#03618c;color:white;">
+            <td valign="top" align="center" class="masthead" style="padding:20px 0;background:#03618c;color:white;">
               <h1 style="font-size:32px;margin:0 auto;max-width:90%;line-height:1.25;">
               </h1>
             </td>
