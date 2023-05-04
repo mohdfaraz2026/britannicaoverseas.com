@@ -9,6 +9,7 @@ use App\Models\Level;
 use App\Models\Student;
 use Illuminate\Http\Request;
 use Mail;
+use Illuminate\Support\Str;
 
 class StudentLoginFc extends Controller
 {
@@ -17,21 +18,17 @@ class StudentLoginFc extends Controller
     $url = url('sign-up');
     $phonecodes = Country::orderBy('phonecode', 'ASC')->where('phonecode', '!=', 0)->get();
     $levels = Level::groupBy('level')->orderBy('level', 'ASC')->get();
-    $course_categories = CourseCategory::orderBy('category_name','asc')->get();
-
-    // printArray($course_categories->toArray());
-    // die;
-
-    $data = compact('url','phonecodes','levels','course_categories');
+    $course_categories = CourseCategory::orderBy('category_name', 'asc')->get();
+    $data = compact('url', 'phonecodes', 'levels', 'course_categories');
     return view('front.student.sign-up')->with($data);
   }
-  public function register(Request $data)
+  public function register(Request $request)
   {
-    // printArray($data->all());
+    // printArray($request->all());
     // die;
     $otp = rand(1000, 9999);
     $otp_expire_at = date("YmdHis", strtotime("+5 minutes"));
-    $data->validate(
+    $request->validate(
       [
         'name' => 'required|regex:/^[a-zA-Z ]*$/',
         'email' => 'required|email|unique:students,email',
@@ -44,22 +41,22 @@ class StudentLoginFc extends Controller
       ]
     );
     $field = new Student();
-    $field->name = $data['name'];
-    $field->email = $data['email'];
-    $field->current_qualification_level = $data['current_qualification_level'];
-    $field->intrested_course_category = $data['intrested_course_category'];
-    $field->c_code = $data['c_code'];
-    $field->mobile = $data['mobile'];
-    $field->password = $data['password'];
+    $field->name = $request['name'];
+    $field->email = $request['email'];
+    $field->current_qualification_level = $request['current_qualification_level'];
+    $field->intrested_course_category = $request['intrested_course_category'];
+    $field->c_code = $request['c_code'];
+    $field->mobile = $request['mobile'];
+    $field->password = $request['password'];
     $field->otp = $otp;
     $field->otp_expire_at = $otp_expire_at;
     $field->status = 0;
 
-    $maildata = ['otp' => $otp, 'name' => $data['name']];
+    $maildata = ['otp' => $otp, 'name' => $request['name']];
 
 
-    $emaildata = ['name' => $data['name'], 'otp' => $otp];
-    $dd = ['to' => $data['email'], 'to_name' => $data['name'], 'subject' => 'OTP'];
+    $emaildata = ['name' => $request['name'], 'otp' => $otp];
+    $dd = ['to' => $request['email'], 'to_name' => $request['name'], 'subject' => 'OTP'];
 
     $chk = Mail::send(
       'mails.send-otp',
@@ -77,26 +74,20 @@ class StudentLoginFc extends Controller
     } else {
       $field->save();
       session()->flash('smsg', 'An OTP has been send to your registered email address.');
-      $data->session()->put('last_id', $field->id);
+      $request->session()->put('last_id', $field->id);
       return redirect('confirmed-email');
     }
   }
   public function confirmedEmail()
   {
-
-    //session()->get('last_id');
-    //echo "<br>";
-    //echo $otp_expire_a = date("YmdHis");
-    //echo "<br>";
-    //echo $otp_expire_at = date("YmdHis", strtotime("+5 minutes"));
     return view('front.student.confirmed-email-form');
   }
-  public function submitOtp(Request $data)
+  public function submitOtp(Request $request)
   {
-    //printArray($data->all());
-    $result = Student::find($data['id']);
+    //printArray($request->all());
+    $result = Student::find($request['id']);
     $current_time = date("YmdHis");
-    if ($result->otp == $data['otp']) {
+    if ($result->otp == $request['otp']) {
       if ($current_time > $result->otp_expire_at) {
         $otp_expire_at = date("YmdHis", strtotime("+5 minute"));
         $new_otp = rand(1000, 9999);
@@ -115,8 +106,8 @@ class StudentLoginFc extends Controller
         $result->source = 'signup';
         $result->save();
         session()->flash('smsg', 'Email verified. Succesfully logged in.');
-        $data->session()->put('studentLoggedIn', true);
-        $data->session()->put('student_id', $data->session()->get('last_id'));
+        $request->session()->put('studentLoggedIn', true);
+        $request->session()->put('student_id', $request->session()->get('last_id'));
         return redirect('student/profile');
       }
     } else {
@@ -126,41 +117,41 @@ class StudentLoginFc extends Controller
   }
   public function login()
   {
-    return view('front.student.login');
+    return view('front.student.sign-in');
   }
-  public function signin(Request $data)
+  public function signin(Request $request)
   {
-    //printArray($data->all());
+    //printArray($request->all());
     //die;
-    $field = Student::whereEmail($data['email'])->first();
+    $field = Student::whereEmail($request['email'])->first();
     if (is_null($field)) {
       session()->flash('emsg', 'Email address not exist.');
-      if ($data['back_to'] == 'profile') {
-        return redirect('login');
+      if ($request['back_to'] == 'profile') {
+        return redirect('sign-in');
       } else {
-        return redirect('login?url=' . $data['back_to']);
+        return redirect('sign-in?url=' . $request['back_to']);
       }
     } else {
       if ($field->status == 1) {
-        if ($field->password == $data['password']) {
+        if ($field->password == $request['password']) {
           $lc = $field->login_count == '' ? 0 : $field->login_count + 1;
           $field->login_count = $lc;
           $field->last_login = date("Y-m-d H:i:s");
           $field->save();
           session()->flash('smsg', 'Succesfully logged in');
-          $data->session()->put('student_id', $field->id);
-          $data->session()->put('student_name', $field->name);
-          if ($data['back_to'] == 'profile') {
+          $request->session()->put('studentLoggedIn', true);
+          $request->session()->put('student_id', $field->id);
+          if ($request['back_to'] == 'profile') {
             return redirect('student/profile');
           } else {
-            return redirect($data['back_to']);
+            return redirect($request['back_to']);
           }
         } else {
           session()->flash('emsg', 'Incorrect password entered');
-          if ($data['back_to'] == 'profile') {
-            return redirect('login');
+          if ($request['back_to'] == 'profile') {
+            return redirect('sign-in');
           } else {
-            return redirect('login?url=' . $data['back_to']);
+            return redirect('sign-in?url=' . $request['back_to']);
           }
         }
       } else {
@@ -182,7 +173,7 @@ class StudentLoginFc extends Controller
         if ($result == false) {
           $emsg = response()->Fail('Sorry! Please try again latter');
           session()->flash('emsg', $emsg);
-          return redirect('signup');
+          return redirect('sign-up');
         } else {
           $field->otp = $otp;
           $field->otp_expire_at = $otp_expire_at;
@@ -208,24 +199,24 @@ class StudentLoginFc extends Controller
   {
     return view('front.student.forget-password');
   }
-  public function forgetPassword(Request $data)
+  public function forgetPassword(Request $request)
   {
-    // printArray($data->all());
+    // printArray($request->all());
     // die;
     $remember_token = Str::random(45);
     $otp_expire_at = date("YmdHis", strtotime("+10 minutes"));
-    $field = Student::whereEmail($data['email'])->first();
+    $field = Student::whereEmail($request['email'])->first();
     if (is_null($field)) {
       session()->flash('emsg', 'Entered wrong email address. Please check.');
-      return redirect('forget-password');
+      return redirect('account/password/reset');
     } else {
       $login_link = url('email-login/?uid=' . $field->id . '&token=' . $remember_token);
 
-      $reset_password_link = url('profile/password/reset/?uid=' . $field->id . '&token=' . $remember_token);
+      $reset_password_link = url('password/reset/?uid=' . $field->id . '&token=' . $remember_token);
 
       $emaildata = ['name' => $field->name, 'id' => $field->id, 'remember_token' => $remember_token, 'login_link' => $login_link, 'reset_password_link' => $reset_password_link];
 
-      $dd = ['to' => $data['email'], 'to_name' => $field->name, 'subject' => 'Password Reset'];
+      $dd = ['to' => $request['email'], 'to_name' => $field->name, 'subject' => 'Password Reset'];
 
       $chk = Mail::send(
         'mails.forget-password-link',
@@ -239,12 +230,12 @@ class StudentLoginFc extends Controller
       if ($chk == false) {
         $emsg = response()->Fail('Sorry! Please try again latter');
         session()->flash('emsg', $emsg);
-        return redirect('forget-password');
+        return redirect('account/password/reset');
       } else {
         $field->remember_token = $remember_token;
         $field->otp_expire_at = $otp_expire_at;
         $field->save();
-        $data->session()->put('forget_password_email', $data['email']);
+        $request->session()->put('forget_password_email', $request['email']);
         return redirect('forget-password/email-sent');
       }
     }
@@ -252,11 +243,6 @@ class StudentLoginFc extends Controller
 
   public function emailSent()
   {
-    // session()->get('forget_password_email');
-    // echo "<br>";
-    // echo $otp_expire_a = date("YmdHis");
-    // echo "<br>";
-    // echo $otp_expire_at = date("YmdHis", strtotime("+10 minutes"));
     return view('front.student.email-sent');
   }
 
@@ -283,6 +269,7 @@ class StudentLoginFc extends Controller
         $field->otp_expire_at = null;
         $field->save();
         session()->flash('smsg', 'Succesfully logged in');
+        $request->session()->put('studentLoggedIn', true);
         $request->session()->put('student_id', $field->id);
         return redirect('student/profile');
       }
@@ -339,6 +326,7 @@ class StudentLoginFc extends Controller
         $field->password = $request['new_password'];
         $field->save();
         session()->flash('smsg', 'Succesfully logged in');
+        $request->session()->put('studentLoggedIn', true);
         $request->session()->put('student_id', $field->id);
         return redirect('student/profile');
       }

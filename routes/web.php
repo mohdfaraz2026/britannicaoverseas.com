@@ -123,20 +123,20 @@ Route::get('/cities', [DestinationFc::class, 'destinationList']);
 
 $destinations = Destination::where(['status' => 1])->get();
 foreach ($destinations as $row) {
-  Route::get('/'.$row->destination_slug, [DestinationFc::class, 'index']);
-  Route::get('/'.$row->destination_slug.'/universities/', [UniversityFc::class, 'index']);
+  Route::get('/' . $row->destination_slug, [DestinationFc::class, 'index']);
+  Route::get('/' . $row->destination_slug . '/universities/', [UniversityFc::class, 'index']);
 
-  $instTYpe = University::select('institute_type_id')->where(['destination_id' => $row->id,'status' => 1])->groupBy('institute_type_id')->get();
+  $instTYpe = University::select('institute_type_id')->where(['destination_id' => $row->id, 'status' => 1])->groupBy('institute_type_id')->get();
   foreach ($instTYpe as $inst) {
-    Route::get('/'.$row->destination_slug.'/'.$inst->getInstType->slug, [UniversityFc::class, 'universitybyInstType']);
+    Route::get('/' . $row->destination_slug . '/' . $inst->getInstType->slug, [UniversityFc::class, 'universitybyInstType']);
   }
-  $states = University::select('state_slug','state')->where(['destination_id' => $row->id,'status' => 1])->distinct()->get();
+  $states = University::select('state_slug', 'state')->where(['destination_id' => $row->id, 'status' => 1])->distinct()->get();
   foreach ($states as $state) {
-    Route::get('/'.$row->destination_slug.'/'.$state->state_slug.'-universities', [UniversityFc::class, 'universitybyState']);
+    Route::get('/' . $row->destination_slug . '/' . $state->state_slug . '-universities', [UniversityFc::class, 'universitybyState']);
   }
-  $cities = University::select('city','city_slug')->where(['destination_id' => $row->id,'status' => 1])->distinct()->get();
+  $cities = University::select('city', 'city_slug')->where(['destination_id' => $row->id, 'status' => 1])->distinct()->get();
   foreach ($cities as $city) {
-    Route::get('/'.$row->destination_slug.'/'.$city->city_slug.'-universities', [UniversityFc::class, 'universitybyCity']);
+    Route::get('/' . $row->destination_slug . '/' . $city->city_slug . '-universities', [UniversityFc::class, 'universitybyCity']);
   }
 }
 
@@ -145,31 +145,31 @@ Route::get('/remove-filter', [UniversityFc::class, 'removeFilter']);
 Route::get('services', [ServiceFc::class, 'index']);
 $services = Service::where(['status' => 1])->get();
 foreach ($services as $row) {
-  Route::get('/'.$row->slug, [ServiceFc::class, 'serviceDetail']);
+  Route::get('/' . $row->slug, [ServiceFc::class, 'serviceDetail']);
 }
 
 Route::get('exams', [ExamFc::class, 'index']);
 $exams = Exam::where(['status' => 1])->get();
 foreach ($exams as $row) {
-  Route::get('/'.$row->exam_slug, [ExamFc::class, 'examDetail']);
+  Route::get('/' . $row->exam_slug, [ExamFc::class, 'examDetail']);
 }
 
 $universities = University::where(['status' => 1])->get();
 foreach ($universities as $row) {
-  Route::get('/'.$row->slug, [UniversityProfileFc::class, 'index']);
-  Route::get('/'.$row->slug.'/courses', [UniversityCourseListFc::class, 'index']);
+  Route::get('/' . $row->slug, [UniversityProfileFc::class, 'index']);
+  Route::get('/' . $row->slug . '/courses', [UniversityCourseListFc::class, 'index']);
 
-  $ulevel = UniversityProgram::select('level_id')->where(['university_id' => $row->id,'status' => 1])->distinct()->get();
+  $ulevel = UniversityProgram::select('level_id')->where(['university_id' => $row->id, 'status' => 1])->distinct()->get();
   foreach ($ulevel as $row2) {
-    Route::get('/'.$row->slug.'/'.$row2->getLevel->slug.'-courses', [UniversityCourseListFc::class, 'index']);
+    Route::get('/' . $row->slug . '/' . $row2->getLevel->slug . '-courses', [UniversityCourseListFc::class, 'index']);
   }
-  $ucat = UniversityProgram::select('course_category_id')->where(['university_id' => $row->id,'status' => 1])->distinct()->get();
+  $ucat = UniversityProgram::select('course_category_id')->where(['university_id' => $row->id, 'status' => 1])->distinct()->get();
   foreach ($ucat as $row2) {
-    Route::get('/'.$row->slug.'/'.$row2->getCategory->category_slug.'-courses', [UniversityCourseListFc::class, 'index']);
+    Route::get('/' . $row->slug . '/' . $row2->getCategory->category_slug . '-courses', [UniversityCourseListFc::class, 'index']);
   }
-  $uspc = UniversityProgram::select('specialization_id')->where(['university_id' => $row->id,'status' => 1])->distinct()->get();
+  $uspc = UniversityProgram::select('specialization_id')->where(['university_id' => $row->id, 'status' => 1])->distinct()->get();
   foreach ($uspc as $row2) {
-    Route::get('/'.$row->slug.'/'.$row2->getSpecialization->specialization_slug.'-courses', [UniversityCourseListFc::class, 'index']);
+    Route::get('/' . $row->slug . '/' . $row2->getSpecialization->specialization_slug . '-courses', [UniversityCourseListFc::class, 'index']);
   }
 }
 Route::prefix('/university-course-list')->group(function () {
@@ -185,7 +185,7 @@ Route::get('/articles', [BlogFc::class, 'index']);
 Route::get('/articles/{slug}', [BlogFc::class, 'blogByCategory']);
 $blogs = Blog::all();
 foreach ($blogs as $row) {
-  Route::get('/'.$row->slug, [BlogFc::class, 'blogdetail']);
+  Route::get('/' . $row->slug, [BlogFc::class, 'blogdetail']);
 }
 
 /* STUDENT ROUTES BEFORE LOGIN */
@@ -196,7 +196,7 @@ Route::middleware(['studentLoggedOut'])->group(function () {
   Route::post('/login', [StudentLoginFc::class, 'signin']);
   Route::get('/confirmed-email', [StudentLoginFc::class, 'confirmedEmail']);
   Route::post('/submit-email-otp', [StudentLoginFc::class, 'submitOtp']);
-  Route::get('/forget-password', [StudentLoginFc::class, 'viewForgetPassword']);
+  Route::get('/account/password/reset', [StudentLoginFc::class, 'viewForgetPassword']);
   Route::post('/forget-password', [StudentLoginFc::class, 'forgetPassword']);
   Route::get('/forget-password/email-sent', [StudentLoginFc::class, 'emailSent']);
   Route::get('/email-login', [StudentLoginFc::class, 'emailLogin']);
@@ -208,16 +208,18 @@ Route::middleware(['studentLoggedOut'])->group(function () {
 Route::middleware(['studentLoggedIn'])->group(function () {
   Route::prefix('/student')->group(function () {
     Route::prefix('profile')->group(function () {
-        Route::get('', [StudentFc::class, 'profile']);
-        Route::get('/success', [StudentFc::class, 'success']);
-        Route::get('/edit', [StudentFc::class, 'editProfile']);
-        Route::post('/update', [StudentFc::class, 'updateProfile']);
-        Route::get('/change-password', [StudentFc::class, 'viewChangePassword']);
-        Route::post('/change-password', [StudentFc::class, 'changePassword']);
+      Route::get('', [StudentFc::class, 'profile']);
+      Route::post('/update', [StudentFc::class, 'updateProfile']);
     });
+    Route::get('/change-password', [StudentFc::class, 'viewChangePassword']);
+    Route::post('/change-password', [StudentFc::class, 'changePassword']);
+    Route::get('/applied-college', [StudentFc::class, 'appliedCollege']);
+    Route::get('/shortlist', [StudentFc::class, 'shortlist']);
+    Route::get('/account-settings', [StudentFc::class, 'settings']);
     Route::get('/logout', function () {
-        session()->forget('student_id');
-        return redirect('login');
+      session()->forget('studentLoggedIn');
+      session()->forget('student_id');
+      return redirect('sign-in');
     });
   });
 });

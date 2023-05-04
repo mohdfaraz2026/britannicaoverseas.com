@@ -13,19 +13,20 @@
           <div class="alert alert-success alert-dismissable">
             {{ session()->get('smsg') }}
           </div>
-        @endif
-        @if (session()->has('emsg'))
+          @endif
+          @if (session()->has('emsg'))
           <div class="alert alert-danger alert-dismissable">
             {{ session()->get('emsg') }}
           </div>
-        @endif
+          @endif
           <div class="no-gutters position-relative log_rads">
             <div class="log_wraps">
               <form method="post" action="{{ url('submit-email-otp') }}" enctype="multipart/form-data">
                 @csrf
                 <input type="hidden" name="id" value="{{ session()->get('last_id') }}">
                 <div class="log__heads text-center">
-                  <h4 class="mb-0">An OTP has been send to<br><span class="theme-cl">your registerd email address</span></h4>
+                  <h4 class="mb-0">An OTP has been send to<br><span class="theme-cl">your registerd email address</span>
+                  </h4>
                 </div>
                 <div class="form-group text-center">
                   <label>OTP will expire in 5 minutes</label>
@@ -36,7 +37,7 @@
                           value="{{ old('otp') }}" required>
                         <span class="text-danger">
                           @error('otp')
-                            {{ $message }}
+                          {{ $message }}
                           @enderror
                         </span>
                       </div>
