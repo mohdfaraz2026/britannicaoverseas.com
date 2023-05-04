@@ -9,8 +9,11 @@
     <div class="row">
       @include('front.student.profile-sidebar')
       <div class=" col-lg-9 col-md-9 col-sm-12">
+        <!-- NOTIFICATION FIELD START -->
+        <x-FrontResultNotification></x-FrontResultNotification>
+        <!-- NOTIFICATION FIELD END -->
         <div class="infoContent mt-0">
-          <form action="{{ url('profile/change-password') }}" method="post">
+          <form action="{{ url('student/change-password') }}" method="post">
             @csrf
             <input type="hidden" name="id" value="{{ $student->id }}">
             <div class="row">

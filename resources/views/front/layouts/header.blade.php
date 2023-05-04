@@ -33,7 +33,7 @@
           <div class="nav-menus-wrapper" style="transition-property: none;">
             <ul class="nav-menu nav-menu-social align-to-right">
               @if(session()->has('studentLoggedIn'))
-              <li class="login_click light"><a href="{{ url('/student/logout/') }}">Sign Out</a></li>
+              <li class="login_click light"><a href="{{ url('/student/profile/') }}">Profile</a></li>
               @else
               <li class="login_click light"><a href="{{ url('/') }}/sign-in">Sign in</a></li>
               <li class="login_click theme-bg"><a href="{{ url('/') }}/sign-up">Sign up</a></li>

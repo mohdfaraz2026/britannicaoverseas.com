@@ -22,9 +22,9 @@ class StudentFc extends Controller
     $data = compact('student');
     return view('front.student.edit-profile')->with($data);
   }
-  public function updateProfile(Request $data)
+  public function updateProfile(Request $request)
   {
-    $data->validate(
+    $request->validate(
       [
         'name' => 'required|regex:/^[a-zA-Z ]*$/',
         'gender' => 'required|in:Male,Female,Other',
@@ -37,16 +37,16 @@ class StudentFc extends Controller
         'country' => 'regex:/^[a-zA-Z ]*$/',
       ]
     );
-    $field = Student::find($data['id']);
-    $field->name = $data['name'];
-    $field->gender = $data['gender'];
-    $field->dob = $data['dob'];
-    $field->nationality = $data['nationality'];
-    $field->c_code = $data['c_code'];
-    $field->mobile = $data['mobile'];
-    $field->city = $data['city'];
-    $field->state = $data['state'];
-    $field->country = $data['country'];
+    $field = Student::find($request['id']);
+    $field->name = $request['name'];
+    $field->gender = $request['gender'];
+    $field->dob = $request['dob'];
+    $field->nationality = $request['nationality'];
+    $field->c_code = $request['c_code'];
+    $field->mobile = $request['mobile'];
+    $field->city = $request['city'];
+    $field->state = $request['state'];
+    $field->country = $request['country'];
     $field->save();
     session()->flash('smsg', 'Record has been updated successfully.');
     return redirect('profile');
@@ -58,23 +58,23 @@ class StudentFc extends Controller
     $data = compact('student');
     return view('front.student.change-password')->with($data);
   }
-  public function changePassword(Request $data)
+  public function changePassword(Request $request)
   {
     $id = session()->get('student_id');
     $student = Student::find($id);
 
-    $data->validate(
+    $request->validate(
       [
         'old_password' => 'required|in:' . $student->password,
         'new_password' => 'required|min:8',
         'confirm_new_password' => 'required|min:8|same:new_password',
       ]
     );
-    $field = Student::find($data['id']);
-    $field->password = $data['new_password'];
+    $field = Student::find($request['id']);
+    $field->password = $request['new_password'];
     $field->save();
     session()->flash('smsg', 'Password has been changed.');
-    return redirect('profile');
+    return redirect('student/change-password');
   }
   public function appliedCollege()
   {
