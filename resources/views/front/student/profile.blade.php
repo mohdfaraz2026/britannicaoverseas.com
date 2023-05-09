@@ -553,7 +553,7 @@
               <div class="row">
                 <div class="col-md-12">
                   <button class="saveBtn" type="submit">Save</button>
-                  <button class="cancelBtn" type="button" onclick="schItemTgl({{ $row->id }})">Cancel</button>
+                  <button class="cancelBtn" type="button" onclick="schItemTgl('{{ $row->id }}')">Cancel</button>
                 </div>
               </div>
             </form>
