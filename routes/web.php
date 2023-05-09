@@ -158,6 +158,7 @@ $universities = University::where(['status' => 1])->get();
 foreach ($universities as $row) {
   Route::get('/' . $row->slug, [UniversityProfileFc::class, 'index']);
   Route::get('/' . $row->slug . '/courses', [UniversityCourseListFc::class, 'index']);
+  Route::get('/' . $row->slug . '/course/{slug}', [UniversityCourseListFc::class, 'programDetail']);
 
   $ulevel = UniversityProgram::select('level_id')->where(['university_id' => $row->id, 'status' => 1])->distinct()->get();
   foreach ($ulevel as $row2) {
@@ -226,6 +227,7 @@ Route::middleware(['studentLoggedIn'])->group(function () {
     Route::post('/update-gmat-score', [StudentFc::class, 'updateGMAT']);
     Route::post('/update-sat-score', [StudentFc::class, 'updateSAT']);
     Route::post('/update-background-info', [StudentFc::class, 'updateBI']);
+    Route::post('/upload-documents', [StudentFc::class, 'updateDocs']);
     Route::get('/logout', function () {
       session()->forget('studentLoggedIn');
       session()->forget('student_id');

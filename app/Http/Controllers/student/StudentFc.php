@@ -9,6 +9,7 @@ use App\Models\Level;
 use App\Models\MaritalStatus;
 use App\Models\SchoolAttended;
 use App\Models\Student;
+use App\Models\StudentDocument;
 use Illuminate\Http\Request;
 
 class StudentFc extends Controller
@@ -24,13 +25,14 @@ class StudentFc extends Controller
     $marital_statuses = MaritalStatus::all();
     $levels = Level::all();
     $schools = SchoolAttended::where('student_id', $id)->get();
+    $stdDocs = StudentDocument::where('student_id', $id)->get();
 
     $piurl = url('student/personal-information');
     $eduurl = url('student/education-summary');
     $schoolurl = url('student/add-school');
     $editschoolurl = url('student/update-school');
 
-    $data = compact('student', 'countries', 'marital_statuses', 'genders', 'phonecodes', 'piurl', 'levels', 'eduurl', 'schoolurl', 'schools', 'editschoolurl');
+    $data = compact('student', 'countries', 'marital_statuses', 'genders', 'phonecodes', 'piurl', 'levels', 'eduurl', 'schoolurl', 'schools', 'editschoolurl', 'stdDocs');
     return view('front.student.profile')->with($data);
   }
   public function editProfile()
@@ -365,6 +367,38 @@ class StudentFc extends Controller
     $field->refused_visa = $request->refused_visa;
     $field->valid_study_permit = $request->valid_study_permit;
     $field->visa_note = $request->visa_note;
+    $field->save();
+    session()->flash('smsg', 'Record has been updated successfully.');
+    return redirect('student/profile');
+  }
+  public function updateDocs(Request $request)
+  {
+    $id = session()->get('student_id');
+    // printArray($request->toArray());
+    // die;
+    $request->validate(
+      [
+        'document_name' => 'required',
+        'doc' => 'required|max:2024|mimes:png,jpg,jpeg,pdf',
+      ]
+    );
+    $field = new StudentDocument();
+    $field->student_id = $id;
+    $field->document_name = $request->document_name;
+    if ($request->hasFile('doc')) {
+      $fileOriginalName = $request->file('doc')->getClientOriginalName();
+      $fileNameWithoutExtention = pathinfo($fileOriginalName, PATHINFO_FILENAME);
+      $file_name_slug = slugify($fileNameWithoutExtention);
+      $fileExtention = $request->file('doc')->getClientOriginalExtension();
+      $file_name = $file_name_slug . '_' . time() . '.' . $fileExtention;
+      $move = $request->file('doc')->move('uploads/documents/', $file_name);
+      if ($move) {
+        $field->file_name = $file_name;
+        $field->file_path = 'uploads/documents/' . $file_name;
+      } else {
+        session()->flash('emsg', 'Some problem occured. File not uploaded.');
+      }
+    }
     $field->save();
     session()->flash('smsg', 'Record has been updated successfully.');
     return redirect('student/profile');
