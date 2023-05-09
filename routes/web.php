@@ -207,6 +207,7 @@ Route::middleware(['studentLoggedOut'])->group(function () {
 /* STUDENT ROUTES AFTER LOGIN */
 Route::middleware(['studentLoggedIn'])->group(function () {
   Route::prefix('/student')->group(function () {
+    Route::get('/delete-school/{id}', [StudentFc::class, 'deleteSchool']);
     Route::prefix('profile')->group(function () {
       Route::get('', [StudentFc::class, 'profile']);
       Route::post('/update', [StudentFc::class, 'updateProfile']);
@@ -216,6 +217,15 @@ Route::middleware(['studentLoggedIn'])->group(function () {
     Route::get('/applied-college', [StudentFc::class, 'appliedCollege']);
     Route::get('/shortlist', [StudentFc::class, 'shortlist']);
     Route::get('/account-settings', [StudentFc::class, 'settings']);
+    Route::post('/personal-information', [StudentFc::class, 'submitPersonalInfo']);
+    Route::post('/education-summary', [StudentFc::class, 'submitEduSum']);
+    Route::post('/add-school', [StudentFc::class, 'addSchool']);
+    Route::post('/update-school', [StudentFc::class, 'updateSchool']);
+    Route::post('/update-test-score', [StudentFc::class, 'updateTestScore']);
+    Route::post('/update-gre-score', [StudentFc::class, 'updateGRE']);
+    Route::post('/update-gmat-score', [StudentFc::class, 'updateGMAT']);
+    Route::post('/update-sat-score', [StudentFc::class, 'updateSAT']);
+    Route::post('/update-background-info', [StudentFc::class, 'updateBI']);
     Route::get('/logout', function () {
       session()->forget('studentLoggedIn');
       session()->forget('student_id');

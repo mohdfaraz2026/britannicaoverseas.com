@@ -3,8 +3,7 @@
 
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport"
-    content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <!--Meta Tag Seo-->
   @stack('seo_meta_tag')
   <!-- Favicons-->
@@ -12,6 +11,11 @@
   <!-- CSS -->
   <link href="{{ url('front/') }}/assets/css/styles.css" rel="stylesheet">
   <link href="{{ url('front/') }}/assets/css/colors.css" rel="stylesheet">
+  <style>
+    .hide-this {
+      display: none;
+    }
+  </style>
 </head>
 
 <body class="red-skin">
@@ -26,8 +30,7 @@
       <div class="container">
         <nav id="navigation" class="navigation navigation-landscape">
           <div class="nav-header">
-            <a class="nav-brand" href="{{ url('/') }}"><img src="{{ url('front/') }}/assets/img/logo.png" class="logo"
-                alt="" /></a>
+            <a class="nav-brand" href="{{ url('/') }}"><img src="{{ url('front/') }}/assets/img/logo.png" class="logo" alt="" /></a>
             <div class="nav-toggle"></div>
           </div>
           <div class="nav-menus-wrapper" style="transition-property: none;">

@@ -33,8 +33,7 @@
                   <div class="row">
                     <div class="col-md-12">
                       <div class="form-group">
-                        <input name="otp" type="text" class="form-control" placeholder="Enter otp"
-                          value="{{ old('otp') }}" required>
+                        <input name="otp" type="text" class="form-control" placeholder="Enter otp" value="{{ old('otp') }}" required>
                         <span class="text-danger">
                           @error('otp')
                           {{ $message }}
@@ -59,6 +58,7 @@
               </form>
             </div>
           </div>
+
         </div>
       </div>
     </div>
