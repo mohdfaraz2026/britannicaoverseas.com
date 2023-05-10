@@ -114,62 +114,16 @@ class UniversityCourseListFc extends Controller
     session()->forget('UCF_specialization');
     session()->forget('UCF_study_mode');
   }
-  public function programDetail($slug, Request $request)
+  public function programDetail($program_slug, Request $request)
   {
-    $university_slug = $request->segment(1);
-    $university = University::where(['slug' => $university_slug])->first();
-    $rows = UniversityProgram::where(['university_id' => $university->id, 'status' => 1]);
+    $slug = $request->segment(1);
+    $university = University::where(['slug' => $slug])->first();
+    $trendingUniversity = University::where(['destination_id' => $university->destination_id])->limit(10)->get();
 
-    if (session()->has('UCF_level')) {
-      $rows = $rows->where(['level_id' => session()->get('UCF_level')]);
-      $filter_level = Level::find(session()->get('UCF_level'));
-    } else {
-      $filter_level = null;
-    }
-    if (session()->has('UCF_course_category')) {
-      $rows = $rows->where(['course_category_id' => session()->get('UCF_course_category')]);
-      $filter_category = CourseCategory::find(session()->get('UCF_course_category'));
-    } else {
-      $filter_category = null;
-    }
-    if (session()->has('UCF_specialization')) {
-      $rows = $rows->where(['specialization_id' => session()->get('UCF_specialization')]);
-      $filter_specialization = CourseSpecialization::find(session()->get('UCF_specialization'));
-    } else {
-      $filter_specialization = null;
-    }
-    if (session()->has('UCF_study_mode')) {
-      //$rows = $rows->where(['specialization_id' => session()->get('UCF_specialization')]);
-      $rows = $rows->whereJsonContains('study_mode', session()->get('UCF_study_mode'));
-    }
+    $program_slug = $program_slug;
+    $program = UniversityProgram::where(['program_slug' => $program_slug])->firstOrFail();
 
-    $rows = $rows->paginate(5)->withQueryString();
-
-    $total = $rows->total();
-    $cp = $rows->currentPage();
-    $pp = $rows->perPage();
-    $i = ($cp - 1) * $pp + 1;
-
-    $levels = UniversityProgram::select('level_id')->where(['university_id' => $university->id, 'status' => 1])->distinct()->get();
-
-    $categories = UniversityProgram::select('course_category_id')->where(['university_id' => $university->id, 'status' => 1])->distinct();
-    if (session()->has('UCF_level')) {
-      $categories = $categories->where(['level_id' => session()->get('UCF_level')]);
-    }
-    $categories = $categories->get();
-
-    $specializations = UniversityProgram::select('specialization_id')->where(['university_id' => $university->id, 'status' => 1])->distinct();
-    if (session()->has('UCF_level')) {
-      $specializations = $specializations->where(['level_id' => session()->get('UCF_level')]);
-    }
-    if (session()->has('UCF_course_category')) {
-      $specializations = $specializations->where(['course_category_id' => session()->get('UCF_course_category')]);
-    }
-    $specializations = $specializations->get();
-
-    $study_modes = StudyMode::all();
-
-    $data = compact('university', 'rows', 'i', 'levels', 'categories', 'specializations', 'study_modes', 'total', 'filter_level', 'filter_category', 'filter_specialization');
-    return view('front.university-course-list')->with($data);
+    $data = compact('program', 'university', 'trendingUniversity');
+    return view('front.programs-profile')->with($data);
   }
 }

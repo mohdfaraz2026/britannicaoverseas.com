@@ -11,7 +11,8 @@ use App\Models\StudyMode;
     <div class="row">
       <div class="col-12">
         <div class="page-title-box d-sm-flex align-items-center justify-content-between">
-          <h4 class="mb-sm-0 font-size-18">{{ $page_title }} <span class="text-danger">({{ $university->name }})</span></h4>
+          <h4 class="mb-sm-0 font-size-18">{{ $page_title }} <span class="text-danger">({{ $university->name }})</span>
+          </h4>
           <div class="page-title-right">
             <ol class="breadcrumb m-0">
               <li class="breadcrumb-item"><a href="{{ url('/admin/') }}"><i class="mdi mdi-home-outline"></i></a></li>
@@ -44,41 +45,60 @@ use App\Models\StudyMode;
           </div>
           <div class="card-body {{ $ft=='edit'?'':'hide-this' }}" id="tblCDiv">
             <!-- IMPORT FORM START -->
-            <x-ImportForm :pageRoute="$page_route.'/'.$university->id" fileName="university-program-list"></x-ImportForm>
+            <x-ImportForm :pageRoute="$page_route.'/'.$university->id" fileName="university-program-list">
+            </x-ImportForm>
             <hr>
             <!-- IMPORT FORM END -->
             <form action="{{ $url }}" class="needs-validation" method="post" enctype="multipart/form-data" novalidate>
               @csrf
               <div class="row">
                 <div class="col-md-3 col-sm-12 mb-3">
-                  <x-SelectField label="Course Category" name="course_category_id" id="course_category_id" :ft="$ft" :sd="$sd" :list="$categories" savev="id" showv="category_name" required="required"></x-SelectField>
+                  <x-SelectField label="Course Category" name="course_category_id" id="course_category_id" :ft="$ft"
+                    :sd="$sd" :list="$categories" savev="id" showv="category_name" required="required"></x-SelectField>
                 </div>
                 <div class="col-md-3 col-sm-12 mb-3">
-                  <x-SelectField label="Specialization" name="specialization_id" id="specialization_id" :ft="$ft" :sd="$sd" :list="$specializations" savev="id" showv="specialization_name" required="required"></x-SelectField>
+                  <x-SelectField label="Specialization" name="specialization_id" id="specialization_id" :ft="$ft"
+                    :sd="$sd" :list="$specializations" savev="id" showv="specialization_name" required="required">
+                  </x-SelectField>
                 </div>
                 <div class="col-md-3 col-sm-12 mb-3">
-                  <x-SelectField label="Programs" name="program_name" id="program_name" :ft="$ft" :sd="$sd" :list="$programs" savev="program_name" showv="program_name" required="required"></x-SelectField>
+                  <x-SelectField label="Programs" name="program_name" id="program_name" :ft="$ft" :sd="$sd"
+                    :list="$programs" savev="program_name" showv="program_name" required="required"></x-SelectField>
                 </div>
                 <div class="col-md-3 col-sm-12 mb-3 hide-this" id="newProgramField">
-                  <x-InputField type="text" label="Add New Program" name="new_program" id="new_program" :ft="$ft" :sd="$sd" ></x-InputField>
+                  <x-InputField type="text" label="Add New Program" name="new_program" id="new_program" :ft="$ft"
+                    :sd="$sd"></x-InputField>
                 </div>
                 <div class="col-md-3 col-sm-12 mb-3">
-                  <x-SelectField label="Level" name="level_id" id="level_id" :ft="$ft" :sd="$sd" :list="$levels" savev="id" showv="level" required="required"></x-SelectField>
+                  <x-SelectField label="Level" name="level_id" id="level_id" :ft="$ft" :sd="$sd" :list="$levels"
+                    savev="id" showv="level" required="required"></x-SelectField>
                 </div>
                 <div class="col-md-3 col-sm-12 mb-3">
-                  <x-InputField type="text" label="Duration" name="duration" id="duration" :ft="$ft" :sd="$sd" required="required"></x-InputField>
+                  <x-InputField type="text" label="Duration" name="duration" id="duration" :ft="$ft" :sd="$sd"
+                    required="required"></x-InputField>
                 </div>
                 <div class="col-md-3 col-sm-12 mb-3">
-                  <x-MultipleSelectField label="Study Mode" name="study_mode" id="study_mode" :ft="$ft" :sd="$sd" :list="$studymodes" savev="study_mode" showv="study_mode" required="required"></x-MultipleSelectField>
+                  <x-MultipleSelectField label="Study Mode" name="study_mode" id="study_mode" :ft="$ft" :sd="$sd"
+                    :list="$studymodes" savev="study_mode" showv="study_mode" required="required">
+                  </x-MultipleSelectField>
                 </div>
                 <div class="col-md-3 col-sm-12 mb-3">
-                  <x-MultipleSelectField label="Course Mode" name="course_mode" id="course_mode" :ft="$ft" :sd="$sd" :list="$coursemodes" savev="course_mode" showv="course_mode" required="required"></x-MultipleSelectField>
+                  <x-MultipleSelectField label="Course Mode" name="course_mode" id="course_mode" :ft="$ft" :sd="$sd"
+                    :list="$coursemodes" savev="course_mode" showv="course_mode" required="required">
+                  </x-MultipleSelectField>
                 </div>
                 <div class="col-md-3 col-sm-12 mb-3">
-                  <x-MultipleSelectField label="Exam Accepted" name="exam_accepted" id="exam_accepted" :ft="$ft" :sd="$sd" :list="$exams" savev="exam_name" showv="exam_name" required="required"></x-MultipleSelectField>
+                  <x-MultipleSelectField label="Exam Accepted" name="exam_accepted" id="exam_accepted" :ft="$ft"
+                    :sd="$sd" :list="$exams" savev="exam_name" showv="exam_name" required="required">
+                  </x-MultipleSelectField>
                 </div>
                 <div class="col-md-3 col-sm-12 mb-3">
-                  <x-InputField type="number" label="Tution Fees" name="tution_fees" id="tution_fees" :ft="$ft" :sd="$sd" ></x-InputField>
+                  <x-InputField type="number" label="Tution Fees" name="tution_fees" id="tution_fees" :ft="$ft"
+                    :sd="$sd"></x-InputField>
+                </div>
+                <div class="col-md-12 col-sm-12 mb-3">
+                  <x-TextareaField label="Overview" name="overview" id="overview" :ft="$ft" :sd="$sd">
+                  </x-TextareaField>
                 </div>
               </div>
               <hr>
@@ -86,10 +106,11 @@ use App\Models\StudyMode;
               <x-SeoField :ft="$ft" :sd="$sd"></x-SeoField>
               <!--  SEO INPUT FIELD COMPONENT END  -->
               @if ($ft == 'add')
-                <button type="reset" class="btn btn-sm btn-warning  mr-1"><i class="ti-trash"></i> Reset</button>
+              <button type="reset" class="btn btn-sm btn-warning  mr-1"><i class="ti-trash"></i> Reset</button>
               @endif
               @if ($ft == 'edit')
-                <a href="{{ aurl($page_route.'/'.$university->id) }}" class="btn btn-sm btn-info "><i class="ti-trash"></i> Cancel</a>
+              <a href="{{ aurl($page_route.'/'.$university->id) }}" class="btn btn-sm btn-info "><i
+                  class="ti-trash"></i> Cancel</a>
               @endif
               <button class="btn btn-sm btn-primary" type="submit">Submit</button>
             </form>
@@ -103,9 +124,10 @@ use App\Models\StudyMode;
         <div class="card">
           <div class="card-header">
             <h4 class="card-title">
-              {{ $page_title }}  List
+              {{ $page_title }} List
               <span style="float:right;">
-                <a href="{{ aurl($page_route.'/'.$university->id.'/export/') }}" class="btn btn-xs btn-success">Export</a>
+                <a href="{{ aurl($page_route.'/'.$university->id.'/export/') }}"
+                  class="btn btn-xs btn-success">Export</a>
               </span>
             </h4>
           </div>
@@ -123,6 +145,7 @@ use App\Models\StudyMode;
                   <th>Tution Fees</th>
                   <th>Status</th>
                   <th>SEO</th>
+                  <th>Overview</th>
                   <th>Action</th>
                 </tr>
               </thead>
@@ -152,7 +175,8 @@ use App\Models\StudyMode;
                   </td>
                   <td>
                     @if ($row->meta_title != null)
-                    <button type="button" class="btn btn-xs btn-outline-info waves-effect waves-light" data-bs-toggle="modal" data-bs-target="#SeoModalScrollable{{ $row->id }}">View</button>
+                    <button type="button" class="btn btn-xs btn-outline-info waves-effect waves-light"
+                      data-bs-toggle="modal" data-bs-target="#SeoModalScrollable{{ $row->id }}">View</button>
                     <div class="modal fade" id="SeoModalScrollable{{ $row->id }}" tabindex="-1" role="dialog"
                       aria-labelledby="SeoModalScrollableTitle{{ $row->id }}" aria-hidden="true">
                       <div class="modal-dialog modal-dialog-scrollable">
@@ -169,6 +193,33 @@ use App\Models\StudyMode;
                             {!! $row->meta_description !!} <br>
                             {!! $row->page_content !!} <br>
                             {!! $row->seo_rating !!}
+                          </div>
+                          <div class="modal-footer">
+                            <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    @else
+                    Null
+                    @endif
+                  </td>
+                  <td>
+                    @if ($row->overview != null)
+                    <button type="button" class="btn btn-xs btn-outline-info waves-effect waves-light"
+                      data-bs-toggle="modal" data-bs-target="#OvrModalScrollable{{ $row->id }}">View</button>
+                    <div class="modal fade" id="OvrModalScrollable{{ $row->id }}" tabindex="-1" role="dialog"
+                      aria-labelledby="OvrModalScrollableTitle{{ $row->id }}" aria-hidden="true">
+                      <div class="modal-dialog modal-dialog-scrollable">
+                        <div class="modal-content">
+                          <div class="modal-header">
+                            <h5 class="modal-title" id="OvrModalScrollableTitle{{ $row->id }}">
+                              SEO
+                            </h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                          </div>
+                          <div class="modal-body">
+                            {!! $row->overview !!}
                           </div>
                           <div class="modal-footer">
                             <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
@@ -206,7 +257,8 @@ use App\Models\StudyMode;
           </div>
           <div class="card-body {{ $ft=='edit'?'':'hide-thi' }}" id="tblCDiv">
             <!-- IMPORT FORM START -->
-            <form method="post" action="{{ url('admin/'.$page_route.'/'.$university->id.'/bulk-update-import') }}" id="import_csv" enctype="multipart/form-data">
+            <form method="post" action="{{ url('admin/'.$page_route.'/'.$university->id.'/bulk-update-import') }}"
+              id="import_csv" enctype="multipart/form-data">
               @csrf
               <div class="row">
                 <div class="form-group col-md-4 mb-3">
@@ -215,7 +267,8 @@ use App\Models\StudyMode;
                 </div>
                 <div class="form-group col-md-4 mb-3">
                   <label>&nbsp;&nbsp;</label>
-                  <button style="margin-top:28px" type="submit" name="import_csv" class="btn btn-sm btn-info" id="import_csv_btn">Import</button>
+                  <button style="margin-top:28px" type="submit" name="import_csv" class="btn btn-sm btn-info"
+                    id="import_csv_btn">Import</button>
                 </div>
               </div>
             </form>
@@ -254,6 +307,7 @@ use App\Models\StudyMode;
       }
     });
   }
+
   $(document).ready(function() {
     $('#course_category_id').on('change', function(event) {
       var course_category_id = $('#course_category_id').val();
@@ -324,6 +378,6 @@ use App\Models\StudyMode;
     }
   }
 
-  CKEDITOR.replace("description");
+  CKEDITOR.replace("overview");
 </script>
 @endsection

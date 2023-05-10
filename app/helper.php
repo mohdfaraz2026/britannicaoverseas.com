@@ -65,3 +65,10 @@ if (!function_exists('uurl')) {
     }
   }
 }
+if (!function_exists('j2s')) {
+  function j2s($data)
+  {
+    $sm = json_decode($data);
+    return $sm = implode(' , ', $sm);
+  }
+}

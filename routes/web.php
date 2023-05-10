@@ -158,7 +158,7 @@ $universities = University::where(['status' => 1])->get();
 foreach ($universities as $row) {
   Route::get('/' . $row->slug, [UniversityProfileFc::class, 'index']);
   Route::get('/' . $row->slug . '/courses', [UniversityCourseListFc::class, 'index']);
-  Route::get('/' . $row->slug . '/course/{slug}', [UniversityCourseListFc::class, 'programDetail']);
+  Route::get('/' . $row->slug . '/course/{program_slug}', [UniversityCourseListFc::class, 'programDetail']);
 
   $ulevel = UniversityProgram::select('level_id')->where(['university_id' => $row->id, 'status' => 1])->distinct()->get();
   foreach ($ulevel as $row2) {
