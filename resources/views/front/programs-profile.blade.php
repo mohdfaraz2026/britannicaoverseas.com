@@ -1,3 +1,10 @@
+@php
+use App\Models\AppliedProgram;
+if (session()->has('studentLoggedIn')){
+$where = ['program_id' => $program->id, 'student_id' => session()->get('student_id')];
+$check = AppliedProgram::where($where)->count();
+}
+@endphp
 @extends('front.layouts.main')
 @push('seo_meta_tag')
 @include('front.layouts.static_page_meta_tag')
@@ -15,7 +22,7 @@
     <div class="row">
 
       <div class="col-lg-8 col-md-8">
-
+        <x-FrontResultNotification></x-FrontResultNotification>
         <!-- Course details -->
         <div class="edu_wraper">
           <h2 class="edu_title">Showing courses based on your selection</h2>
@@ -73,8 +80,19 @@
 
         <!-- Call to action -->
         <div class="justify-content-center align-content-center text-center mb-4 font-weight-bold">
-          GET DETAILS ON FEE, ADMISSION, INTAKE <a href="{{ url('/sign-up/?return_to=') }}"
-            class="btn btn-theme-2 ml-2 rounded rounded-circle">Call to action</a>
+          GET DETAILS ON FEE, ADMISSION, INTAKE
+          @if (session()->has('studentLoggedIn'))
+
+          @if ($check>0)
+          <a id="applyBtn1" href="javascript:void()" class="btn btn-theme-2 ml-2 rounded rounded-circle">Applied</a>
+          @else
+          <a id="applyBtn1" href="javascript:void()" onclick="applyProgram('{{ $program->id }}','applyBtn1')"
+            class="btn btn-theme-2 ml-2 rounded rounded-circle">Apply</a>
+          @endif
+          @else
+          <a href="{{ url('/sign-in/?return_to='.$path.'&program_id='.$program->id) }}"
+            class="btn btn-theme-2 ml-2 rounded rounded-circle">Apply</a>
+          @endif
         </div>
 
         <div id="accordionExample" class="accordion shadow circullum">
@@ -141,10 +159,10 @@
           @endif
 
           <!-- Call to action -->
-          <div class="justify-content-center align-content-center text-center mb-4 font-weight-bold">
+          {{-- <div class="justify-content-center align-content-center text-center mb-4 font-weight-bold">
             GET DETAILS ON FEE, ADMISSION, INTAKE <a href="{{ url('/sign-up/?return_to=') }}"
               class="btn btn-theme-2 ml-2 rounded rounded-circle">Call to action</a>
-          </div>
+          </div> --}}
 
         </div>
 
@@ -188,4 +206,27 @@
   </div>
 </section>
 <!-- Content -->
+<script>
+  function applyProgram(program_id,btn_id){
+    //alert(id);
+    return new Promise(function(resolve, reject) {
+      $("#"+btn_id).text('Applying...');
+      $.ajax({
+        url: "{{ url('/student/apply-program') }}",
+        method: "GET",
+        data: {
+          program_id: program_id,
+        },
+        success: function(data) {
+          //alert(data);
+          $("#"+btn_id).attr('class','btn btn-success');
+          $("#"+btn_id).text('Applied');
+        }
+      }).fail(err => {
+        $("#"+btn_id).attr('class','btn btn-danger');
+        $("#"+btn_id).text('Failed');
+      });
+    });
+  }
+</script>
 @endsection

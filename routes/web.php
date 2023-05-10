@@ -34,6 +34,7 @@ use App\Http\Controllers\front\ServiceFc;
 use App\Http\Controllers\front\UniversityCourseListFc;
 use App\Http\Controllers\front\UniversityFc;
 use App\Http\Controllers\front\UniversityProfileFc;
+use App\Http\Controllers\student\ApplyProgramFc;
 use App\Http\Controllers\student\StudentFc;
 use App\Http\Controllers\student\StudentLoginFc;
 use App\Models\Blog;
@@ -228,6 +229,7 @@ Route::middleware(['studentLoggedIn'])->group(function () {
     Route::post('/update-sat-score', [StudentFc::class, 'updateSAT']);
     Route::post('/update-background-info', [StudentFc::class, 'updateBI']);
     Route::post('/upload-documents', [StudentFc::class, 'updateDocs']);
+    Route::get('/apply-program', [ApplyProgramFc::class, 'applyProgram']);
     Route::get('/logout', function () {
       session()->forget('studentLoggedIn');
       session()->forget('student_id');

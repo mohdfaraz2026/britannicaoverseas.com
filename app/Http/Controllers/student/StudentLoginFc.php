@@ -3,13 +3,16 @@
 namespace App\Http\Controllers\student;
 
 use App\Http\Controllers\Controller;
+use App\Models\AppliedProgram;
 use App\Models\Country;
 use App\Models\CourseCategory;
 use App\Models\Level;
 use App\Models\Student;
+use App\Models\UniversityProgram;
 use Illuminate\Http\Request;
 use Mail;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rules\Password;
 
 class StudentLoginFc extends Controller
 {
@@ -26,6 +29,8 @@ class StudentLoginFc extends Controller
   {
     // printArray($request->all());
     // die;
+    $seg1 = $request['return_to'] != null ? 'return_to=' . $request['return_to'] : null;
+    $return_url = 'sign-up?' . $seg1;
     $otp = rand(1000, 9999);
     $otp_expire_at = date("YmdHis", strtotime("+5 minutes"));
     $request->validate(
@@ -34,7 +39,7 @@ class StudentLoginFc extends Controller
         'email' => 'required|email|unique:students,email',
         'c_code' => 'required|numeric',
         'mobile' => 'required|numeric',
-        'password' => 'required',
+        'password' => ['required', 'string', Password::min(8)->mixedCase()->numbers()->symbols()->uncompromised()],
         'confirm_password' => 'required|same:password',
         'current_qualification_level' => 'required',
         'intrested_course_category' => 'required'
@@ -52,9 +57,6 @@ class StudentLoginFc extends Controller
     $field->otp_expire_at = $otp_expire_at;
     $field->status = 0;
 
-    $maildata = ['otp' => $otp, 'name' => $request['name']];
-
-
     $emaildata = ['name' => $request['name'], 'otp' => $otp];
     $dd = ['to' => $request['email'], 'to_name' => $request['name'], 'subject' => 'OTP'];
 
@@ -70,12 +72,16 @@ class StudentLoginFc extends Controller
     if ($chk == false) {
       $emsg = response()->Fail('Sorry! Please try again latter');
       session()->flash('emsg', $emsg);
-      return redirect('sign-up');
+      return redirect($return_url);
     } else {
       $field->save();
       session()->flash('smsg', 'An OTP has been send to your registered email address.');
       $request->session()->put('last_id', $field->id);
-      return redirect('confirmed-email');
+      if ($request['program_id'] != null) {
+        return redirect('confirmed-email?' . $seg1 . '&program_id=' . $request['program_id']);
+      } else {
+        return redirect('confirmed-email?' . $seg1);
+      }
     }
   }
   public function confirmedEmail()
@@ -85,6 +91,8 @@ class StudentLoginFc extends Controller
   public function submitOtp(Request $request)
   {
     //printArray($request->all());
+    $seg1 = $request['return_to'] != null ? 'return_to=' . $request['return_to'] : null;
+    $return_url = 'sign-up?' . $seg1;
     $result = Student::find($request['id']);
     $current_time = date("YmdHis");
     if ($result->otp == $request['otp']) {
@@ -95,7 +103,11 @@ class StudentLoginFc extends Controller
         $result->otp_expire_at = $otp_expire_at;
         $result->save();
         session()->flash('smsg', 'OTP expired. New OTP has been send to your email id.');
-        return redirect('confirmed-email');
+        if ($request['program_id'] != null) {
+          return redirect('confirmed-email?' . $seg1 . '&program_id=' . $request['program_id']);
+        } else {
+          return redirect('confirmed-email?' . $seg1);
+        }
       } else {
         $result->otp = null;
         $result->otp_expire_at = null;
@@ -108,11 +120,35 @@ class StudentLoginFc extends Controller
         session()->flash('smsg', 'Email verified. Succesfully logged in.');
         $request->session()->put('studentLoggedIn', true);
         $request->session()->put('student_id', $request->session()->get('last_id'));
-        return redirect('student/profile');
+        if ($request->has('program_id') && $request->program_id != null) {
+          $program_id = $request->program_id;
+          $chkProg = UniversityProgram::where('id', $program_id)->first();
+          if ($chkProg != null) {
+            $where = ['program_id' => $program_id, 'student_id' => $request->session()->get('last_id')];
+            $check = AppliedProgram::where($where)->count();
+            if ($check == 0) {
+              $field = new AppliedProgram();
+              $field->program_id = $request->program_id;
+              $field->student_id = session()->get('student_id');
+              $field->status = 1;
+              $field->save();
+              session()->flash('smsg', 'Congratulation! You succesfully Applied for ' . $chkProg->program_name);
+            }
+          }
+        }
+        if ($request['return_to'] != null) {
+          return redirect($request['return_to']);
+        } else {
+          return redirect('student/profile');
+        }
       }
     } else {
       session()->flash('emsg', 'Enter incorrect OTP');
-      return redirect('confirmed-email');
+      if ($request['program_id'] != null) {
+        return redirect('confirmed-email?' . $seg1 . '&program_id=' . $request['program_id']);
+      } else {
+        return redirect('confirmed-email?' . $seg1);
+      }
     }
   }
   public function login()
@@ -123,14 +159,15 @@ class StudentLoginFc extends Controller
   {
     //printArray($request->all());
     //die;
+    $seg1 = $request['return_to'] != null ? 'return_to=' . $request['return_to'] : null;
+    $seg2 = $request['program_id'] != null ? 'program_id=' . $request['program_id'] : null;
+    $return_url = 'sign-in?' . $seg1 . ($seg2 != null ? '&' . $seg2 : '');
+    //die;
     $field = Student::whereEmail($request['email'])->first();
     if (is_null($field)) {
       session()->flash('emsg', 'Email address not exist.');
-      if ($request['back_to'] == 'profile') {
-        return redirect('sign-in');
-      } else {
-        return redirect('sign-in?url=' . $request['back_to']);
-      }
+
+      return redirect($return_url);
     } else {
       if ($field->status == 1) {
         if ($field->password == $request['password']) {
@@ -141,18 +178,26 @@ class StudentLoginFc extends Controller
           session()->flash('smsg', 'Succesfully logged in');
           $request->session()->put('studentLoggedIn', true);
           $request->session()->put('student_id', $field->id);
-          if ($request['back_to'] == 'profile') {
-            return redirect('student/profile');
-          } else {
-            return redirect($request['back_to']);
+          if ($request->has('program_id') && $request->program_id != null) {
+            $program_id = $request->program_id;
+            $chkProg = UniversityProgram::where('id', $program_id)->first();
+            if ($chkProg != null) {
+              $where = ['program_id' => $program_id, 'student_id' => $field->id];
+              $check = AppliedProgram::where($where)->count();
+              if ($check == 0) {
+                $field = new AppliedProgram();
+                $field->program_id = $request->program_id;
+                $field->student_id = session()->get('student_id');
+                $field->status = 1;
+                $field->save();
+                session()->flash('smsg', 'Congratulation! You succesfully Applied for ' . $chkProg->program_name);
+              }
+            }
           }
+          return redirect($request['return_to']);
         } else {
           session()->flash('emsg', 'Incorrect password entered');
-          if ($request['back_to'] == 'profile') {
-            return redirect('sign-in');
-          } else {
-            return redirect('sign-in?url=' . $request['back_to']);
-          }
+          return redirect($return_url);
         }
       } else {
         $otp = rand(1000, 9999);
@@ -173,13 +218,13 @@ class StudentLoginFc extends Controller
         if ($result == false) {
           $emsg = response()->Fail('Sorry! Please try again latter');
           session()->flash('emsg', $emsg);
-          return redirect('sign-up');
+          return redirect($return_url);
         } else {
           $field->otp = $otp;
           $field->otp_expire_at = $otp_expire_at;
           $field->save();
           session()->flash('smsg', 'An OTP has been send to your registered email address.');
-          $data->session()->put('last_id', $field->id);
+          session()->put('last_id', $field->id);
           return redirect('confirmed-email');
         }
       }

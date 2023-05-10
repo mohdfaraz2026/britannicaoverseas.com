@@ -69,6 +69,8 @@
               @endif
               <form action="{{ $url }}" method="post" enctype="multipart/form-data">
                 @csrf
+                <input type="hidden" name="return_to" value="{{ $_GET['return_to'] ?? null }}">
+                <input type="hidden" name="program_id" value="{{ $_GET['program_id'] ?? null }}">
                 <div class="log_wraps">
                   <div class="log__heads">
                     <h4 class="mt-0 logs_title">Sign <span class="theme-cl">Up</span></h4>
@@ -169,6 +171,11 @@
                       <input name="password" id="password" type="password" class="form-control bg-white b-0 b-l"
                         placeholder="Password">
                     </div>
+                    <span class="text-danger">
+                      @error('password')
+                      {{ $message }}
+                      @enderror
+                    </span>
                   </div>
                   <div class="form-group">
                     <div class="input-group">
@@ -181,6 +188,11 @@
                       <input name="confirm_password" id="confirm_password" type="password"
                         class="form-control bg-white b-0 b-l" placeholder="Confirm Password">
                     </div>
+                    <span class="text-danger">
+                      @error('confirm_password')
+                      {{ $message }}
+                      @enderror
+                    </span>
                   </div>
                   <div class="form-group">
                     <button type="submit" class="btn btn_apply w-100">Sign Up</button>

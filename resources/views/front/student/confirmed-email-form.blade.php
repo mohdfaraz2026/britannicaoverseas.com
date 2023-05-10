@@ -23,6 +23,8 @@
             <div class="log_wraps">
               <form method="post" action="{{ url('submit-email-otp') }}" enctype="multipart/form-data">
                 @csrf
+                <input type="hidden" name="return_to" value="{{ $_GET['return_to'] ?? null }}">
+                <input type="hidden" name="program_id" value="{{ $_GET['program_id'] ?? null }}">
                 <input type="hidden" name="id" value="{{ session()->get('last_id') }}">
                 <div class="log__heads text-center">
                   <h4 class="mb-0">An OTP has been send to<br><span class="theme-cl">your registerd email address</span>
@@ -33,7 +35,8 @@
                   <div class="row">
                     <div class="col-md-12">
                       <div class="form-group">
-                        <input name="otp" type="text" class="form-control" placeholder="Enter otp" value="{{ old('otp') }}" required>
+                        <input name="otp" type="text" class="form-control" placeholder="Enter otp"
+                          value="{{ old('otp') }}" required>
                         <span class="text-danger">
                           @error('otp')
                           {{ $message }}
@@ -53,7 +56,7 @@
                   <button type="submit" class="btn btn_apply w-100">Submit</button>
                 </div>
                 <div class="form-group text-center mb-0">
-                  Are you a already member?&nbsp;&nbsp; <a href="sign-in.html" class="theme-cl">Sign In</a>
+                  Are you a already member?&nbsp;&nbsp; <a href="{{ url('sign-in') }}" class="theme-cl">Sign In</a>
                 </div>
               </form>
             </div>

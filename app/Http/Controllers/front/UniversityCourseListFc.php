@@ -122,8 +122,8 @@ class UniversityCourseListFc extends Controller
 
     $program_slug = $program_slug;
     $program = UniversityProgram::where(['program_slug' => $program_slug])->firstOrFail();
-
-    $data = compact('program', 'university', 'trendingUniversity');
+    $path = implode('/', $request->segments());
+    $data = compact('program', 'university', 'trendingUniversity', 'path');
     return view('front.programs-profile')->with($data);
   }
 }
