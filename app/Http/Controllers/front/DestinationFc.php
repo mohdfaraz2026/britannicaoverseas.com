@@ -4,6 +4,7 @@ namespace App\Http\Controllers\front;
 
 use App\Http\Controllers\Controller;
 use App\Models\Destination;
+use App\Models\DynamicPageSeo;
 use App\Models\University;
 use Illuminate\Http\Request;
 
@@ -12,9 +13,33 @@ class DestinationFc extends Controller
   public function index(Request $request)
   {
     $destination_slug = $request->segment(1);
-    $destinations = Destination::where(['status' => 1])->where('destination_slug','!=',$destination_slug)->limit(10)->get();
+    $destinations = Destination::where(['status' => 1])->where('destination_slug', '!=', $destination_slug)->limit(10)->get();
     $destination = Destination::where(['destination_slug' => $destination_slug])->first();
-    $data = compact('destination','destinations');
+
+    $page_url = url()->current();
+
+    $wrdseo = ['url' => 'destination-single-page'];
+    $dseo = DynamicPageSeo::where($wrdseo)->first();
+
+    $title = $destination->destination_name;
+    $site =  'tutelagestudy.com';
+    $tagArray = ['title' => $title, 'currentmonth' => date('M'), 'currentyear' => date('Y'), 'site' => $site];
+
+    $meta_title = $destination->meta_title == '' ? $dseo->meta_title : $destination->meta_title;
+    $meta_title = replaceTag($meta_title, $tagArray);
+
+    $meta_keyword = $destination->meta_keyword == '' ? $dseo->meta_keyword : $destination->meta_keyword;
+    $meta_keyword = replaceTag($meta_keyword, $tagArray);
+
+    $page_content = $destination->page_content == '' ? $dseo->page_content : $destination->page_content;
+    $page_content = replaceTag($page_content, $tagArray);
+
+    $meta_description = $destination->meta_description == '' ? $dseo->meta_description : $destination->meta_description;
+    $meta_description = replaceTag($meta_description, $tagArray);
+
+    $og_image_path = null;
+
+    $data = compact('destination', 'destinations', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path');
     return view('front.destination')->with($data);
   }
   public function destinationList(Request $request)

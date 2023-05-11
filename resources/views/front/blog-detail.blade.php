@@ -1,10 +1,11 @@
 @extends('front.layouts.main')
 @push('seo_meta_tag')
-@include('front.layouts.static_page_meta_tag')
+@include('front.layouts.dynamic_page_meta_tag')
 @endpush
 @section('main-section')
 <!-- Breadcrumb -->
-<div class="image-cover ed_detail_head lg" style="background:url({{ url('/front/') }}/assets/img/ub.jpg);" data-overlay="8">
+<div class="image-cover ed_detail_head lg" style="background:url({{ url('/front/') }}/assets/img/ub.jpg);"
+  data-overlay="8">
   <div class="container">
     <div class="row align-items-center">
       <div class="col-lg-12 col-md-12">
@@ -37,7 +38,8 @@
             <div class="article_top_info">
               <ul class="article_middle_info">
                 @if ($blog->user_id != null)
-                <li><a href="javascript:void()"><span class="icons"><i class="ti-user"></i></span>by {{ $blog->getUser->name }}</a></li>
+                <li><a href="javascript:void()"><span class="icons"><i class="ti-user"></i></span>by {{
+                    $blog->getUser->name }}</a></li>
                 @endif
                 {{-- <li><a href="#"><span class="icons"><i class="ti-comment-alt"></i></span>45 Comments</a></li> --}}
               </ul>
@@ -56,11 +58,13 @@
                 <ul>
                   <li class="article_comments_wrap">
                     <article>
-                      <div class="article_comments_thumb"><img src="{{ url('front/') }}/assets/img/user-1.jpg" alt=""></div>
+                      <div class="article_comments_thumb"><img src="{{ url('front/') }}/assets/img/user-1.jpg" alt="">
+                      </div>
                       <div class="comment-details">
                         <div class="comment-meta">
                           <div class="comment-left-meta">
-                            <h4 class="author-name">Rosalina Kelian <span class="selected"><i class="fas fa-bookmark"></i></span></h4>
+                            <h4 class="author-name">Rosalina Kelian <span class="selected"><i
+                                  class="fas fa-bookmark"></i></span></h4>
                             <div class="comment-date">19th May 2018</div>
                           </div>
                           <div class="comment-reply">
@@ -68,7 +72,8 @@
                           </div>
                         </div>
                         <div class="comment-text">
-                          <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim laborumab.
+                          <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit
+                            anim laborumab.
                             perspiciatis unde omnis iste natus error.
                           </p>
                         </div>
@@ -77,7 +82,8 @@
                     <ul class="children">
                       <li class="article_comments_wrap">
                         <article>
-                          <div class="article_comments_thumb"><img src="{{ url('front/') }}/assets/img/user-2.jpg" alt=""></div>
+                          <div class="article_comments_thumb"><img src="{{ url('front/') }}/assets/img/user-2.jpg"
+                              alt=""></div>
                           <div class="comment-details">
                             <div class="comment-meta">
                               <div class="comment-left-meta">
@@ -85,11 +91,13 @@
                                 <div class="comment-date">19th May 2018</div>
                               </div>
                               <div class="comment-reply">
-                                <a href="#" class="reply"><span class="icons"><i class="ti-back-left"></i></span> Reply</a>
+                                <a href="#" class="reply"><span class="icons"><i class="ti-back-left"></i></span>
+                                  Reply</a>
                               </div>
                             </div>
                             <div class="comment-text">
-                              <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim laborumab.
+                              <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt
+                                mollit anim laborumab.
                                 perspiciatis unde omnis iste natus error.
                               </p>
                             </div>
@@ -98,7 +106,8 @@
                         <ul class="children">
                           <li class="article_comments_wrap">
                             <article>
-                              <div class="article_comments_thumb"><img src="{{ url('front/') }}/assets/img/user-4.jpg" alt=""></div>
+                              <div class="article_comments_thumb"><img src="{{ url('front/') }}/assets/img/user-4.jpg"
+                                  alt=""></div>
                               <div class="comment-details">
                                 <div class="comment-meta">
                                   <div class="comment-left-meta">
@@ -106,11 +115,13 @@
                                     <div class="comment-date">19th May 2018</div>
                                   </div>
                                   <div class="comment-reply">
-                                    <a href="#" class="reply"><span class="icons"><i class="ti-back-left"></i></span> Reply</a>
+                                    <a href="#" class="reply"><span class="icons"><i class="ti-back-left"></i></span>
+                                      Reply</a>
                                   </div>
                                 </div>
                                 <div class="comment-text">
-                                  <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim laborumab.
+                                  <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt
+                                    mollit anim laborumab.
                                     perspiciatis unde omnis iste natus error.
                                   </p>
                                 </div>
@@ -123,7 +134,8 @@
                   </li>
                   <li class="article_comments_wrap">
                     <article>
-                      <div class="article_comments_thumb"><img src="{{ url('front/') }}/assets/img/user-5.jpg" alt=""></div>
+                      <div class="article_comments_thumb"><img src="{{ url('front/') }}/assets/img/user-5.jpg" alt="">
+                      </div>
                       <div class="comment-details">
                         <div class="comment-meta">
                           <div class="comment-left-meta">
@@ -135,7 +147,8 @@
                           </div>
                         </div>
                         <div class="comment-text">
-                          <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim laborumab.
+                          <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit
+                            anim laborumab.
                             perspiciatis unde omnis iste natus error.
                           </p>
                         </div>
@@ -157,7 +170,8 @@
                       <div class="form-group"><input type="text" class="form-control" placeholder="Your Email"></div>
                     </div>
                     <div class="col-lg-12 col-md-12 col-sm-12">
-                      <div class="form-group"><textarea name="comment" class="form-control" cols="30" rows="6" placeholder="Type your comments...."></textarea></div>
+                      <div class="form-group"><textarea name="comment" class="form-control" cols="30" rows="6"
+                          placeholder="Type your comments...."></textarea></div>
                     </div>
                     <div class="col-lg-12 col-md-12 col-sm-12">
                       <div class="form-group"><a href="#" class="btn search-btn">Submit Now</a></div>
@@ -183,7 +197,7 @@
         <div class="single_widgets widget_category">
           <h4 class="title">Categories</h4>
           <ul>
-            @foreach ($category as $row)
+            @foreach ($categories as $row)
             <li><a href="{{ url('articles/'.$row->category_slug) }}">{{ $row->category_name }} </a></li>
             @endforeach
           </ul>
@@ -198,7 +212,8 @@
               <span class="left"><img src="{{ asset($row->thumbnail_path) }}" alt="{{ $row->title }}" class=""></span>
               <span class="right">
                 <a class="feed-title" href="{{ url($row->slug) }}">{{ $row->title }}</a>
-                <span class="post-date"><i class="ti-calendar"></i>{{ getFormattedDate($row->created_at,'d M, Y') }}</span>
+                <span class="post-date"><i class="ti-calendar"></i>{{ getFormattedDate($row->created_at,'d M, Y')
+                  }}</span>
               </span>
             </li>
             @endforeach

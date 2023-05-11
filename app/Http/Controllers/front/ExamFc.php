@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\front;
 
 use App\Http\Controllers\Controller;
+use App\Models\DynamicPageSeo;
 use App\Models\Exam;
 use App\Models\ExamContent;
 use Illuminate\Http\Request;
@@ -18,10 +19,34 @@ class ExamFc extends Controller
   public function examDetail(Request $request)
   {
     $slug = $request->segment(1);
-    $row = Exam::where('exam_slug',$slug)->first();
-    $exams = Exam::where(['status' => 1])->where('exam_slug','!=',$slug)->get();
+    $row = Exam::where('exam_slug', $slug)->first();
+    $exams = Exam::where(['status' => 1])->where('exam_slug', '!=', $slug)->get();
     $examcontent = ExamContent::where(['exam_id' => $row->id])->get();
-    $data = compact('exams','examcontent','row');
+
+    $page_url = url()->current();
+
+    $wrdseo = ['url' => 'exam-single-page'];
+    $dseo = DynamicPageSeo::where($wrdseo)->first();
+
+    $title = $row->exam_name;
+    $site =  'tutelagestudy.com';
+    $tagArray = ['title' => $title, 'currentmonth' => date('M'), 'currentyear' => date('Y'), 'site' => $site];
+
+    $meta_title = $row->meta_title == '' ? $dseo->meta_title : $row->meta_title;
+    $meta_title = replaceTag($meta_title, $tagArray);
+
+    $meta_keyword = $row->meta_keyword == '' ? $dseo->meta_keyword : $row->meta_keyword;
+    $meta_keyword = replaceTag($meta_keyword, $tagArray);
+
+    $page_content = $row->page_content == '' ? $dseo->page_content : $row->page_content;
+    $page_content = replaceTag($page_content, $tagArray);
+
+    $meta_description = $row->meta_description == '' ? $dseo->meta_description : $row->meta_description;
+    $meta_description = replaceTag($meta_description, $tagArray);
+
+    $og_image_path = null;
+
+    $data = compact('exams', 'examcontent', 'row', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path');
     return view('front.exam-detail')->with($data);
   }
 }

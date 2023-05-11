@@ -1,10 +1,11 @@
 @extends('front.layouts.main')
 @push('seo_meta_tag')
-@include('front.layouts.static_page_meta_tag')
+@include('front.layouts.dynamic_page_meta_tag')
 @endpush
 @section('main-section')
 <!-- Breadcrumb -->
-<div class="image-cover ed_detail_head lg" style="background:url({{ url('/front/') }}/assets/img/ub.jpg);" data-overlay="8">
+<div class="image-cover ed_detail_head lg" style="background:url({{ url('/front/') }}/assets/img/ub.jpg);"
+  data-overlay="8">
   <div class="container">
     <div class="row align-items-center">
       <div class="col-lg-12 col-md-12">
@@ -44,9 +45,12 @@
           @foreach($examcontent as $ec)
           <div class="card">
             <div id="headingOne{{ $ec->id }}" class="card-header bg-white shadow-sm border-0 pl-4 pr-4">
-              <h6 class="mb-0 accordion_title"><a href="#" data-toggle="collapse" data-target="#collapseOne{{ $ec->id }}" aria-expanded="true" aria-controls="collapseOne{{ $ec->id }}" class="d-block position-relative text-dark collapsible-link py-2">{{ $ec->title }}</a></h6>
+              <h6 class="mb-0 accordion_title"><a href="#" data-toggle="collapse"
+                  data-target="#collapseOne{{ $ec->id }}" aria-expanded="true" aria-controls="collapseOne{{ $ec->id }}"
+                  class="d-block position-relative text-dark collapsible-link py-2">{{ $ec->title }}</a></h6>
             </div>
-            <div id="collapseOne{{ $ec->id }}" aria-labelledby="headingOne{{ $ec->id }}" data-parent="#accordionExample" class="collapse show">
+            <div id="collapseOne{{ $ec->id }}" aria-labelledby="headingOne{{ $ec->id }}" data-parent="#accordionExample"
+              class="collapse show">
               <div class="card-body pl-4 pr-4">
                 {!! $ec->description !!}
               </div>
@@ -66,7 +70,8 @@
           </div>
           @foreach($exams as $exam)
           <div class="learnup-list align-items-center">
-            <div class="learnup-list-thumb"><a href="{{ $exam->exam_slug }}"><img src="{{ asset($exam->thumbnail_path) }}" class="img-fluid" alt=""></a></div>
+            <div class="learnup-list-thumb"><a href="{{ $exam->exam_slug }}"><img
+                  src="{{ asset($exam->thumbnail_path) }}" class="img-fluid" alt=""></a></div>
             <div class="learnup-list-caption ml-2">
               <h6><a href="{{ $exam->exam_slug }}">{{ $exam->exam_name }}</a></h6>
               <p class="mb-0" style="line-height:normal">{{ $exam->title }}</p>

@@ -1,6 +1,6 @@
 @extends('front.layouts.main')
 @push('seo_meta_tag')
-@include('front.layouts.static_page_meta_tag')
+@include('front.layouts.dynamic_page_meta_tag')
 @endpush
 @section('main-section')
 <!-- Top header-->
@@ -16,12 +16,20 @@
       <div class="show-more-box-country">
         <div class="text show-more-height">
           <div class="author pt-0">
-            <div class="img-div"><img src="{{ url('front/') }}/assets/img/user-3.jpg" alt=""><i class="fa fa-check-circle"></i></div>
+            <div class="img-div"><img src="{{ url('front/') }}/assets/img/user-3.jpg" alt=""><i
+                class="fa fa-check-circle"></i></div>
             <div class="cont-div"><a href="author.html">Mohd Abdul Rafay</a><span>Updated on - Jan 5, 2023</span></div>
           </div>
-          <p>International students from countries like India, China, and Korea contributing to a major part of the international population planning to study in Canada. Amongst all the countries, the majority of international students in Canada are Indian nationals, followed by Chinese. Indian students in Canada secured from 52,645 study permits in 2016 to 115,000 permits in 2021.</p>
+          <p>International students from countries like India, China, and Korea contributing to a major part of the
+            international population planning to study in Canada. Amongst all the countries, the majority of
+            international students in Canada are Indian nationals, followed by Chinese. Indian students in Canada
+            secured from 52,645 study permits in 2016 to 115,000 permits in 2021.</p>
           <p><strong>Know:</strong> <a href="#">Why Canada is preferred over USA?</a></p>
-          <p>Over the past decade, foreign students have been flocking to study in Canada, especially from Asian countries like India and China. Currently, the number of students holding <a href="#">Canada student visa</a> is around 650,000. As per IRCC reports, the number of applications to study in Canada in until August 2021 is over 730,000, which is more than the enrollment in the entire 2020. In 2020, the number of applications to study in Canada decreased to 530,540 as compared to 638,960 in 2019.</p>
+          <p>Over the past decade, foreign students have been flocking to study in Canada, especially from Asian
+            countries like India and China. Currently, the number of students holding <a href="#">Canada student
+              visa</a> is around 650,000. As per IRCC reports, the number of applications to study in Canada in until
+            August 2021 is over 730,000, which is more than the enrollment in the entire 2020. In 2020, the number of
+            applications to study in Canada decreased to 530,540 as compared to 638,960 in 2019.</p>
           <h5 class="mt-4 mb-0">Study in Canada: Top Colleges for Indian Students</h5>
           <p>Some of the leading universities offering admission to the international students are as follows.</p>
           <div class="table-responsive b-all">
@@ -99,13 +107,21 @@
             </table>
           </div>
           <h5 class="mt-4">Requirements</h5>
-          <p>Apart from offering education excellence through top universities in Canada, the reasons driving international student’s desire to study in Canada are manifold. Some of these are discussed in details as:</p>
+          <p>Apart from offering education excellence through top universities in Canada, the reasons driving
+            international student’s desire to study in Canada are manifold. Some of these are discussed in details as:
+          </p>
           <ul class="lists-3 mb-3">
-            <li>Easy visa policy: Canada welcomes the international student population with open arms. The immigration-friendly policies and multi-cultural cities make it easier for students to live abroad.</li>
-            <li>Cost-effective quality education: Considered a better study location as compared to the USA, Canada ensures that its students receive a quality education at affordable prices. The cost of studying in Canada is relatively lower and the scholarship opportunities available are relatively more.</li>
-            <li>Plenty of similar job opportunities for natives and immigrants: The job sector in Canada offers both natives and immigrants with plenty of options.</li>
-            <li>Declining international acceptance rates in the US: The acceptance rate of US F1 visa has seen a decline which opens doors for Canada as the next popular study destination.</li>
-            <li>Canada’s International Education Strategy (2019-2024) is aiming to promote global ties and diversify the education sector.</li>
+            <li>Easy visa policy: Canada welcomes the international student population with open arms. The
+              immigration-friendly policies and multi-cultural cities make it easier for students to live abroad.</li>
+            <li>Cost-effective quality education: Considered a better study location as compared to the USA, Canada
+              ensures that its students receive a quality education at affordable prices. The cost of studying in Canada
+              is relatively lower and the scholarship opportunities available are relatively more.</li>
+            <li>Plenty of similar job opportunities for natives and immigrants: The job sector in Canada offers both
+              natives and immigrants with plenty of options.</li>
+            <li>Declining international acceptance rates in the US: The acceptance rate of US F1 visa has seen a decline
+              which opens doors for Canada as the next popular study destination.</li>
+            <li>Canada’s International Education Strategy (2019-2024) is aiming to promote global ties and diversify the
+              education sector.</li>
           </ul>
         </div>
         <div class="show-more">(Show More)</div>
@@ -125,17 +141,23 @@
         <div id="accordionExample" class="accordion shadow circullum hide-23 full-width">
           <div class="card mb-2">
             <div id="headingOne" class="card-header bg-white shadow-sm border-0 pt-2 pb-2 pl-4 pr-4">
-              <h6 class="mb-0 accordion_title size-xs"><a href="#" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne" class="d-block position-relative text-dark collapsible-link py-2">Study Level</a></h6>
+              <h6 class="mb-0 accordion_title size-xs"><a href="#" data-toggle="collapse" data-target="#collapseOne"
+                  aria-expanded="true" aria-controls="collapseOne"
+                  class="d-block position-relative text-dark collapsible-link py-2">Study Level</a></h6>
             </div>
             <div id="collapseOne" aria-labelledby="headingOne" data-parent="#accordionExample" class="collapse show">
               <div class="scrlbar">
                 <div class="card-body pl-4 pr-4 pb-2">
                   <ul class="no-ul-list mb-3">
                     @foreach($levels as $row)
-                      <li>
-                        <input id="level{{ $row->getLevel->id }}" class="checkbox-custom" name="institute_type" type="checkbox" onclick="<?php echo  session()->get('UCF_level')==$row->getLevel->id ? "removeFilter('UCF_level')":"ApplyLevelFilter('".$row->getLevel->id."')" ?>" {{ session()->get('UCF_level')==$row->getLevel->id?'checked':'' }} >
-                        <label for="level{{ $row->getLevel->id }}" class="checkbox-custom-label">{{ $row->getLevel->level }}</label>
-                      </li>
+                    <li>
+                      <input id="level{{ $row->getLevel->id }}" class="checkbox-custom" name="institute_type"
+                        type="checkbox" onclick="<?php echo  session()->get('UCF_level')==$row->getLevel->id ? "
+                        removeFilter('UCF_level')":"ApplyLevelFilter('".$row->getLevel->id."')" ?>" {{
+                      session()->get('UCF_level')==$row->getLevel->id?'checked':'' }} >
+                      <label for="level{{ $row->getLevel->id }}" class="checkbox-custom-label">{{ $row->getLevel->level
+                        }}</label>
+                    </li>
                     @endforeach
                   </ul>
                 </div>
@@ -144,17 +166,24 @@
           </div>
           <div class="card mb-2">
             <div id="headingTwo" class="card-header bg-white shadow-sm border-0 pt-2 pb-2 pl-4 pr-4">
-              <h6 class="mb-0 accordion_title size-xs"><a href="#" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="true" aria-controls="collapseTwo" class="d-block position-relative text-dark collapsible-link py-2">Course Category</a></h6>
+              <h6 class="mb-0 accordion_title size-xs"><a href="#" data-toggle="collapse" data-target="#collapseTwo"
+                  aria-expanded="true" aria-controls="collapseTwo"
+                  class="d-block position-relative text-dark collapsible-link py-2">Course Category</a></h6>
             </div>
             <div id="collapseTwo" aria-labelledby="headingTwo" data-parent="#accordionExample" class="collapse show">
               <div class="scrlbar">
                 <div class="card-body pl-4 pr-4 pb-2">
                   <ul class="no-ul-list mb-3">
                     @foreach($categories as $row)
-                      <li>
-                        <input id="category{{ $row->getCategory->id }}" class="checkbox-custom" name="institute_type" type="checkbox" onclick="<?php echo  session()->get('UCF_course_category')==$row->getCategory->id ? "removeFilter('UCF_course_category')":"ApplyCategoryFilter('".$row->getCategory->id."')" ?>" {{ session()->get('UCF_course_category')==$row->getCategory->id?'checked':'' }} >
-                        <label for="category{{ $row->getCategory->id }}" class="checkbox-custom-label">{{ $row->getCategory->category_name }}</label>
-                      </li>
+                    <li>
+                      <input id="category{{ $row->getCategory->id }}" class="checkbox-custom" name="institute_type"
+                        type="checkbox"
+                        onclick="<?php echo  session()->get('UCF_course_category')==$row->getCategory->id ? "
+                        removeFilter('UCF_course_category')":"ApplyCategoryFilter('".$row->getCategory->id."')" ?>" {{
+                      session()->get('UCF_course_category')==$row->getCategory->id?'checked':'' }} >
+                      <label for="category{{ $row->getCategory->id }}" class="checkbox-custom-label">{{
+                        $row->getCategory->category_name }}</label>
+                    </li>
                     @endforeach
                   </ul>
                 </div>
@@ -163,17 +192,25 @@
           </div>
           <div class="card mb-2">
             <div id="headingThree" class="card-header bg-white shadow-sm border-0 pt-2 pb-2 pl-4 pr-4">
-              <h6 class="mb-0 accordion_title size-xs"><a href="#" data-toggle="collapse" data-target="#collapseThree" aria-expanded="true" aria-controls="collapseThree" class="d-block position-relative text-dark collapsible-link py-2">Stream</a></h6>
+              <h6 class="mb-0 accordion_title size-xs"><a href="#" data-toggle="collapse" data-target="#collapseThree"
+                  aria-expanded="true" aria-controls="collapseThree"
+                  class="d-block position-relative text-dark collapsible-link py-2">Stream</a></h6>
             </div>
-            <div id="collapseThree" aria-labelledby="headingThree" data-parent="#accordionExample" class="collapse show">
+            <div id="collapseThree" aria-labelledby="headingThree" data-parent="#accordionExample"
+              class="collapse show">
               <div class="scrlbar">
                 <div class="card-body pl-4 pr-4 pb-2">
                   <ul class="no-ul-list mb-3">
                     @foreach($specializations as $row)
-                      <li>
-                        <input id="spc{{ $row->getSpecialization->id }}" class="checkbox-custom" name="institute_type" type="checkbox" onclick="<?php echo  session()->get('UCF_specialization')==$row->getSpecialization->id ? "removeFilter('UCF_specialization')":"ApplySpecializationFilter('".$row->getSpecialization->id."')" ?>" {{ session()->get('UCF_specialization')==$row->getSpecialization->id?'checked':'' }} >
-                        <label for="spc{{ $row->getSpecialization->id }}" class="checkbox-custom-label">{{ $row->getSpecialization->specialization_name }}</label>
-                      </li>
+                    <li>
+                      <input id="spc{{ $row->getSpecialization->id }}" class="checkbox-custom" name="institute_type"
+                        type="checkbox"
+                        onclick="<?php echo  session()->get('UCF_specialization')==$row->getSpecialization->id ? "
+                        removeFilter('UCF_specialization')":"ApplySpecializationFilter('".$row->getSpecialization->id."')"
+                      ?>" {{ session()->get('UCF_specialization')==$row->getSpecialization->id?'checked':'' }} >
+                      <label for="spc{{ $row->getSpecialization->id }}" class="checkbox-custom-label">{{
+                        $row->getSpecialization->specialization_name }}</label>
+                    </li>
                     @endforeach
                   </ul>
                 </div>
@@ -182,7 +219,9 @@
           </div>
           <div class="card mb-2" style="display:none">
             <div id="headingFour" class="card-header bg-white shadow-sm border-0 pt-2 pb-2 pl-4 pr-4">
-              <h6 class="mb-0 accordion_title size-xs"><a href="#" data-toggle="collapse" data-target="#collapseFour" aria-expanded="true" aria-controls="collapseFour" class="d-block position-relative text-dark collapsible-link py-2">Intakes</a></h6>
+              <h6 class="mb-0 accordion_title size-xs"><a href="#" data-toggle="collapse" data-target="#collapseFour"
+                  aria-expanded="true" aria-controls="collapseFour"
+                  class="d-block position-relative text-dark collapsible-link py-2">Intakes</a></h6>
             </div>
             <div id="collapseFour" aria-labelledby="headingFour" data-parent="#accordionExample" class="collapse show">
               <div class="scrlbar">
@@ -243,17 +282,22 @@
           </div>
           <div class="card mb-2">
             <div id="headingFive" class="card-header bg-white shadow-sm border-0 pt-2 pb-2 pl-4 pr-4">
-              <h6 class="mb-0 accordion_title size-xs"><a href="#" data-toggle="collapse" data-target="#collapseFive" aria-expanded="true" aria-controls="collapseFive" class="d-block position-relative text-dark collapsible-link py-2">Study Mode</a></h6>
+              <h6 class="mb-0 accordion_title size-xs"><a href="#" data-toggle="collapse" data-target="#collapseFive"
+                  aria-expanded="true" aria-controls="collapseFive"
+                  class="d-block position-relative text-dark collapsible-link py-2">Study Mode</a></h6>
             </div>
             <div id="collapseFive" aria-labelledby="headingFive" data-parent="#accordionExample" class="collapse show">
               <div class="scrlbar">
                 <div class="card-body pl-4 pr-4 pb-2">
                   <ul class="no-ul-list mb-3">
                     @foreach($study_modes as $row)
-                      <li>
-                        <input id="sm{{ $row->id }}" class="checkbox-custom" name="institute_type" type="checkbox" onclick="<?php echo  session()->get('UCF_study_mode')==$row->study_mode ? "removeFilter('UCF_study_mode')":"ApplyFilter('UCF_study_mode','".$row->study_mode."')" ?>" {{ session()->get('UCF_study_mode')==$row->study_mode?'checked':'' }} >
-                        <label for="sm{{ $row->id }}" class="checkbox-custom-label">{{ $row->study_mode }}</label>
-                      </li>
+                    <li>
+                      <input id="sm{{ $row->id }}" class="checkbox-custom" name="institute_type" type="checkbox"
+                        onclick="<?php echo  session()->get('UCF_study_mode')==$row->study_mode ? "
+                        removeFilter('UCF_study_mode')":"ApplyFilter('UCF_study_mode','".$row->study_mode."')" ?>" {{
+                      session()->get('UCF_study_mode')==$row->study_mode?'checked':'' }} >
+                      <label for="sm{{ $row->id }}" class="checkbox-custom-label">{{ $row->study_mode }}</label>
+                    </li>
                     @endforeach
                   </ul>
                 </div>
@@ -264,29 +308,36 @@
       </div>
       <div class="col-lg-9 col-md-12 col-12">
         <div class="dn db-991 mt30 mb0 show-23 mb-3">
-          <div id="main2"><a href="javascript:void(0)" class="btn btn-theme filter_open" onClick="openNav()" id="open2">Show Filter<span class="ml-2"><i class="ti-arrow-right"></i></span></a></div>
+          <div id="main2"><a href="javascript:void(0)" class="btn btn-theme filter_open" onClick="openNav()"
+              id="open2">Show Filter<span class="ml-2"><i class="ti-arrow-right"></i></span></a></div>
         </div>
         <!-- all universities -->
         <div class="filter-block">
-          <h4 class="mb-0"><span class="theme-cl">{{ $total }}</span> Programme offered by <span class="theme-cl">{{ $university->name }}</span></h4>
+          <h4 class="mb-0"><span class="theme-cl">{{ $total }}</span> Programme offered by <span class="theme-cl">{{
+              $university->name }}</span></h4>
           <div class="portal-filter">
             <div class="heading">Filters Applied</div>
             <ul>
               @if (session()->has('UCF_level'))
-                <li><a onclick="removeFilter('UCF_level')" href="javascript:void(0)">{{ $filter_level->level }}<span class="cross">×</span></a></li>
+              <li><a onclick="removeFilter('UCF_level')" href="javascript:void(0)">{{ $filter_level->level }}<span
+                    class="cross">×</span></a></li>
               @endif
               @if (session()->has('UCF_course_category'))
-                <li><a onclick="removeFilter('UCF_course_category')" href="javascript:void(0)">{{ $filter_category->category_name }}<span class="cross">×</span></a></li>
+              <li><a onclick="removeFilter('UCF_course_category')" href="javascript:void(0)">{{
+                  $filter_category->category_name }}<span class="cross">×</span></a></li>
               @endif
               @if (session()->has('UCF_specialization'))
-                <li><a onclick="removeFilter('UCF_specialization')" href="javascript:void(0)">{{ $filter_specialization->specialization_name }}<span class="cross">×</span></a></li>
+              <li><a onclick="removeFilter('UCF_specialization')" href="javascript:void(0)">{{
+                  $filter_specialization->specialization_name }}<span class="cross">×</span></a></li>
               @endif
               @if (session()->has('UCF_study_mode'))
-                <li><a onclick="removeFilter('UCF_study_mode')" href="javascript:void(0)">{{ session()->get('UCF_study_mode') }}<span class="cross">×</span></a></li>
+              <li><a onclick="removeFilter('UCF_study_mode')" href="javascript:void(0)">{{
+                  session()->get('UCF_study_mode') }}<span class="cross">×</span></a></li>
               @endif
             </ul>
-            @if (session()->has('UCF_level') || session()->has('UCF_course_category') ||session()->has('UCF_specialization') || session()->has('UCF_study_mode'))
-              <a onclick="removeAllFilter()" href="javascript:void(0)" class="clearAll">Clear All</a>
+            @if (session()->has('UCF_level') || session()->has('UCF_course_category')
+            ||session()->has('UCF_specialization') || session()->has('UCF_study_mode'))
+            <a onclick="removeAllFilter()" href="javascript:void(0)" class="clearAll">Clear All</a>
             @endif
           </div>
         </div>
@@ -298,17 +349,19 @@
 
             @foreach ($rows as $row)
             @php
-              $study_modes = json_decode($row->study_mode);
-              $study_modes = implode(', ',$study_modes);
-              $exams = $row->exam_accepted!=null?json_decode($row->exam_accepted):'';
-              $exams = $exams!=null?implode(', ',$exams):'';
+            $study_modes = json_decode($row->study_mode);
+            $study_modes = implode(', ',$study_modes);
+            $exams = $row->exam_accepted!=null?json_decode($row->exam_accepted):'';
+            $exams = $exams!=null?implode(', ',$exams):'';
             @endphp
-              <!-- Single University -->
+            <!-- Single University -->
             <div class="dashboard_single_course pl-4 pr-4">
               <div class="dashboard_single_course_caption pl-0">
                 <div class="dashboard_single_course_head">
                   <div class="dashboard_single_course_head_flex">
-                    <h4 class="dashboard_course_title"><a href="{{ url($university->slug.'/course/'.$row->program_slug) }}">{{ $row->program_name }}</a></h4>
+                    <h4 class="dashboard_course_title"><a
+                        href="{{ url($university->slug.'/course/'.$row->program_slug) }}">{{ $row->program_name }}</a>
+                    </h4>
                   </div>
                 </div>
                 <div class="row align-items-center">
@@ -324,7 +377,8 @@
                 <div class="row">
                   <div class="col-md-9 mt-1">Exams Accepted:<br><strong>{{ $exams }}</strong></div>
                   <div class="col-md-3">
-                    <a href="{{ url($university->slug.'/course/'.$row->program_slug) }}" class="btn btn-modern">View Details<span><i class="ti-arrow-right"></i></span></a>
+                    <a href="{{ url($university->slug.'/course/'.$row->program_slug) }}" class="btn btn-modern">View
+                      Details<span><i class="ti-arrow-right"></i></span></a>
                   </div>
                 </div>
               </div>
@@ -353,9 +407,12 @@
         <div id="accordionExample" class="accordion shadow circullum full-width">
           <div class="card mb-2">
             <div id="headingFive2" class="card-header bg-white shadow-sm border-0 pt-2 pb-2 pl-4 pr-4">
-              <h6 class="mb-0 accordion_title size-xs"><a href="#" data-toggle="collapse" data-target="#collapseFive2" aria-expanded="true" aria-controls="collapseFive2" class="d-block position-relative text-dark collapsible-link py-2">Study Level</a></h6>
+              <h6 class="mb-0 accordion_title size-xs"><a href="#" data-toggle="collapse" data-target="#collapseFive2"
+                  aria-expanded="true" aria-controls="collapseFive2"
+                  class="d-block position-relative text-dark collapsible-link py-2">Study Level</a></h6>
             </div>
-            <div id="collapseFive2" aria-labelledby="headingFive2" data-parent="#accordionExample" class="collapse show">
+            <div id="collapseFive2" aria-labelledby="headingFive2" data-parent="#accordionExample"
+              class="collapse show">
               <div class="scrlbar">
                 <div class="card-body pl-4 pr-4 pb-2">
                   <ul class="no-ul-list mb-3">
@@ -390,7 +447,9 @@
           </div>
           <div class="card mb-2">
             <div id="headingSix" class="card-header bg-white shadow-sm border-0 pt-2 pb-2 pl-4 pr-4">
-              <h6 class="mb-0 accordion_title size-xs"><a href="#" data-toggle="collapse" data-target="#collapseSix" aria-expanded="true" aria-controls="collapseSix" class="d-block position-relative text-dark collapsible-link py-2">Course Category</a></h6>
+              <h6 class="mb-0 accordion_title size-xs"><a href="#" data-toggle="collapse" data-target="#collapseSix"
+                  aria-expanded="true" aria-controls="collapseSix"
+                  class="d-block position-relative text-dark collapsible-link py-2">Course Category</a></h6>
             </div>
             <div id="collapseSix" aria-labelledby="headingSix" data-parent="#accordionExample" class="collapse show">
               <div class="scrlbar">
@@ -435,9 +494,12 @@
           </div>
           <div class="card mb-2">
             <div id="headingSeven" class="card-header bg-white shadow-sm border-0 pt-2 pb-2 pl-4 pr-4">
-              <h6 class="mb-0 accordion_title size-xs"><a href="#" data-toggle="collapse" data-target="#collapseSeven" aria-expanded="true" aria-controls="collapseSeven" class="d-block position-relative text-dark collapsible-link py-2">Stream</a></h6>
+              <h6 class="mb-0 accordion_title size-xs"><a href="#" data-toggle="collapse" data-target="#collapseSeven"
+                  aria-expanded="true" aria-controls="collapseSeven"
+                  class="d-block position-relative text-dark collapsible-link py-2">Stream</a></h6>
             </div>
-            <div id="collapseSeven" aria-labelledby="headingSeven" data-parent="#accordionExample" class="collapse show">
+            <div id="collapseSeven" aria-labelledby="headingSeven" data-parent="#accordionExample"
+              class="collapse show">
               <div class="scrlbar">
                 <div class="card-body pl-4 pr-4 pb-2">
                   <ul class="no-ul-list mb-3">
@@ -484,9 +546,12 @@
           </div>
           <div class="card mb-2">
             <div id="headingEight" class="card-header bg-white shadow-sm border-0 pt-2 pb-2 pl-4 pr-4">
-              <h6 class="mb-0 accordion_title size-xs"><a href="#" data-toggle="collapse" data-target="#collapseEight" aria-expanded="true" aria-controls="collapseEight" class="d-block position-relative text-dark collapsible-link py-2">Intakes</a></h6>
+              <h6 class="mb-0 accordion_title size-xs"><a href="#" data-toggle="collapse" data-target="#collapseEight"
+                  aria-expanded="true" aria-controls="collapseEight"
+                  class="d-block position-relative text-dark collapsible-link py-2">Intakes</a></h6>
             </div>
-            <div id="collapseEight" aria-labelledby="headingEight" data-parent="#accordionExample" class="collapse show">
+            <div id="collapseEight" aria-labelledby="headingEight" data-parent="#accordionExample"
+              class="collapse show">
               <div class="scrlbar">
                 <div class="card-body pl-4 pr-4 pb-2">
                   <ul class="no-ul-list mb-3">
@@ -545,7 +610,9 @@
           </div>
           <div class="card mb-2">
             <div id="headingNine" class="card-header bg-white shadow-sm border-0 pt-2 pb-2 pl-4 pr-4">
-              <h6 class="mb-0 accordion_title size-xs"><a href="#" data-toggle="collapse" data-target="#collapseNine" aria-expanded="true" aria-controls="collapseNine" class="d-block position-relative text-dark collapsible-link py-2">Study Mode</a></h6>
+              <h6 class="mb-0 accordion_title size-xs"><a href="#" data-toggle="collapse" data-target="#collapseNine"
+                  aria-expanded="true" aria-controls="collapseNine"
+                  class="d-block position-relative text-dark collapsible-link py-2">Study Mode</a></h6>
             </div>
             <div id="collapseNine" aria-labelledby="headingNine" data-parent="#accordionExample" class="collapse show">
               <div class="scrlbar">
@@ -602,7 +669,6 @@
   }
 </script>
 <script>
-
   function ApplyLevelFilter(val) {
     //alert(val);
     $.ajax({

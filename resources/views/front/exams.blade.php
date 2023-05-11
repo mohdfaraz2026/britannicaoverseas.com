@@ -4,7 +4,8 @@
 @endpush
 @section('main-section')
 <!-- Breadcrumb -->
-<div class="image-cover ed_detail_head lg" style="background:url({{ url('/front/') }}/assets/img/ub.jpg);" data-overlay="8">
+<div class="image-cover ed_detail_head lg" style="background:url({{ url('/front/') }}/assets/img/ub.jpg);"
+  data-overlay="8">
   <div class="container">
     <div class="row align-items-center">
       <div class="col-lg-12 col-md-12">
@@ -47,8 +48,10 @@
             <p class="mb-0">{{ $row->shortnote }}</p>
           </div>
           <div class="education_block_footer align-items-center p-3">
-            <div class="education_block_author"><a href="{{ url('/sign-up/?return_to=') }}" class="card-btn">{{ $row->exam_name }} Registration</a></div>
-            <div class=""><a href="{{ url($row->exam_slug) }}" class="_cr_detail_arrow"><i class="fa fa-arrow-right"></i></a></div>
+            <div class="education_block_author"><a href="{{ url('/sign-up/?return_to=') }}" class="card-btn">{{
+                $row->exam_name }} Registration</a></div>
+            <div class=""><a href="{{ url($row->exam_slug) }}" class="_cr_detail_arrow"><i
+                  class="fa fa-arrow-right"></i></a></div>
           </div>
         </div>
       </div>

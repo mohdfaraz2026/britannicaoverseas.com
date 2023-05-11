@@ -5,7 +5,8 @@
 @section('main-section')
 <!-- Top header-->
 <!-- Breadcrumb -->
-<div class="image-cover ed_detail_head lg" style="background:url({{ url('/front/') }}/assets/img/ub.jpg);" data-overlay="8">
+<div class="image-cover ed_detail_head lg" style="background:url({{ url('/front/') }}/assets/img/ub.jpg);"
+  data-overlay="8">
   <div class="container">
     <div class="row align-items-center">
       <div class="col-lg-12 col-md-12">
@@ -28,30 +29,30 @@
   <div class="container">
     <div class="row">
       @foreach ($blogs as $row)
-        <div class="col-md-4">
-          <div class="singles_items p-0">
-            <div class="education_block_grid style_2">
-              <div class="education_block_thumb n-shadow">
-                <a href="{{ url($row->slug) }}">
-                  <img src="{{ asset($row->thumbnail_path) }}" class="img-fluid" alt="{{ $row->title }}">
-                </a>
-                <div class="cources_price">{{ $row->getCategory->category_name }}</div>
-              </div>
-              <div class="education_block_body">
-                <h4 class="bl-title">
-                  <a href="{{ url($row->slug) }}">{{ $row->title }}</a>
-                </h4>
-              </div>
-              <div class="cources_info_style3">
-                <ul>
-                  <li><i class="ti-calendar mr-2"></i>24 Aug 22</li>
-                  {{-- <li><i class="ti-eye mr-2"></i>55 Views</li>
-                  <li><i class="ti-star text-warning mr-2"></i>4.7 Rating</li> --}}
-                </ul>
-              </div>
+      <div class="col-md-4">
+        <div class="singles_items p-0">
+          <div class="education_block_grid style_2">
+            <div class="education_block_thumb n-shadow">
+              <a href="{{ url($row->slug) }}">
+                <img src="{{ asset($row->thumbnail_path) }}" class="img-fluid" alt="{{ $row->title }}">
+              </a>
+              <div class="cources_price">{{ $row->getCategory->category_name }}</div>
+            </div>
+            <div class="education_block_body">
+              <h4 class="bl-title">
+                <a href="{{ url($row->slug) }}">{{ $row->title }}</a>
+              </h4>
+            </div>
+            <div class="cources_info_style3">
+              <ul>
+                <li><i class="ti-calendar mr-2"></i>24 Aug 22</li>
+                {{-- <li><i class="ti-eye mr-2"></i>55 Views</li>
+                <li><i class="ti-star text-warning mr-2"></i>4.7 Rating</li> --}}
+              </ul>
             </div>
           </div>
         </div>
+      </div>
       @endforeach
 
     </div>

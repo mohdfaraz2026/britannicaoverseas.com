@@ -5,6 +5,7 @@ namespace App\Http\Controllers\front;
 use App\Http\Controllers\Controller;
 use App\Models\CourseCategory;
 use App\Models\CourseSpecialization;
+use App\Models\DynamicPageSeo;
 use App\Models\Level;
 use App\Models\StudyMode;
 use App\Models\University;
@@ -68,7 +69,30 @@ class UniversityCourseListFc extends Controller
 
     $study_modes = StudyMode::all();
 
-    $data = compact('university', 'rows', 'i', 'levels', 'categories', 'specializations', 'study_modes', 'total', 'filter_level', 'filter_category', 'filter_specialization');
+    $page_url = url()->current();
+
+    $wrdseo = ['url' => 'university-course-list'];
+    $dseo = DynamicPageSeo::where($wrdseo)->first();
+
+    $title = $university->name;
+    $site =  'tutelagestudy.com';
+    $tagArray = ['title' => $title, 'currentmonth' => date('M'), 'currentyear' => date('Y'), 'site' => $site];
+
+    $meta_title = $university->meta_title == '' ? $dseo->meta_title : $university->meta_title;
+    $meta_title = replaceTag($meta_title, $tagArray);
+
+    $meta_keyword = $university->meta_keyword == '' ? $dseo->meta_keyword : $university->meta_keyword;
+    $meta_keyword = replaceTag($meta_keyword, $tagArray);
+
+    $page_content = $university->page_content == '' ? $dseo->page_content : $university->page_content;
+    $page_content = replaceTag($page_content, $tagArray);
+
+    $meta_description = $university->meta_description == '' ? $dseo->meta_description : $university->meta_description;
+    $meta_description = replaceTag($meta_description, $tagArray);
+
+    $og_image_path = null;
+
+    $data = compact('university', 'rows', 'i', 'levels', 'categories', 'specializations', 'study_modes', 'total', 'filter_level', 'filter_category', 'filter_specialization', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path');
     return view('front.university-course-list')->with($data);
   }
 
@@ -123,7 +147,31 @@ class UniversityCourseListFc extends Controller
     $program_slug = $program_slug;
     $program = UniversityProgram::where(['program_slug' => $program_slug])->firstOrFail();
     $path = implode('/', $request->segments());
-    $data = compact('program', 'university', 'trendingUniversity', 'path');
+
+    $page_url = url()->current();
+
+    $wrdseo = ['url' => 'university-course-detail'];
+    $dseo = DynamicPageSeo::where($wrdseo)->first();
+
+    $title = $program->program_name;
+    $site =  'tutelagestudy.com';
+    $tagArray = ['title' => $title, 'university' => $university->name, 'currentmonth' => date('M'), 'currentyear' => date('Y'), 'site' => $site];
+
+    $meta_title = $program->meta_title == '' ? $dseo->meta_title : $program->meta_title;
+    $meta_title = replaceTag($meta_title, $tagArray);
+
+    $meta_keyword = $program->meta_keyword == '' ? $dseo->meta_keyword : $program->meta_keyword;
+    $meta_keyword = replaceTag($meta_keyword, $tagArray);
+
+    $page_content = $program->page_content == '' ? $dseo->page_content : $program->page_content;
+    $page_content = replaceTag($page_content, $tagArray);
+
+    $meta_description = $program->meta_description == '' ? $dseo->meta_description : $program->meta_description;
+    $meta_description = replaceTag($meta_description, $tagArray);
+
+    $og_image_path = null;
+
+    $data = compact('program', 'university', 'trendingUniversity', 'path', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path');
     return view('front.programs-profile')->with($data);
   }
 }
