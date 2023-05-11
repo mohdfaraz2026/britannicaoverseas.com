@@ -166,7 +166,6 @@ class StudentLoginFc extends Controller
     $field = Student::whereEmail($request['email'])->first();
     if (is_null($field)) {
       session()->flash('emsg', 'Email address not exist.');
-
       return redirect($return_url);
     } else {
       if ($field->status == 1) {
@@ -194,7 +193,7 @@ class StudentLoginFc extends Controller
               }
             }
           }
-          return redirect($request['return_to']);
+          return redirect($request['return_to'] ?? 'student/profile');
         } else {
           session()->flash('emsg', 'Incorrect password entered');
           return redirect($return_url);

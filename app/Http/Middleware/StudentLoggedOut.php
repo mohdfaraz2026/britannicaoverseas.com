@@ -18,7 +18,8 @@ class StudentLoggedOut
   {
     if (session()->has('studentLoggedIn')) {
       return redirect('student/profile');
+    } else {
+      return $next($request);
     }
-    return $next($request);
   }
 }

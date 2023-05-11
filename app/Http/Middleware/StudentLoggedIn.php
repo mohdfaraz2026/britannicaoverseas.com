@@ -16,9 +16,10 @@ class StudentLoggedIn
    */
   public function handle(Request $request, Closure $next)
   {
-    if (!session()->has('studentLoggedIn')) {
+    if (session()->has('studentLoggedIn')) {
+      return $next($request);
+    } else {
       return redirect('sign-in');
     }
-    return $next($request);
   }
 }
