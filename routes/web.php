@@ -8,12 +8,14 @@ use App\Http\Controllers\admin\CourseCategoryC;
 use App\Http\Controllers\admin\CourseModeC;
 use App\Http\Controllers\admin\CourseSpecializationC;
 use App\Http\Controllers\admin\DestinationC;
+use App\Http\Controllers\admin\DynamicPageSeoC;
 use App\Http\Controllers\admin\ExamC;
 use App\Http\Controllers\admin\ExamContentC;
 use App\Http\Controllers\admin\FeesAndDeadlineC;
 use App\Http\Controllers\admin\InstituteTypeC;
 use App\Http\Controllers\admin\LevelC;
 use App\Http\Controllers\admin\ProgramC;
+use App\Http\Controllers\admin\SeoC;
 use App\Http\Controllers\admin\ServiceC;
 use App\Http\Controllers\admin\ServiceContentC;
 use App\Http\Controllers\admin\StudyModeC;
@@ -418,6 +420,22 @@ Route::middleware(['adminLoggedIn'])->group(function () {
       Route::get('/delete/{id}', [UserC::class, 'delete']);
       Route::get('/update/{id}', [UserC::class, 'index']);
       Route::post('/update/{id}', [UserC::class, 'update']);
+    });
+
+    Route::prefix('/seos')->group(function () {
+      Route::get('/', [SeoC::class, 'index']);
+      Route::post('/store/', [SeoC::class, 'store']);
+      Route::get('/delete/{id}/', [SeoC::class, 'delete']);
+      Route::get('/update/{id}/', [SeoC::class, 'index']);
+      Route::post('/update/{id}/', [SeoC::class, 'update']);
+    });
+    Route::prefix('/dynamic-page-seos')->group(function () {
+      Route::get('/', [DynamicPageSeoC::class, 'index']);
+      Route::get('add/', [DynamicPageSeoC::class, 'index']);
+      Route::post('/store/', [DynamicPageSeoC::class, 'store']);
+      Route::get('/delete/{id}/', [DynamicPageSeoC::class, 'delete']);
+      Route::get('/update/{id}/', [DynamicPageSeoC::class, 'index']);
+      Route::post('/update/{id}/', [DynamicPageSeoC::class, 'update']);
     });
   });
 });

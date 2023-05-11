@@ -1,5 +1,5 @@
 <div class="row">
-  <div class="col-md-12 col-sm-12">
+  <div class="col-md-6 col-sm-12">
     <div class="form-group mb-3">
       <label>Meta Title</label>
       <input name="meta_title" type="text" class="form-control" placeholder="Enter Meta Title"
@@ -11,7 +11,7 @@
       </span>
     </div>
   </div>
-  <div class="col-md-12 col-sm-12">
+  <div class="col-md-6 col-sm-12">
     <div class="form-group mb-3">
       <label>Meta Keyword</label>
       <input name="meta_keyword" type="text" class="form-control" placeholder="Meta Keyword"
@@ -26,7 +26,8 @@
   <div class="col-md-12 col-sm-12">
     <div class="form-group mb-3">
       <label>Meta Description</label>
-      <textarea name="meta_description" id="meta_description" class="form-control" cols="30" rows="5">{{ $ft == 'edit' ? $sd->meta_description : old('meta_description') }}</textarea>
+      <textarea name="meta_description" id="meta_description" class="form-control" cols="30"
+        rows="5">{{ $ft == 'edit' ? $sd->meta_description : old('meta_description') }}</textarea>
       <span class="text-danger">
         @error('meta_description')
         {{ $message }}
@@ -34,7 +35,7 @@
       </span>
     </div>
   </div>
-  <div class="col-md-12 col-sm-12">
+  <div class="col-md-4 col-sm-12">
     <div class="form-group mb-3">
       <label>Page Content</label>
       <input name="page_content" type="text" class="form-control" placeholder="Page Content"

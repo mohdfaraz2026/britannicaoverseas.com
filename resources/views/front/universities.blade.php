@@ -4,7 +4,8 @@
 @endpush
 @section('main-section')
 <!-- Breadcrumb -->
-<div class="image-cover ed_detail_head lg" style="background:url({{ url('/front/') }}/assets/img/ub.jpg);" data-overlay="8">
+<div class="image-cover ed_detail_head lg" style="background:url({{ url('/front/') }}/assets/img/ub.jpg);"
+  data-overlay="8">
   <div class="container">
     <div class="row align-items-center">
       <div class="col-lg-12 col-md-12">
@@ -14,7 +15,8 @@
             <li class="facts-1"><a href="#">Universities In Canada</a></li>
           </ul>
           <div class="ed_header_caption mb-0">
-            <h1 class="ed_title mb-0">Top Universities & Colleges in Canada- Universities, Rankings, Subjects & Top Programs</h1>
+            <h1 class="ed_title mb-0">Top Universities & Colleges in Canada- Universities, Rankings, Subjects & Top
+              Programs</h1>
           </div>
         </div>
       </div>
@@ -41,10 +43,12 @@
           <div class="col-lg-6 col-md-6 col-sm-12 ordering">
             <div class="filter_wraps">
               <div class="dn db-991 mt30 mb0 show-23">
-                <div id="main2"><a href="javascript:void(0)" class="btn btn-theme filter_open" onClick="openNav()" id="open2">Show Filter<span class="ml-2"><i class="ti-arrow-right"></i></span></a></div>
+                <div id="main2"><a href="javascript:void(0)" class="btn btn-theme filter_open" onClick="openNav()"
+                    id="open2">Show Filter<span class="ml-2"><i class="ti-arrow-right"></i></span></a></div>
               </div>
               <div class="dropdown">
-                <a class="btn btn-custom text-white rounded dropdown-toggle" href="#" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Sort by</a>
+                <a class="btn btn-custom text-white rounded dropdown-toggle" href="#" role="button"
+                  data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Sort by</a>
                 <div class="dropdown-menu" aria-labelledby="dropdownMenuLink" x-placement="bottom-start">
                   <a class="dropdown-item" href="#">Popularity</a>
                   <a class="dropdown-item" href="#">Admin Rating</a>
@@ -64,7 +68,8 @@
             <div class="dashboard_single_course align-items-center">
               <div class="dashboard_single_course_thumb">
                 <img src="{{ asset($row->logo_path) }}" class="img-fluid" alt="">
-                <div class="dashboard_action"><a href="u{{ url($row->slug) }}" class="btn btn-ect">View Details</a></div>
+                <div class="dashboard_action"><a href="u{{ url($row->slug) }}" class="btn btn-ect">View Details</a>
+                </div>
               </div>
               <div class="dashboard_single_course_caption">
                 <div class="dashboard_single_course_head">
@@ -83,7 +88,9 @@
                   </div>
                   <div class="dc_head_right">
                     <div class="dropdown">
-                      <a class="btn btn-theme text-white rounded dropdown-toggle" href="#" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" title="Download"><span class="d-none d-sm-inline">Downlaod</span></a>
+                      <a class="btn btn-theme text-white rounded dropdown-toggle" href="#" role="button"
+                        data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" title="Download"><span
+                          class="d-none d-sm-inline">Downlaod</span></a>
                       <div class="dropdown-menu" aria-labelledby="dropdownMenuLink" x-placement="bottom-start">
                         <a class="dropdown-item" href="#">Brochure</a>
                         <a class="dropdown-item" href="#">Fee Structure</a>
@@ -92,18 +99,25 @@
                   </div>
                 </div>
                 <div class="row mt-3">
-                  <div class="col-md-12"><i class="ti-location-pin"></i> <strong>Location:</strong> {{ $row->address }}, {{ $row->city }}, {{ $row->state }}, {{ $row->country }}</div>
+                  <div class="col-md-12"><i class="ti-location-pin"></i> <strong>Location:</strong> {{ $row->address }},
+                    {{ $row->city }}, {{ $row->state }}, {{ $row->country }}</div>
                 </div>
                 <div class="row mt-2">
-                  <div class="col-md-4"><i class="fa fa-building"></i> <strong>Founded:</strong> {{ $row->founded }}</div>
-                  <div class="col-md-4"><i class="fa fa-graduation-cap"></i> <strong>Type:</strong> {{ $row->getInstType->type }}</div>
+                  <div class="col-md-4"><i class="fa fa-building"></i> <strong>Founded:</strong> {{ $row->founded }}
+                  </div>
+                  <div class="col-md-4"><i class="fa fa-graduation-cap"></i> <strong>Type:</strong> {{
+                    $row->getInstType->type }}</div>
                   <div class="col-md-4"><i class="ti-user"></i> <strong>Courses:</strong> </div>
                 </div>
                 <div class="row mt-2 p-2">
-                  <div class="col-md-3 col-6 pl-1 pr-1 mb-2"><a href="{{ url($row->slug.'/programs/') }}" class="btn btn-theme-2 rounded w-100"><i class="fa fa-graduation-cap mr-1"></i> Bechlor</a></div>
-                  <div class="col-md-3 col-6 pl-1 pr-1 mb-2"><a href="{{ url($row->slug.'/programs/') }}" class="btn btn-theme-2 rounded w-100"><i class="fa fa-graduation-cap mr-1"></i> Master</a></div>
-                  <div class="col-md-3 col-6 pl-1 pr-1 mb-2"><a href="{{ url($row->slug.'/programs/') }}" class="btn btn-theme-2 rounded w-100"><i class="fa fa-graduation-cap mr-1"></i> Diploma</a></div>
-                  <div class="col-md-3 col-6 pl-1 pr-1 mb-2"><a href="{{ url($row->slug.'/programs/') }}" class="btn btn-theme-2 rounded w-100"><i class="fa fa-graduation-cap mr-1"></i> Ph.D</a></div>
+                  <div class="col-md-3 col-6 pl-1 pr-1 mb-2"><a href="{{ url($row->slug.'/courses/') }}"
+                      class="btn btn-theme-2 rounded w-100"><i class="fa fa-graduation-cap mr-1"></i> Bechlor</a></div>
+                  <div class="col-md-3 col-6 pl-1 pr-1 mb-2"><a href="{{ url($row->slug.'/courses/') }}"
+                      class="btn btn-theme-2 rounded w-100"><i class="fa fa-graduation-cap mr-1"></i> Master</a></div>
+                  <div class="col-md-3 col-6 pl-1 pr-1 mb-2"><a href="{{ url($row->slug.'/courses/') }}"
+                      class="btn btn-theme-2 rounded w-100"><i class="fa fa-graduation-cap mr-1"></i> Diploma</a></div>
+                  <div class="col-md-3 col-6 pl-1 pr-1 mb-2"><a href="{{ url($row->slug.'/courses/') }}"
+                      class="btn btn-theme-2 rounded w-100"><i class="fa fa-graduation-cap mr-1"></i> Ph.D</a></div>
                 </div>
               </div>
             </div>

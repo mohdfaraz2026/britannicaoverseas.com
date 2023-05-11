@@ -8,7 +8,8 @@
   <meta content="Study Abroad Britannica Overseas Education" name="description" />
   <meta content="Themesbrand" name="author" />
   <!-- choices css -->
-  <link href="{{ url('backend/') }}/assets/libs/choices.js/public/assets/styles/choices.min.css" rel="stylesheet" type="text/css" />
+  <link href="{{ url('backend/') }}/assets/libs/choices.js/public/assets/styles/choices.min.css" rel="stylesheet"
+    type="text/css" />
 
   <!-- DataTables -->
   <link href="{{ url('backend/') }}/assets/libs/datatables.net-bs4/css/dataTables.bootstrap4.min.css" rel="stylesheet"
@@ -217,12 +218,13 @@
               <li class="nav-item dropdown">
                 <a class="nav-link dropdown-toggle arrow-none" href="#" id="topnav-more" role="button">
                   <i data-feather="file-text"></i>
-                  <span data-key="t-extra-pages">Destinations</span><div class="arrow-down"></div>
+                  <span data-key="t-extra-pages">Destinations</span>
+                  <div class="arrow-down"></div>
                 </a>
                 <div class="dropdown-menu" aria-labelledby="topnav-more">
                   <div class="dropdown">
-                    <a class="dropdown-item dropdown-toggle arrow-none" href="{{ aurl('Destinations') }}" id="topnav-auth"
-                      role="button">
+                    <a class="dropdown-item dropdown-toggle arrow-none" href="{{ aurl('Destinations') }}"
+                      id="topnav-auth" role="button">
                       <span data-key="t-authentication">Destination</span>
                     </a>
                   </div>
@@ -231,7 +233,8 @@
               <li class="nav-item dropdown">
                 <a class="nav-link dropdown-toggle arrow-none" href="#" id="topnav-more" role="button">
                   <i data-feather="file-text"></i>
-                  <span data-key="t-extra-pages">Programs</span><div class="arrow-down"></div>
+                  <span data-key="t-extra-pages">Programs</span>
+                  <div class="arrow-down"></div>
                 </a>
                 <div class="dropdown-menu" aria-labelledby="topnav-more">
                   <div class="dropdown">
@@ -243,8 +246,8 @@
                       id="topnav-auth" role="button">
                       <span data-key="t-authentication">Course Category</span>
                     </a>
-                    <a class="dropdown-item dropdown-toggle arrow-none" href="{{ aurl('Course-Specialization') }}" id="topnav-auth"
-                      role="button">
+                    <a class="dropdown-item dropdown-toggle arrow-none" href="{{ aurl('Course-Specialization') }}"
+                      id="topnav-auth" role="button">
                       <span data-key="t-authentication">Course Specialization</span>
                     </a>
                     <a class="dropdown-item dropdown-toggle arrow-none" href="{{ aurl('Programs') }}" id="topnav-auth"
@@ -257,20 +260,21 @@
               <li class="nav-item dropdown">
                 <a class="nav-link dropdown-toggle arrow-none" href="#" id="topnav-more" role="button">
                   <i data-feather="file-text"></i>
-                  <span data-key="t-extra-pages">University</span><div class="arrow-down"></div>
+                  <span data-key="t-extra-pages">University</span>
+                  <div class="arrow-down"></div>
                 </a>
                 <div class="dropdown-menu" aria-labelledby="topnav-more">
                   <div class="dropdown">
-                    <a class="dropdown-item dropdown-toggle arrow-none" href="{{ aurl('Institute-Types') }}" id="topnav-auth"
-                      role="button">
+                    <a class="dropdown-item dropdown-toggle arrow-none" href="{{ aurl('Institute-Types') }}"
+                      id="topnav-auth" role="button">
                       <span data-key="t-authentication">Institute Types</span>
                     </a>
-                    <a class="dropdown-item dropdown-toggle arrow-none" href="{{ aurl('study-modes') }}" id="topnav-auth"
-                      role="button">
+                    <a class="dropdown-item dropdown-toggle arrow-none" href="{{ aurl('study-modes') }}"
+                      id="topnav-auth" role="button">
                       <span data-key="t-authentication">Study Mode</span>
                     </a>
-                    <a class="dropdown-item dropdown-toggle arrow-none" href="{{ aurl('course-modes') }}" id="topnav-auth"
-                      role="button">
+                    <a class="dropdown-item dropdown-toggle arrow-none" href="{{ aurl('course-modes') }}"
+                      id="topnav-auth" role="button">
                       <span data-key="t-authentication">Course Mode</span>
                     </a>
                     <a class="dropdown-item dropdown-toggle arrow-none" href="{{ aurl('university') }}" id="topnav-auth"
@@ -296,17 +300,37 @@
               <li class="nav-item dropdown">
                 <a class="nav-link dropdown-toggle arrow-none" href="#" id="topnav-more" role="button">
                   <i data-feather="file-text"></i>
-                  <span data-key="t-extra-pages">Blogs</span><div class="arrow-down"></div>
+                  <span data-key="t-extra-pages">Blogs</span>
+                  <div class="arrow-down"></div>
                 </a>
                 <div class="dropdown-menu" aria-labelledby="topnav-more">
                   <div class="dropdown">
-                    <a class="dropdown-item dropdown-toggle arrow-none" href="{{ aurl('blog-category') }}" id="topnav-auth"
-                      role="button">
+                    <a class="dropdown-item dropdown-toggle arrow-none" href="{{ aurl('blog-category') }}"
+                      id="topnav-auth" role="button">
                       <span data-key="t-authentication">Blog Category</span>
                     </a>
                     <a class="dropdown-item dropdown-toggle arrow-none" href="{{ aurl('blogs') }}" id="topnav-auth"
                       role="button">
                       <span data-key="t-authentication">Blogs</span>
+                    </a>
+                  </div>
+                </div>
+              </li>
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle arrow-none" href="#" id="topnav-more" role="button">
+                  <i data-feather="file-text"></i>
+                  <span data-key="t-extra-pages">SEOS</span>
+                  <div class="arrow-down"></div>
+                </a>
+                <div class="dropdown-menu" aria-labelledby="topnav-more">
+                  <div class="dropdown">
+                    <a class="dropdown-item dropdown-toggle arrow-none" href="{{ aurl('seos') }}" id="topnav-auth"
+                      role="button">
+                      <span data-key="t-authentication">SEO</span>
+                    </a>
+                    <a class="dropdown-item dropdown-toggle arrow-none" href="{{ aurl('dynamic-page-seos') }}"
+                      id="topnav-auth" role="button">
+                      <span data-key="t-authentication">Dynamic Page Seo</span>
                     </a>
                   </div>
                 </div>
