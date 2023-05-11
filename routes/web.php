@@ -232,6 +232,7 @@ Route::middleware(['studentLoggedIn'])->group(function () {
     Route::post('/update-background-info', [StudentFc::class, 'updateBI']);
     Route::post('/upload-documents', [StudentFc::class, 'updateDocs']);
     Route::get('/apply-program', [ApplyProgramFc::class, 'applyProgram']);
+    Route::get('/delete-program/{id}', [StudentFc::class, 'deleteProgram']);
     Route::get('/logout', function () {
       session()->forget('studentLoggedIn');
       session()->forget('student_id');

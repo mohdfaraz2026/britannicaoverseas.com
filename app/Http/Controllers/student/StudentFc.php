@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\student;
 
 use App\Http\Controllers\Controller;
+use App\Models\AppliedProgram;
 use App\Models\Country;
 use App\Models\Gender;
 use App\Models\Level;
@@ -100,7 +101,10 @@ class StudentFc extends Controller
   {
     $id = session()->get('student_id');
     $student = Student::find($id);
-    $data = compact('student');
+    $appliedprograms = AppliedProgram::with('getProgram')->where('student_id', $id)->get();
+    // printArray($appliedprograms->toArray());
+    // die;
+    $data = compact('student', 'appliedprograms');
     return view('front.student.applied-colleges')->with($data);
   }
   public function shortlist()
@@ -407,5 +411,10 @@ class StudentFc extends Controller
   {
     //echo $id;
     echo $result = SchoolAttended::find($id)->delete();
+  }
+  public function deleteProgram($id)
+  {
+    //echo $id;
+    echo $result = AppliedProgram::find($id)->delete();
   }
 }

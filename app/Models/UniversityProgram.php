@@ -21,4 +21,8 @@ class UniversityProgram extends Model
   {
     return $this->hasOne(Level::class, 'id', 'level_id');
   }
+  public function getUniversity()
+  {
+    return $this->hasOne(University::class, 'id', 'university_id');
+  }
 }

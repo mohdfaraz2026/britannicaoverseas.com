@@ -49,11 +49,12 @@
 
                 <div class="row align-items-center">
                   <div class="col-md-7">
-                    Are you show to deactivate your account?
+                    Are you sure to delete your account?
                   </div>
                   <div class="col-md-5">
-                    <a href="#" class="btn btn-modern float-right">Deactivate<span><i
-                          class="ti-power-off"></i></span></a>
+                    <a href="#" class="btn btn-modern float-right">
+                      Delete <span><i class="ti-trash"></i></span>
+                    </a>
                   </div>
                 </div>
 

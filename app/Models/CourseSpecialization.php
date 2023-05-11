@@ -7,10 +7,10 @@ use Illuminate\Database\Eloquent\Model;
 
 class CourseSpecialization extends Model
 {
-    use HasFactory;
-    protected $guarded = [];
-    public function getCategory()
-    {
-      return $this->hasOne(CourseCategory::class,'id','course_category_id');
-    }
+  use HasFactory;
+  protected $guarded = [];
+  public function getCategory()
+  {
+    return $this->hasOne(CourseCategory::class, 'id', 'course_category_id');
+  }
 }
