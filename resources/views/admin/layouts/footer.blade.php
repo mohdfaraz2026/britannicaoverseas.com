@@ -147,10 +147,16 @@
   <!-- end slimscroll-menu-->
 </div>
 <!-- /Right-bar -->
-
+<script>
+  function showToastr(h,msg,type){
+    $('#toastDiv').attr('class','align-items-center text-white bg-'+type+' border-0');
+    $('#toastMsg').text(msg);
+    $('#liveToast').show();
+  }
+</script>
 <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 11">
   <div id="liveToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
-    <div class="align-items-center text-white bg-success border-0">
+    <div class="align-items-center text-white bg-success border-0" id="toastDiv">
       <div class="d-flex">
         <div class="toast-body" id="toastMsg">
 
@@ -162,7 +168,7 @@
   </div>
 </div>
 <!-- Right bar overlay-->
-<div class="rightbar-overlay"></div>
+{{-- <div class="rightbar-overlay"></div> --}}
 
 <!-- JAVASCRIPT -->
 

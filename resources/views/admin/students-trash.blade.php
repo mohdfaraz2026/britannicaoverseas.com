@@ -311,16 +311,5 @@ use App\Models\Student;
       }
     }
 
-    function showToastr(h, msg, type) {
-      $.toast({
-        heading: h,
-        text: msg,
-        position: 'top-right',
-        loaderBg: '#ff6849',
-        icon: type,
-        hideAfter: 3000,
-        stack: 6
-      });
-    }
 </script>
 @endsection

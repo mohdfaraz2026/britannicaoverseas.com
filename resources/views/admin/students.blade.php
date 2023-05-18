@@ -614,18 +614,6 @@ $qs = http_build_query($url_arr);
       }
     }
 
-    function showToastr(h, msg, type) {
-      $.toast({
-        heading: h,
-        text: msg,
-        position: 'top-right',
-        loaderBg: '#ff6849',
-        icon: type,
-        hideAfter: 3000,
-        stack: 6
-      });
-    }
-
     function bulkSoftDelete() {
       var deleteConfirm = confirm("Are you sure?");
       if (deleteConfirm == true) {

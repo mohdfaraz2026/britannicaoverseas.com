@@ -18,6 +18,7 @@ use App\Http\Controllers\admin\ProgramC;
 use App\Http\Controllers\admin\SeoC;
 use App\Http\Controllers\admin\ServiceC;
 use App\Http\Controllers\admin\ServiceContentC;
+use App\Http\Controllers\admin\StudentC;
 use App\Http\Controllers\admin\StudyModeC;
 use App\Http\Controllers\admin\UniversityC;
 use App\Http\Controllers\admin\UniversityGalleryC;
@@ -437,6 +438,18 @@ Route::middleware(['adminLoggedIn'])->group(function () {
       Route::get('/delete/{id}/', [DynamicPageSeoC::class, 'delete']);
       Route::get('/update/{id}/', [DynamicPageSeoC::class, 'index']);
       Route::post('/update/{id}/', [DynamicPageSeoC::class, 'update']);
+    });
+    Route::prefix('leads')->group(function () {
+      Route::get('', [StudentC::class, 'index']);
+      Route::get('/add', [StudentC::class, 'add']);
+      Route::post('/store', [StudentC::class, 'store']);
+      Route::get('get-quick-info', [StudentC::class, 'getQuickInfo']);
+      Route::get('/update-quick-info/', [StudentC::class, 'updateQuickInfo']);
+      Route::get('/fetch-last-updated-record/{id}', [StudentC::class, 'fetchLastRecord']);
+
+
+      Route::get('/add2', [StudentC::class, 'add2']);
+      Route::post('/store-ajax', [StudentC::class, 'storeAjax']);
     });
   });
 });

@@ -81,20 +81,20 @@
           <div class="navbar-brand-box">
             <a href="{{ url('admin') }}" class="logo logo-dark">
               <span class="logo-sm">
-                <img src="{{ url('backend/') }}/assets/images/logo-sm.svg" alt="" height="24" />
+                <img src="{{ url('backend/') }}/assets/images/logo-sm.svg" alt="{{ Config('app.name') }}" height="24" />
               </span>
               <span class="logo-lg">
-                <img src="{{ url('backend/') }}/assets/images/logo-sm.svg" alt="" height="24" />
+                <img src="{{ url('backend/') }}/assets/images/logo-sm.svg" alt="{{ Config('app.name') }}" height="24" />
                 <span class="logo-txt">Study Abroad</span>
               </span>
             </a>
 
             <a href="{{ url('admin') }}" class="logo logo-light">
               <span class="logo-sm">
-                <img src="{{ url('backend/') }}/assets/images/logo-sm.svg" alt="" height="24" />
+                <img src="{{ url('backend/') }}/assets/images/logo-sm.svg" alt="{{ Config('app.name') }}" height="24" />
               </span>
               <span class="logo-lg">
-                <img src="{{ url('backend/') }}/assets/images/logo-sm.svg" alt="" height="24" />
+                <img src="{{ url('backend/') }}/assets/images/logo-sm.svg" alt="{{ Config('app.name') }}" height="24" />
                 <span class="logo-txt">Study Abroad</span>
               </span>
             </a>
@@ -104,81 +104,15 @@
             data-bs-toggle="collapse" data-bs-target="#topnav-menu-content">
             <i class="fa fa-fw fa-bars"></i>
           </button>
-
-          <!-- App Search-->
-          {{-- <form class="app-search d-none d-lg-block">
-            <div class="position-relative">
-              <input type="text" class="form-control" placeholder="Search..." />
-              <button class="btn btn-primary" type="button">
-                <i class="bx bx-search-alt align-middle"></i>
-              </button>
-            </div>
-          </form> --}}
         </div>
 
         <div class="d-flex">
-
           <div class="dropdown d-none d-sm-inline-block">
             <button type="button" class="btn header-item" id="mode-setting-btn">
               <i data-feather="moon" class="icon-lg layout-mode-dark"></i>
               <i data-feather="sun" class="icon-lg layout-mode-light"></i>
             </button>
           </div>
-
-          <div class="dropdown d-none d-lg-inline-block ms-1">
-            <button type="button" class="btn header-item" data-bs-toggle="dropdown" aria-haspopup="true"
-              aria-expanded="false">
-              <i data-feather="grid" class="icon-lg"></i>
-            </button>
-            <div class="dropdown-menu dropdown-menu-lg dropdown-menu-end">
-              <div class="p-2">
-                <div class="row g-0">
-                  <div class="col">
-                    <a class="dropdown-icon-item" href="#">
-                      <img src="{{ url('backend/') }}/assets/images/brands/github.png" alt="Github" />
-                      <span>GitHub</span>
-                    </a>
-                  </div>
-                  <div class="col">
-                    <a class="dropdown-icon-item" href="#">
-                      <img src="{{ url('backend/') }}/assets/images/brands/bitbucket.png" alt="bitbucket" />
-                      <span>Bitbucket</span>
-                    </a>
-                  </div>
-                  <div class="col">
-                    <a class="dropdown-icon-item" href="#">
-                      <img src="{{ url('backend/') }}/assets/images/brands/dribbble.png" alt="dribbble" />
-                      <span>Dribbble</span>
-                    </a>
-                  </div>
-                </div>
-
-                <div class="row g-0">
-                  <div class="col">
-                    <a class="dropdown-icon-item" href="#">
-                      <img src="{{ url('backend/') }}/assets/images/brands/dropbox.png" alt="dropbox" />
-                      <span>Dropbox</span>
-                    </a>
-                  </div>
-                  <div class="col">
-                    <a class="dropdown-icon-item" href="#">
-                      <img src="{{ url('backend/') }}/assets/images/brands/mail_chimp.png" alt="mail_chimp" />
-                      <span>Mail Chimp</span>
-                    </a>
-                  </div>
-                  <div class="col">
-                    <a class="dropdown-icon-item" href="#">
-                      <img src="{{ url('backend/') }}/assets/images/brands/slack.png" alt="slack" />
-                      <span>Slack</span>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-
-
           <div class="dropdown d-inline-block">
             <button type="button" class="btn header-item bg-soft-light border-start border-end"
               id="page-header-user-dropdown" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
@@ -214,6 +148,27 @@
                   role="button">
                   <i data-feather="home"></i><span data-key="t-dashboards">Dashboard</span>
                 </a>
+              </li>
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle arrow-none" href="#" id="topnav-more" role="button">
+                  <i data-feather="file-text"></i>
+                  <span data-key="t-extra-pages">
+                    Students
+                  </span>
+                  <div class="arrow-down"></div>
+                </a>
+                <div class="dropdown-menu" aria-labelledby="topnav-more">
+                  <div class="dropdown">
+                    <a class="dropdown-item dropdown-toggle arrow-none" href="{{ aurl('leads/') }}" id="topnav-auth"
+                      role="button">
+                      <span data-key="t-authentication">Students</span>
+                    </a>
+                    <a class="dropdown-item dropdown-toggle arrow-none" href="{{ aurl('leads/add') }}" id="topnav-auth"
+                      role="button">
+                      <span data-key="t-authentication">Add Student</span>
+                    </a>
+                  </div>
+                </div>
               </li>
               <li class="nav-item dropdown">
                 <a class="nav-link dropdown-toggle arrow-none" href="#" id="topnav-more" role="button">
