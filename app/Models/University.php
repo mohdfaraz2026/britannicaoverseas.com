@@ -7,14 +7,14 @@ use Illuminate\Database\Eloquent\Model;
 
 class University extends Model
 {
-    use HasFactory;
-    protected $guarded = [];
-    public function getInstType()
-    {
-      return $this->hasOne(InstituteType::class,'id','institute_type_id');
-    }
-    public function getDestination()
-    {
-      return $this->hasOne(Destination::class,'id','destination_id');
-    }
+  use HasFactory;
+  protected $guarded = [];
+  public function getInstType()
+  {
+    return $this->hasOne(InstituteType::class, 'id', 'institute_type_id');
+  }
+  public function getDestination()
+  {
+    return $this->hasOne(Destination::class, 'id', 'destination_id');
+  }
 }

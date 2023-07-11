@@ -7,7 +7,8 @@ use App\Models\University;
 @endpush
 @section('main-section')
 <!-- Breadcrumb -->
-<div class="image-cover ed_detail_head lg" style="background:url({{ url('/front/') }}/assets/img/ub.jpg);" data-overlay="8">
+<div class="image-cover ed_detail_head lg" style="background:url({{ url('/front/') }}/assets/img/ub.jpg);"
+  data-overlay="8">
   <div class="container">
     <div class="row align-items-center">
       <div class="col-lg-12 col-md-12">
@@ -50,9 +51,17 @@ use App\Models\University;
               @foreach($destinations as $row)
               <div class="card mb-3">
                 <div id="headingOne" class="card-header bg-white shadow-sm border-0 b-b pl-4 pr-4">
-                  <h6 class="mb-0 accordion_title"><a href="#" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne" class="d-block position-relative theme-cl collapsible-link py-2 theme-cl">{{ $row->getDestination->destination_name }} <span class="font-size-13 font-weight-bold ml-1 text-dark">(151 Universities)</span></a></h6>
+                  <h6 class="mb-0 accordion_title">
+                    <a href="#" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true"
+                      aria-controls="collapseOne"
+                      class="d-block position-relative theme-cl collapsible-link py-2 theme-cl">
+                      {{ $row->getDestination->destination_name }}
+                      {{-- <span class="font-size-13 font-weight-bold ml-1 text-dark">(151 Universities)</span> --}}
+                    </a>
+                  </h6>
                 </div>
-                <div id="collapseOne" aria-labelledby="headingOne" data-parent="#accordionExample" class="collapse show pbm-20">
+                <div id="collapseOne" aria-labelledby="headingOne" data-parent="#accordionExample"
+                  class="collapse show pbm-20">
                   <div class="card-body p-0">
                     <div class="dashboard_single_course align-items-start b-0 pl-1 pr-1">
                       <div class="col-md-9">
@@ -60,17 +69,34 @@ use App\Models\University;
                           <div class="universities">
                             <ul>
                               @php
-                                $cities = University::select('city')->where(['status' => 1,'destination_id'=>$row->destination_id])->groupBy('city')->get();
+                              $states = University::select('state','state_slug')->where(['status' =>
+                              1,'destination_id'=>$row->destination_id])->groupBy('state')->get();
+                              @endphp
+                              @foreach($states as $state)
+                              <li><a
+                                  href="{{ url($row->getDestination->destination_slug.'/'.$state->state_slug.'-universities') }}">{{
+                                  $state->state }}</a></li>
+                              @endforeach
+
+                              @php
+                              $cities = University::select('city','city_slug')->where(['status' =>
+                              1,'destination_id'=>$row->destination_id])->groupBy('city')->get();
                               @endphp
                               @foreach($cities as $city)
-                                <li><a href="javascript:void()">{{ $city->city }}</a></li>
+                              <li><a
+                                  href="{{ url($row->getDestination->destination_slug.'/'.$city->city_slug.'-universities') }}">{{
+                                  $city->city }}</a></li>
                               @endforeach
                             </ul>
                           </div>
-                          <a href="{{ url($row->getDestination->destination_slug.'/universities') }}" class="btn btn-modern float-left mt-3">view all cities<span><i class="ti-arrow-right"></i></span></a>
+                          <a href="{{ url($row->getDestination->destination_slug.'/universities') }}"
+                            class="btn btn-modern float-left mt-3">view all universities<span><i
+                                class="ti-arrow-right"></i></span></a>
                         </div>
                       </div>
-                      <div class="col-md-3 d-none d-md-block"><img src="{{ url('front/') }}/assets/img/c1.jpg" class="img-fluid" alt=""></div>
+                      <div class="col-md-3 d-none d-md-block">
+                        <img src="{{ url('front/') }}/assets/img/c1.jpg" class="img-fluid" alt="">
+                      </div>
                     </div>
                   </div>
                 </div>
