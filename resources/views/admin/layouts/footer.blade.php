@@ -152,17 +152,23 @@
     $('#toastDiv').attr('class','align-items-center text-white bg-'+type+' border-0');
     $('#toastMsg').text(msg);
     $('#liveToast').show();
+    setTimeout(() => {
+      $('#liveToast').hide();
+    },5000);
+  }
+  function closeToastr(){
+    $('#liveToast').hide();
   }
 </script>
-<div class="position-fixed bottom-0 end-0 p-3" style="z-index: 11">
+<div class="position-fixed bottom-0 end-0 p-3">
   <div id="liveToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
     <div class="align-items-center text-white bg-success border-0" id="toastDiv">
       <div class="d-flex">
         <div class="toast-body" id="toastMsg">
 
         </div>
-        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"
-          aria-label="Close"></button>
+        <button onclick="closeToastr()" type="button" class="btn-close btn-close-white me-2 m-auto"
+          data-bs-dismiss="toast" aria-label="Close"></button>
       </div>
     </div>
   </div>

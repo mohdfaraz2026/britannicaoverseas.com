@@ -22,6 +22,7 @@ use App\Http\Controllers\admin\StudentC;
 use App\Http\Controllers\admin\StudyModeC;
 use App\Http\Controllers\admin\UniversityC;
 use App\Http\Controllers\admin\UniversityGalleryC;
+use App\Http\Controllers\admin\UniversityOtherContentC;
 use App\Http\Controllers\admin\UniversityOverviewC;
 use App\Http\Controllers\admin\UniversityProgramC;
 use App\Http\Controllers\admin\UniversityVideoGalleryC;
@@ -370,6 +371,14 @@ Route::middleware(['adminLoggedIn'])->group(function () {
       Route::get('/delete/{id}', [FeesAndDeadlineC::class, 'delete']);
       Route::get('/{university_id}/update/{id}', [FeesAndDeadlineC::class, 'index']);
       Route::post('/{university_id}/update/{id}', [FeesAndDeadlineC::class, 'update']);
+    });
+    Route::prefix('/other-content')->group(function () {
+      Route::get('/get-data', [UniversityOtherContentC::class, 'getData']);
+      Route::get('/delete/{id}', [UniversityOtherContentC::class, 'delete']);
+      Route::post('/store-ajax', [UniversityOtherContentC::class, 'storeAjax']);
+      Route::get('/{university_id}/', [UniversityOtherContentC::class, 'index']);
+      Route::get('/{university_id}/update/{id}', [UniversityOtherContentC::class, 'index']);
+      Route::post('/{university_id}/update/{id}', [UniversityOtherContentC::class, 'update']);
     });
 
     Route::prefix('/services')->group(function () {
