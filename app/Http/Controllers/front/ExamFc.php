@@ -29,7 +29,7 @@ class ExamFc extends Controller
     $dseo = DynamicPageSeo::where($wrdseo)->first();
 
     $title = $row->exam_name;
-    $site =  'tutelagestudy.com';
+    $site =  'studyabroad.britannicaoverseas.com';
     $tagArray = ['title' => $title, 'currentmonth' => date('M'), 'currentyear' => date('Y'), 'site' => $site];
 
     $meta_title = $row->meta_title == '' ? $dseo->meta_title : $row->meta_title;

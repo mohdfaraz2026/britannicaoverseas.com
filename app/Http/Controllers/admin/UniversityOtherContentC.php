@@ -52,6 +52,7 @@ class UniversityOtherContentC extends Controller
         <th>Title</th>
         <th>Description</th>
         <th>Thumbnail</th>
+        <th>SEO</th>
         <th>Action</th>
       </tr>
     </thead>
@@ -93,6 +94,37 @@ class UniversityOtherContentC extends Controller
         $output .= '<img src="' . asset($row->thumbnail_path) . '" alt="" height="80" width="80">';
       } else {
         $output .= 'N/A';
+      }
+      $output .= '</td>
+      <td>';
+      if ($row->meta_title != null) {
+        $output .= '<button type="button" class="btn btn-xs btn-outline-info waves-effect waves-light"
+                    data-bs-toggle="modal" data-bs-target="#SeoModalScrollable' . $row->id . '">View</button>
+                  <div class="modal fade" id="SeoModalScrollable' . $row->id . '" tabindex="-1" role="dialog"
+                    aria-labelledby="SeoModalScrollableTitle' . $row->id . '" aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-scrollable">
+                      <div class="modal-content">
+                        <div class="modal-header">
+                          <h5 class="modal-title" id="SeoModalScrollableTitle' . $row->id . '">
+                            SEO
+                          </h5>
+                          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                          ' . $row->meta_title . '<br>
+                          ' . $row->meta_keyword . ' <br>
+                          ' . $row->meta_description . ' <br>
+                          ' . $row->page_content . ' <br>
+                          ' . $row->seo_rating . '
+                        </div>
+                        <div class="modal-footer">
+                          <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>';
+      } else {
+        $output .= 'Null';
       }
       $output .= '</td>
       <td>
@@ -143,6 +175,11 @@ class UniversityOtherContentC extends Controller
     $field->tab_name = $request['tab_name'];
     $field->tab_slug = slugify($request['tab_name']);
     $field->description = $request['description'];
+    $field->meta_title = $request['meta_title'];
+    $field->meta_keyword = $request['meta_keyword'];
+    $field->meta_description = $request['meta_description'];
+    $field->page_content = $request['page_content'];
+    $field->seo_rating = $request['seo_rating'];
     $field->save();
     return response()->json(['success' => 'Record hase been added succesfully.']);
   }
@@ -174,6 +211,11 @@ class UniversityOtherContentC extends Controller
     $field->tab_name = $request['tab_name'];
     $field->tab_slug = slugify($request['tab_name']);
     $field->description = $request['description'];
+    $field->meta_title = $request['meta_title'];
+    $field->meta_keyword = $request['meta_keyword'];
+    $field->meta_description = $request['meta_description'];
+    $field->page_content = $request['page_content'];
+    $field->seo_rating = $request['seo_rating'];
     $field->save();
     session()->flash('smsg', 'Record has been updated successfully.');
     return redirect('admin/other-content/' . $university_id);

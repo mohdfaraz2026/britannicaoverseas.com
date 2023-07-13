@@ -17,4 +17,8 @@ class University extends Model
   {
     return $this->hasOne(Destination::class, 'id', 'destination_id');
   }
+  public function getAllTabContent()
+  {
+    return $this->hasMany(UniversityOtherContent::class, 'university_id', 'id');
+  }
 }

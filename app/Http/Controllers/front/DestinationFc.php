@@ -22,7 +22,7 @@ class DestinationFc extends Controller
     $dseo = DynamicPageSeo::where($wrdseo)->first();
 
     $title = $destination->destination_name;
-    $site =  'tutelagestudy.com';
+    $site =  'studyabroad.britannicaoverseas.com';
     $tagArray = ['title' => $title, 'currentmonth' => date('M'), 'currentyear' => date('Y'), 'site' => $site];
 
     $meta_title = $destination->meta_title == '' ? $dseo->meta_title : $destination->meta_title;

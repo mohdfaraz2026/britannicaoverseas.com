@@ -60,9 +60,9 @@
   {
     "@context": "https://schema.org",
     "@type": "Organization",
-    "@id":"https://www.tutelagestudy.com/#organization",
+    "@id":"https://www.studyabroad.britannicaoverseas.com/#organization",
     "name": "Tutelage Study",
-    "url": "https://www.tutelagestudy.com/",
+    "url": "https://www.studyabroad.britannicaoverseas.com/",
     "logo": "{{ asset('/front/') }}/img/logo_light.png",
     "address": {
       "@type": "PostalAddress",
@@ -76,7 +76,7 @@
       "@type": "ContactPoint",
       "contactType": "contact",
       "telephone": "+91-9870406867",
-      "email": "info@tutelagestudy.com"
+      "email": "info@studyabroad.britannicaoverseas.com"
     },
     "sameAs": [
       "https://www.facebook.com/tutelagestudyabroad/",

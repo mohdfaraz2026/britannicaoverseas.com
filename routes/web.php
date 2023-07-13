@@ -37,6 +37,7 @@ use App\Http\Controllers\front\HomeFc;
 use App\Http\Controllers\front\ServiceFc;
 use App\Http\Controllers\front\UniversityCourseListFc;
 use App\Http\Controllers\front\UniversityFc;
+use App\Http\Controllers\front\UniversityOtherTabFc;
 use App\Http\Controllers\front\UniversityProfileFc;
 use App\Http\Controllers\student\ApplyProgramFc;
 use App\Http\Controllers\student\StudentFc;
@@ -177,6 +178,8 @@ foreach ($universities as $row) {
   foreach ($uspc as $row2) {
     Route::get('/' . $row->slug . '/' . $row2->getSpecialization->specialization_slug . '-courses', [UniversityCourseListFc::class, 'index']);
   }
+
+  Route::get('/' . $row->slug . '/{tab_slug}', [UniversityOtherTabFc::class, 'index']);
 }
 Route::prefix('/university-course-list')->group(function () {
   Route::get('/level', [UniversityCourseListFc::class, 'applyLevelFilter']);

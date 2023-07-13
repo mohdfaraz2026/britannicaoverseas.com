@@ -34,7 +34,7 @@ $og_image_path = $seo->og_image_path??'';
 <link rel="canonical" href="<?php echo $page_url; ?>/" />
 <meta name="copyright" content="TutelageStudy.com" />
 <meta name="author" content="Tutelage Study" />
-<meta name="email" content="info@tutelagestudy.com" />
+<meta name="email" content="info@studyabroad.britannicaoverseas.com" />
 <meta name="Distribution" content="Global" />
 <meta name="page-topic" content="<?php echo $page_content; ?>" />
 <meta name="language" content="EN" />
@@ -93,9 +93,9 @@ $og_image_path = $seo->og_image_path??'';
   {
     "@context": "https://schema.org",
     "@type": "Organization",
-    "@id": "https://www.tutelagestudy.com/#organization",
+    "@id": "https://www.studyabroad.britannicaoverseas.com/#organization",
     "name": "Tutelage Study",
-    "url": "https://www.tutelagestudy.com/",
+    "url": "https://www.studyabroad.britannicaoverseas.com/",
     "logo": "{{ asset('/front/') }}/img/logo_light.png",
     "address": {
       "@type": "PostalAddress",
@@ -109,7 +109,7 @@ $og_image_path = $seo->og_image_path??'';
       "@type": "ContactPoint",
       "contactType": "contact",
       "telephone": "+91-9870406867",
-      "email": "info@tutelagestudy.com"
+      "email": "info@studyabroad.britannicaoverseas.com"
     },
     "sameAs": [
       "https://www.facebook.com/tutelagestudyabroad/",

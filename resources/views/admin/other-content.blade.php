@@ -58,6 +58,10 @@
                   </x-TextareaField>
                 </div>
               </div>
+              <hr>
+              <!--  SEO INPUT FILED COMPONENT  -->
+              <x-SeoField :ft="$ft" :sd="$sd"></x-SeoField>
+              <!--  SEO INPUT FILED COMPONENT END  -->
               @if ($ft == ' add') <button type="reset" class="btn btn-sm btn-warning  mr-1"><i class="ti-trash"></i>
               Reset</button>
               @endif
@@ -200,7 +204,7 @@
   }
 
   $(function(){
-    var $description = CKEDITOR.replace( 'description' );
+    var $description = CKEDITOR.replace('description');
 
     $description.on('change', function() {
       $description.updateElement();

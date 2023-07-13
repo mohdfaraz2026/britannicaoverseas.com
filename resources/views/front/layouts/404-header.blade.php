@@ -4,7 +4,7 @@
 <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
 <meta name="copyright" content="Tutelage Study" />
 <meta name="author" content="Tutelage" />
-<meta name="email" content="info@tutelagestudy.com" />
+<meta name="email" content="info@studyabroad.britannicaoverseas.com" />
 <meta name="Distribution" content="Global" />
 <meta name="language" content="EN" />
 <meta name="googlebot" content=" noindex, follow " />
@@ -45,9 +45,9 @@
   {
     "@context": "https://schema.org",
     "@type": "Organization",
-    "@id": "https://www.tutelagestudy.com/#organization",
+    "@id": "https://www.studyabroad.britannicaoverseas.com/#organization",
     "name": "Tutelage Study",
-    "url": "https://www.tutelagestudy.com/",
+    "url": "https://www.studyabroad.britannicaoverseas.com/",
     "logo": "{{ asset('/front/') }}/img/logo_light.png",
     "address": {
       "@type": "PostalAddress",
@@ -61,7 +61,7 @@
       "@type": "ContactPoint",
       "contactType": "contact",
       "telephone": "+91-9870406867",
-      "email": "info@tutelagestudy.com"
+      "email": "info@studyabroad.britannicaoverseas.com"
     },
     "sameAs": [
       "https://www.facebook.com/tutelagestudyabroad/",

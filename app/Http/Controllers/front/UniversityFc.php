@@ -46,7 +46,7 @@ class UniversityFc extends Controller
     $dseo = DynamicPageSeo::where($wrdseo)->first();
     $title = 'universities';
     $d_name = $destination->destination_name;
-    $site =  'tutelagestudy.com';
+    $site =  'studyabroad.britannicaoverseas.com';
     $tagArray = ['title' => $title, 'destination' => $d_name, 'currentmonth' => date('M'), 'currentyear' => date('Y'), 'site' => $site];
     $meta_title = replaceTag($dseo->meta_title, $tagArray);
     $meta_keyword = replaceTag($dseo->meta_keyword, $tagArray);
@@ -98,7 +98,7 @@ class UniversityFc extends Controller
     $dseo = DynamicPageSeo::where($wrdseo)->first();
     $title = 'universities';
     $d_name = $destination->destination_name;
-    $site =  'tutelagestudy.com';
+    $site =  'studyabroad.britannicaoverseas.com';
     $tagArray = ['title' => $title, 'destination' => $d_name, 'currentmonth' => date('M'), 'currentyear' => date('Y'), 'site' => $site];
     $meta_title = replaceTag($dseo->meta_title, $tagArray);
     $meta_keyword = replaceTag($dseo->meta_keyword, $tagArray);
@@ -150,7 +150,7 @@ class UniversityFc extends Controller
     $dseo = DynamicPageSeo::where($wrdseo)->first();
     $title = 'universities';
     $d_name = $destination->destination_name;
-    $site =  'tutelagestudy.com';
+    $site =  'studyabroad.britannicaoverseas.com';
     $tagArray = ['title' => $title, 'destination' => $d_name, 'currentmonth' => date('M'), 'currentyear' => date('Y'), 'site' => $site];
     $meta_title = replaceTag($dseo->meta_title, $tagArray);
     $meta_keyword = replaceTag($dseo->meta_keyword, $tagArray);
@@ -202,7 +202,7 @@ class UniversityFc extends Controller
     $dseo = DynamicPageSeo::where($wrdseo)->first();
     $title = 'universities';
     $d_name = $destination->destination_name;
-    $site =  'tutelagestudy.com';
+    $site =  'studyabroad.britannicaoverseas.com';
     $tagArray = ['title' => $title, 'destination' => $d_name, 'currentmonth' => date('M'), 'currentyear' => date('Y'), 'site' => $site];
     $meta_title = replaceTag($dseo->meta_title, $tagArray);
     $meta_keyword = replaceTag($dseo->meta_keyword, $tagArray);

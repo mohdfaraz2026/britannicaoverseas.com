@@ -28,7 +28,7 @@ class BlogFc extends Controller
     $dseo = DynamicPageSeo::where($wrdseo)->first();
 
     $title = $category->category_name;
-    $site =  'tutelagestudy.com';
+    $site =  'studyabroad.britannicaoverseas.com';
     $tagArray = ['title' => $title, 'currentmonth' => date('M'), 'currentyear' => date('Y'), 'site' => $site];
 
     $meta_title = $category->meta_title == '' ? $dseo->meta_title : $category->meta_title;
@@ -62,7 +62,7 @@ class BlogFc extends Controller
 
     $sub_slug = $blog->title;
     $category = str_replace('-', ' ', $blog->cate_slug);
-    $site = 'tutelagestudy.com';
+    $site = 'studyabroad.britannicaoverseas.com';
 
     $tagArray = ['title' => $sub_slug, 'category' => $category, 'currentmonth' => date('M'), 'currentyear' => date('Y'), 'site' => $site];
 

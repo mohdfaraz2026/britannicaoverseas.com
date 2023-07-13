@@ -27,7 +27,7 @@ class UniversityProfileFc extends Controller
     $wrdseo = ['url' => 'university-overview'];
     $dseo = DynamicPageSeo::where($wrdseo)->first();
     $title = $university->name;
-    $site =  'tutelagestudy.com';
+    $site =  'studyabroad.britannicaoverseas.com';
     $tagArray = ['title' => $title, 'currentmonth' => date('M'), 'currentyear' => date('Y'), 'site' => $site];
     $meta_title = $university->meta_title == '' ? $dseo->meta_title : $university->meta_title;
     $meta_title = replaceTag($meta_title, $tagArray);

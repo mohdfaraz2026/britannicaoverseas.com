@@ -75,7 +75,7 @@ class UniversityCourseListFc extends Controller
     $dseo = DynamicPageSeo::where($wrdseo)->first();
 
     $title = $university->name;
-    $site =  'tutelagestudy.com';
+    $site =  'studyabroad.britannicaoverseas.com';
     $tagArray = ['title' => $title, 'currentmonth' => date('M'), 'currentyear' => date('Y'), 'site' => $site];
 
     $meta_title = $university->meta_title == '' ? $dseo->meta_title : $university->meta_title;
@@ -154,7 +154,7 @@ class UniversityCourseListFc extends Controller
     $dseo = DynamicPageSeo::where($wrdseo)->first();
 
     $title = $program->program_name;
-    $site =  'tutelagestudy.com';
+    $site =  'studyabroad.britannicaoverseas.com';
     $tagArray = ['title' => $title, 'university' => $university->name, 'currentmonth' => date('M'), 'currentyear' => date('Y'), 'site' => $site];
 
     $meta_title = $program->meta_title == '' ? $dseo->meta_title : $program->meta_title;
