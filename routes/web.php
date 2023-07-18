@@ -25,6 +25,8 @@ use App\Http\Controllers\admin\UniversityGalleryC;
 use App\Http\Controllers\admin\UniversityOtherContentC;
 use App\Http\Controllers\admin\UniversityOverviewC;
 use App\Http\Controllers\admin\UniversityProgramC;
+use App\Http\Controllers\admin\UniversityScholarshipC;
+use App\Http\Controllers\admin\UniversityScholarshipContentC;
 use App\Http\Controllers\admin\UniversityVideoGalleryC;
 use App\Http\Controllers\admin\UserC;
 use App\Http\Controllers\CommonController;
@@ -39,6 +41,7 @@ use App\Http\Controllers\front\UniversityCourseListFc;
 use App\Http\Controllers\front\UniversityFc;
 use App\Http\Controllers\front\UniversityOtherTabFc;
 use App\Http\Controllers\front\UniversityProfileFc;
+use App\Http\Controllers\front\UniversityScholarshipListFc;
 use App\Http\Controllers\student\ApplyProgramFc;
 use App\Http\Controllers\student\StudentFc;
 use App\Http\Controllers\student\StudentLoginFc;
@@ -134,7 +137,9 @@ foreach ($destinations as $row) {
 
   $instTYpe = University::select('institute_type_id')->where(['destination_id' => $row->id, 'status' => 1])->groupBy('institute_type_id')->get();
   foreach ($instTYpe as $inst) {
-    Route::get('/' . $row->destination_slug . '/' . $inst->getInstType->slug, [UniversityFc::class, 'universitybyInstType']);
+    if ($inst->institute_type_id != null) {
+      Route::get('/' . $row->destination_slug . '/' . $inst->getInstType->slug, [UniversityFc::class, 'universitybyInstType']);
+    }
   }
   $states = University::select('state_slug', 'state')->where(['destination_id' => $row->id, 'status' => 1])->distinct()->get();
   foreach ($states as $state) {
@@ -179,6 +184,7 @@ foreach ($universities as $row) {
     Route::get('/' . $row->slug . '/' . $row2->getSpecialization->specialization_slug . '-courses', [UniversityCourseListFc::class, 'index']);
   }
 
+  Route::get('/' . $row->slug . '/scholarship', [UniversityScholarshipListFc::class, 'index']);
   Route::get('/' . $row->slug . '/{tab_slug}', [UniversityOtherTabFc::class, 'index']);
 }
 Route::prefix('/university-course-list')->group(function () {
@@ -451,6 +457,24 @@ Route::middleware(['adminLoggedIn'])->group(function () {
       Route::get('/update/{id}/', [DynamicPageSeoC::class, 'index']);
       Route::post('/update/{id}/', [DynamicPageSeoC::class, 'update']);
     });
+
+    Route::prefix('/university-scholarships/')->group(function () {
+      Route::get('/get-data', [UniversityScholarshipC::class, 'getData']);
+      Route::get('/delete/{id}', [UniversityScholarshipC::class, 'delete']);
+      Route::post('/store-ajax', [UniversityScholarshipC::class, 'storeAjax']);
+      Route::get('/{university_id}/', [UniversityScholarshipC::class, 'index']);
+      Route::get('{university_id}/update/{id}', [UniversityScholarshipC::class, 'index']);
+      Route::post('{university_id}/update/{id}', [UniversityScholarshipC::class, 'update']);
+    });
+    Route::prefix('/university-scholarship-contents/')->group(function () {
+      Route::get('/get-data', [UniversityScholarshipContentC::class, 'getData']);
+      Route::get('/delete/{id}', [UniversityScholarshipContentC::class, 'delete']);
+      Route::post('/store-ajax', [UniversityScholarshipContentC::class, 'storeAjax']);
+      Route::get('/{scholarship_id}/', [UniversityScholarshipContentC::class, 'index']);
+      Route::get('{scholarship_id}/update/{id}', [UniversityScholarshipContentC::class, 'index']);
+      Route::post('{scholarship_id}/update/{id}', [UniversityScholarshipContentC::class, 'update']);
+    });
+
     Route::prefix('leads')->group(function () {
       Route::get('', [StudentC::class, 'index']);
       Route::get('/add', [StudentC::class, 'add']);
@@ -472,4 +496,5 @@ Route::prefix('common')->group(function () {
   Route::get('/update-bulk-field', [CommonController::class, 'updateBulkField']);
   Route::get('/get-country-by-destination', [CommonController::class, 'getCountryByDestination']);
   Route::get('/search-university-and-program', [HomeFc::class, 'searchUniversity']);
+  Route::get('/slugify', [CommonController::class, 'slugify']);
 });

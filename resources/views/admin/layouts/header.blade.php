@@ -67,6 +67,14 @@
       text-align: justify;
       text-justify: inter-word;
     }
+
+    .setBtn {
+      margin-top: 31px;
+    }
+
+    .card {
+      border: 1px solid #6d70738f !important;
+    }
   </style>
 </head>
 
@@ -145,8 +153,9 @@
             <ul class="navbar-nav">
               <li class="nav-item dropdown">
                 <a class="nav-link dropdown-toggle arrow-none" href="{{ url('admin') }}" id="topnav-dashboard"
-                  role="button">
-                  <i data-feather="home"></i><span data-key="t-dashboards">Dashboard</span>
+                  role="button" title="Dashboard">
+                  <i data-feather="home"></i>
+                  {{-- <span data-key="t-dashboards">Dashboard</span> --}}
                 </a>
               </li>
               <li class="nav-item dropdown">
@@ -241,18 +250,6 @@
                 </div>
               </li>
               <li class="nav-item dropdown">
-                <a class="nav-link dropdown-toggle arrow-none" href="{{ aurl('services') }}" id="topnav-dashboard"
-                  role="button">
-                  <i data-feather="home"></i><span data-key="t-dashboards">Services</span>
-                </a>
-              </li>
-              <li class="nav-item dropdown">
-                <a class="nav-link dropdown-toggle arrow-none" href="{{ aurl('exams') }}" id="topnav-dashboard"
-                  role="button">
-                  <i data-feather="home"></i><span data-key="t-dashboards">Exams</span>
-                </a>
-              </li>
-              <li class="nav-item dropdown">
                 <a class="nav-link dropdown-toggle arrow-none" href="#" id="topnav-more" role="button">
                   <i data-feather="file-text"></i>
                   <span data-key="t-extra-pages">Blogs</span>
@@ -286,6 +283,25 @@
                     <a class="dropdown-item dropdown-toggle arrow-none" href="{{ aurl('dynamic-page-seos') }}"
                       id="topnav-auth" role="button">
                       <span data-key="t-authentication">Dynamic Page Seo</span>
+                    </a>
+                  </div>
+                </div>
+              </li>
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle arrow-none" href="#" id="topnav-more" role="button">
+                  <i data-feather="file-text"></i>
+                  <span data-key="t-extra-pages">More</span>
+                  <div class="arrow-down"></div>
+                </a>
+                <div class="dropdown-menu" aria-labelledby="topnav-more">
+                  <div class="dropdown">
+                    <a class="dropdown-item dropdown-toggle arrow-none" href="{{ aurl('services') }}" id="topnav-auth"
+                      role="button">
+                      <span data-key="t-authentication">Services</span>
+                    </a>
+                    <a class="dropdown-item dropdown-toggle arrow-none" href="{{ aurl('exams') }}" id="topnav-auth"
+                      role="button">
+                      <span data-key="t-authentication">Exams</span>
                     </a>
                   </div>
                 </div>

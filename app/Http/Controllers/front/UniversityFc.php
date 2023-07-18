@@ -24,18 +24,18 @@ class UniversityFc extends Controller
     if (session()->has('FilterInstituteType')) {
       $rows = $rows->where(['institute_type_id' => session()->get('FilterInstituteType')]);
     }
-    $rows = $rows->paginate(3)->withQueryString();
+    $rows = $rows->paginate(10)->withQueryString();
 
     $total = $rows->total();
     $cp = $rows->currentPage();
     $pp = $rows->perPage();
     $i = ($cp - 1) * $pp + 1;
 
-    $instTYpe = University::select('institute_type_id')->where(['destination_id' => $destination->id, 'status' => 1])->groupBy('institute_type_id')->get();
+    $instTYpe = University::select('institute_type_id')->where(['destination_id' => $destination->id, 'status' => 1])->where('institute_type_id', '!=', null)->groupBy('institute_type_id')->get();
 
-    $states = University::select('state', 'state_slug')->where(['destination_id' => $destination->id, 'status' => 1])->distinct()->get();
+    $states = University::select('state', 'state_slug')->where(['destination_id' => $destination->id, 'status' => 1])->where('state', '!=', null)->distinct()->get();
 
-    $cities = University::select('city', 'city_slug')->where(['destination_id' => $destination->id, 'status' => 1])->distinct();
+    $cities = University::select('city', 'city_slug')->where(['destination_id' => $destination->id, 'status' => 1])->where('city', '!=', null)->distinct();
     if (session()->has('FilterState')) {
       $cities = $cities->where(['state_slug' => session()->get('FilterState')]);
     }
@@ -76,18 +76,18 @@ class UniversityFc extends Controller
       $rows = $rows->where(['city_slug' => session()->get('FilterCity')]);
     }
 
-    $rows = $rows->paginate(3)->withQueryString();
+    $rows = $rows->paginate(10)->withQueryString();
 
     $total = $rows->total();
     $cp = $rows->currentPage();
     $pp = $rows->perPage();
     $i = ($cp - 1) * $pp + 1;
 
-    $instTYpe = University::select('institute_type_id')->where(['destination_id' => $destination->id, 'status' => 1])->groupBy('institute_type_id')->get();
+    $instTYpe = University::select('institute_type_id')->where(['destination_id' => $destination->id, 'status' => 1])->where('institute_type_id', '!=', null)->groupBy('institute_type_id')->get();
 
-    $states = University::select('state', 'state_slug')->where(['destination_id' => $destination->id, 'status' => 1])->distinct()->get();
+    $states = University::select('state', 'state_slug')->where(['destination_id' => $destination->id, 'status' => 1])->where('state', '!=', null)->distinct()->get();
 
-    $cities = University::select('city', 'city_slug')->where(['destination_id' => $destination->id, 'status' => 1])->distinct();
+    $cities = University::select('city', 'city_slug')->where(['destination_id' => $destination->id, 'status' => 1])->where('city', '!=', null)->distinct();
     if (session()->has('FilterState')) {
       $cities = $cities->where(['state_slug' => session()->get('FilterState')]);
     }
@@ -128,18 +128,18 @@ class UniversityFc extends Controller
       $rows = $rows->where(['city_slug' => session()->get('FilterCity')]);
     }
 
-    $rows = $rows->paginate(3)->withQueryString();
+    $rows = $rows->paginate(10)->withQueryString();
 
     $total = $rows->total();
     $cp = $rows->currentPage();
     $pp = $rows->perPage();
     $i = ($cp - 1) * $pp + 1;
 
-    $instTYpe = University::select('institute_type_id')->where(['destination_id' => $destination->id, 'status' => 1])->groupBy('institute_type_id')->get();
+    $instTYpe = University::select('institute_type_id')->where(['destination_id' => $destination->id, 'status' => 1])->where('institute_type_id', '!=', null)->groupBy('institute_type_id')->get();
 
-    $states = University::select('state', 'state_slug')->where(['destination_id' => $destination->id, 'status' => 1])->distinct()->get();
+    $states = University::select('state', 'state_slug')->where(['destination_id' => $destination->id, 'status' => 1])->where('state', '!=', null)->distinct()->get();
 
-    $cities = University::select('city', 'city_slug')->where(['destination_id' => $destination->id, 'status' => 1])->distinct();
+    $cities = University::select('city', 'city_slug')->where(['destination_id' => $destination->id, 'status' => 1])->where('city', '!=', null)->distinct();
     if (session()->has('FilterState')) {
       $cities = $cities->where(['state_slug' => session()->get('FilterState')]);
     }
@@ -180,18 +180,19 @@ class UniversityFc extends Controller
       $rows = $rows->where(['state_slug' => session()->get('FilterState')]);
     }
 
-    $rows = $rows->paginate(3)->withQueryString();
+    $rows = $rows->paginate(10)->withQueryString();
 
     $total = $rows->total();
     $cp = $rows->currentPage();
     $pp = $rows->perPage();
     $i = ($cp - 1) * $pp + 1;
 
-    $instTYpe = University::select('institute_type_id')->where(['destination_id' => $destination->id, 'status' => 1])->groupBy('institute_type_id')->get();
+    $instTYpe = University::select('institute_type_id')->where(['destination_id' => $destination->id, 'status' => 1])->where('institute_type_id', '!=', null)->groupBy('institute_type_id')->get();
 
-    $states = University::select('state', 'state_slug')->where(['destination_id' => $destination->id, 'status' => 1])->distinct()->get();
+    $states = University::select('state', 'state_slug')->where(['destination_id' => $destination->id, 'status' => 1])->where('state', '!=', null)->distinct()->get();
 
-    $cities = University::select('city', 'city_slug')->where(['destination_id' => $destination->id, 'status' => 1])->distinct();
+    $cities = University::select('city', 'city_slug')->where(['destination_id' => $destination->id, 'status' => 1])->where('city', '!=', null)->distinct();
+
     if (session()->has('FilterState')) {
       $cities = $cities->where(['state_slug' => session()->get('FilterState')]);
     }

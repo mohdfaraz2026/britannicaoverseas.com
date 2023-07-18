@@ -48,34 +48,43 @@
               @csrf
               <div class="row">
                 <div class="col-md-3 col-sm-12 mb-3">
-                  <x-InputField type="text" label="Name" name="name" id="name" :ft="$ft" :sd="$sd" required="required"></x-InputField>
+                  <x-InputField type="text" label="Name" name="name" id="name" :ft="$ft" :sd="$sd" required="required">
+                  </x-InputField>
                 </div>
                 <div class="col-md-3 col-sm-12 mb-3">
-                  <x-SelectField label="Destination" name="destination_id" id="destination_id" savev="id" showv="destination_name" :list="$destinations" :ft="$ft" :sd="$sd" required="required"></x-SelectField>
+                  <x-SelectField label="Destination" name="destination_id" id="destination_id" savev="id"
+                    showv="destination_name" :list="$destinations" :ft="$ft" :sd="$sd" required="required">
+                  </x-SelectField>
                 </div>
                 <div class="col-md-3 col-sm-12 mb-3 hide-this">
-                  <x-InputField type="text" label="Country" name="country" id="country" :ft="$ft" :sd="$sd"></x-InputField>
+                  <x-InputField type="text" label="Country" name="country" id="country" :ft="$ft" :sd="$sd">
+                  </x-InputField>
                 </div>
                 <!-- <div class="col-md-3 col-sm-12 mb-3">
                   <x-SelectField label="Country" name="country" id="country" savev="nicename" showv="nicename" :list="$countries" :ft="$ft" :sd="$sd" required="required"></x-SelectField>
                 </div> -->
                 <div class="col-md-3 col-sm-12 mb-3">
-                  <x-DatalistField type="text" label="State" name="state" id="state" savev="nicename" showv="state_name" :list="$states" :ft="$ft" :sd="$sd" required="required"></x-DatalistField>
+                  <x-DatalistField type="text" label="State" name="state" id="state" savev="nicename" showv="state_name"
+                    :list="$states" :ft="$ft" :sd="$sd"></x-DatalistField>
                 </div>
                 <div class="col-md-3 col-sm-12 mb-3">
-                  <x-InputField type="text" label="City" name="city" id="city" :ft="$ft" :sd="$sd" required="required"></x-InputField>
+                  <x-InputField type="text" label="City" name="city" id="city" :ft="$ft" :sd="$sd"></x-InputField>
                 </div>
                 <div class="col-md-3 col-sm-12 mb-3">
-                  <x-InputField type="text" label="Address" name="address" id="address" :ft="$ft" :sd="$sd"></x-InputField>
+                  <x-InputField type="text" label="Address" name="address" id="address" :ft="$ft" :sd="$sd">
+                  </x-InputField>
                 </div>
                 <div class="col-md-3 col-sm-12 mb-3">
-                  <x-SelectField label="Institute Type" name="institute_type_id" id="institute_type_id" savev="id" showv="type" :list="$instType" :ft="$ft" :sd="$sd"></x-SelectField>
+                  <x-SelectField label="Institute Type" name="institute_type_id" id="institute_type_id" savev="id"
+                    showv="type" :list="$instType" :ft="$ft" :sd="$sd"></x-SelectField>
                 </div>
                 <div class="col-md-3 col-sm-12 mb-3">
-                  <x-InputField type="text" label="Founded" name="founded" id="founded" :ft="$ft" :sd="$sd"></x-InputField>
+                  <x-InputField type="text" label="Founded" name="founded" id="founded" :ft="$ft" :sd="$sd">
+                  </x-InputField>
                 </div>
                 <div class="col-md-3 col-sm-12 mb-3">
-                  <x-InputField type="text" label="University Rank" name="university_rank" id="university_rank" :ft="$ft" :sd="$sd"></x-InputField>
+                  <x-InputField type="text" label="University Rank" name="university_rank" id="university_rank"
+                    :ft="$ft" :sd="$sd"></x-InputField>
                 </div>
                 <div class="col-md-3 col-sm-12 mb-3">
                   <x-InputField type="file" label="Logo" name="logo" id="logo" :ft="$ft" :sd="$sd"></x-InputField>
@@ -91,12 +100,38 @@
               <!--  SEO INPUT FIELD COMPONENT END  -->
 
               @if ($ft == 'add')
-                <button type="reset" class="btn btn-sm btn-warning  mr-1"><i class="ti-trash"></i> Reset</button>
+              <button type="reset" class="btn btn-sm btn-warning  mr-1"><i class="ti-trash"></i> Reset</button>
               @endif
               @if ($ft == 'edit')
-                <a href="{{ aurl($page_route) }}" class="btn btn-sm btn-info "><i class="ti-trash"></i> Cancel</a>
+              <a href="{{ aurl($page_route) }}" class="btn btn-sm btn-info "><i class="ti-trash"></i> Cancel</a>
               @endif
               <button class="btn btn-sm btn-primary" type="submit">Submit</button>
+            </form>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body" id="tblCDiv">
+            <form class="needs-validation" method="get" enctype="multipart/form-data" novalidate>
+
+              <div class="row">
+                <div class="col-md-6 col-sm-12 mb-3">
+                  <div class="form-group">
+                    <label>Search By Name</label>
+                    <input name="search" id="search" type="text" class="form-control"
+                      placeholder="Enter university Name" value="{{ $_GET['search']??'' }}" required>
+                    <span class="text-danger" id="search-err">
+                      @error('search')
+                      {{ $message }}
+                      @enderror
+                    </span>
+                  </div>
+                </div>
+                <div class="col-md-3 col-sm-12 mb-3">
+                  <button class="btn btn-sm btn-primary setBtn" type="submit">Search</button>
+                  <a href="{{ aurl('university') }}" class="btn btn-sm btn-warning setBtn"><i class="ti-trash"></i>
+                    Reset</a>
+                </div>
+              </div>
             </form>
           </div>
         </div>
@@ -108,10 +143,10 @@
         <div class="card">
           <div class="card-header">
             <h4 class="card-title">
-              {{ $page_title }}  List
-              {{--  <span style="float:right;">
+              {{ $page_title }} List
+              {{-- <span style="float:right;">
                 <button class="btn btn-xs btn-success">Export</button>
-              </span>  --}}
+              </span> --}}
             </h4>
           </div>
           <div class="card-body">
@@ -145,7 +180,7 @@
                   <td>
                     Founded : {{ $row->founded }} <br>
                     University Rank : {{ $row->university_rank }} <br>
-                    Inst Type : {{ $row->getInstType->type }} <br>
+                    Inst Type : {{ $row->getInstType->type??'N/A' }} <br>
                   </td>
                   <td>
                     @if ($row->logo_path != null)
@@ -166,18 +201,22 @@
                         <tr>
                           <td>Status</td>
                           <td>
-                            <span id="astatus{{ $row->id }}" class="badge bg-success {{ $row->status == 1 ? '' : 'hide-this' }}"
+                            <span id="astatus{{ $row->id }}"
+                              class="badge bg-success {{ $row->status == 1 ? '' : 'hide-this' }}"
                               onclick="changeStatus('{{ $row->id }}','status','0')">Active</span>
-                            <span id="istatus{{ $row->id }}" class="badge bg-danger {{ $row->status == 0 ? '' : 'hide-this' }}"
+                            <span id="istatus{{ $row->id }}"
+                              class="badge bg-danger {{ $row->status == 0 ? '' : 'hide-this' }}"
                               onclick="changeStatus('{{ $row->id }}','status','1')">Inactive</span>
                           </td>
                         </tr>
                         <tr>
                           <td>Home View</td>
                           <td>
-                            <span id="ahome_view{{ $row->id }}" class="badge bg-success {{ $row->home_view == 1 ? '' : 'hide-this' }}"
+                            <span id="ahome_view{{ $row->id }}"
+                              class="badge bg-success {{ $row->home_view == 1 ? '' : 'hide-this' }}"
                               onclick="changeStatus('{{ $row->id }}','home_view','0')">Active</span>
-                            <span id="ihome_view{{ $row->id }}" class="badge bg-danger {{ $row->home_view == 0 ? '' : 'hide-this' }}"
+                            <span id="ihome_view{{ $row->id }}"
+                              class="badge bg-danger {{ $row->home_view == 0 ? '' : 'hide-this' }}"
                               onclick="changeStatus('{{ $row->id }}','home_view','1')">Inactive</span>
                           </td>
                         </tr>
@@ -186,7 +225,8 @@
                   </td>
                   <td>
                     @if ($row->meta_title != null)
-                    <button type="button" class="btn btn-xs btn-outline-info waves-effect waves-light" data-bs-toggle="modal" data-bs-target="#SeoModalScrollable{{ $row->id }}">View</button>
+                    <button type="button" class="btn btn-xs btn-outline-info waves-effect waves-light"
+                      data-bs-toggle="modal" data-bs-target="#SeoModalScrollable{{ $row->id }}">View</button>
                     <div class="modal fade" id="SeoModalScrollable{{ $row->id }}" tabindex="-1" role="dialog"
                       aria-labelledby="SeoModalScrollableTitle{{ $row->id }}" aria-hidden="true">
                       <div class="modal-dialog modal-dialog-scrollable">
@@ -215,7 +255,8 @@
                     @endif
                   </td>
                   <td>
-                    <a title="Profile" href="{{ aurl('university-overview/'.$row->id) }}" class="waves-effect waves-light btn btn-xs btn-outline btn-success">
+                    <a title="Profile" href="{{ aurl('university-overview/'.$row->id) }}"
+                      class="waves-effect waves-light btn btn-xs btn-outline btn-success">
                       <i class="fa fa-eye" aria-hidden="true"></i>
                     </a>
                     <a href="javascript:void()" onclick="DeleteAjax('{{ $row->id }}')"

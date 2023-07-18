@@ -43,4 +43,10 @@ class CommonController extends Controller
     echo $output;
   }
 
+  public function slugify(Request $request)
+  {
+    //echo $id;
+    $output = slugify($request->text);
+    echo $output;
+  }
 }

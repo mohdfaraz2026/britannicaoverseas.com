@@ -70,7 +70,8 @@ use App\Models\University;
                             <ul>
                               @php
                               $states = University::select('state','state_slug')->where(['status' =>
-                              1,'destination_id'=>$row->destination_id])->groupBy('state')->get();
+                              1,'destination_id'=>$row->destination_id])->where('state', '!=',
+                              null)->groupBy('state')->get();
                               @endphp
                               @foreach($states as $state)
                               <li><a
@@ -80,7 +81,8 @@ use App\Models\University;
 
                               @php
                               $cities = University::select('city','city_slug')->where(['status' =>
-                              1,'destination_id'=>$row->destination_id])->groupBy('city')->get();
+                              1,'destination_id'=>$row->destination_id])->where('city', '!=',
+                              null)->groupBy('city')->get();
                               @endphp
                               @foreach($cities as $city)
                               <li><a

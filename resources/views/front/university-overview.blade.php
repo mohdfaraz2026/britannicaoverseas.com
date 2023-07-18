@@ -911,7 +911,7 @@
                           </div>
                           <div class="cources_info_style3">
                             <ul>
-                              <li><i class="ti-eye mr-2"></i>{{ $tu->getInstType->type }}</li>
+                              <li><i class="ti-eye mr-2"></i>{{ $tu->getInstType->type??'N/A' }}</li>
                               <li><i class="ti-location-pin mr-2"></i>{{ $tu->city }}, {{ $tu->state }}</li>
                             </ul>
                           </div>

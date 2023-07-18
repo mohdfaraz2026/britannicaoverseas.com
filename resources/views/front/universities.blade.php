@@ -96,7 +96,7 @@
                   <div class="col-md-4"><i class="fa fa-building"></i> <strong>Founded:</strong> {{ $row->founded }}
                   </div>
                   <div class="col-md-4"><i class="fa fa-graduation-cap"></i> <strong>Type:</strong> {{
-                    $row->getInstType->type }}</div>
+                    $row->getInstType->type??'N/A' }}</div>
                   <div class="col-md-4"><i class="ti-user"></i> <strong>Courses:</strong> </div>
                 </div>
                 <div class="ro mt-2 p-2">

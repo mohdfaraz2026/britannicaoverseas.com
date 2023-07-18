@@ -13,6 +13,8 @@
             class="btn btn-xs btn{{ $page_route=='university-video-gallery'?'':'-outline' }}-primary">Videos</a>
           <a href="{{ aurl('fees-and-deadline/'.$university->id) }}"
             class="btn btn-xs btn{{ $page_route=='fees-and-deadline'?'':'-outline' }}-primary">Fees & Deadline</a>
+          <a href="{{ aurl('university-scholarships/'.$university->id) }}"
+            class="btn btn-xs btn{{ $page_route=='university-scholarships'?'':'-outline' }}-primary">Scholarships</a>
           <a href="{{ aurl('other-content/'.$university->id) }}"
             class="btn btn-xs btn{{ $page_route=='other-content'?'':'-outline' }}-primary">Other Content</a>
         </span>

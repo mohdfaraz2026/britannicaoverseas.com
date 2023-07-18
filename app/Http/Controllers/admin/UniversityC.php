@@ -16,9 +16,14 @@ use Maatwebsite\Excel\Facades\Excel;
 
 class UniversityC extends Controller
 {
-  public function index($id = null)
+  public function index(Request $request, $id = null)
   {
-    $rows = University::paginate(10);
+    $rows = University::orderBy('name');
+    if ($request->has('search') && $request->search != '') {
+      $rows = $rows->where('name', 'like', '%' . $request->search . '%');
+    }
+    $rows = $rows->paginate(10)->withQueryString();
+
     $cp = $rows->currentPage();
     $pp = $rows->perPage();
     $i = ($cp - 1) * $pp + 1;
@@ -44,7 +49,7 @@ class UniversityC extends Controller
     }
     $page_title = "University";
     $page_route = "university";
-    $data = compact('rows', 'sd', 'ft', 'url', 'title', 'page_title', 'page_route','instType','countries','states','i','destinations');
+    $data = compact('rows', 'sd', 'ft', 'url', 'title', 'page_title', 'page_route', 'instType', 'countries', 'states', 'i', 'destinations');
     return view('admin.university')->with($data);
   }
   public function store(Request $request)
@@ -55,11 +60,9 @@ class UniversityC extends Controller
       [
         'name' => 'required|unique:universities,name',
         'destination_id' => 'required',
-        'country' => 'required',
-        'institute_type_id' => 'required',
         'seo_rating' => 'nullable|numeric',
-        'logo' => 'nullable|max:5000|mimes:jpg,jpeg,png,gif',
-        'banner' => 'nullable|max:5000|mimes:jpg,jpeg,png,gif'
+        'logo' => 'nullable|max:5000|mimes:jpg,jpeg,png,gif,webp',
+        'banner' => 'nullable|max:5000|mimes:jpg,jpeg,png,gif,webp'
       ]
     );
     $field = new University;
@@ -121,13 +124,10 @@ class UniversityC extends Controller
   {
     $request->validate(
       [
-        'name' => 'required|unique:universities,name,'.$id,
+        'name' => 'required|unique:universities,name,' . $id,
         'destination_id' => 'required',
-        'country' => 'required',
-        'institute_type_id' => 'required',
-        'seo_rating' => 'nullable|numeric',
-        'logo' => 'nullable|max:5000|mimes:jpg,jpeg,png,gif',
-        'banner' => 'nullable|max:5000|mimes:jpg,jpeg,png,gif'
+        'logo' => 'nullable|max:5000|mimes:jpg,jpeg,png,gif,webp',
+        'banner' => 'nullable|max:5000|mimes:jpg,jpeg,png,gif,webp'
       ]
     );
 
