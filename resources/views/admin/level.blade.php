@@ -45,24 +45,29 @@
               @csrf
               <div class="row">
                 <div class="col-md-3 col-sm-12 mb-3">
-                  <x-SelectField label="Select Destination" name="destination_id" id="destination_id" :ft="$ft" :sd="$sd" required="required" :list="$destinations" savev="id" showv="destination_name"></x-SelectField>
+                  <x-SelectField label="Select Destination" name="destination_id" id="destination_id" :ft="$ft"
+                    :sd="$sd" required="required" :list="$destinations" savev="id" showv="destination_name">
+                  </x-SelectField>
                 </div>
                 <div class="col-md-3 col-sm-12 mb-3">
-                  <x-InputField type="text" label="Enter Level" name="level" id="level" :ft="$ft" :sd="$sd"></x-InputField>
+                  <x-InputField type="text" label="Enter Level" name="level" id="level" :ft="$ft" :sd="$sd">
+                  </x-InputField>
                 </div>
                 <div class="col-md-3 col-sm-12 mb-3">
-                  <x-InputField type="text" label="Enter Level Short Name" name="short_name" id="short_name" :ft="$ft" :sd="$sd"></x-InputField>
+                  <x-InputField type="text" label="Enter Level Short Name" name="short_name" id="short_name" :ft="$ft"
+                    :sd="$sd"></x-InputField>
                 </div>
                 <div class="col-md-3 col-sm-12 mb-3">
-                  <x-InputField type="text" label="Enter Level Seo Name" name="seo_name" id="seo_name" :ft="$ft" :sd="$sd"></x-InputField>
+                  <x-InputField type="text" label="Enter Level Seo Name" name="seo_name" id="seo_name" :ft="$ft"
+                    :sd="$sd"></x-InputField>
                 </div>
               </div>
 
               @if ($ft == 'add')
-                <button type="reset" class="btn btn-sm btn-warning  mr-1"><i class="ti-trash"></i> Reset</button>
+              <button type="reset" class="btn btn-sm btn-warning  mr-1"><i class="ti-trash"></i> Reset</button>
               @endif
               @if ($ft == 'edit')
-                <a href="{{ aurl($page_route) }}" class="btn btn-sm btn-info "><i class="ti-trash"></i> Cancel</a>
+              <a href="{{ aurl($page_route) }}" class="btn btn-sm btn-info "><i class="ti-trash"></i> Cancel</a>
               @endif
               <button class="btn btn-sm btn-primary" type="submit">Submit</button>
             </form>

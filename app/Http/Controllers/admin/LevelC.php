@@ -32,7 +32,7 @@ class LevelC extends Controller
     }
     $page_title = "level";
     $page_route = "levels";
-    $data = compact('rows', 'sd', 'ft', 'url', 'title', 'page_title', 'page_route','destinations');
+    $data = compact('rows', 'sd', 'ft', 'url', 'title', 'page_title', 'page_route', 'destinations');
     return view('admin.level')->with($data);
   }
   public function store(Request $request)
@@ -42,7 +42,7 @@ class LevelC extends Controller
     $request->validate(
       [
         'destination_id' => 'required|numeric',
-        'level' => 'required|unique:levels,level',
+        'level' => 'required',
       ]
     );
     $field = new Level;
@@ -67,7 +67,7 @@ class LevelC extends Controller
     $request->validate(
       [
         'destination_id' => 'required|numeric',
-        'level' => 'required|unique:levels,level,' . $id,
+        'level' => 'required',
       ]
     );
     $field = Level::find($id);
