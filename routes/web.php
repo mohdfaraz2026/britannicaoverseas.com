@@ -185,6 +185,8 @@ foreach ($universities as $row) {
   }
 
   Route::get('/' . $row->slug . '/scholarship', [UniversityScholarshipListFc::class, 'index']);
+  Route::get('/' . $row->slug . '/scholarship/{scholarship_slug}', [UniversityScholarshipListFc::class, 'scholarshipDetail']);
+
   Route::get('/' . $row->slug . '/{tab_slug}', [UniversityOtherTabFc::class, 'index']);
 }
 Route::prefix('/university-course-list')->group(function () {
@@ -194,6 +196,14 @@ Route::prefix('/university-course-list')->group(function () {
   Route::get('/apply-filter', [UniversityCourseListFc::class, 'applyFilter']);
   Route::get('/remove-filter', [UniversityCourseListFc::class, 'removeFilter']);
   Route::get('/remove-all-filter', [UniversityCourseListFc::class, 'removeAllFilter']);
+});
+Route::prefix('/university-scholarship-list')->group(function () {
+  Route::get('/level', [UniversityScholarshipListFc::class, 'applyLevelFilter']);
+  Route::get('/category', [UniversityScholarshipListFc::class, 'applyCategoryFilter']);
+  Route::get('/specialization', [UniversityScholarshipListFc::class, 'applySpecializationFilter']);
+  Route::get('/apply-filter', [UniversityScholarshipListFc::class, 'applyFilter']);
+  Route::get('/remove-filter', [UniversityScholarshipListFc::class, 'removeFilter']);
+  Route::get('/remove-all-filter', [UniversityScholarshipListFc::class, 'removeAllFilter']);
 });
 
 Route::get('/articles', [BlogFc::class, 'index']);
