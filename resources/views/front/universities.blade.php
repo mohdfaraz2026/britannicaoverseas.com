@@ -93,23 +93,18 @@
                     {{ $row->city }}, {{ $row->state }}, {{ $row->country }}</div>
                 </div>
                 <div class="row mt-2">
-                  <div class="col-md-4"><i class="fa fa-building"></i> <strong>Founded:</strong> {{ $row->founded }}
+                  <div class="col-md-2"><i class="fa fa-building"></i> <strong>Founded:</strong> {{ $row->founded }}
                   </div>
-                  <div class="col-md-4"><i class="fa fa-graduation-cap"></i> <strong>Type:</strong> {{
+                  <div class="col-md-3"><i class="fa fa-graduation-cap"></i> <strong>Type:</strong> {{
                     $row->getInstType->type??'N/A' }}</div>
-                  <div class="col-md-4"><i class="ti-user"></i> <strong>Courses:</strong> </div>
+                  <div class="col-md-3"><i class="ti-user"></i> <strong>Courses:</strong> </div>
+                  <div class="col-md-3"><i class="ti-user"></i> <strong>Scholarship:Yes</strong> </div>
                 </div>
-                <div class="ro mt-2 p-2">
-                  {{-- <div class="col-md-3 col-6 pl-1 pr-1 mb-2"><a href="{{ url($row->slug.'/courses/') }}"
-                      class="btn btn-theme-2 rounded w-100"><i class="fa fa-graduation-cap mr-1"></i> Bechlor</a></div>
-                  <div class="col-md-3 col-6 pl-1 pr-1 mb-2"><a href="{{ url($row->slug.'/courses/') }}"
-                      class="btn btn-theme-2 rounded w-100"><i class="fa fa-graduation-cap mr-1"></i> Master</a></div>
-                  <div class="col-md-3 col-6 pl-1 pr-1 mb-2"><a href="{{ url($row->slug.'/courses/') }}"
-                      class="btn btn-theme-2 rounded w-100"><i class="fa fa-graduation-cap mr-1"></i> Diploma</a></div>
-                  <div class="col-md-3 col-6 pl-1 pr-1 mb-2"><a href="{{ url($row->slug.'/courses/') }}"
-                      class="btn btn-theme-2 rounded w-100"><i class="fa fa-graduation-cap mr-1"></i> Ph.D</a></div>
-                  --}}
-                  <div style="float:right!important" class=""><a href="{{ url($row->slug.'/courses/') }}"
+                <div class="row mt-2 p-2">
+                  <div class="col-md-4 col-6 pl-1 pr-1 mb-2"><a href="#" class="btn btn-theme-2 rounded w-100"><i
+                        class="fa fa-graduation-cap mr-1"></i> Compare</a></div>
+
+                  <div class="col-md-4 col-6 pl-1 pr-1 mb-2"><a href="{{ url($row->slug.'/courses/') }}"
                       class="btn btn-theme-2 rounded w-100"><i class="fa fa-graduation-cap mr-1"></i> View Programs</a>
                   </div>
                 </div>
