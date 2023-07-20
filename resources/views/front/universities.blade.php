@@ -63,58 +63,58 @@
         <div class="dashboard_container">
           <div class="dashboard_container_body">
 
-            @foreach($rows as $row)
-            <!-- Single University -->
-            <div class="dashboard_single_course align-items-center">
-              <div class="dashboard_single_course_thumb">
-                <img src="{{ asset($row->logo_path) }}" class="img-fluid" alt="">
-                <div class="dashboard_action"><a href="u{{ url($row->slug) }}" class="btn btn-ect">View Details</a>
-                </div>
-              </div>
-              <div class="dashboard_single_course_caption">
-                <div class="dashboard_single_course_head">
-                  <div class="dashboard_single_course_head_flex mt-2">
-                    <h4 class="dashboard_course_title"><a href="{{ url($row->slug) }}">{{ $row->name }}</a></h4>
-                  </div>
-                  <div class="dc_head_right">
-                    <div class="dropdown">
-                      <a class="btn btn-theme text-white rounded dropdown-toggle" href="#" role="button"
-                        data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" title="Download"><span
-                          class="d-none d-sm-inline">Downlaod</span></a>
-                      <div class="dropdown-menu" aria-labelledby="dropdownMenuLink" x-placement="bottom-start">
-                        <a class="dropdown-item" href="#">Brochure</a>
-                        <a class="dropdown-item" href="#">Fee Structure</a>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="row mt-3">
-                  <div class="col-md-12"><i class="ti-location-pin"></i> <strong>Location:</strong> {{ $row->address }},
-                    {{ $row->city }}, {{ $row->state }}, {{ $row->country }}</div>
-                </div>
-                <div class="row mt-2">
-                  <div class="col-md-2"><i class="fa fa-building"></i> <strong>Founded:</strong> {{ $row->founded }}
-                  </div>
-                  <div class="col-md-3"><i class="fa fa-graduation-cap"></i> <strong>Type:</strong> {{
-                    $row->getInstType->type??'N/A' }}</div>
-                  <div class="col-md-3"><i class="ti-user"></i> <strong>Courses:</strong> </div>
-                  <div class="col-md-3"><i class="ti-user"></i> <strong>Scholarship:Yes</strong> </div>
-                </div>
-                <div class="row mt-2 p-2">
-                  <div class="col-md-4 col-6 pl-1 pr-1 mb-2"><a href="#" class="btn btn-theme-2 rounded w-100"><i
-                        class="fa fa-graduation-cap mr-1"></i> Compare</a></div>
+@foreach($rows as $row)
 
-                  <div class="col-md-4 col-6 pl-1 pr-1 mb-2"><a href="{{ url($row->slug.'/courses/') }}"
-                      class="btn btn-theme-2 rounded w-100"><i class="fa fa-graduation-cap mr-1"></i> View Programs</a>
-                  </div>
-                </div>
-              </div>
-            </div>
-            @endforeach
+<!-- Single University -->
+<div class="dashboard_single_course align-items-center d-block">
 
-          </div>
+<div class="row">
+<div class="col-lg-1 col-12">
+<img src="{{ asset($row->logo_path) }}" class="w-100" alt="">
+<!--div class="dashboard_action"><a href="u{{ url($row->slug) }}" class="btn btn-ect">View Details</a>
+</div-->
+</div>   
+              
+<div class="dashboard_single_course_caption col-lg-11 col-12">
+<div class="dashboard_single_course_head">
+<div class="dashboard_single_course_head_flex mt-0">
+<h4 class="dashboard_course_title mb-0"><a href="{{ url($row->slug) }}">{{ $row->name }}</a></h4>
+<div class="row">
+<div class="col-md-12"><i class="ti-location-pin"></i> <strong>Location:</strong> {{ $row->address }}, {{ $row->city }}, {{ $row->state }}, {{ $row->country }}</div>
+</div>
+</div>
+<div class="dc_head_right">
+<div class="dropdown">
+<a class="btn btn-theme text-white rounded dropdown-toggle" href="#" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" title="Download"><span class="d-none d-sm-inline">Downlaod</span></a>
+<div class="dropdown-menu" aria-labelledby="dropdownMenuLink" x-placement="bottom-start">
+<a class="dropdown-item" href="#">Brochure</a>
+<a class="dropdown-item" href="#">Fee Structure</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
 
-        </div>
+<div class="row mt-1">
+<div class="col-md-3"><strong>Founded:</strong> {{ $row->founded }}</div>
+<div class="col-md-3"><strong>Course:</strong> N/A</div>
+<div class="col-md-3"><strong>Type:</strong> {{ $row->getInstType->type??'N/A' }}</div>
+<div class="col-md-3"><strong>Scholarship:</strong> Yes</div>
+</div>
+<div class="row pl-2 pt-2 pr-2">
+<div class="col-md-3 col-6 pl-1 pr-1 mb-2"><a href="#" class="btn btn-theme-2 rounded w-100"><i class="fa fa-graduation-cap mr-1"></i> Compare</a></div>
+
+<div class="col-md-3 col-6 pl-1 pr-1 mb-2"><a href="{{ url($row->slug.'/courses/') }}"
+class="btn btn-theme-2 rounded w-100"><i class="fa fa-graduation-cap mr-1"></i> Programs</a></div>
+</div>            
+              
+</div>
+@endforeach
+
+</div>
+
+</div>
         {!! $rows->links('pagination::bootstrap-4') !!}
       </div>
     </div>
