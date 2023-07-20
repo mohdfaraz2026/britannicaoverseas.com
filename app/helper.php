@@ -83,3 +83,23 @@ if (!function_exists('replaceTag')) {
     return $string;
   }
 }
+if (!function_exists('universityLogo')) {
+  function universityLogo($path = null)
+  {
+    if ($path != '') {
+      return asset($path);
+    } else {
+      return asset('default/university-logo.png');
+    }
+  }
+}
+if (!function_exists('universityBanner')) {
+  function universityBanner($path = null)
+  {
+    if ($path != '') {
+      return asset($path);
+    } else {
+      return asset('default/university-banner.jpeg');
+    }
+  }
+}

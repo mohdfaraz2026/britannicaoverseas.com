@@ -41,6 +41,7 @@ use App\Http\Controllers\front\UniversityCourseListFc;
 use App\Http\Controllers\front\UniversityFc;
 use App\Http\Controllers\front\UniversityOtherTabFc;
 use App\Http\Controllers\front\UniversityProfileFc;
+use App\Http\Controllers\front\UniversityReviewFc;
 use App\Http\Controllers\front\UniversityScholarshipListFc;
 use App\Http\Controllers\student\ApplyProgramFc;
 use App\Http\Controllers\student\StudentFc;
@@ -186,6 +187,10 @@ foreach ($universities as $row) {
 
   Route::get('/' . $row->slug . '/scholarship', [UniversityScholarshipListFc::class, 'index']);
   Route::get('/' . $row->slug . '/scholarship/{scholarship_slug}', [UniversityScholarshipListFc::class, 'scholarshipDetail']);
+
+  Route::get('/' . $row->slug . '/reviews', [UniversityReviewFc::class, 'index']);
+  Route::get('/' . $row->slug . '/write-a-review', [UniversityReviewFc::class, 'writeReview']);
+  Route::post('/' . $row->slug . '/write-review', [UniversityReviewFc::class, 'addReview']);
 
   Route::get('/' . $row->slug . '/{tab_slug}', [UniversityOtherTabFc::class, 'index']);
 }

@@ -2,12 +2,14 @@
   data-overlay="8">
   <div class="container">
     <div class="row align-items-center justify-content-center">
-      <div class="col-lg-2 col-md-2 col-6"><img src="{{ asset($university->logo_path) }}"
-        class="img-fluid circle" alt=""></div>
+      <div class="col-lg-2 col-md-2 col-6"><img src="{{ asset($university->logo_path) }}" class="img-fluid circle"
+          alt=""></div>
       <div class="col-lg-10 col-md-10">
         <div class="ed_detail_wrap light">
           <ul class="cources_facts_list">
-            <li class="facts-1"><a href="{{url($university->getDestination->destination_slug)}}">{{$university->getDestination->destination_name}}</a></li>
+            <li class="facts-1"><a
+                href="{{url($university->getDestination->destination_slug)}}">{{$university->getDestination->destination_name}}</a>
+            </li>
             <li class="facts-1"><a href="{{url($university->slug)}}">{{$university->name}}</a></li>
           </ul>
           <div class="ed_header_caption">
@@ -15,20 +17,21 @@
               Scholarships
             </h1>
             <ul>
-              <li><i class="ti-location-pin"></i><span>Location:</span> {{$university->city}}, {{$university->state}}</li>
-              <li><i class="fa fa-graduation-cap"></i><span>Type:</span> {{$university->getInstType->type}}</li>
+              <li><i class="ti-location-pin"></i><span>Location:</span> {{$university->city}}, {{$university->state}}
+              </li>
+              <li><i class="fa fa-graduation-cap"></i><span>Type:</span> {{$university->getInstType->type??'N/A'}}</li>
               <li><i class="ti-user"></i><span>Courses:</span> 50</li>
               <li><i class="fa fa-building"></i><span>Founded:</span> {{$university->founded}}</li>
               <li><i class="fa fa-globe"></i><span>University Rank:</span> {{$university->university_rank}}</li>
             </ul>
           </div>
           <div class="head-btns">
-            <a href="{{ url('/sign-up/?return_to=') }}" class="btn btn-white-t-theme"><i
-              class="ti-download mr-1"></i> Download Brochure</a>
-            <a href="{{ url('/sign-up/?return_to=') }}" class="btn btn-white-theme"><i
-              class="ti-user mr-1"></i> Get free counselling</a>
+            <a href="{{ url('/sign-up/?return_to=') }}" class="btn btn-white-t-theme"><i class="ti-download mr-1"></i>
+              Download Brochure</a>
+            <a href="{{ url('/sign-up/?return_to=') }}" class="btn btn-white-theme"><i class="ti-user mr-1"></i> Get
+              free counselling</a>
             <a href="write-a-review.html" class="btn btn-white-t-theme"><i class="ti-pencil-alt mr-1"></i>
-            Write a review</a>
+              Write a review</a>
           </div>
         </div>
       </div>
