@@ -190,7 +190,7 @@ foreach ($universities as $row) {
 
   Route::get('/' . $row->slug . '/reviews', [UniversityReviewFc::class, 'index']);
   Route::get('/' . $row->slug . '/write-a-review', [UniversityReviewFc::class, 'writeReview']);
-  Route::post('/' . $row->slug . '/write-review', [UniversityReviewFc::class, 'addReview']);
+  Route::post('/university/write-review', [UniversityReviewFc::class, 'addReview']);
 
   Route::get('/' . $row->slug . '/{tab_slug}', [UniversityOtherTabFc::class, 'index']);
 }

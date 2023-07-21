@@ -5,6 +5,7 @@ namespace App\Http\Controllers\front;
 use App\Http\Controllers\Controller;
 use App\Models\DynamicPageSeo;
 use App\Models\University;
+use App\Models\UniversityProgram;
 use App\Models\UniversityReviews;
 use Illuminate\Http\Request;
 
@@ -14,6 +15,12 @@ class UniversityReviewFc extends Controller
   {
     $university_slug = $request->segment(1);
     $university = University::where(['slug' => $university_slug])->first();
+
+    $totalrating = UniversityReviews::where(['university_id' => $university->id])->sum('rating');
+    $tcir = UniversityReviews::where(['university_id' => $university->id])->sum('infrastructure_rating');
+    $tcfr = UniversityReviews::where(['university_id' => $university->id])->sum('faculty_rating');
+    $tcpr = UniversityReviews::where(['university_id' => $university->id])->sum('placement_rating');
+    $tchr = UniversityReviews::where(['university_id' => $university->id])->sum('hostel_rating');
     $rows = UniversityReviews::where(['university_id' => $university->id]);
 
     $rows = $rows->paginate(10)->withQueryString();
@@ -46,13 +53,20 @@ class UniversityReviewFc extends Controller
 
     $og_image_path = null;
 
-    $data = compact('university', 'rows', 'i', 'total', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path');
+    $avrgRating = $totalrating / $total;
+    $air = $tcir / $total;
+    $afr = $tcfr / $total;
+    $apr = $tcpr / $total;
+    $ahr = $tchr / $total;
+
+    $data = compact('university', 'rows', 'i', 'total', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path', 'avrgRating', 'air', 'afr', 'apr', 'ahr');
     return view('front.university-reviews')->with($data);
   }
   public function writeReview(Request $request)
   {
     $university_slug = $request->segment(1);
     $university = University::where(['slug' => $university_slug])->first();
+    $programs = UniversityProgram::where(['university_id' => $university->id])->get();
 
     $page_url = url()->current();
 
@@ -77,47 +91,55 @@ class UniversityReviewFc extends Controller
 
     $og_image_path = null;
 
-    $data = compact('university', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path');
+    $data = compact('university', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path', 'programs');
     return view('front.university-write-review')->with($data);
   }
   public function addReview(Request $request)
   {
     // printArray($request->all());
     // die;
+    $university = University::find($request->university_id);
     $request->validate(
       [
-        'category_id' => 'required',
-        'title' => 'required|unique:blogs,title',
-        'description' => 'required',
+        'university_id' => 'required',
+        'name' => 'required',
+        'email' => 'required',
+        'mobile' => 'required',
+        'program' => 'nullable',
+        'passing_year' => 'required',
+        'title' => 'required',
+        'review' => 'required',
+        'rating' => 'required',
+        'infrastructure_review' => 'required',
+        'infrastructure_rating' => 'required',
+        'faculty_review' => 'required',
+        'faculty_rating' => 'required',
+        'placement_review' => 'required',
+        'placement_rating' => 'required',
+        'hostel_review' => 'required',
+        'hostel_rating' => 'required',
       ]
     );
     $field = new UniversityReviews;
-    if ($request->hasFile('thumbnail')) {
-      $fileOriginalName = $request->file('thumbnail')->getClientOriginalName();
-      $fileNameWithoutExtention = pathinfo($fileOriginalName, PATHINFO_FILENAME);
-      $file_name_slug = slugify($fileNameWithoutExtention);
-      $fileExtention = $request->file('thumbnail')->getClientOriginalExtension();
-      $file_name = $file_name_slug . '_' . time() . '.' . $fileExtention;
-      $move = $request->file('thumbnail')->move('uploads/blogs/', $file_name);
-      if ($move) {
-        $field->thumbnail_name = $file_name;
-        $field->thumbnail_path = 'uploads/blogs/' . $file_name;
-      } else {
-        session()->flash('emsg', 'Some problem occured. File not uploaded.');
-      }
-    }
-    $field->category_id = $request['category_id'];
-    $field->user_id = $request['user_id'];
+    $field->university_id = $request['university_id'];
+    $field->program_id = $request['program'];
+    $field->name = $request['name'];
+    $field->email = $request['email'];
+    $field->mobile = $request['mobile'];
+    $field->passing_year = $request['passing_year'];
     $field->title = $request['title'];
-    $field->slug = slugify($request['title']);
-    $field->description = $request['description'];
-    $field->meta_title = $request['meta_title'];
-    $field->meta_keyword = $request['meta_keyword'];
-    $field->meta_description = $request['meta_description'];
-    $field->page_content = $request['page_content'];
-    $field->seo_rating = $request['seo_rating'];
+    $field->review = $request['review'];
+    $field->rating = $request['rating'];
+    $field->infrastructure_review = $request['infrastructure_review'];
+    $field->infrastructure_rating = $request['infrastructure_rating'];
+    $field->faculty_review = $request['faculty_review'];
+    $field->faculty_rating = $request['faculty_rating'];
+    $field->placement_review = $request['placement_review'];
+    $field->placement_rating = $request['placement_rating'];
+    $field->hostel_review = $request['hostel_review'];
+    $field->hostel_rating = $request['hostel_rating'];
     $field->save();
-    session()->flash('smsg', 'New record has been added successfully.');
-    return redirect('admin/blogs');
+    session()->flash('smsg', 'You review has been added successfully.');
+    return redirect(url($university->slug . '/write-a-review'));
   }
 }
