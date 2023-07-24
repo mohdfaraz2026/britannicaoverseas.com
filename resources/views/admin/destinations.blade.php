@@ -41,26 +41,31 @@
           </div>
           <div class="card-body {{ $ft=='edit'?'':'hide-this' }}" id="tblCDiv">
             <!-- IMPORT FORM START -->
-            {{--  <x-ImportForm :pageRoute="$page_route" fileName="course-specializations"></x-ImportForm>
-            <hr>  --}}
+            {{-- <x-ImportForm :pageRoute="$page_route" fileName="course-specializations"></x-ImportForm>
+            <hr> --}}
             <!-- IMPORT FORM END -->
             <form action="{{ $url }}" class="needs-validation" method="post" enctype="multipart/form-data" novalidate>
               @csrf
               <div class="row">
                 <div class="col-md-3 col-sm-12 mb-3">
-                  <x-InputField type="text" label="Destination Name" name="destination_name" id="destination_name" :ft="$ft" :sd="$sd"></x-InputField>
+                  <x-InputField type="text" label="Destination Name" name="destination_name" id="destination_name"
+                    :ft="$ft" :sd="$sd"></x-InputField>
                 </div>
                 <div class="col-md-3 col-sm-12 mb-3">
-                  <x-SelectField label="Country" name="country" id="country" savev="nicename" showv="nicename" :list="$countries" :ft="$ft" :sd="$sd"></x-SelectField>
+                  <x-SelectField label="Country" name="country" id="country" savev="nicename" showv="nicename"
+                    :list="$countries" :ft="$ft" :sd="$sd"></x-SelectField>
                 </div>
                 <div class="col-md-3 col-sm-12 mb-3">
-                  <x-SelectField label="Author" name="author_id" id="author_id" savev="id" showv="name" :list="$users" :ft="$ft" :sd="$sd"></x-SelectField>
+                  <x-SelectField label="Author" name="author_id" id="author_id" savev="id" showv="name" :list="$users"
+                    :ft="$ft" :sd="$sd"></x-SelectField>
                 </div>
                 <div class="col-md-12 col-sm-12 mb-3">
-                  <x-InputField type="text" label="Heading/Title" name="title" id="title" :ft="$ft" :sd="$sd"></x-InputField>
+                  <x-InputField type="text" label="Heading/Title" name="title" id="title" :ft="$ft" :sd="$sd">
+                  </x-InputField>
                 </div>
                 <div class="col-md-12 col-sm-12 mb-3">
-                  <x-TextareaField label="Content Description" name="description" id="description" :ft="$ft" :sd="$sd"></x-TextareaField>
+                  <x-TextareaField label="Content Description" name="description" id="description" :ft="$ft" :sd="$sd">
+                  </x-TextareaField>
                 </div>
               </div>
               <hr>
@@ -68,10 +73,10 @@
               <x-SeoField :ft="$ft" :sd="$sd"></x-SeoField>
               <!--  SEO INPUT FILED COMPONENT END  -->
               @if ($ft == 'add')
-                <button type="reset" class="btn btn-sm btn-warning  mr-1"><i class="ti-trash"></i> Reset</button>
+              <button type="reset" class="btn btn-sm btn-warning  mr-1"><i class="ti-trash"></i> Reset</button>
               @endif
               @if ($ft == 'edit')
-                <a href="{{ aurl($page_route) }}" class="btn btn-sm btn-info "><i class="ti-trash"></i> Cancel</a>
+              <a href="{{ aurl($page_route) }}" class="btn btn-sm btn-info "><i class="ti-trash"></i> Cancel</a>
               @endif
               <button class="btn btn-sm btn-primary" type="submit">Submit</button>
             </form>
@@ -85,7 +90,7 @@
         <div class="card">
           <div class="card-header">
             <h4 class="card-title">
-              {{ $page_title }}  List
+              {{ $page_title }} List
             </h4>
           </div>
           <div class="card-body">
@@ -105,7 +110,7 @@
               </thead>
               <tbody>
                 @php
-                  $i = 1;
+                $i = 1;
                 @endphp
                 @foreach ($rows as $row)
                 <tr id="row{{ $row->id }}">
@@ -116,7 +121,8 @@
                   <td>{{ $row->author_id==null?'Null':$row->getUser->name }}</td>
                   <td>
                     @if ($row->title != null)
-                    <button type="button" class="btn btn-xs btn-outline-info waves-effect waves-light" data-bs-toggle="modal" data-bs-target="#DesModalScrollable{{ $row->id }}">View</button>
+                    <button type="button" class="btn btn-xs btn-outline-info waves-effect waves-light"
+                      data-bs-toggle="modal" data-bs-target="#DesModalScrollable{{ $row->id }}">View</button>
                     <div class="modal fade" id="DesModalScrollable{{ $row->id }}" tabindex="-1" role="dialog"
                       aria-labelledby="DesModalScrollableTitle{{ $row->id }}" aria-hidden="true">
                       <div class="modal-dialog modal-dialog-scrollable">
@@ -143,7 +149,8 @@
                   </td>
                   <td>
                     @if ($row->meta_title != null)
-                    <button type="button" class="btn btn-xs btn-outline-info waves-effect waves-light" data-bs-toggle="modal" data-bs-target="#SeoModalScrollable{{ $row->id }}">View</button>
+                    <button type="button" class="btn btn-xs btn-outline-info waves-effect waves-light"
+                      data-bs-toggle="modal" data-bs-target="#SeoModalScrollable{{ $row->id }}">View</button>
                     <div class="modal fade" id="SeoModalScrollable{{ $row->id }}" tabindex="-1" role="dialog"
                       aria-labelledby="SeoModalScrollableTitle{{ $row->id }}" aria-hidden="true">
                       <div class="modal-dialog modal-dialog-scrollable">

@@ -16,12 +16,12 @@ class UniversityReviewFc extends Controller
     $university_slug = $request->segment(1);
     $university = University::where(['slug' => $university_slug])->first();
 
-    $totalrating = UniversityReviews::where(['university_id' => $university->id])->sum('rating');
-    $tcir = UniversityReviews::where(['university_id' => $university->id])->sum('infrastructure_rating');
-    $tcfr = UniversityReviews::where(['university_id' => $university->id])->sum('faculty_rating');
-    $tcpr = UniversityReviews::where(['university_id' => $university->id])->sum('placement_rating');
-    $tchr = UniversityReviews::where(['university_id' => $university->id])->sum('hostel_rating');
-    $rows = UniversityReviews::where(['university_id' => $university->id]);
+    $totalrating = UniversityReviews::where(['university_id' => $university->id, 'status' => 1])->sum('rating');
+    $tcir = UniversityReviews::where(['university_id' => $university->id, 'status' => 1])->sum('infrastructure_rating');
+    $tcfr = UniversityReviews::where(['university_id' => $university->id, 'status' => 1])->sum('faculty_rating');
+    $tcpr = UniversityReviews::where(['university_id' => $university->id, 'status' => 1])->sum('placement_rating');
+    $tchr = UniversityReviews::where(['university_id' => $university->id, 'status' => 1])->sum('hostel_rating');
+    $rows = UniversityReviews::where(['university_id' => $university->id, 'status' => 1]);
 
     $rows = $rows->paginate(10)->withQueryString();
 
@@ -54,6 +54,7 @@ class UniversityReviewFc extends Controller
     $og_image_path = null;
 
     $avrgRating = $totalrating / $total;
+    $avrgRating = sprintf("%.1f", $avrgRating);
     $air = $tcir / $total;
     $afr = $tcfr / $total;
     $apr = $tcpr / $total;

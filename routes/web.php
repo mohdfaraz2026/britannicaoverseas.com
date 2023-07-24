@@ -25,6 +25,7 @@ use App\Http\Controllers\admin\UniversityGalleryC;
 use App\Http\Controllers\admin\UniversityOtherContentC;
 use App\Http\Controllers\admin\UniversityOverviewC;
 use App\Http\Controllers\admin\UniversityProgramC;
+use App\Http\Controllers\admin\UniversityReviewC;
 use App\Http\Controllers\admin\UniversityScholarshipC;
 use App\Http\Controllers\admin\UniversityScholarshipContentC;
 use App\Http\Controllers\admin\UniversityVideoGalleryC;
@@ -501,6 +502,15 @@ Route::middleware(['adminLoggedIn'])->group(function () {
 
       Route::get('/add2', [StudentC::class, 'add2']);
       Route::post('/store-ajax', [StudentC::class, 'storeAjax']);
+    });
+
+    Route::prefix('/university-reviews')->group(function () {
+      Route::get('/', [UniversityReviewC::class, 'index']);
+      Route::get('/get-data', [UniversityReviewC::class, 'getData']);
+      Route::get('/delete/{id}', [UniversityReviewC::class, 'delete']);
+      Route::post('/store-ajax', [UniversityReviewC::class, 'storeAjax']);
+      Route::get('/update/{id}', [UniversityReviewC::class, 'index']);
+      Route::post('/update/{id}', [UniversityReviewC::class, 'update']);
     });
   });
 });

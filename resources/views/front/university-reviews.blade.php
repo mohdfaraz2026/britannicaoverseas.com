@@ -62,7 +62,7 @@
               <span class="rating-bars-name">College Infrastructure</span>
               <span class="rating-bars-inner">
                 <span class="rating-bars-rating high" data-rating="5">
-                  <span class="rating-bars-rating-inner" style="width:100%;"></span>
+                  <span class="rating-bars-rating-inner" style="width:{{ getPerc($air,'5') }}%;"></span>
                 </span>
                 <strong>{{ $air }}/5</strong>
               </span>
@@ -71,7 +71,7 @@
               <span class="rating-bars-name">Faculty</span>
               <span class="rating-bars-inner">
                 <span class="rating-bars-rating good" data-rating="5">
-                  <span class="rating-bars-rating-inner" style="width:100%;"></span>
+                  <span class="rating-bars-rating-inner" style="width:{{ getPerc($afr,'5') }}%;"></span>
                 </span>
                 <strong>{{ $afr }}/5</strong>
               </span>
@@ -80,7 +80,7 @@
               <span class="rating-bars-name">Placement</span>
               <span class="rating-bars-inner">
                 <span class="rating-bars-rating mid" data-rating="5">
-                  <span class="rating-bars-rating-inner" style="width:100%;"></span>
+                  <span class="rating-bars-rating-inner" style="width:{{ getPerc($apr,'5') }}%;"></span>
                 </span>
                 <strong>{{ $apr }}/5</strong>
               </span>
@@ -89,7 +89,7 @@
               <span class="rating-bars-name">Hostel Life</span>
               <span class="rating-bars-inner">
                 <span class="rating-bars-rating poor" data-rating="5">
-                  <span class="rating-bars-rating-inner" style="width:100%;"></span>
+                  <span class="rating-bars-rating-inner" style="width:{{ getPerc($ahr,'5') }}%;"></span>
                 </span>
                 <strong>{{ $ahr }}/5</strong>
               </span>
@@ -97,8 +97,9 @@
           </div>
 
           <div class="col-lg-2 col-md-2 col-12">
-            <span class="rating-overview-box-percent text-center"><strong>100% Reviewer</strong><br>Recommends this
-              college</span>
+            <span class="rating-overview-box-percent text-center">
+              <strong>100% Reviewer</strong><br>Recommends this college
+            </span>
           </div>
 
         </div>

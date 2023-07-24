@@ -2,8 +2,9 @@
   data-overlay="8">
   <div class="container">
     <div class="row align-items-center justify-content-center">
-      <div class="col-lg-2 col-md-2 col-6"><img src="{{ asset($university->logo_path) }}" class="img-fluid circle"
-          alt=""></div>
+      <div class="col-lg-2 col-md-2 col-6">
+        <img src="{{ asset($university->logo_path) }}" class="img-fluid circle" alt="{{ $university->name }}">
+      </div>
       <div class="col-lg-10 col-md-10">
         <div class="ed_detail_wrap light">
           <ul class="cources_facts_list">
@@ -30,7 +31,8 @@
               Download Brochure</a>
             <a href="{{ url('/sign-up/?return_to=') }}" class="btn btn-white-theme"><i class="ti-user mr-1"></i> Get
               free counselling</a>
-            <a href="write-a-review.html" class="btn btn-white-t-theme"><i class="ti-pencil-alt mr-1"></i>
+            <a href="{{ url($university->slug.'/write-a-review') }}" class="btn btn-white-t-theme"><i
+                class="ti-pencil-alt mr-1"></i>
               Write a review</a>
           </div>
         </div>

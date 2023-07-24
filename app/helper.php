@@ -103,3 +103,9 @@ if (!function_exists('universityBanner')) {
     }
   }
 }
+if (!function_exists('getPerc')) {
+  function getPerc($mult, $div)
+  {
+    return $result = ($mult * 100) / $div;
+  }
+}

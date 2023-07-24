@@ -107,7 +107,6 @@
               </span>
             </a>
           </div>
-
           <button type="button" class="btn btn-sm px-3 font-size-16 d-lg-none header-item waves-effect waves-light"
             data-bs-toggle="collapse" data-bs-target="#topnav-menu-content">
             <i class="fa fa-fw fa-bars"></i>
@@ -244,6 +243,10 @@
                     <a class="dropdown-item dropdown-toggle arrow-none" href="{{ aurl('university') }}" id="topnav-auth"
                       role="button">
                       <span data-key="t-authentication">University</span>
+                    </a>
+                    <a class="dropdown-item dropdown-toggle arrow-none" href="{{ aurl('university-reviews') }}"
+                      id="topnav-auth" role="button">
+                      <span data-key="t-authentication">University Reviews</span>
                     </a>
 
                   </div>

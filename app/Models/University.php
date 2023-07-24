@@ -21,4 +21,20 @@ class University extends Model
   {
     return $this->hasMany(UniversityOtherContent::class, 'university_id', 'id');
   }
+  public function getScholarships()
+  {
+    return $this->hasMany(UniversityScholarship::class, 'university_id', 'id');
+  }
+  public function getReviews()
+  {
+    return $this->hasMany(UniversityReviews::class, 'university_id', 'id')->where(['status' => 1]);
+  }
+  public function getPrograms()
+  {
+    return $this->hasMany(UniversityProgram::class, 'university_id', 'id');
+  }
+  public function getPhotos()
+  {
+    return $this->hasMany(UniversityGallery::class, 'university_id', 'id');
+  }
 }

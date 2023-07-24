@@ -9,73 +9,7 @@
 <!-- Menu -->
 @include('front.university-profile-menu')
 <!-- Menu -->
-{{-- <section class="bg-light pt-4 pb-4">
-  <div class="fuc">
-    <div class="container">
-      <div class="sec-heading mb-4">
-        <h2>Top Places To <span class="theme-cl">Study In Canada</span></h2>
-      </div>
-      <div class="row five_slide arrow_middle">
-        <div class="item singles_item">
-          <a href="all-city-university.html">
-            <div class="fuc-box justify-content-center">
-              <span><img src="{{ url('front/') }}/assets/img/city-icon.png"></span>
-              <p>Vancouver <i class="fa fa-angle-right float-right"></i></p>
-            </div>
-          </a>
-        </div>
-        <div class="item singles_item">
-          <a href="all-city-university.html">
-            <div class="fuc-box">
-              <span><img src="{{ url('front/') }}/assets/img/city-icon.png"></span>
-              <p>Toronto <i class="fa fa-angle-right float-right"></i></p>
-            </div>
-          </a>
-        </div>
-        <div class="item singles_item">
-          <a href="all-city-university.html">
-            <div class="fuc-box">
-              <span><img src="{{ url('front/') }}/assets/img/city-icon.png"></span>
-              <p>London <i class="fa fa-angle-right float-right"></i></p>
-            </div>
-          </a>
-        </div>
-        <div class="item singles_item">
-          <a href="all-city-university.html">
-            <div class="fuc-box">
-              <span><img src="{{ url('front/') }}/assets/img/city-icon.png"></span>
-              <p>Halifax <i class="fa fa-angle-right float-right"></i></p>
-            </div>
-          </a>
-        </div>
-        <div class="item singles_item">
-          <a href="all-city-university.html">
-            <div class="fuc-box">
-              <span><img src="{{ url('front/') }}/assets/img/city-icon.png"></span>
-              <p>Winnipeg <i class="fa fa-angle-right float-right"></i></p>
-            </div>
-          </a>
-        </div>
-        <div class="item singles_item">
-          <a href="all-city-university.html">
-            <div class="fuc-box">
-              <span><img src="{{ url('front/') }}/assets/img/city-icon.png"></span>
-              <p>Montreal <i class="fa fa-angle-right float-right"></i></p>
-            </div>
-          </a>
-        </div>
-        <div class="item singles_item">
-          <a href="all-city-university.html">
-            <div class="fuc-box">
-              <span><img src="{{ url('front/') }}/assets/img/city-icon.png"></span>
-              <p>Edmonton <i class="fa fa-angle-right float-right"></i></p>
-            </div>
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section> --}}
+
 <!-- Content -->
 <section class="bg-light pt-4 pb-4">
   <div class="container">
@@ -97,6 +31,7 @@
 
         <div id="accordionExample" class="accordion shadow circullum">
           <!-- Fees & Deadlines -->
+          @if ($feesandapp->count()>0)
           <div class="card">
             <div id="headingOne" class="card-header bg-white shadow-sm border-0 pl-4 pr-4">
               <h6 class="mb-0 accordion_title"><a href="#" data-toggle="collapse" data-target="#collapseOne"
@@ -126,6 +61,7 @@
               </div>
             </div>
           </div>
+          @endif
           <!-- Call to action -->
           <div class="justify-content-center align-content-center text-center mb-4 font-weight-bold">
             GET DETAILS ON FEE, ADMISSION, INTAKE <a href="{{ url('/sign-up/?return_to=') }}"
@@ -817,7 +753,7 @@
                     </div>
                   </div>
                 </div>
-                <div align="center"><a href="all-programs.html" class="btn btn-outline-theme">View
+                <div align="center"><a href="{{ url($university->slug.'/courses') }}" class="btn btn-outline-theme">View
                     all courses</a>
                 </div>
               </div>
@@ -825,6 +761,7 @@
           </div>
 
           <!-- Photo Gallery -->
+          @if ($gallery->count()>0)
           <div class="card" id="photogallery">
             <div id="headingThree" class="card-header bg-white shadow-sm border-0 pl-4 pr-4">
               <h6 class="mb-0 accordion_title"><a href="#" data-toggle="collapse" data-target="#collapseThree"
@@ -860,7 +797,10 @@
             GET DETAILS ON FEE, ADMISSION, INTAKE <a href="{{ url('/sign-up/?return_to=') }}"
               class="btn btn-theme-2 ml-2 rounded rounded-circle">Call to action</a>
           </div>
+          @endif
+
           <!-- Video Gallery -->
+          @if ($video->count()>0)
           <div class="card">
             <div id="headingFour" class="card-header bg-white shadow-sm border-0 pl-4 pr-4">
               <h6 class="mb-0 accordion_title"><a href="#" data-toggle="collapse" data-target="#collapseFour"
@@ -883,7 +823,9 @@
               </div>
             </div>
           </div>
+          @endif
           <!-- Top Trending Universities -->
+          @if ($trendingUniversity->count()>0)
           <div class="card">
             <div id="headingFive" class="card-header bg-white shadow-sm border-0">
               <h6 class="mb-0 accordion_title"><a href="#" data-toggle="collapse" data-target="#collapseFive"
@@ -937,6 +879,7 @@
               </div>
             </div>
           </div>
+          @endif
         </div>
 
       </div>
