@@ -170,7 +170,7 @@
                 <tr id="row{{ $row->id }}">
                   <td>{{ $i }}</td>
                   <td>{{ $row->name }}</td>
-                  <td>{{ $row->getDestination->destination_name }}</td>
+                  <td>{{ $row->getDestination->destination_name??'N/A' }}</td>
                   <td>
                     {{ $row->address }} <br>
                     {{ $row->city }} <br>
