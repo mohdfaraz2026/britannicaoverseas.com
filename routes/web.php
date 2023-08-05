@@ -128,8 +128,9 @@ Route::get('/home', [HomeFc::class, 'index']);
 Route::get('/about', [AboutFc::class, 'index']);
 Route::get('/contact', [ContactFc::class, 'index']);
 Route::post('/contact', [ContactFc::class, 'submitInquiry']);
-Route::get('/terms-of-use', [HomeFc::class, 'termsConditions']);
-Route::get('/privacy-disclaimer', [HomeFc::class, 'privacyPolicy']);
+Route::get('/terms-conditions', [HomeFc::class, 'termsConditions']);
+Route::get('/privacy-policy', [HomeFc::class, 'privacyPolicy']);
+Route::get('/faqs', [HomeFc::class, 'faqs']);
 Route::get('/cities', [DestinationFc::class, 'destinationList']);
 
 $destinations = Destination::where(['status' => 1])->get();

@@ -14,7 +14,7 @@ class HomeFc extends Controller
   {
     $blogs = Blog::limit(10)->get();
     $destinations = Destination::where(['status' => 1])->limit(10)->get();
-    $data = compact('destinations','blogs');
+    $data = compact('destinations', 'blogs');
     return view('front.index')->with($data);
   }
   public function privacyPolicy(Request $request)
@@ -25,13 +25,17 @@ class HomeFc extends Controller
   {
     return view('front.terms-conditions');
   }
+  public function faqs(Request $request)
+  {
+    return view('front.faqs');
+  }
   public function searchUniversity(Request $request)
   {
     $keyword = $request->keyword;
-    $field = DB::table('universities')->where('name','LIKE','%'.$keyword.'%')->get();
+    $field = DB::table('universities')->where('name', 'LIKE', '%' . $keyword . '%')->get();
     $output = '<li class="active">UNIVERSITIES</li>';
     foreach ($field as $row) {
-      $output .= '<li><a href="'.$row->slug.'">'.$row->name.'</a></li>';
+      $output .= '<li><a href="' . $row->slug . '">' . $row->name . '</a></li>';
     }
     echo $output;
   }

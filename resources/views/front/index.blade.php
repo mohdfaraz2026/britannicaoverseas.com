@@ -4,20 +4,50 @@
 @endpush
 @section('main-section')
 <style>
-  .sItems{width:100%; height:118px; overflow:auto; top:0px;}
-  .sItems ul{}
-  .sItems ul li{border-bottom:1px solid #eee; text-align:left}
-  .sItems ul li.active{ font-size:15px; text-align:left; padding:8px 15px; display:block; background: #ff57221c; color:#da0b4e; text-transform: uppercase;font-weight: 600;}
-  .sItems ul li a{padding:8px 15px; display:block}
-  .sItems ul li a:hover{ background:#da0b4e; color:#fff}
+  .sItems {
+    width: 100%;
+    height: 118px;
+    overflow: auto;
+    top: 0px;
+  }
+
+  .sItems ul {}
+
+  .sItems ul li {
+    border-bottom: 1px solid #eee;
+    text-align: left
+  }
+
+  .sItems ul li.active {
+    font-size: 15px;
+    text-align: left;
+    padding: 8px 15px;
+    display: block;
+    background: #ff57221c;
+    color: #da0b4e;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  .sItems ul li a {
+    padding: 8px 15px;
+    display: block
+  }
+
+  .sItems ul li a:hover {
+    background: #da0b4e;
+    color: #fff
+  }
 </style>
 <!-- Top header-->
 <!-- Content -->
 <!-- ============================ Hero Banner  Start================================== -->
 <div class="image-cover hero_banner hero-inner-2 shadow rlt" data-overlay="7">
   <div id="main-banner" class="arrow_slide one_slide-dots arrow_middle">
-    <div class="singles_items" style="background:url({{ url('/front/') }}/assets/img/banner-2.jpg) no-repeat;" data-overlay="7"></div>
-    <div class="singles_items" style="background:url({{ url('/front/') }}/assets/img/banner-3.jpg) no-repeat;" data-overlay="7"></div>
+    <div class="singles_items" style="background:url({{ url('/front/') }}/assets/img/banner-2.jpg) no-repeat;"
+      data-overlay="7"></div>
+    <div class="singles_items" style="background:url({{ url('/front/') }}/assets/img/banner-3.jpg) no-repeat;"
+      data-overlay="7"></div>
   </div>
   <div class="container text-center" style="position:absolute">
     <div class="hero-caption mb-2">
@@ -33,7 +63,8 @@
               <div class="col-lg-10 col-md-10 col-sm-9 col-9 pr-0">
                 <div class="form-group">
                   <div class="input-with-icon">
-                    <input type="text" id="search" class="form-control" placeholder="Search Universities and programs"/>
+                    <input type="text" id="search" class="form-control"
+                      placeholder="Search Universities and programs" />
                     <img src="{{ url('front/') }}/assets/img/search.svg" class="search-icon" alt="" />
                   </div>
                 </div>
@@ -149,7 +180,8 @@
           <div class="card-body">
             <i class="fas fa-user-plus"></i>
             <h3 class="card-title">Profile<br><span>Evaluation</span></h3>
-            <p class="card-text">Once you submit your application, our expert team evaluates your profile on education, work exp. & objectives</p>
+            <p class="card-text">Once you submit your application, our expert team evaluates your profile on education,
+              work exp. & objectives</p>
             <a href="{{ url('/sign-up/?return_to=') }}" class="card-btn">Registration Now</a>
           </div>
         </div>
@@ -159,7 +191,8 @@
           <div class="card-body">
             <i class="fas fa-sign-in-alt"></i>
             <h3 class="card-title">Admission<br><span>Guidance</span></h3>
-            <p class="card-text">Once you submit your application, our expert team evaluates your profile on education, work exp. & objectives</p>
+            <p class="card-text">Once you submit your application, our expert team evaluates your profile on education,
+              work exp. & objectives</p>
             <a href="{{ url('/sign-up/?return_to=') }}" class="card-btn">Get Mentorship</a>
           </div>
         </div>
@@ -169,7 +202,8 @@
           <div class="card-body">
             <i class="fas fa-desktop"></i>
             <h3 class="card-title">Test Prep & <br><span>Webinar</span></h3>
-            <p class="card-text">Once you submit your application, our expert team evaluates your profile on education, work exp. & objectives</p>
+            <p class="card-text">Once you submit your application, our expert team evaluates your profile on education,
+              work exp. & objectives</p>
             <a href="{{ url('/sign-up/?return_to=') }}" class="card-btn">Register For Webinar</a>
           </div>
         </div>
@@ -179,7 +213,8 @@
           <div class="card-body">
             <i class="fas fa-file-alt"></i>
             <h3 class="card-title">Document<br><span>& Essay</span></h3>
-            <p class="card-text">Once you submit your application, our expert team evaluates your profile on education, work exp. & objectives</p>
+            <p class="card-text">Once you submit your application, our expert team evaluates your profile on education,
+              work exp. & objectives</p>
             <a href="{{ url('/sign-up/?return_to=') }}" class="card-btn">Available Services</a>
           </div>
         </div>
@@ -189,7 +224,8 @@
           <div class="card-body">
             <i class="fas fa-address-card"></i>
             <h3 class="card-title">Visa & <br><span>Interview</span></h3>
-            <p class="card-text">Once you submit your application, our expert team evaluates your profile on education, work exp. & objectives</p>
+            <p class="card-text">Once you submit your application, our expert team evaluates your profile on education,
+              work exp. & objectives</p>
             <a href="{{ url('/sign-up/?return_to=') }}" class="card-btn">More Information</a>
           </div>
         </div>
@@ -199,7 +235,8 @@
           <div class="card-body">
             <i class="fas fa-award"></i>
             <h3 class="card-title">Scholarships & <br><span>Financial Aid</span></h3>
-            <p class="card-text">Once you submit your application, our expert team evaluates your profile on education, work exp. & objectives</p>
+            <p class="card-text">Once you submit your application, our expert team evaluates your profile on education,
+              work exp. & objectives</p>
             <a href="{{ url('/sign-up/?return_to=') }}" class="card-btn">Find a Scholarship</a>
           </div>
         </div>
@@ -215,8 +252,11 @@
           <div class="sec-heading">
             <h2>Few <span class="theme-cl">Facts</span> About Us</h2>
           </div>
-          <p>Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et voluptatem.</p>
-          <p>Et harum quidem rerum facilis est et expedita distinctio. Nam libero tempore, cum soluta nobis est eligendi optio cumque nihil impedit quo minus id quod maxime placeat facere possimus, omnis voluptas assumenda est, omnis dolor repellendus. Temporibus autem quibusdam et aut</p>
+          <p>Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non
+            numquam eius modi tempora incidunt ut labore et voluptatem.</p>
+          <p>Et harum quidem rerum facilis est et expedita distinctio. Nam libero tempore, cum soluta nobis est eligendi
+            optio cumque nihil impedit quo minus id quod maxime placeat facere possimus, omnis voluptas assumenda est,
+            omnis dolor repellendus. Temporibus autem quibusdam et aut</p>
           <div class="cource_facts">
             <ul>
               <li><span class="theme-cl">500+</span>Universities</li>
@@ -224,11 +264,12 @@
               <li><span class="theme-cl">800+</span>Applications Made</li>
             </ul>
           </div>
-          <a href="about.html" class="btn btn-modern float-left">Know More<span><i class="ti-arrow-right"></i></span></a>
+          <a href="about" class="btn btn-modern float-left">Know More<span><i class="ti-arrow-right"></i></span></a>
         </div>
       </div>
       <div class="col-lg-6 col-md-6 col-sm-12">
-        <div class="list_facts_wrap_img"><img src="{{ url('front/') }}/assets/img/edu_2.png" class="img-fluid" alt=""></div>
+        <div class="list_facts_wrap_img"><img src="{{ url('front/') }}/assets/img/edu_2.png" class="img-fluid" alt="">
+        </div>
       </div>
     </div>
   </div>
@@ -248,9 +289,10 @@
           <!-- Single Slide -->
           <div class="singles_items">
             <div class="education_block_grid style_2">
-              <div class="education_block_thumb n-shadow"><img src="{{ url('front/') }}/assets/img/d1.jpg" class="img-fluid" alt=""></div>
+              <div class="education_block_thumb n-shadow"><img src="{{ url('front/') }}/assets/img/d1.jpg"
+                  class="img-fluid" alt=""></div>
               <div class="education_block_body">
-                <h4 class="bl-title"><a href="country-page.html">Destination name type here</a></h4>
+                <h4 class="bl-title"><a href="country-page">Destination name type here</a></h4>
               </div>
               <div class="cources_info_style3">
                 <ul>
@@ -262,7 +304,8 @@
               <div class="education_block_footer">
                 <a href="{{ url('/sign-up/?return_to=') }}" class="btn btn-theme-2">GET FREE COUNSELING</a>
                 <div class="education_block_author justify-content-end">
-                  <div class="path-img border-secondary border mr-0"><a href="country-page.html"><img src="{{ url('front/') }}/assets/img/usa.jpg" class="img-fluid" alt=""></a></div>
+                  <div class="path-img border-secondary border mr-0"><a href="country-page"><img
+                        src="{{ url('front/') }}/assets/img/usa.jpg" class="img-fluid" alt=""></a></div>
                 </div>
               </div>
             </div>
@@ -270,9 +313,10 @@
           <!-- Single Slide -->
           <div class="singles_items">
             <div class="education_block_grid style_2">
-              <div class="education_block_thumb n-shadow"><img src="{{ url('front/') }}/assets/img/d2.jpg" class="img-fluid" alt=""></div>
+              <div class="education_block_thumb n-shadow"><img src="{{ url('front/') }}/assets/img/d2.jpg"
+                  class="img-fluid" alt=""></div>
               <div class="education_block_body">
-                <h4 class="bl-title"><a href="country-page.html">Destination name type here</a></h4>
+                <h4 class="bl-title"><a href="country-page">Destination name type here</a></h4>
               </div>
               <div class="cources_info_style3">
                 <ul>
@@ -284,7 +328,8 @@
               <div class="education_block_footer">
                 <a href="{{ url('/sign-up/?return_to=') }}" class="btn btn-theme-2">GET FREE COUNSELING</a>
                 <div class="education_block_author justify-content-end">
-                  <div class="path-img border-secondary border mr-0"><a href="country-page.html"><img src="{{ url('front/') }}/assets/img/usa.jpg" class="img-fluid" alt=""></a></div>
+                  <div class="path-img border-secondary border mr-0"><a href="country-page"><img
+                        src="{{ url('front/') }}/assets/img/usa.jpg" class="img-fluid" alt=""></a></div>
                 </div>
               </div>
             </div>
@@ -292,9 +337,10 @@
           <!-- Single Slide -->
           <div class="singles_items">
             <div class="education_block_grid style_2">
-              <div class="education_block_thumb n-shadow"><img src="{{ url('front/') }}/assets/img/d3.jpg" class="img-fluid" alt=""></div>
+              <div class="education_block_thumb n-shadow"><img src="{{ url('front/') }}/assets/img/d3.jpg"
+                  class="img-fluid" alt=""></div>
               <div class="education_block_body">
-                <h4 class="bl-title"><a href="country-page.html">Destination name type here</a></h4>
+                <h4 class="bl-title"><a href="country-page">Destination name type here</a></h4>
               </div>
               <div class="cources_info_style3">
                 <ul>
@@ -306,7 +352,8 @@
               <div class="education_block_footer">
                 <a href="{{ url('/sign-up/?return_to=') }}" class="btn btn-theme-2">GET FREE COUNSELING</a>
                 <div class="education_block_author justify-content-end">
-                  <div class="path-img border-secondary border mr-0"><a href="country-page.html"><img src="{{ url('front/') }}/assets/img/usa.jpg" class="img-fluid" alt=""></a></div>
+                  <div class="path-img border-secondary border mr-0"><a href="country-page"><img
+                        src="{{ url('front/') }}/assets/img/usa.jpg" class="img-fluid" alt=""></a></div>
                 </div>
               </div>
             </div>
@@ -314,9 +361,10 @@
           <!-- Single Slide -->
           <div class="singles_items">
             <div class="education_block_grid style_2">
-              <div class="education_block_thumb n-shadow"><img src="{{ url('front/') }}/assets/img/d4.jpg" class="img-fluid" alt=""></div>
+              <div class="education_block_thumb n-shadow"><img src="{{ url('front/') }}/assets/img/d4.jpg"
+                  class="img-fluid" alt=""></div>
               <div class="education_block_body">
-                <h4 class="bl-title"><a href="country-page.html">Destination name type here</a></h4>
+                <h4 class="bl-title"><a href="country-page">Destination name type here</a></h4>
               </div>
               <div class="cources_info_style3">
                 <ul>
@@ -328,7 +376,8 @@
               <div class="education_block_footer">
                 <a href="{{ url('/sign-up/?return_to=') }}" class="btn btn-theme-2">GET FREE COUNSELING</a>
                 <div class="education_block_author justify-content-end">
-                  <div class="path-img border-secondary border mr-0"><a href="country-page.html"><img src="{{ url('front/') }}/assets/img/usa.jpg" class="img-fluid" alt=""></a></div>
+                  <div class="path-img border-secondary border mr-0"><a href="country-page"><img
+                        src="{{ url('front/') }}/assets/img/usa.jpg" class="img-fluid" alt=""></a></div>
                 </div>
               </div>
             </div>
@@ -337,7 +386,8 @@
       </div>
     </div>
     <div class="row justify-content-center">
-      <a href="universities.html" class="btn btn-modern float-none">View all Destinations<span><i class="ti-arrow-right"></i></span></a>
+      <a href="universities" class="btn btn-modern float-none">View all Destinations<span><i
+            class="ti-arrow-right"></i></span></a>
     </div>
   </div>
 </section>
@@ -358,14 +408,16 @@
             <div class="cources_price">IELTS</div>
           </div>
           <div class="education_block_body">
-            <h4 class="bl-title"><a href="exam-detail.html">International English Language Testing System</a></h4>
+            <h4 class="bl-title"><a href="exam-detail">International English Language Testing System</a></h4>
           </div>
           <div class="cources_info_style3">
-            <p class="mb-0">International English Language Testing System (IELTS) is an international standardized test that measures the level...</p>
+            <p class="mb-0">International English Language Testing System (IELTS) is an international standardized test
+              that measures the level...</p>
           </div>
           <div class="education_block_footer align-items-center p-3">
-            <div class="education_block_author"><a href="{{ url('/sign-up/?return_to=') }}" class="card-btn">IELTS Registration</a></div>
-            <div class=""><a href="exam-detail.html" class="_cr_detail_arrow"><i class="fa fa-arrow-right"></i></a></div>
+            <div class="education_block_author"><a href="{{ url('/sign-up/?return_to=') }}" class="card-btn">IELTS
+                Registration</a></div>
+            <div class=""><a href="exam-detail" class="_cr_detail_arrow"><i class="fa fa-arrow-right"></i></a></div>
           </div>
         </div>
       </div>
@@ -376,14 +428,16 @@
             <div class="cources_price">TOEFL</div>
           </div>
           <div class="education_block_body">
-            <h4 class="bl-title"><a href="exam-detail.html">Test of English as a Foreign Language</a></h4>
+            <h4 class="bl-title"><a href="exam-detail">Test of English as a Foreign Language</a></h4>
           </div>
           <div class="cources_info_style3">
-            <p class="mb-0">Test of English as a Foreign Language (TOEFL) is an international standardised test conducted to assess the level of English fluency of non-native speakers...<br>&nbsp;</p>
+            <p class="mb-0">Test of English as a Foreign Language (TOEFL) is an international standardised test
+              conducted to assess the level of English fluency of non-native speakers...<br>&nbsp;</p>
           </div>
           <div class="education_block_footer align-items-center p-3">
-            <div class="education_block_author"><a href="{{ url('/sign-up/?return_to=') }}" class="card-btn">TOEFL Registration</a></div>
-            <div class=""><a href="exam-detail.html" class="_cr_detail_arrow"><i class="fa fa-arrow-right"></i></a></div>
+            <div class="education_block_author"><a href="{{ url('/sign-up/?return_to=') }}" class="card-btn">TOEFL
+                Registration</a></div>
+            <div class=""><a href="exam-detail" class="_cr_detail_arrow"><i class="fa fa-arrow-right"></i></a></div>
           </div>
         </div>
       </div>
@@ -394,14 +448,16 @@
             <div class="cources_price">PTE</div>
           </div>
           <div class="education_block_body">
-            <h4 class="bl-title"><a href="exam-detail.html">Pearson Test of English [PTE]</a></h4>
+            <h4 class="bl-title"><a href="exam-detail">Pearson Test of English [PTE]</a></h4>
           </div>
           <div class="cources_info_style3">
-            <p class="mb-0">PTE (Pearson Test of English) is an English language proficiency test conducted by Pearson PCL group in association with Edexcel. Any person whose na...<br>&nbsp;</p>
+            <p class="mb-0">PTE (Pearson Test of English) is an English language proficiency test conducted by Pearson
+              PCL group in association with Edexcel. Any person whose na...<br>&nbsp;</p>
           </div>
           <div class="education_block_footer align-items-center p-3">
-            <div class="education_block_author"><a href="{{ url('/sign-up/?return_to=') }}" class="card-btn">PTE Registration</a></div>
-            <div class=""><a href="exam-detail.html" class="_cr_detail_arrow"><i class="fa fa-arrow-right"></i></a></div>
+            <div class="education_block_author"><a href="{{ url('/sign-up/?return_to=') }}" class="card-btn">PTE
+                Registration</a></div>
+            <div class=""><a href="exam-detail" class="_cr_detail_arrow"><i class="fa fa-arrow-right"></i></a></div>
           </div>
         </div>
       </div>
@@ -412,14 +468,16 @@
             <div class="cources_price">GRE</div>
           </div>
           <div class="education_block_body">
-            <h4 class="bl-title"><a href="exam-detail.html">Graduate Record Examination</a></h4>
+            <h4 class="bl-title"><a href="exam-detail">Graduate Record Examination</a></h4>
           </div>
           <div class="cources_info_style3">
-            <p class="mb-0">Graduate Record Examination (GRE) is an international standardized test required for admission into Graduate schools in the US...</p>
+            <p class="mb-0">Graduate Record Examination (GRE) is an international standardized test required for
+              admission into Graduate schools in the US...</p>
           </div>
           <div class="education_block_footer align-items-center p-3">
-            <div class="education_block_author"><a href="{{ url('/sign-up/?return_to=') }}" class="card-btn">GRE Registration</a></div>
-            <div class=""><a href="exam-detail.html" class="_cr_detail_arrow"><i class="fa fa-arrow-right"></i></a></div>
+            <div class="education_block_author"><a href="{{ url('/sign-up/?return_to=') }}" class="card-btn">GRE
+                Registration</a></div>
+            <div class=""><a href="exam-detail" class="_cr_detail_arrow"><i class="fa fa-arrow-right"></i></a></div>
           </div>
         </div>
       </div>
@@ -430,14 +488,16 @@
             <div class="cources_price">GMAT</div>
           </div>
           <div class="education_block_body">
-            <h4 class="bl-title"><a href="exam-detail.html">Graduate Management Admission Test</a></h4>
+            <h4 class="bl-title"><a href="exam-detail">Graduate Management Admission Test</a></h4>
           </div>
           <div class="cources_info_style3">
-            <p class="mb-0">Graduate Management Admission Test (GMAT) is conducted by GMAC for admission to nearly 5400 management courses in various Business Schools...</p>
+            <p class="mb-0">Graduate Management Admission Test (GMAT) is conducted by GMAC for admission to nearly 5400
+              management courses in various Business Schools...</p>
           </div>
           <div class="education_block_footer align-items-center p-3">
-            <div class="education_block_author"><a href="{{ url('/sign-up/?return_to=') }}" class="card-btn">GMAT Registration</a></div>
-            <div class=""><a href="exam-detail.html" class="_cr_detail_arrow"><i class="fa fa-arrow-right"></i></a></div>
+            <div class="education_block_author"><a href="{{ url('/sign-up/?return_to=') }}" class="card-btn">GMAT
+                Registration</a></div>
+            <div class=""><a href="exam-detail" class="_cr_detail_arrow"><i class="fa fa-arrow-right"></i></a></div>
           </div>
         </div>
       </div>
@@ -448,20 +508,22 @@
             <div class="cources_price">SAT</div>
           </div>
           <div class="education_block_body">
-            <h4 class="bl-title"><a href="exam-detail.html">Scholastic Aptitude Test</a></h4>
+            <h4 class="bl-title"><a href="exam-detail">Scholastic Aptitude Test</a></h4>
           </div>
           <div class="cources_info_style3">
-            <p class="mb-0">SAT is an international standardized test required for admission into most of the colleges in the United States. It is also accepted...</p>
+            <p class="mb-0">SAT is an international standardized test required for admission into most of the colleges
+              in the United States. It is also accepted...</p>
           </div>
           <div class="education_block_footer align-items-center p-3">
-            <div class="education_block_author"><a href="{{ url('/sign-up/?return_to=') }}" class="card-btn">SAT Registration</a></div>
-            <div class=""><a href="exam-detail.html" class="_cr_detail_arrow"><i class="fa fa-arrow-right"></i></a></div>
+            <div class="education_block_author"><a href="{{ url('/sign-up/?return_to=') }}" class="card-btn">SAT
+                Registration</a></div>
+            <div class=""><a href="exam-detail" class="_cr_detail_arrow"><i class="fa fa-arrow-right"></i></a></div>
           </div>
         </div>
       </div>
     </div>
     <div class="row justify-content-center">
-      <a href="exams.html" class="btn btn-modern float-none">View all Exams<span><i class="ti-arrow-right"></i></span></a>
+      <a href="exams" class="btn btn-modern float-none">View all Exams<span><i class="ti-arrow-right"></i></span></a>
     </div>
   </div>
 </section>
@@ -480,33 +542,38 @@
         <div class="container">
           <div class="custom-tab customize-tab tabs_creative mb-0">
             {{-- <ul class="nav nav-tabs pb-2 b-0 vertically-scrollbar mb-2" id="myTab" role="tablist">
-              <li class="nav-item"><a class="nav-link active" id="artical1-tab" data-toggle="tab" href="#artical1" role="tab" aria-controls="home" aria-selected="true" aria-expanded="true">Artical Name 1</a></li>
-              <li class="nav-item"><a class="nav-link" id="artical2-tab" data-toggle="tab" href="#artical2" role="tab" aria-controls="profile" aria-selected="false" aria-expanded="false">Artical Name 2</a></li>
-              <li class="nav-item"><a class="nav-link" id="artical3-tab" data-toggle="tab" href="#artical3" role="tab" aria-controls="contact" aria-selected="false" aria-expanded="false">Artical Name 3</a></li>
+              <li class="nav-item"><a class="nav-link active" id="artical1-tab" data-toggle="tab" href="#artical1"
+                  role="tab" aria-controls="home" aria-selected="true" aria-expanded="true">Artical Name 1</a></li>
+              <li class="nav-item"><a class="nav-link" id="artical2-tab" data-toggle="tab" href="#artical2" role="tab"
+                  aria-controls="profile" aria-selected="false" aria-expanded="false">Artical Name 2</a></li>
+              <li class="nav-item"><a class="nav-link" id="artical3-tab" data-toggle="tab" href="#artical3" role="tab"
+                  aria-controls="contact" aria-selected="false" aria-expanded="false">Artical Name 3</a></li>
             </ul> --}}
             <div class="tab-content" id="myTabContent" style="margin:0px -10px">
-              <div class="tab-pane fade active show pb-0" id="artical1" role="tabpanel" aria-labelledby="artical1-tab" aria-expanded="true">
+              <div class="tab-pane fade active show pb-0" id="artical1" role="tabpanel" aria-labelledby="artical1-tab"
+                aria-expanded="true">
                 <div class="arrow_slide three_slide arrow_middle">
                   @foreach ($blogs as $row)
-                    <!-- Single Slide -->
-                    <div class="singles_items">
-                      <div class="education_block_grid style_2">
-                        <div class="education_block_thumb n-shadow">
-                          <a href="{{ url($row->slug) }}"><img src="{{ asset($row->thumbnail_path) }}" class="img-fluid" alt="{{ $row->title }}"></a>
-                          <div class="cources_price">{{ $row->getCategory->category_name }}</div>
-                        </div>
-                        <div class="education_block_body">
-                          <h4 class="bl-title"><a href="{{ url($row->slug) }}">{{ $row->title }}</a></h4>
-                        </div>
-                        <div class="cources_info_style3">
-                          <ul>
-                            <li><i class="ti-calendar mr-2"></i>{{ getFormattedDate($row->created_at,'d M, Y') }}</li>
-                            {{-- <li><i class="ti-eye mr-2"></i>55 Views</li>
-                            <li><i class="ti-star text-warning mr-2"></i>4.7 Rating</li> --}}
-                          </ul>
-                        </div>
+                  <!-- Single Slide -->
+                  <div class="singles_items">
+                    <div class="education_block_grid style_2">
+                      <div class="education_block_thumb n-shadow">
+                        <a href="{{ url($row->slug) }}"><img src="{{ asset($row->thumbnail_path) }}" class="img-fluid"
+                            alt="{{ $row->title }}"></a>
+                        <div class="cources_price">{{ $row->getCategory->category_name }}</div>
+                      </div>
+                      <div class="education_block_body">
+                        <h4 class="bl-title"><a href="{{ url($row->slug) }}">{{ $row->title }}</a></h4>
+                      </div>
+                      <div class="cources_info_style3">
+                        <ul>
+                          <li><i class="ti-calendar mr-2"></i>{{ getFormattedDate($row->created_at,'d M, Y') }}</li>
+                          {{-- <li><i class="ti-eye mr-2"></i>55 Views</li>
+                          <li><i class="ti-star text-warning mr-2"></i>4.7 Rating</li> --}}
+                        </ul>
                       </div>
                     </div>
+                  </div>
                   @endforeach
 
                 </div>
@@ -517,12 +584,14 @@
       </div>
     </div>
     <div class="row justify-content-center">
-      <a href="{{ url('/articles') }}" class="btn btn-modern float-none">View all Articals<span><i class="ti-arrow-right"></i></span></a>
+      <a href="{{ url('/articles') }}" class="btn btn-modern float-none">View all Articals<span><i
+            class="ti-arrow-right"></i></span></a>
     </div>
   </div>
 </section>
 <!-- ============================== Start Newsletter ================================== -->
-<section class="bg-cover newsletter inverse-theme" style="background:url({{ url('/front/') }}/assets/img/banner-2.jpg);" data-overlay="9">
+<section class="bg-cover newsletter inverse-theme" style="background:url({{ url('/front/') }}/assets/img/banner-2.jpg);"
+  data-overlay="9">
   <div class="container">
     <div class="row justify-content-center">
       <div class="col-lg-7 col-md-8 col-sm-12">
@@ -557,7 +626,7 @@
             success: function(data) {
               //alert(data);
               $(".sItems").show();
-              $(".sItemsUl").html(data);
+              $(".sItemsUl")(data);
             }
           }).fail(err => {
             console('Failed');

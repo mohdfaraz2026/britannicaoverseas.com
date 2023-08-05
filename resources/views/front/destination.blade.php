@@ -116,7 +116,7 @@
               <img src="{{ url('front/') }}/assets/img/user-3.jpg" alt=""><i class="fa fa-check-circle"></i>
             </div>
             <div class="cont-div">
-              <a href="author.html">Mohd Abdul Rafay</a><span>Updated on - Jan 5, 2023</span>
+              <a href="author">Mohd Abdul Rafay</a><span>Updated on - Jan 5, 2023</span>
             </div>
           </div>
           {!! $destination->description !!}
@@ -132,7 +132,7 @@
       </div>
       <div class="row five_slide arrow_middle">
         <div class="item singles_item">
-          <a href="all-city-university.html">
+          <a href="all-city-university">
             <div class="fuc-box justify-content-center">
               <span><img src="{{ url('front/') }}/assets/img/city-icon.png"></span>
               <p>Vancouver <i class="fa fa-angle-right float-right"></i></p>
@@ -140,7 +140,7 @@
           </a>
         </div>
         <div class="item singles_item">
-          <a href="all-city-university.html">
+          <a href="all-city-university">
             <div class="fuc-box">
               <span><img src="{{ url('front/') }}/assets/img/city-icon.png"></span>
               <p>Toronto <i class="fa fa-angle-right float-right"></i></p>
@@ -148,7 +148,7 @@
           </a>
         </div>
         <div class="item singles_item">
-          <a href="all-city-university.html">
+          <a href="all-city-university">
             <div class="fuc-box">
               <span><img src="{{ url('front/') }}/assets/img/city-icon.png"></span>
               <p>London <i class="fa fa-angle-right float-right"></i></p>
@@ -156,7 +156,7 @@
           </a>
         </div>
         <div class="item singles_item">
-          <a href="all-city-university.html">
+          <a href="all-city-university">
             <div class="fuc-box">
               <span><img src="{{ url('front/') }}/assets/img/city-icon.png"></span>
               <p>Halifax <i class="fa fa-angle-right float-right"></i></p>
@@ -164,7 +164,7 @@
           </a>
         </div>
         <div class="item singles_item">
-          <a href="all-city-university.html">
+          <a href="all-city-university">
             <div class="fuc-box">
               <span><img src="{{ url('front/') }}/assets/img/city-icon.png"></span>
               <p>Winnipeg <i class="fa fa-angle-right float-right"></i></p>
@@ -172,7 +172,7 @@
           </a>
         </div>
         <div class="item singles_item">
-          <a href="all-city-university.html">
+          <a href="all-city-university">
             <div class="fuc-box">
               <span><img src="{{ url('front/') }}/assets/img/city-icon.png"></span>
               <p>Montreal <i class="fa fa-angle-right float-right"></i></p>
@@ -180,7 +180,7 @@
           </a>
         </div>
         <div class="item singles_item">
-          <a href="all-city-university.html">
+          <a href="all-city-university">
             <div class="fuc-box">
               <span><img src="{{ url('front/') }}/assets/img/city-icon.png"></span>
               <p>Edmonton <i class="fa fa-angle-right float-right"></i></p>
@@ -214,7 +214,7 @@
                 <h4 class="bl-title">Best Colleges for Data Science and Analytics in Canada</h4>
                 <p>Check Details of Best colleges for Data Science and Analytics for ranking fees and admission details
                 </p>
-                <a href="all-city-university.html" class="btn btn-modern float-left mt-3 mb-4">View Colleges<span><i
+                <a href="all-city-university" class="btn btn-modern float-left mt-3 mb-4">View Colleges<span><i
                       class="ti-arrow-right"></i></span></a>
               </div>
             </div>
@@ -228,7 +228,7 @@
                 <h4 class="bl-title">Best Colleges for Data Science and Analytics in Canada</h4>
                 <p>Check Details of Best colleges for Data Science and Analytics for ranking fees and admission details
                 </p>
-                <a href="all-city-university.html" class="btn btn-modern float-left mt-3 mb-4">View Colleges<span><i
+                <a href="all-city-university" class="btn btn-modern float-left mt-3 mb-4">View Colleges<span><i
                       class="ti-arrow-right"></i></span></a>
               </div>
             </div>
@@ -242,7 +242,7 @@
                 <h4 class="bl-title">Best Colleges for Data Science and Analytics in Canada</h4>
                 <p>Check Details of Best colleges for Data Science and Analytics for ranking fees and admission details
                 </p>
-                <a href="all-city-university.html" class="btn btn-modern float-left mt-3 mb-4">View Colleges<span><i
+                <a href="all-city-university" class="btn btn-modern float-left mt-3 mb-4">View Colleges<span><i
                       class="ti-arrow-right"></i></span></a>
               </div>
             </div>
@@ -256,7 +256,7 @@
                 <h4 class="bl-title">Best Colleges for Data Science and Analytics in Canada</h4>
                 <p>Check Details of Best colleges for Data Science and Analytics for ranking fees and admission details
                 </p>
-                <a href="all-city-university.html" class="btn btn-modern float-left mt-3 mb-4">View Colleges<span><i
+                <a href="all-city-university" class="btn btn-modern float-left mt-3 mb-4">View Colleges<span><i
                       class="ti-arrow-right"></i></span></a>
               </div>
             </div>
@@ -278,7 +278,7 @@
     <div class="row">
       <div class="col-lg-2 col-md-2 col-sm-4 col-6 pmr-7">
         <div class="courses">
-          <a href="all-programs.html">
+          <a href="all-programs">
             <svg width="45" viewBox="0 0 49 41" xmlns="http://www.w3.org/2000/svg">
               <g fill="none" fill-rule="evenodd">
                 <path
@@ -296,7 +296,7 @@
       </div>
       <div class="col-lg-2 col-md-2 col-sm-4 col-6 pml-7">
         <div class="courses">
-          <a href="all-programs.html">
+          <a href="all-programs">
             <svg width="40" viewBox="0 0 37 44" xmlns="http://www.w3.org/2000/svg">
               <g fill="none" fill-rule="evenodd">
                 <path
@@ -314,7 +314,7 @@
       </div>
       <div class="col-lg-2 col-md-2 col-sm-4 col-6 pmr-7">
         <div class="courses">
-          <a href="all-programs.html">
+          <a href="all-programs">
             <svg id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0" y="0" viewBox="-499 921 80 80"
               xml:space="preserve">
               <style>
@@ -352,7 +352,7 @@
       </div>
       <div class="col-lg-2 col-md-2 col-sm-4 col-6 pml-7">
         <div class="courses">
-          <a href="all-programs.html">
+          <a href="all-programs">
             <svg width="45" viewBox="0 0 46 42" xmlns="http://www.w3.org/2000/svg">
               <g fill="none" fill-rule="evenodd">
                 <path
@@ -370,7 +370,7 @@
       </div>
       <div class="col-lg-2 col-md-2 col-sm-4 col-6 pmr-7">
         <div class="courses">
-          <a href="all-programs.html">
+          <a href="all-programs">
             <svg width="40" viewBox="0 0 41 49" xmlns="http://www.w3.org/2000/svg">
               <g fill="none" fill-rule="evenodd">
                 <path
@@ -388,7 +388,7 @@
       </div>
       <div class="col-lg-2 col-md-2 col-sm-4 col-6 pml-7">
         <div class="courses">
-          <a href="all-programs.html">
+          <a href="all-programs">
             <svg width="45" viewBox="0 0 43 44" xmlns="http://www.w3.org/2000/svg">
               <g fill="none" fill-rule="evenodd">
                 <path
@@ -406,7 +406,7 @@
       </div>
       <div class="col-lg-2 col-md-2 col-sm-4 col-6 pmr-7">
         <div class="courses">
-          <a href="all-programs.html">
+          <a href="all-programs">
             <svg id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0" y="0" viewBox="-499 921 80 80"
               xml:space="preserve">
               <style>
@@ -471,7 +471,7 @@
       </div>
       <div class="col-lg-2 col-md-2 col-sm-4 col-6 pml-7">
         <div class="courses">
-          <a href="all-programs.html">
+          <a href="all-programs">
             <svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
               <defs>
                 <style>
@@ -504,7 +504,7 @@
       </div>
       <div class="col-lg-2 col-md-2 col-sm-4 col-6 pmr-7">
         <div class="courses">
-          <a href="all-programs.html">
+          <a href="all-programs">
             <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
               <path
                 d="M37.64 72.05a1.14 1.14 0 0 1-1.13-1.14v-5.23H26a7.3 7.3 0 0 1-7.29-7.3v-9.07h-6.08a1.12 1.12 0 0 1-1-.55 1.1 1.1 0 0 1 0-1.11l7.09-13.25v-1.57a24.88 24.88 0 1 1 42.97 17.08l-.23.24-.05 20.69a1.14 1.14 0 1 1-2.27 0V49.71a1.15 1.15 0 0 1 .45-.9l.1-.09A22.61 22.61 0 1 0 21 32.83v1.81a1.22 1.22 0 0 1-.13.53l-6.35 11.88h5.36A1.14 1.14 0 0 1 21 48.18v10.2a5 5 0 0 0 5 5h11.6a1.14 1.14 0 0 1 1.14 1.14v6.36a1.14 1.14 0 0 1-1.1 1.17Z"
@@ -520,7 +520,7 @@
       </div>
       <div class="col-lg-2 col-md-2 col-sm-4 col-6 pml-7">
         <div class="courses">
-          <a href="all-programs.html">
+          <a href="all-programs">
             <svg width="50" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
               <path
                 d="M28.72 72.65a1.11 1.11 0 1 1 0-2.21H38.9v-13.2l-10.13-9.06-.15.06a12.87 12.87 0 0 1-1.75.12 12 12 0 0 1-8.7-3.64 12.23 12.23 0 0 1-3.06-11 .92.92 0 0 1 .22-.41l.11-.11a.93.93 0 0 1 .42-.23l.41-.08a13.28 13.28 0 0 1 2.18-.19 12 12 0 0 1 8.7 3.65 12.12 12.12 0 0 1 3.22 10v.27l8.57 7.63v-18h-.37a14 14 0 0 1-1.9-.29A14.5 14.5 0 0 1 26 17.61a14.74 14.74 0 0 1 6-8 14.44 14.44 0 0 1 7.87-2.29 15 15 0 0 1 2.68.24 14.36 14.36 0 0 1 8.33 4.83 14.67 14.67 0 0 1 3.47 9.42v1a14.53 14.53 0 0 1-11.12 13.13 16.33 16.33 0 0 1-1.77.3h-.35v25.39l8.59-7.73-.06-.17a12 12 0 0 1 14.51-13.41.91.91 0 0 1 .4.21l.1.1a.94.94 0 0 1 .24.43c0 .15.06.28.08.41a12 12 0 0 1-11.83 14.21 12.9 12.9 0 0 1-1.76-.12h-.23l-10.08 9.1v5.81H51a1.11 1.11 0 1 1 0 2.21Zm23.51-19.19h2.06l.39-.05c.45-.08.85-.17 1.22-.27.22-.07.44-.13.65-.21l.33-.12.15-.07a9.44 9.44 0 0 0 1.15-.58l.6-.38.29-.21.13-.09a11.84 11.84 0 0 0 .93-.84c.17-.17.34-.35.5-.53l.24-.28.12-.15a11 11 0 0 0 .71-1.09c.12-.2.23-.41.33-.62l.2-.43a10.77 10.77 0 0 0 .68-2.47v-1.04a9.66 9.66 0 0 0 0-1.35v-.32h-2.9c-.45.08-.85.17-1.21.27s-.44.13-.66.21l-.32.12-.16.06c-.43.2-.81.39-1.15.59l-.59.38-.29.2-.13.1a10.08 10.08 0 0 0-.94.84c-.17.17-.34.35-.5.53l-.24.28-.11.15a10.71 10.71 0 0 0-.71 1.06c-.12.2-.23.41-.33.61l-.15.32v.1a11.52 11.52 0 0 0-.4 1.15 10.45 10.45 0 0 0-.29 1.34v1.07a11.65 11.65 0 0 0 0 1.35v.33Zm-35.16-18a12.65 12.65 0 0 0 0 1.36v1.07a9.23 9.23 0 0 0 .27 1.22c.06.21.13.43.21.65l.12.32.06.16a11.13 11.13 0 0 0 .59 1.15c.12.2.24.4.38.6l.2.29.09.12a12.35 12.35 0 0 0 .84.94c.18.17.35.34.54.5l.27.23.11.09a11 11 0 0 0 1.14.75c.2.12.4.23.61.33l.32.15.14.06a9.71 9.71 0 0 0 1.11.38 12.24 12.24 0 0 0 1.29.29H26.75a9.47 9.47 0 0 0 1.07 0h.33v-.44a10.6 10.6 0 0 0 0-1.36c0-.22 0-.45-.05-.68v-.39a9.6 9.6 0 0 0-.18-1.25c-.06-.22-.13-.43-.21-.65a2.5 2.5 0 0 0-.12-.32l-.05-.13a11.64 11.64 0 0 0-.6-1.18c-.12-.2-.24-.4-.37-.6l-.2-.28-.12-.15a11.44 11.44 0 0 0-.82-.92l-.53-.5-.28-.23-.15-.12a10.16 10.16 0 0 0-1.09-.72c-.21-.12-.41-.23-.62-.33l-.31-.15-.15-.06a9.09 9.09 0 0 0-1.11-.38 11.1 11.1 0 0 0-1.33-.28h-1.35a9.47 9.47 0 0 0-1.07 0h-.33Zm10.52-14.88v.63a13.68 13.68 0 0 0 0 1.44c0 .25 0 .5.06.75v.1l.05.35a13.86 13.86 0 0 0 .81 2.79l.13.29.15.32c.11.21.22.42.34.63a12.9 12.9 0 0 0 .76 1.19l.28.38.55.64c.39.41.75.76 1.11 1.08l.39.33.17.13c.17.12.34.25.51.36.44.29.84.53 1.23.74s.49.25.75.37l.41.17c.49.19.95.33 1.38.45s1 .23 1.5.3h3.05l.54-.07c.26 0 .52-.09.77-.15a14 14 0 0 0 1.64-.48l.37-.14.18-.08c.22-.09.43-.19.64-.3a12.74 12.74 0 0 0 1.39-.8c.2-.14.39-.27.58-.42l.16-.12.29-.25a12.09 12.09 0 0 0 1.08-1l.45-.5.21-.26A13.48 13.48 0 0 0 51 27l.15-.33.06-.15c.08-.21.16-.42.23-.64a13.38 13.38 0 0 0 .38-1.34c.06-.26.11-.53.15-.8v-.32c.05-.54.08-1 .08-1.53V20.04a14.51 14.51 0 0 0-.47-1.94q-.15-.48-.33-.93l-.1-.17-.24-.52a15.82 15.82 0 0 0-1-1.68l-.28-.39-.11-.15c-.21-.26-.42-.5-.64-.74a13.17 13.17 0 0 0-1.41-1.32l-.15-.12-.39-.29c-.27-.18-.54-.36-.82-.52s-.57-.33-.86-.47l-.44-.22-.2-.09a13.92 13.92 0 0 0-2.35-.71l-.7-.13h-.3c-.41 0-.82-.07-1.23-.07h-.19a13.24 13.24 0 0 0-1.59.09l-.46.07a6 6 0 0 0-.61.12c-.42.1-.85.21-1.26.35l-.57.2-.28.11a13.65 13.65 0 0 0-2.18 1.19c-.19.13-.38.26-.56.4l-.24.19c-.3.25-.59.52-.87.79a11 11 0 0 0-.87.94l-.28.34-.27.37a13.68 13.68 0 0 0-1.23 2.14l-.16.38c-.07.19-.14.37-.2.56-.13.39-.25.78-.34 1.17a9.46 9.46 0 0 0-.23 1.18s-.04.36-.05.41Z"
@@ -536,7 +536,7 @@
       </div>
       <div class="col-lg-2 col-md-2 col-sm-4 col-6 pmr-7">
         <div class="courses">
-          <a href="all-programs.html">
+          <a href="all-programs">
             <svg id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0" y="0" viewBox="-387.7 916 80 80"
               xml:space="preserve">
               <style>
@@ -566,7 +566,7 @@
       </div>
       <div class="col-lg-2 col-md-2 col-sm-4 col-6 pml-7">
         <div class="courses">
-          <a href="all-programs.html">
+          <a href="all-programs">
             <svg width="55" viewBox="0 0 59 40" xmlns="http://www.w3.org/2000/svg">
               <g fill="none" fill-rule="evenodd">
                 <path
@@ -584,7 +584,7 @@
       </div>
       <div class="col-lg-2 col-md-2 col-sm-4 col-6 pmr-7">
         <div class="courses">
-          <a href="all-programs.html">
+          <a href="all-programs">
             <svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
               <defs>
                 <style>
@@ -607,7 +607,7 @@
       </div>
       <div class="col-lg-2 col-md-2 col-sm-4 col-6 pml-7">
         <div class="courses">
-          <a href="all-programs.html">
+          <a href="all-programs">
             <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
               <path
                 d="M22.58 54.92a1.11 1.11 0 0 1-.78-.33 1.13 1.13 0 0 1 0-1.59l12.86-12.87a4 4 0 0 1 5.66 0l4.43 4.43a1.74 1.74 0 0 0 1.24.51 1.71 1.71 0 0 0 1.24-.52l12.83-12.83h-7a1.13 1.13 0 1 1 0-2.25h9.7a1.12 1.12 0 0 1 .44.09 1.09 1.09 0 0 1 .6.61 1.07 1.07 0 0 1 .09.43v9.71a1.13 1.13 0 0 1-2.25 0v-7L48.81 46.15a4.11 4.11 0 0 1-5.66 0l-4.42-4.43a1.77 1.77 0 0 0-1.24-.51 1.74 1.74 0 0 0-1.24.51L23.38 54.59a1.14 1.14 0 0 1-.8.33Z"
@@ -623,7 +623,7 @@
       </div>
       <div class="col-lg-2 col-md-2 col-sm-4 col-6 pmr-7">
         <div class="courses">
-          <a href="all-programs.html">
+          <a href="all-programs">
             <svg id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0" y="0" viewBox="-499 921 80 80"
               xml:space="preserve">
               <style>
@@ -743,7 +743,7 @@
       </div>
       <div class="col-lg-2 col-md-2 col-sm-4 col-6 pml-7">
         <div class="courses">
-          <a href="all-programs.html">
+          <a href="all-programs">
             <svg width="50" xmlns="http://www.w3.org/2000/svg" height="50" viewBox="0 0 49.815 50">
               <g data-name="Group 4058">
                 <path data-name="Union 14"
@@ -761,7 +761,7 @@
       </div>
       <div class="col-lg-2 col-md-2 col-sm-4 col-6 pmr-7">
         <div class="courses">
-          <a href="all-programs.html">
+          <a href="all-programs">
             <svg id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0" y="0" viewBox="-499 921 80 80"
               xml:space="preserve">
               <style>
@@ -813,7 +813,7 @@
       </div>
       <div class="col-lg-2 col-md-2 col-sm-4 col-6 pml-7">
         <div class="courses">
-          <a href="all-programs.html">
+          <a href="all-programs">
             <svg width="60" viewBox="0 0 63 38" xmlns="http://www.w3.org/2000/svg">
               <g fill="none" fill-rule="evenodd">
                 <path
@@ -831,7 +831,7 @@
       </div>
       <div class="col-lg-2 col-md-2 col-sm-4 col-6 pmr-7">
         <div class="courses">
-          <a href="all-programs.html">
+          <a href="all-programs">
             <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
               <path
                 d="M40 68.39c-3.83 0-7.38-3.06-10-8.6a4.78 4.78 0 0 1-.28-.61l-.1-.21-.89.12a27.25 27.25 0 0 1-3.23.22c-4.47 0-7.72-1.39-9.39-4-2.08-3.23-1.42-7.87 1.84-13 .4-.65.85-1.3 1.42-2.06l.13-.18-.14-.19c-.49-.65-1-1.34-1.41-2.05C14.68 32.58 14 28 16.1 24.71c1.68-2.63 4.92-4 9.39-4a24.73 24.73 0 0 1 3.24.22c.25 0 .45.05.65.09h.24l.38-.82c2.6-5.54 6.15-8.59 10-8.59s7.38 3.06 10 8.6a6.65 6.65 0 0 1 .27.61l.1.21.9-.12a26.12 26.12 0 0 1 3.21-.22c4.49 0 7.74 1.39 9.42 4C66 28 65.32 32.58 62 37.76c-.4.64-.87 1.31-1.42 2.05l-.14.19.15.19c.49.66 1 1.35 1.41 2.05 3.26 5.18 3.91 9.81 1.84 13-1.67 2.63-4.92 4-9.4 4a23.09 23.09 0 0 1-3.21-.22L50.6 59h-.24l-.36.8c-2.62 5.54-6.17 8.59-10 8.59ZM31.81 59C34 63.73 37 66.43 40 66.43s6-2.72 8.22-7.47l.15-.31-.26.16v-.29h-.09a43.6 43.6 0 0 1-7.91-2.7h-.12a45.11 45.11 0 0 1-8 2.73l-.52.12.36.39ZM59 41.88a46.13 46.13 0 0 1-5.49 5.39l-.06.09a46.65 46.65 0 0 1-2.16 9.35l-.15.42h.44a23.3 23.3 0 0 0 2.94.2c3.73 0 6.49-1.11 7.77-3.12 1.62-2.53.94-6.52-1.85-11-.29-.47-.6-.92-.91-1.38l-.23-.33Zm-38.5 0c-.32.46-.64.93-.92 1.38-2.8 4.43-3.47 8.43-1.86 11 1.28 2 4.05 3.12 7.8 3.12a23.59 23.59 0 0 0 2.94-.19h.26v-.27a48.24 48.24 0 0 1-2.16-9.39v-.11A48 48 0 0 1 21 41.87l-.26-.3Zm8.45 8a41.51 41.51 0 0 0 1.78 6.6l.09.25.26-.05A38.88 38.88 0 0 0 37 54.87l.63-.25-.6-.31c-1.56-.82-3.08-1.71-4.53-2.63-1-.64-2-1.34-3.07-2.1l-.64-.47Zm21.61-.31c-1 .73-2 1.44-3.08 2.11-1.47.93-3 1.81-4.52 2.62l-.61.31.64.25a40.88 40.88 0 0 0 5.92 1.82l.26.05.1-.25A42.31 42.31 0 0 0 51 49.89l.15-.77ZM39.85 26.48A54.51 54.51 0 0 0 33.56 30a53.8 53.8 0 0 0-5.05 3.63l-.07.09a58.38 58.38 0 0 0 0 12.49v.11A56.55 56.55 0 0 0 33.56 50a59.17 59.17 0 0 0 6.29 3.48h.14A54.52 54.52 0 0 0 46.41 50a53.8 53.8 0 0 0 5.05-3.63l.07-.09a58.18 58.18 0 0 0 .38-6.28 57.83 57.83 0 0 0-.33-6.2v-.11A60.76 60.76 0 0 0 46.41 30a59.17 59.17 0 0 0-6.29-3.48h-.13Zm13.9 9.79c.08 1.23.12 2.48.12 3.73s0 2.5-.12 3.73v.78l.57-.54a43.87 43.87 0 0 0 3.58-3.77l.1-.2-.16-.2a43.87 43.87 0 0 0-3.56-3.8l-.57-.54Zm-28-.24a42.37 42.37 0 0 0-3.58 3.77L22 40l.17.2a41.12 41.12 0 0 0 3.55 3.8l.57.54-.05-.78c-.07-1.23-.11-2.49-.11-3.73s0-2.5.11-3.73l.05-.78Zm25.5-12.77a45.46 45.46 0 0 1 2.14 9.27v.11A46.17 46.17 0 0 1 59 38.12l.26.3.23-.33c.32-.45.64-.92.92-1.38 2.8-4.43 3.47-8.42 1.86-10.95-1.28-2-4-3.11-7.79-3.11a23.47 23.47 0 0 0-2.94.19h-.44Zm-25.72-.62c-3.74 0-6.51 1.1-7.79 3.12-1.62 2.53-.95 6.52 1.85 11 .26.43.57.88.93 1.37l.23.32.25-.3a47.66 47.66 0 0 1 5.49-5.38l.07-.09a46.23 46.23 0 0 1 2.16-9.36l.15-.41h-.44a23.44 23.44 0 0 0-2.9-.27Zm23.37.67a39.23 39.23 0 0 0-5.9 1.82l-.64.25.62.32c1.44.73 3 1.61 4.52 2.61 1.06.68 2.1 1.39 3.07 2.11l.64.47-.21-.78a41.23 41.23 0 0 0-1.78-6.6l-.09-.25Zm-18.17.2a41.51 41.51 0 0 0-1.73 6.6l-.14.77.63-.46c1-.72 2-1.43 3.07-2.11 1.48-.93 3-1.81 4.53-2.62l.61-.31-.7-.25a40.88 40.88 0 0 0-5.92-1.82h-.27Zm1.12-2h.09a43.68 43.68 0 0 1 7.92 2.7h.13a45.11 45.11 0 0 1 8-2.73l.57-.14-.39-.34C46 16.26 43 13.57 40 13.57s-6 2.72-8.23 7.43l-.15.32.26-.17Z"
@@ -847,7 +847,7 @@
       </div>
       <div class="col-lg-2 col-md-2 col-sm-4 col-6 pml-7">
         <div class="courses">
-          <a href="all-programs.html">
+          <a href="all-programs">
             <svg width="45" xmlns="http://www.w3.org/2000/svg" height="46.002" viewBox="0 0 49.79 46.002">
               <g data-name="Group 4060">
                 <path data-name="Union 15"
@@ -870,7 +870,7 @@
       </div>
       <div class="col-lg-2 col-md-2 col-sm-4 col-6 pmr-7">
         <div class="courses">
-          <a href="all-programs.html">
+          <a href="all-programs">
             <svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
               <defs>
                 <style>
@@ -896,7 +896,7 @@
       </div>
       <div class="col-lg-2 col-md-2 col-sm-4 col-6 pml-7">
         <div class="courses">
-          <a href="all-programs.html">
+          <a href="all-programs">
             <svg width="35" viewBox="0 0 41 49" xmlns="http://www.w3.org/2000/svg">
               <g fill="none" fill-rule="evenodd">
                 <path
@@ -914,7 +914,7 @@
       </div>
       <div class="col-lg-2 col-md-2 col-sm-4 col-6 pmr-7">
         <div class="courses">
-          <a href="all-programs.html">
+          <a href="all-programs">
             <svg width="54" height="43" viewBox="0 0 54 43" xmlns="http://www.w3.org/2000/svg">
               <g fill="none" fill-rule="evenodd">
                 <path
@@ -932,7 +932,7 @@
       </div>
       <div class="col-lg-2 col-md-2 col-sm-4 col-6 pml-7">
         <div class="courses">
-          <a href="all-programs.html">
+          <a href="all-programs">
             <svg width="41" height="47" viewBox="0 0 41 47" xmlns="http://www.w3.org/2000/svg">
               <g fill="none" fill-rule="evenodd">
                 <path
@@ -950,7 +950,7 @@
       </div>
     </div>
     <div class="row justify-content-center">
-      <a href="all-programs.html" class="btn btn-modern float-none">View all Programmes<span><i
+      <a href="all-programs" class="btn btn-modern float-none">View all Programmes<span><i
             class="ti-arrow-right"></i></span></a>
     </div>
   </div>
@@ -1037,7 +1037,7 @@
               </div>
             </div>
           </div>
-          <a href="sign-in.html" class="btn btn-modern float-none">Talk to Counsellor<span><i
+          <a href="sign-in" class="btn btn-modern float-none">Talk to Counsellor<span><i
                 class="ti-arrow-right"></i></span></a>
         </div>
       </div>
@@ -1079,7 +1079,7 @@
                       <ul class="cources_facts_list">
                         <li class="facts-1 mb-0"><a href="#"><i class="ti-download"></i> Download Brochure and Fees</a>
                         </li>
-                        <li class="facts-1 mb-0"><a href="all-programs.html"><i class="ti-book"></i> View all
+                        <li class="facts-1 mb-0"><a href="all-programs"><i class="ti-book"></i> View all
                             courses</a></li>
                       </ul>
                     </div>
@@ -1102,56 +1102,7 @@
                       <ul class="cources_facts_list">
                         <li class="facts-1 mb-0"><a href="#"><i class="ti-download"></i> Download Brochure and Fees</a>
                         </li>
-                        <li class="facts-1 mb-0"><a href="all-programs.html"><i class="ti-book"></i> View all
-                            courses</a></li>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <!-- Single Slide -->
-          <div class="singles_items">
-            <div class="image-cover ed_detail_head lg p-3 mb-3"
-              style="background:url({{ url('/front/') }}/assets/img/ub.jpg);" data-overlay="8">
-              <div class="row align-items-center justify-content-center">
-                <div class="col-lg-3 col-md-3 col-sm-4 col-4"><img src="{{ url('front/') }}/assets/img/u-logo.jpeg"
-                    class="img-fluid circle" alt=""></div>
-                <div class="col-lg-9 col-md-9 col-sm-12 col-12">
-                  <div class="ed_detail_wrap light">
-                    <div class="ed_header_caption mt-0 mb-0">
-                      <h4 class="ed_title">The University of British Columbia</h4>
-                      <ul class="mb-2">
-                        <li><i class="fa fa-globe"></i>Ranked 37 out of 1200 THE, Ranked 47 out of 1400 QS</li>
-                      </ul>
-                      <ul class="cources_facts_list">
-                        <li class="facts-1 mb-0"><a href="#"><i class="ti-download"></i> Download Brochure and Fees</a>
-                        </li>
-                        <li class="facts-1 mb-0"><a href="all-programs.html"><i class="ti-book"></i> View all
-                            courses</a></li>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="image-cover ed_detail_head lg p-3 mb-3"
-              style="background:url({{ url('/front/') }}/assets/img/ub.jpg);" data-overlay="8">
-              <div class="row align-items-center justify-content-center">
-                <div class="col-lg-3 col-md-3 col-sm-4 col-4"><img src="{{ url('front/') }}/assets/img/u-logo.jpeg"
-                    class="img-fluid circle" alt=""></div>
-                <div class="col-lg-9 col-md-9 col-sm-12 col-12">
-                  <div class="ed_detail_wrap light">
-                    <div class="ed_header_caption mt-0 mb-0">
-                      <h4 class="ed_title">The University of British Columbia</h4>
-                      <ul class="mb-2">
-                        <li><i class="fa fa-globe"></i>Ranked 37 out of 1200 THE, Ranked 47 out of 1400 QS</li>
-                      </ul>
-                      <ul class="cources_facts_list">
-                        <li class="facts-1 mb-0"><a href="#"><i class="ti-download"></i> Download Brochure and Fees</a>
-                        </li>
-                        <li class="facts-1 mb-0"><a href="all-programs.html"><i class="ti-book"></i> View all
+                        <li class="facts-1 mb-0"><a href="all-programs"><i class="ti-book"></i> View all
                             courses</a></li>
                       </ul>
                     </div>
@@ -1177,7 +1128,7 @@
                       <ul class="cources_facts_list">
                         <li class="facts-1 mb-0"><a href="#"><i class="ti-download"></i> Download Brochure and Fees</a>
                         </li>
-                        <li class="facts-1 mb-0"><a href="all-programs.html"><i class="ti-book"></i> View all
+                        <li class="facts-1 mb-0"><a href="all-programs"><i class="ti-book"></i> View all
                             courses</a></li>
                       </ul>
                     </div>
@@ -1200,56 +1151,7 @@
                       <ul class="cources_facts_list">
                         <li class="facts-1 mb-0"><a href="#"><i class="ti-download"></i> Download Brochure and Fees</a>
                         </li>
-                        <li class="facts-1 mb-0"><a href="all-programs.html"><i class="ti-book"></i> View all
-                            courses</a></li>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <!-- Single Slide -->
-          <div class="singles_items">
-            <div class="image-cover ed_detail_head lg p-3 mb-3"
-              style="background:url({{ url('/front/') }}/assets/img/ub.jpg);" data-overlay="8">
-              <div class="row align-items-center justify-content-center">
-                <div class="col-lg-3 col-md-3 col-sm-4 col-4"><img src="{{ url('front/') }}/assets/img/u-logo.jpeg"
-                    class="img-fluid circle" alt=""></div>
-                <div class="col-lg-9 col-md-9 col-sm-12 col-12">
-                  <div class="ed_detail_wrap light">
-                    <div class="ed_header_caption mt-0 mb-0">
-                      <h4 class="ed_title">The University of British Columbia</h4>
-                      <ul class="mb-2">
-                        <li><i class="fa fa-globe"></i>Ranked 37 out of 1200 THE, Ranked 47 out of 1400 QS</li>
-                      </ul>
-                      <ul class="cources_facts_list">
-                        <li class="facts-1 mb-0"><a href="#"><i class="ti-download"></i> Download Brochure and Fees</a>
-                        </li>
-                        <li class="facts-1 mb-0"><a href="all-programs.html"><i class="ti-book"></i> View all
-                            courses</a></li>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="image-cover ed_detail_head lg p-3 mb-3"
-              style="background:url({{ url('/front/') }}/assets/img/ub.jpg);" data-overlay="8">
-              <div class="row align-items-center justify-content-center">
-                <div class="col-lg-3 col-md-3 col-sm-4 col-4"><img src="{{ url('front/') }}/assets/img/u-logo.jpeg"
-                    class="img-fluid circle" alt=""></div>
-                <div class="col-lg-9 col-md-9 col-sm-12 col-12">
-                  <div class="ed_detail_wrap light">
-                    <div class="ed_header_caption mt-0 mb-0">
-                      <h4 class="ed_title">The University of British Columbia</h4>
-                      <ul class="mb-2">
-                        <li><i class="fa fa-globe"></i>Ranked 37 out of 1200 THE, Ranked 47 out of 1400 QS</li>
-                      </ul>
-                      <ul class="cources_facts_list">
-                        <li class="facts-1 mb-0"><a href="#"><i class="ti-download"></i> Download Brochure and Fees</a>
-                        </li>
-                        <li class="facts-1 mb-0"><a href="all-programs.html"><i class="ti-book"></i> View all
+                        <li class="facts-1 mb-0"><a href="all-programs"><i class="ti-book"></i> View all
                             courses</a></li>
                       </ul>
                     </div>
@@ -1275,7 +1177,7 @@
                       <ul class="cources_facts_list">
                         <li class="facts-1 mb-0"><a href="#"><i class="ti-download"></i> Download Brochure and Fees</a>
                         </li>
-                        <li class="facts-1 mb-0"><a href="all-programs.html"><i class="ti-book"></i> View all
+                        <li class="facts-1 mb-0"><a href="all-programs"><i class="ti-book"></i> View all
                             courses</a></li>
                       </ul>
                     </div>
@@ -1298,7 +1200,105 @@
                       <ul class="cources_facts_list">
                         <li class="facts-1 mb-0"><a href="#"><i class="ti-download"></i> Download Brochure and Fees</a>
                         </li>
-                        <li class="facts-1 mb-0"><a href="all-programs.html"><i class="ti-book"></i> View all
+                        <li class="facts-1 mb-0"><a href="all-programs"><i class="ti-book"></i> View all
+                            courses</a></li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Single Slide -->
+          <div class="singles_items">
+            <div class="image-cover ed_detail_head lg p-3 mb-3"
+              style="background:url({{ url('/front/') }}/assets/img/ub.jpg);" data-overlay="8">
+              <div class="row align-items-center justify-content-center">
+                <div class="col-lg-3 col-md-3 col-sm-4 col-4"><img src="{{ url('front/') }}/assets/img/u-logo.jpeg"
+                    class="img-fluid circle" alt=""></div>
+                <div class="col-lg-9 col-md-9 col-sm-12 col-12">
+                  <div class="ed_detail_wrap light">
+                    <div class="ed_header_caption mt-0 mb-0">
+                      <h4 class="ed_title">The University of British Columbia</h4>
+                      <ul class="mb-2">
+                        <li><i class="fa fa-globe"></i>Ranked 37 out of 1200 THE, Ranked 47 out of 1400 QS</li>
+                      </ul>
+                      <ul class="cources_facts_list">
+                        <li class="facts-1 mb-0"><a href="#"><i class="ti-download"></i> Download Brochure and Fees</a>
+                        </li>
+                        <li class="facts-1 mb-0"><a href="all-programs"><i class="ti-book"></i> View all
+                            courses</a></li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="image-cover ed_detail_head lg p-3 mb-3"
+              style="background:url({{ url('/front/') }}/assets/img/ub.jpg);" data-overlay="8">
+              <div class="row align-items-center justify-content-center">
+                <div class="col-lg-3 col-md-3 col-sm-4 col-4"><img src="{{ url('front/') }}/assets/img/u-logo.jpeg"
+                    class="img-fluid circle" alt=""></div>
+                <div class="col-lg-9 col-md-9 col-sm-12 col-12">
+                  <div class="ed_detail_wrap light">
+                    <div class="ed_header_caption mt-0 mb-0">
+                      <h4 class="ed_title">The University of British Columbia</h4>
+                      <ul class="mb-2">
+                        <li><i class="fa fa-globe"></i>Ranked 37 out of 1200 THE, Ranked 47 out of 1400 QS</li>
+                      </ul>
+                      <ul class="cources_facts_list">
+                        <li class="facts-1 mb-0"><a href="#"><i class="ti-download"></i> Download Brochure and Fees</a>
+                        </li>
+                        <li class="facts-1 mb-0"><a href="all-programs"><i class="ti-book"></i> View all
+                            courses</a></li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Single Slide -->
+          <div class="singles_items">
+            <div class="image-cover ed_detail_head lg p-3 mb-3"
+              style="background:url({{ url('/front/') }}/assets/img/ub.jpg);" data-overlay="8">
+              <div class="row align-items-center justify-content-center">
+                <div class="col-lg-3 col-md-3 col-sm-4 col-4"><img src="{{ url('front/') }}/assets/img/u-logo.jpeg"
+                    class="img-fluid circle" alt=""></div>
+                <div class="col-lg-9 col-md-9 col-sm-12 col-12">
+                  <div class="ed_detail_wrap light">
+                    <div class="ed_header_caption mt-0 mb-0">
+                      <h4 class="ed_title">The University of British Columbia</h4>
+                      <ul class="mb-2">
+                        <li><i class="fa fa-globe"></i>Ranked 37 out of 1200 THE, Ranked 47 out of 1400 QS</li>
+                      </ul>
+                      <ul class="cources_facts_list">
+                        <li class="facts-1 mb-0"><a href="#"><i class="ti-download"></i> Download Brochure and Fees</a>
+                        </li>
+                        <li class="facts-1 mb-0"><a href="all-programs"><i class="ti-book"></i> View all
+                            courses</a></li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="image-cover ed_detail_head lg p-3 mb-3"
+              style="background:url({{ url('/front/') }}/assets/img/ub.jpg);" data-overlay="8">
+              <div class="row align-items-center justify-content-center">
+                <div class="col-lg-3 col-md-3 col-sm-4 col-4"><img src="{{ url('front/') }}/assets/img/u-logo.jpeg"
+                    class="img-fluid circle" alt=""></div>
+                <div class="col-lg-9 col-md-9 col-sm-12 col-12">
+                  <div class="ed_detail_wrap light">
+                    <div class="ed_header_caption mt-0 mb-0">
+                      <h4 class="ed_title">The University of British Columbia</h4>
+                      <ul class="mb-2">
+                        <li><i class="fa fa-globe"></i>Ranked 37 out of 1200 THE, Ranked 47 out of 1400 QS</li>
+                      </ul>
+                      <ul class="cources_facts_list">
+                        <li class="facts-1 mb-0"><a href="#"><i class="ti-download"></i> Download Brochure and Fees</a>
+                        </li>
+                        <li class="facts-1 mb-0"><a href="all-programs"><i class="ti-book"></i> View all
                             courses</a></li>
                       </ul>
                     </div>
@@ -1344,8 +1344,8 @@
               <tr>
                 <td width="60" class="d-none d-sm-block"><img src="{{ url('front/') }}/assets/img/u-logo.jpeg" alt="">
                 </td>
-                <td><a href="university-profile.html">University of Toronto - U of T</a><br>
-                  <a href="all-programs.html">VIEW ALL COURSES <i class=" ti-arrow-right"></i></a>
+                <td><a href="university-profile">University of Toronto - U of T</a><br>
+                  <a href="all-programs">VIEW ALL COURSES <i class=" ti-arrow-right"></i></a>
                 </td>
                 <td>
                   <div class="circle-g">n/a</div>
@@ -1360,8 +1360,8 @@
               <tr>
                 <td width="60" class="d-none d-sm-block"><img src="{{ url('front/') }}/assets/img/u-logo.jpeg" alt="">
                 </td>
-                <td><a href="university-profile.html">The University of British Columbia - UBC</a><br>
-                  <a href="all-programs.html">VIEW ALL COURSES <i class=" ti-arrow-right"></i></a>
+                <td><a href="university-profile">The University of British Columbia - UBC</a><br>
+                  <a href="all-programs">VIEW ALL COURSES <i class=" ti-arrow-right"></i></a>
                 </td>
                 <td>
                   <div class="circle-c">43</div>
@@ -1376,8 +1376,8 @@
               <tr>
                 <td width="60" class="d-none d-sm-block"><img src="{{ url('front/') }}/assets/img/u-logo.jpeg" alt="">
                 </td>
-                <td><a href="university-profile.html">McGill University</a><br>
-                  <a href="all-programs.html">VIEW ALL COURSES <i class=" ti-arrow-right"></i></a>
+                <td><a href="university-profile">McGill University</a><br>
+                  <a href="all-programs">VIEW ALL COURSES <i class=" ti-arrow-right"></i></a>
                 </td>
                 <td>
                   <div class="circle-c">13</div>
@@ -1392,8 +1392,8 @@
               <tr>
                 <td width="60" class="d-none d-sm-block"><img src="{{ url('front/') }}/assets/img/u-logo.jpeg" alt="">
                 </td>
-                <td><a href="university-profile.html">University of Montreal - U de M</a><br>
-                  <a href="all-programs.html">VIEW ALL COURSES <i class=" ti-arrow-right"></i></a>
+                <td><a href="university-profile">University of Montreal - U de M</a><br>
+                  <a href="all-programs">VIEW ALL COURSES <i class=" ti-arrow-right"></i></a>
                 </td>
                 <td>
                   <div class="circle-c">43</div>
@@ -1408,8 +1408,8 @@
               <tr>
                 <td width="60" class="d-none d-sm-block"><img src="{{ url('front/') }}/assets/img/u-logo.jpeg" alt="">
                 </td>
-                <td><a href="university-profile.html">University of Alberta - UAlberta</a><br>
-                  <a href="all-programs.html">VIEW ALL COURSES <i class=" ti-arrow-right"></i></a>
+                <td><a href="university-profile">University of Alberta - UAlberta</a><br>
+                  <a href="all-programs">VIEW ALL COURSES <i class=" ti-arrow-right"></i></a>
                 </td>
                 <td>
                   <div class="circle-c">13</div>
@@ -1424,8 +1424,8 @@
               <tr>
                 <td width="60" class="d-none d-sm-block"><img src="{{ url('front/') }}/assets/img/u-logo.jpeg" alt="">
                 </td>
-                <td><a href="university-profile.html">McMaster University</a><br>
-                  <a href="all-programs.html">VIEW ALL COURSES <i class=" ti-arrow-right"></i></a>
+                <td><a href="university-profile">McMaster University</a><br>
+                  <a href="all-programs">VIEW ALL COURSES <i class=" ti-arrow-right"></i></a>
                 </td>
                 <td>
                   <div class="circle-c">43</div>
@@ -1440,8 +1440,8 @@
               <tr>
                 <td width="60" class="d-none d-sm-block"><img src="{{ url('front/') }}/assets/img/u-logo.jpeg" alt="">
                 </td>
-                <td><a href="university-profile.html">University of Calgary - UCalgary</a><br>
-                  <a href="all-programs.html">VIEW ALL COURSES <i class=" ti-arrow-right"></i></a>
+                <td><a href="university-profile">University of Calgary - UCalgary</a><br>
+                  <a href="all-programs">VIEW ALL COURSES <i class=" ti-arrow-right"></i></a>
                 </td>
                 <td>
                   <div class="circle-c">13</div>
@@ -1456,8 +1456,8 @@
               <tr>
                 <td width="60" class="d-none d-sm-block"><img src="{{ url('front/') }}/assets/img/u-logo.jpeg" alt="">
                 </td>
-                <td><a href="university-profile.html">University of Waterloo - UWaterloo</a><br>
-                  <a href="all-programs.html">VIEW ALL COURSES <i class=" ti-arrow-right"></i></a>
+                <td><a href="university-profile">University of Waterloo - UWaterloo</a><br>
+                  <a href="all-programs">VIEW ALL COURSES <i class=" ti-arrow-right"></i></a>
                 </td>
                 <td>
                   <div class="circle-c">43</div>
@@ -1472,8 +1472,8 @@
               <tr>
                 <td width="60" class="d-none d-sm-block"><img src="{{ url('front/') }}/assets/img/u-logo.jpeg" alt="">
                 </td>
-                <td><a href="university-profile.html">Western University - UWO</a><br>
-                  <a href="all-programs.html">VIEW ALL COURSES <i class=" ti-arrow-right"></i></a>
+                <td><a href="university-profile">Western University - UWO</a><br>
+                  <a href="all-programs">VIEW ALL COURSES <i class=" ti-arrow-right"></i></a>
                 </td>
                 <td>
                   <div class="circle-c">13</div>
@@ -1488,8 +1488,8 @@
               <tr>
                 <td width="60" class="d-none d-sm-block"><img src="{{ url('front/') }}/assets/img/u-logo.jpeg" alt="">
                 </td>
-                <td><a href="university-profile.html">Dalhousie University - Dal</a><br>
-                  <a href="all-programs.html">VIEW ALL COURSES <i class=" ti-arrow-right"></i></a>
+                <td><a href="university-profile">Dalhousie University - Dal</a><br>
+                  <a href="all-programs">VIEW ALL COURSES <i class=" ti-arrow-right"></i></a>
                 </td>
                 <td>
                   <div class="circle-c">43</div>
@@ -1504,8 +1504,8 @@
               <tr>
                 <td width="60" class="d-none d-sm-block"><img src="{{ url('front/') }}/assets/img/u-logo.jpeg" alt="">
                 </td>
-                <td><a href="university-profile.html">Laval University</a><br>
-                  <a href="all-programs.html">VIEW ALL COURSES <i class=" ti-arrow-right"></i></a>
+                <td><a href="university-profile">Laval University</a><br>
+                  <a href="all-programs">VIEW ALL COURSES <i class=" ti-arrow-right"></i></a>
                 </td>
                 <td>
                   <div class="circle-c">13</div>
@@ -1520,8 +1520,8 @@
               <tr>
                 <td width="60" class="d-none d-sm-block"><img src="{{ url('front/') }}/assets/img/u-logo.jpeg" alt="">
                 </td>
-                <td><a href="university-profile.html">Simon Fraser University - SFU</a><br>
-                  <a href="all-programs.html">VIEW ALL COURSES <i class=" ti-arrow-right"></i></a>
+                <td><a href="university-profile">Simon Fraser University - SFU</a><br>
+                  <a href="all-programs">VIEW ALL COURSES <i class=" ti-arrow-right"></i></a>
                 </td>
                 <td>
                   <div class="circle-c">43</div>
@@ -1536,8 +1536,8 @@
               <tr>
                 <td width="60" class="d-none d-sm-block"><img src="{{ url('front/') }}/assets/img/u-logo.jpeg" alt="">
                 </td>
-                <td><a href="university-profile.html">University of Manitoba - U of M</a><br>
-                  <a href="all-programs.html">VIEW ALL COURSES <i class=" ti-arrow-right"></i></a>
+                <td><a href="university-profile">University of Manitoba - U of M</a><br>
+                  <a href="all-programs">VIEW ALL COURSES <i class=" ti-arrow-right"></i></a>
                 </td>
                 <td>
                   <div class="circle-c">13</div>
@@ -1552,8 +1552,8 @@
               <tr>
                 <td width="60" class="d-none d-sm-block"><img src="{{ url('front/') }}/assets/img/u-logo.jpeg" alt="">
                 </td>
-                <td><a href="university-profile.html">University of Victoria - UVic</a><br>
-                  <a href="all-programs.html">VIEW ALL COURSES <i class=" ti-arrow-right"></i></a>
+                <td><a href="university-profile">University of Victoria - UVic</a><br>
+                  <a href="all-programs">VIEW ALL COURSES <i class=" ti-arrow-right"></i></a>
                 </td>
                 <td>
                   <div class="circle-c">43</div>
@@ -1568,8 +1568,8 @@
               <tr>
                 <td width="60" class="d-none d-sm-block"><img src="{{ url('front/') }}/assets/img/u-logo.jpeg" alt="">
                 </td>
-                <td><a href="university-profile.html">University of Ottawa - uOttawa</a><br>
-                  <a href="all-programs.html">VIEW ALL COURSES <i class=" ti-arrow-right"></i></a>
+                <td><a href="university-profile">University of Ottawa - uOttawa</a><br>
+                  <a href="all-programs">VIEW ALL COURSES <i class=" ti-arrow-right"></i></a>
                 </td>
                 <td>
                   <div class="circle-c">13</div>
@@ -1584,8 +1584,8 @@
               <tr>
                 <td width="60" class="d-none d-sm-block"><img src="{{ url('front/') }}/assets/img/u-logo.jpeg" alt="">
                 </td>
-                <td><a href="university-profile.html">University of Saskatchewan - USask</a><br>
-                  <a href="all-programs.html">VIEW ALL COURSES <i class=" ti-arrow-right"></i></a>
+                <td><a href="university-profile">University of Saskatchewan - USask</a><br>
+                  <a href="all-programs">VIEW ALL COURSES <i class=" ti-arrow-right"></i></a>
                 </td>
                 <td>
                   <div class="circle-c">43</div>
@@ -1600,8 +1600,8 @@
               <tr>
                 <td width="60" class="d-none d-sm-block"><img src="{{ url('front/') }}/assets/img/u-logo.jpeg" alt="">
                 </td>
-                <td><a href="university-profile.html">York University</a><br>
-                  <a href="all-programs.html">VIEW ALL COURSES <i class=" ti-arrow-right"></i></a>
+                <td><a href="university-profile">York University</a><br>
+                  <a href="all-programs">VIEW ALL COURSES <i class=" ti-arrow-right"></i></a>
                 </td>
                 <td>
                   <div class="circle-c">13</div>
@@ -1644,8 +1644,8 @@
           <div class="education_block_footer align-items-center pt-3 pr-4 pb-3 pl-4">
             <div class="education_block_author"><a href="{{ url('/sign-up/?return_to=') }}" class="card-btn">Apply
                 Now</a></div>
-            <div class=""><a href="scholarship-detail.html" class="_cr_detail_arrow"><i
-                  class="fa fa-arrow-right"></i></a></div>
+            <div class=""><a href="scholarship-detail" class="_cr_detail_arrow"><i class="fa fa-arrow-right"></i></a>
+            </div>
           </div>
         </div>
       </div>
@@ -1667,8 +1667,8 @@
           <div class="education_block_footer align-items-center pt-3 pr-4 pb-3 pl-4">
             <div class="education_block_author"><a href="{{ url('/sign-up/?return_to=') }}" class="card-btn">Apply
                 Now</a></div>
-            <div class=""><a href="scholarship-detail.html" class="_cr_detail_arrow"><i
-                  class="fa fa-arrow-right"></i></a></div>
+            <div class=""><a href="scholarship-detail" class="_cr_detail_arrow"><i class="fa fa-arrow-right"></i></a>
+            </div>
           </div>
         </div>
       </div>
@@ -1690,8 +1690,8 @@
           <div class="education_block_footer align-items-center pt-3 pr-4 pb-3 pl-4">
             <div class="education_block_author"><a href="{{ url('/sign-up/?return_to=') }}" class="card-btn">Apply
                 Now</a></div>
-            <div class=""><a href="scholarship-detail.html" class="_cr_detail_arrow"><i
-                  class="fa fa-arrow-right"></i></a></div>
+            <div class=""><a href="scholarship-detail" class="_cr_detail_arrow"><i class="fa fa-arrow-right"></i></a>
+            </div>
           </div>
         </div>
       </div>
@@ -1713,8 +1713,8 @@
           <div class="education_block_footer align-items-center pt-3 pr-4 pb-3 pl-4">
             <div class="education_block_author"><a href="{{ url('/sign-up/?return_to=') }}" class="card-btn">Apply
                 Now</a></div>
-            <div class=""><a href="scholarship-detail.html" class="_cr_detail_arrow"><i
-                  class="fa fa-arrow-right"></i></a></div>
+            <div class=""><a href="scholarship-detail" class="_cr_detail_arrow"><i class="fa fa-arrow-right"></i></a>
+            </div>
           </div>
         </div>
       </div>
@@ -1736,8 +1736,8 @@
           <div class="education_block_footer align-items-center pt-3 pr-4 pb-3 pl-4">
             <div class="education_block_author"><a href="{{ url('/sign-up/?return_to=') }}" class="card-btn">Apply
                 Now</a></div>
-            <div class=""><a href="scholarship-detail.html" class="_cr_detail_arrow"><i
-                  class="fa fa-arrow-right"></i></a></div>
+            <div class=""><a href="scholarship-detail" class="_cr_detail_arrow"><i class="fa fa-arrow-right"></i></a>
+            </div>
           </div>
         </div>
       </div>
@@ -1759,14 +1759,14 @@
           <div class="education_block_footer align-items-center pt-3 pr-4 pb-3 pl-4">
             <div class="education_block_author"><a href="{{ url('/sign-up/?return_to=') }}" class="card-btn">Apply
                 Now</a></div>
-            <div class=""><a href="scholarship-detail.html" class="_cr_detail_arrow"><i
-                  class="fa fa-arrow-right"></i></a></div>
+            <div class=""><a href="scholarship-detail" class="_cr_detail_arrow"><i class="fa fa-arrow-right"></i></a>
+            </div>
           </div>
         </div>
       </div>
     </div>
     <div class="row justify-content-center">
-      <a href="scholarships.html" class="btn btn-modern float-none">View all Popular Scholarships<span><i
+      <a href="scholarships" class="btn btn-modern float-none">View all Popular Scholarships<span><i
             class="ti-arrow-right"></i></span></a>
     </div>
   </div>
@@ -1797,7 +1797,7 @@
               <ul>
                 <li>International English Language Testing System (IELTS) is an international standardized test that
                   measures the level...</li>
-                <li><a href="exam-detail-page.html">Read More <i class="fas fa-angle-right"></i></a></li>
+                <li><a href="exam-detail-page">Read More <i class="fas fa-angle-right"></i></a></li>
                 <li><a href="{{ url('/sign-up/?return_to=') }}">IELTS Registration<i class="fas fa-angle-right"></i></a>
                 </li>
               </ul>
@@ -1821,7 +1821,7 @@
               <ul>
                 <li>Test of English as a Foreign Language (TOEFL) is an international standardised test conducted to
                   assess the level of English fluency of non-native speakers...</li>
-                <li><a href="exam-detail-page.html">Read More <i class="fas fa-angle-right"></i></a></li>
+                <li><a href="exam-detail-page">Read More <i class="fas fa-angle-right"></i></a></li>
                 <li><a href="{{ url('/sign-up/?return_to=') }}">TOEFL Registration<i class="fas fa-angle-right"></i></a>
                 </li>
               </ul>
@@ -1845,7 +1845,7 @@
               <ul>
                 <li>PTE (Pearson Test of English) is an English language proficiency test conducted by Pearson PCL group
                   in association with Edexcel. Any person whose na...</li>
-                <li><a href="exam-detail-page.html">Read More <i class="fas fa-angle-right"></i></a></li>
+                <li><a href="exam-detail-page">Read More <i class="fas fa-angle-right"></i></a></li>
                 <li><a href="{{ url('/sign-up/?return_to=') }}">PTE Registration<i class="fas fa-angle-right"></i></a>
                 </li>
               </ul>
@@ -1869,7 +1869,7 @@
               <ul>
                 <li>Graduate Record Examination (GRE) is an international standardized test required for admission into
                   Graduate schools in the US...</li>
-                <li><a href="exam-detail-page.html">Read More <i class="fas fa-angle-right"></i></a></li>
+                <li><a href="exam-detail-page">Read More <i class="fas fa-angle-right"></i></a></li>
                 <li><a href="{{ url('/sign-up/?return_to=') }}">GRE Registration<i class="fas fa-angle-right"></i></a>
                 </li>
               </ul>
@@ -1893,7 +1893,7 @@
               <ul>
                 <li>Graduate Management Admission Test (GMAT) is conducted by GMAC for admission to nearly 5400
                   management courses in various Business Schools...</li>
-                <li><a href="exam-detail-page.html">Read More <i class="fas fa-angle-right"></i></a></li>
+                <li><a href="exam-detail-page">Read More <i class="fas fa-angle-right"></i></a></li>
                 <li><a href="{{ url('/sign-up/?return_to=') }}">GMAT Registration<i class="fas fa-angle-right"></i></a>
                 </li>
               </ul>
@@ -1917,7 +1917,7 @@
               <ul>
                 <li>SAT is an international standardized test required for admission into most of the colleges in the
                   United States. It is also accepted...</li>
-                <li><a href="exam-detail-page.html">Read More <i class="fas fa-angle-right"></i></a></li>
+                <li><a href="exam-detail-page">Read More <i class="fas fa-angle-right"></i></a></li>
                 <li><a href="{{ url('/sign-up/?return_to=') }}">IELTS Registration<i class="fas fa-angle-right"></i></a>
                 </li>
               </ul>
@@ -1927,8 +1927,7 @@
       </div>
     </div>
     <div class="row justify-content-center">
-      <a href="exams.html" class="btn btn-modern float-none">View all Exams<span><i
-            class="ti-arrow-right"></i></span></a>
+      <a href="exams" class="btn btn-modern float-none">View all Exams<span><i class="ti-arrow-right"></i></span></a>
     </div>
   </div>
 </section>
@@ -1961,12 +1960,12 @@
                   <div class="singles_items">
                     <div class="education_block_grid style_2">
                       <div class="education_block_thumb n-shadow">
-                        <a href="article-detail.html"><img src="{{ url('front/') }}/assets/img/co-1.jpg"
-                            class="img-fluid" alt=""></a>
+                        <a href="article-detail"><img src="{{ url('front/') }}/assets/img/co-1.jpg" class="img-fluid"
+                            alt=""></a>
                         <div class="cources_price">MBBS</div>
                       </div>
                       <div class="education_block_body">
-                        <h4 class="bl-title"><a href="article-detail.html">Lorem Ipsum is simply dummy text of the
+                        <h4 class="bl-title"><a href="article-detail">Lorem Ipsum is simply dummy text of the
                             printing.</a></h4>
                       </div>
                       <div class="cources_info_style3">
@@ -1982,12 +1981,12 @@
                   <div class="singles_items">
                     <div class="education_block_grid style_2">
                       <div class="education_block_thumb n-shadow">
-                        <a href="article-detail.html"><img src="{{ url('front/') }}/assets/img/co-2.jpg"
-                            class="img-fluid" alt=""></a>
+                        <a href="article-detail"><img src="{{ url('front/') }}/assets/img/co-2.jpg" class="img-fluid"
+                            alt=""></a>
                         <div class="cources_price">MBA</div>
                       </div>
                       <div class="education_block_body">
-                        <h4 class="bl-title"><a href="article-detail.html">Lorem Ipsum is simply dummy text of the
+                        <h4 class="bl-title"><a href="article-detail">Lorem Ipsum is simply dummy text of the
                             printing.</a></h4>
                       </div>
                       <div class="cources_info_style3">
@@ -2003,12 +2002,12 @@
                   <div class="singles_items">
                     <div class="education_block_grid style_2">
                       <div class="education_block_thumb n-shadow">
-                        <a href="article-detail.html"><img src="{{ url('front/') }}/assets/img/co-3.jpg"
-                            class="img-fluid" alt=""></a>
+                        <a href="article-detail"><img src="{{ url('front/') }}/assets/img/co-3.jpg" class="img-fluid"
+                            alt=""></a>
                         <div class="cources_price">LAW</div>
                       </div>
                       <div class="education_block_body">
-                        <h4 class="bl-title"><a href="article-detail.html">Lorem Ipsum is simply dummy text of the
+                        <h4 class="bl-title"><a href="article-detail">Lorem Ipsum is simply dummy text of the
                             printing.</a></h4>
                       </div>
                       <div class="cources_info_style3">
@@ -2024,12 +2023,12 @@
                   <div class="singles_items">
                     <div class="education_block_grid style_2">
                       <div class="education_block_thumb n-shadow">
-                        <a href="article-detail.html"><img src="{{ url('front/') }}/assets/img/co-4.jpg"
-                            class="img-fluid" alt=""></a>
+                        <a href="article-detail"><img src="{{ url('front/') }}/assets/img/co-4.jpg" class="img-fluid"
+                            alt=""></a>
                         <div class="cources_price">P.HD</div>
                       </div>
                       <div class="education_block_body">
-                        <h4 class="bl-title"><a href="article-detail.html">Lorem Ipsum is simply dummy text of the
+                        <h4 class="bl-title"><a href="article-detail">Lorem Ipsum is simply dummy text of the
                             printing.</a></h4>
                       </div>
                       <div class="cources_info_style3">
@@ -2050,12 +2049,12 @@
                   <div class="singles_items">
                     <div class="education_block_grid style_2">
                       <div class="education_block_thumb n-shadow">
-                        <a href="article-detail.html"><img src="{{ url('front/') }}/assets/img/co-1.jpg"
-                            class="img-fluid" alt=""></a>
+                        <a href="article-detail"><img src="{{ url('front/') }}/assets/img/co-1.jpg" class="img-fluid"
+                            alt=""></a>
                         <div class="cources_price">MBBS2</div>
                       </div>
                       <div class="education_block_body">
-                        <h4 class="bl-title"><a href="article-detail.html">Lorem Ipsum is simply dummy text of the
+                        <h4 class="bl-title"><a href="article-detail">Lorem Ipsum is simply dummy text of the
                             printing.</a></h4>
                       </div>
                       <div class="cources_info_style3">
@@ -2071,12 +2070,12 @@
                   <div class="singles_items">
                     <div class="education_block_grid style_2">
                       <div class="education_block_thumb n-shadow">
-                        <a href="article-detail.html"><img src="{{ url('front/') }}/assets/img/co-2.jpg"
-                            class="img-fluid" alt=""></a>
+                        <a href="article-detail"><img src="{{ url('front/') }}/assets/img/co-2.jpg" class="img-fluid"
+                            alt=""></a>
                         <div class="cources_price">MBA</div>
                       </div>
                       <div class="education_block_body">
-                        <h4 class="bl-title"><a href="article-detail.html">Lorem Ipsum is simply dummy text of the
+                        <h4 class="bl-title"><a href="article-detail">Lorem Ipsum is simply dummy text of the
                             printing.</a></h4>
                       </div>
                       <div class="cources_info_style3">
@@ -2092,12 +2091,12 @@
                   <div class="singles_items">
                     <div class="education_block_grid style_2">
                       <div class="education_block_thumb n-shadow">
-                        <a href="article-detail.html"><img src="{{ url('front/') }}/assets/img/co-3.jpg"
-                            class="img-fluid" alt=""></a>
+                        <a href="article-detail"><img src="{{ url('front/') }}/assets/img/co-3.jpg" class="img-fluid"
+                            alt=""></a>
                         <div class="cources_price">LAW</div>
                       </div>
                       <div class="education_block_body">
-                        <h4 class="bl-title"><a href="article-detail.html">Lorem Ipsum is simply dummy text of the
+                        <h4 class="bl-title"><a href="article-detail">Lorem Ipsum is simply dummy text of the
                             printing.</a></h4>
                       </div>
                       <div class="cources_info_style3">
@@ -2113,12 +2112,12 @@
                   <div class="singles_items">
                     <div class="education_block_grid style_2">
                       <div class="education_block_thumb n-shadow">
-                        <a href="article-detail.html"><img src="{{ url('front/') }}/assets/img/co-4.jpg"
-                            class="img-fluid" alt=""></a>
+                        <a href="article-detail"><img src="{{ url('front/') }}/assets/img/co-4.jpg" class="img-fluid"
+                            alt=""></a>
                         <div class="cources_price">P.HD</div>
                       </div>
                       <div class="education_block_body">
-                        <h4 class="bl-title"><a href="article-detail.html">Lorem Ipsum is simply dummy text of the
+                        <h4 class="bl-title"><a href="article-detail">Lorem Ipsum is simply dummy text of the
                             printing.</a></h4>
                       </div>
                       <div class="cources_info_style3">
@@ -2139,12 +2138,12 @@
                   <div class="singles_items">
                     <div class="education_block_grid style_2">
                       <div class="education_block_thumb n-shadow">
-                        <a href="article-detail.html"><img src="{{ url('front/') }}/assets/img/co-1.jpg"
-                            class="img-fluid" alt=""></a>
+                        <a href="article-detail"><img src="{{ url('front/') }}/assets/img/co-1.jpg" class="img-fluid"
+                            alt=""></a>
                         <div class="cources_price">MBBS3</div>
                       </div>
                       <div class="education_block_body">
-                        <h4 class="bl-title"><a href="article-detail.html">Lorem Ipsum is simply dummy text of the
+                        <h4 class="bl-title"><a href="article-detail">Lorem Ipsum is simply dummy text of the
                             printing.</a></h4>
                       </div>
                       <div class="cources_info_style3">
@@ -2160,12 +2159,12 @@
                   <div class="singles_items">
                     <div class="education_block_grid style_2">
                       <div class="education_block_thumb n-shadow">
-                        <a href="article-detail.html"><img src="{{ url('front/') }}/assets/img/co-2.jpg"
-                            class="img-fluid" alt=""></a>
+                        <a href="article-detail"><img src="{{ url('front/') }}/assets/img/co-2.jpg" class="img-fluid"
+                            alt=""></a>
                         <div class="cources_price">MBA</div>
                       </div>
                       <div class="education_block_body">
-                        <h4 class="bl-title"><a href="article-detail.html">Lorem Ipsum is simply dummy text of the
+                        <h4 class="bl-title"><a href="article-detail">Lorem Ipsum is simply dummy text of the
                             printing.</a></h4>
                       </div>
                       <div class="cources_info_style3">
@@ -2181,12 +2180,12 @@
                   <div class="singles_items">
                     <div class="education_block_grid style_2">
                       <div class="education_block_thumb n-shadow">
-                        <a href="article-detail.html"><img src="{{ url('front/') }}/assets/img/co-3.jpg"
-                            class="img-fluid" alt=""></a>
+                        <a href="article-detail"><img src="{{ url('front/') }}/assets/img/co-3.jpg" class="img-fluid"
+                            alt=""></a>
                         <div class="cources_price">LAW</div>
                       </div>
                       <div class="education_block_body">
-                        <h4 class="bl-title"><a href="article-detail.html">Lorem Ipsum is simply dummy text of the
+                        <h4 class="bl-title"><a href="article-detail">Lorem Ipsum is simply dummy text of the
                             printing.</a></h4>
                       </div>
                       <div class="cources_info_style3">
@@ -2202,12 +2201,12 @@
                   <div class="singles_items">
                     <div class="education_block_grid style_2">
                       <div class="education_block_thumb n-shadow">
-                        <a href="article-detail.html"><img src="{{ url('front/') }}/assets/img/co-4.jpg"
-                            class="img-fluid" alt=""></a>
+                        <a href="article-detail"><img src="{{ url('front/') }}/assets/img/co-4.jpg" class="img-fluid"
+                            alt=""></a>
                         <div class="cources_price">P.HD</div>
                       </div>
                       <div class="education_block_body">
-                        <h4 class="bl-title"><a href="article-detail.html">Lorem Ipsum is simply dummy text of the
+                        <h4 class="bl-title"><a href="article-detail">Lorem Ipsum is simply dummy text of the
                             printing.</a></h4>
                       </div>
                       <div class="cources_info_style3">
@@ -2227,7 +2226,7 @@
       </div>
     </div>
     <div class="row justify-content-center">
-      <a href="articles.html" class="btn btn-modern float-none">View all Articals<span><i
+      <a href="articles" class="btn btn-modern float-none">View all Articals<span><i
             class="ti-arrow-right"></i></span></a>
     </div>
   </div>
@@ -2426,7 +2425,7 @@
             success: function(data) {
               //alert(data);
               $(".sItems").show();
-              $(".sItemsUl").html(data);
+              $(".sItemsUl")(data);
             }
           }).fail(err => {
             console('Failed');
