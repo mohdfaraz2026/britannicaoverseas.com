@@ -349,8 +349,8 @@
 
             @foreach ($rows as $row)
             @php
-            $study_modes = json_decode($row->study_mode);
-            $study_modes = implode(', ',$study_modes);
+            $study_modes = $row->study_mode!=null?json_decode($row->study_mode):'';
+            $study_modes = $study_modes!=null?implode(', ',$study_modes):'';
             $exams = $row->exam_accepted!=null?json_decode($row->exam_accepted):'';
             $exams = $exams!=null?implode(', ',$exams):'';
             @endphp

@@ -47,6 +47,7 @@ use App\Http\Controllers\front\UniversityScholarshipListFc;
 use App\Http\Controllers\student\ApplyProgramFc;
 use App\Http\Controllers\student\StudentFc;
 use App\Http\Controllers\student\StudentLoginFc;
+use App\Http\Controllers\TestController;
 use App\Models\Blog;
 use App\Models\BlogCategory;
 use App\Models\Destination;
@@ -123,6 +124,8 @@ Route::get('/f/migrate', function () {
 });
 
 /* FRONT ROUTES */
+Route::get('add-program', [TestController::class, 'index']);
+
 Route::get('/', [HomeFc::class, 'index']);
 Route::get('/home', [HomeFc::class, 'index']);
 Route::get('/about', [AboutFc::class, 'index']);

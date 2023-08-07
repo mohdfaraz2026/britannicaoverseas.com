@@ -35,7 +35,7 @@ $check = AppliedProgram::where($where)->count();
                 <td width="10"><i class="ti-flag-alt text-primary"></i></td>
                 <td><strong>Study Mode</strong></td>
                 <td>:</td>
-                <td>{{ j2s($program->study_mode) }}</td>
+                <td>{{ j2s($program->study_mode)??'' }}</td>
               </tr>
               <tr>
                 <td><i class="ti-files text-primary"></i></td>
@@ -127,7 +127,7 @@ $check = AppliedProgram::where($where)->count();
                           </div>
                           <div class="cources_info_style3">
                             <ul>
-                              <li><i class="ti-eye mr-2"></i>{{ $tu->getInstType->type }}</li>
+                              <li><i class="ti-eye mr-2"></i>{{ $tu->getInstType->type??'' }}</li>
                               <li><i class="ti-location-pin mr-2"></i>{{ $tu->city }}, {{ $tu->state }}</li>
                             </ul>
                           </div>

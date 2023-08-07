@@ -29,7 +29,8 @@ class UniversityProgramC extends Controller
     $studymodes = StudyMode::all();
     $coursemodes = CourseMode::all();
     $university = University::find($university_id);
-    $levels = Level::where('destination_id', $university->destination_id)->get();
+    //$levels = Level::where('destination_id', $university->destination_id)->get();
+    $levels = Level::all();
     $rows = UniversityProgram::where('university_id', $university_id)->paginate(10);
     $cp = $rows->currentPage();
     $pp = $rows->perPage();

@@ -44,11 +44,11 @@
             <form action="{{ $url }}" class="needs-validation" method="post" enctype="multipart/form-data" novalidate>
               @csrf
               <div class="row">
-                <div class="col-md-3 col-sm-12 mb-3">
+                {{-- <div class="col-md-3 col-sm-12 mb-3">
                   <x-SelectField label="Select Destination" name="destination_id" id="destination_id" :ft="$ft"
                     :sd="$sd" required="required" :list="$destinations" savev="id" showv="destination_name">
                   </x-SelectField>
-                </div>
+                </div> --}}
                 <div class="col-md-3 col-sm-12 mb-3">
                   <x-InputField type="text" label="Enter Level" name="level" id="level" :ft="$ft" :sd="$sd">
                   </x-InputField>
@@ -88,7 +88,7 @@
                   <th>Name</th>
                   <th>Short Name</th>
                   <th>SEO Name</th>
-                  <th>Destination</th>
+                  {{-- <th>Destination</th> --}}
                   <th>Action</th>
                 </tr>
               </thead>
@@ -103,7 +103,7 @@
                   <td>{{ $row->level }}</td>
                   <td>{{ $row->short_name }}</td>
                   <td>{{ $row->seo_name }}</td>
-                  <td class="text-dark">{{ $row->getDestination->destination_name }}</td>
+                  {{-- <td class="text-dark">{{ $row->getDestination->destination_name }}</td> --}}
                   <td>
                     <a href="javascript:void()" onclick="DeleteAjax('{{ $row->id }}')"
                       class="waves-effect waves-light btn btn-xs btn-outline btn-danger">

@@ -41,12 +41,12 @@ class LevelC extends Controller
     // die;
     $request->validate(
       [
-        'destination_id' => 'required|numeric',
-        'level' => 'required',
+        //'destination_id' => 'required|numeric',
+        'level' => 'required|unique:levels,level',
       ]
     );
     $field = new Level;
-    $field->destination_id = $request['destination_id'];
+    //$field->destination_id = $request['destination_id'];
     $field->level = $request['level'];
     $field->slug = slugify($request['level']);
     $field->short_name = $request['short_name'];
@@ -66,8 +66,8 @@ class LevelC extends Controller
   {
     $request->validate(
       [
-        'destination_id' => 'required|numeric',
-        'level' => 'required',
+        //'destination_id' => 'required|numeric',
+        'level' => 'required|unique:levels,level,' . $id,
       ]
     );
     $field = Level::find($id);
