@@ -2408,7 +2408,10 @@
 </section>
 <!-- ================================= End Newsletter =============================== -->
 <!-- Content -->
+
+
 <!-- Show more -->
+
 <script>
   function check(){
     var keyword = $("#search").val();
@@ -2437,14 +2440,6 @@
     }
   }
 </script>
-<script>
-  $(".show-more").click(function() {
-  if ($(".text").hasClass("show-more-height")) {
-  $(this).text("(Show Less)");
-  } else {
-  $(this).text("(Show More)");
-  }
-  $(".text").toggleClass("show-more-height");
-  });
-</script>
+
+
 @endsection

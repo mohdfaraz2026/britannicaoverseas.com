@@ -44,7 +44,7 @@ class DestinationFc extends Controller
   }
   public function destinationList(Request $request)
   {
-    $destinations = University::select('destination_id')->where(['status' => 1])->groupBy('destination_id')->get();
+    $destinations = University::select('destination_id')->where(['status' => 1])->where('destination_id', '!=', null)->groupBy('destination_id')->get();
     //printArray($destinations->toArray());
     $data = compact('destinations');
     return view('front.destination-list')->with($data);

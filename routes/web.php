@@ -123,106 +123,6 @@ Route::get('/f/migrate', function () {
   return true;
 });
 
-/* FRONT ROUTES */
-Route::get('add-program', [TestController::class, 'index']);
-
-Route::get('/', [HomeFc::class, 'index']);
-Route::get('/home', [HomeFc::class, 'index']);
-Route::get('/about', [AboutFc::class, 'index']);
-Route::get('/contact', [ContactFc::class, 'index']);
-Route::post('/contact', [ContactFc::class, 'submitInquiry']);
-Route::get('/terms-conditions', [HomeFc::class, 'termsConditions']);
-Route::get('/privacy-policy', [HomeFc::class, 'privacyPolicy']);
-Route::get('/faqs', [HomeFc::class, 'faqs']);
-Route::get('/cities', [DestinationFc::class, 'destinationList']);
-
-$destinations = Destination::where(['status' => 1])->get();
-foreach ($destinations as $row) {
-  Route::get('/' . $row->destination_slug, [DestinationFc::class, 'index']);
-  Route::get('/' . $row->destination_slug . '/universities/', [UniversityFc::class, 'index']);
-
-  $instTYpe = University::select('institute_type_id')->where(['destination_id' => $row->id, 'status' => 1])->groupBy('institute_type_id')->get();
-  foreach ($instTYpe as $inst) {
-    if ($inst->institute_type_id != null) {
-      Route::get('/' . $row->destination_slug . '/' . $inst->getInstType->slug, [UniversityFc::class, 'universitybyInstType']);
-    }
-  }
-  $states = University::select('state_slug', 'state')->where(['destination_id' => $row->id, 'status' => 1])->distinct()->get();
-  foreach ($states as $state) {
-    Route::get('/' . $row->destination_slug . '/' . $state->state_slug . '-universities', [UniversityFc::class, 'universitybyState']);
-  }
-  $cities = University::select('city', 'city_slug')->where(['destination_id' => $row->id, 'status' => 1])->distinct()->get();
-  foreach ($cities as $city) {
-    Route::get('/' . $row->destination_slug . '/' . $city->city_slug . '-universities', [UniversityFc::class, 'universitybyCity']);
-  }
-}
-
-Route::get('/remove-filter', [UniversityFc::class, 'removeFilter']);
-
-Route::get('services', [ServiceFc::class, 'index']);
-$services = Service::where(['status' => 1])->get();
-foreach ($services as $row) {
-  Route::get('/' . $row->slug, [ServiceFc::class, 'serviceDetail']);
-}
-
-Route::get('exams', [ExamFc::class, 'index']);
-$exams = Exam::where(['status' => 1])->get();
-foreach ($exams as $row) {
-  Route::get('/' . $row->exam_slug, [ExamFc::class, 'examDetail']);
-}
-
-$universities = University::where(['status' => 1])->get();
-foreach ($universities as $row) {
-  Route::get('/' . $row->slug, [UniversityProfileFc::class, 'index']);
-  Route::get('/' . $row->slug . '/courses', [UniversityCourseListFc::class, 'index']);
-  Route::get('/' . $row->slug . '/course/{program_slug}', [UniversityCourseListFc::class, 'programDetail']);
-
-  $ulevel = UniversityProgram::select('level_id')->where(['university_id' => $row->id, 'status' => 1])->distinct()->get();
-  foreach ($ulevel as $row2) {
-    Route::get('/' . $row->slug . '/' . $row2->getLevel->slug . '-courses', [UniversityCourseListFc::class, 'index']);
-  }
-  $ucat = UniversityProgram::select('course_category_id')->where(['university_id' => $row->id, 'status' => 1])->distinct()->get();
-  foreach ($ucat as $row2) {
-    Route::get('/' . $row->slug . '/' . $row2->getCategory->category_slug . '-courses', [UniversityCourseListFc::class, 'index']);
-  }
-  $uspc = UniversityProgram::select('specialization_id')->where(['university_id' => $row->id, 'status' => 1])->distinct()->get();
-  foreach ($uspc as $row2) {
-    Route::get('/' . $row->slug . '/' . $row2->getSpecialization->specialization_slug . '-courses', [UniversityCourseListFc::class, 'index']);
-  }
-
-  Route::get('/' . $row->slug . '/scholarship', [UniversityScholarshipListFc::class, 'index']);
-  Route::get('/' . $row->slug . '/scholarship/{scholarship_slug}', [UniversityScholarshipListFc::class, 'scholarshipDetail']);
-
-  Route::get('/' . $row->slug . '/reviews', [UniversityReviewFc::class, 'index']);
-  Route::get('/' . $row->slug . '/write-a-review', [UniversityReviewFc::class, 'writeReview']);
-  Route::post('/university/write-review', [UniversityReviewFc::class, 'addReview']);
-
-  Route::get('/' . $row->slug . '/{tab_slug}', [UniversityOtherTabFc::class, 'index']);
-}
-Route::prefix('/university-course-list')->group(function () {
-  Route::get('/level', [UniversityCourseListFc::class, 'applyLevelFilter']);
-  Route::get('/category', [UniversityCourseListFc::class, 'applyCategoryFilter']);
-  Route::get('/specialization', [UniversityCourseListFc::class, 'applySpecializationFilter']);
-  Route::get('/apply-filter', [UniversityCourseListFc::class, 'applyFilter']);
-  Route::get('/remove-filter', [UniversityCourseListFc::class, 'removeFilter']);
-  Route::get('/remove-all-filter', [UniversityCourseListFc::class, 'removeAllFilter']);
-});
-Route::prefix('/university-scholarship-list')->group(function () {
-  Route::get('/level', [UniversityScholarshipListFc::class, 'applyLevelFilter']);
-  Route::get('/category', [UniversityScholarshipListFc::class, 'applyCategoryFilter']);
-  Route::get('/specialization', [UniversityScholarshipListFc::class, 'applySpecializationFilter']);
-  Route::get('/apply-filter', [UniversityScholarshipListFc::class, 'applyFilter']);
-  Route::get('/remove-filter', [UniversityScholarshipListFc::class, 'removeFilter']);
-  Route::get('/remove-all-filter', [UniversityScholarshipListFc::class, 'removeAllFilter']);
-});
-
-Route::get('/articles', [BlogFc::class, 'index']);
-Route::get('/articles/{slug}', [BlogFc::class, 'blogByCategory']);
-$blogs = Blog::all();
-foreach ($blogs as $row) {
-  Route::get('/' . $row->slug, [BlogFc::class, 'blogdetail']);
-}
-
 /* STUDENT ROUTES BEFORE LOGIN */
 Route::middleware(['studentLoggedOut'])->group(function () {
   Route::get('/sign-up', [StudentLoginFc::class, 'signup']);
@@ -527,3 +427,105 @@ Route::prefix('common')->group(function () {
   Route::get('/search-university-and-program', [HomeFc::class, 'searchUniversity']);
   Route::get('/slugify', [CommonController::class, 'slugify']);
 });
+
+
+/* FRONT ROUTES */
+Route::get('add-program', [TestController::class, 'index']);
+
+Route::get('/', [HomeFc::class, 'index']);
+Route::get('/home', [HomeFc::class, 'index']);
+Route::get('/about', [AboutFc::class, 'index']);
+Route::get('/contact', [ContactFc::class, 'index']);
+Route::post('/contact', [ContactFc::class, 'submitInquiry']);
+Route::get('/terms-conditions', [HomeFc::class, 'termsConditions']);
+Route::get('/privacy-policy', [HomeFc::class, 'privacyPolicy']);
+Route::get('/faqs', [HomeFc::class, 'faqs']);
+Route::get('/cities', [DestinationFc::class, 'destinationList']);
+
+$destinations = Destination::where(['status' => 1])->get();
+foreach ($destinations as $row) {
+  Route::get('/' . $row->destination_slug, [DestinationFc::class, 'index']);
+  Route::get('/' . $row->destination_slug . '/universities/', [UniversityFc::class, 'index']);
+
+  $instTYpe = University::select('institute_type_id')->where(['destination_id' => $row->id, 'status' => 1])->groupBy('institute_type_id')->get();
+  foreach ($instTYpe as $inst) {
+    if ($inst->institute_type_id != null) {
+      Route::get('/' . $row->destination_slug . '/' . $inst->getInstType->slug, [UniversityFc::class, 'universitybyInstType']);
+    }
+  }
+  $states = University::select('state_slug', 'state')->where(['destination_id' => $row->id, 'status' => 1])->distinct()->get();
+  foreach ($states as $state) {
+    Route::get('/' . $row->destination_slug . '/' . $state->state_slug . '-universities', [UniversityFc::class, 'universitybyState']);
+  }
+  $cities = University::select('city', 'city_slug')->where(['destination_id' => $row->id, 'status' => 1])->distinct()->get();
+  foreach ($cities as $city) {
+    Route::get('/' . $row->destination_slug . '/' . $city->city_slug . '-universities', [UniversityFc::class, 'universitybyCity']);
+  }
+}
+
+Route::get('/remove-filter', [UniversityFc::class, 'removeFilter']);
+
+Route::get('services', [ServiceFc::class, 'index']);
+$services = Service::where(['status' => 1])->get();
+foreach ($services as $row) {
+  Route::get('/' . $row->slug, [ServiceFc::class, 'serviceDetail']);
+}
+
+Route::get('exams', [ExamFc::class, 'index']);
+$exams = Exam::where(['status' => 1])->get();
+foreach ($exams as $row) {
+  Route::get('/' . $row->exam_slug, [ExamFc::class, 'examDetail']);
+}
+
+Route::get('/articles', [BlogFc::class, 'index']);
+Route::get('/articles/{slug}', [BlogFc::class, 'blogByCategory']);
+$blogs = Blog::all();
+foreach ($blogs as $row) {
+  Route::get('/' . $row->slug, [BlogFc::class, 'blogdetail']);
+}
+
+// OLD CODE PLACE HERE
+
+
+Route::prefix('/university-course-list')->group(function () {
+  Route::get('/level', [UniversityCourseListFc::class, 'applyLevelFilter']);
+  Route::get('/category', [UniversityCourseListFc::class, 'applyCategoryFilter']);
+  Route::get('/specialization', [UniversityCourseListFc::class, 'applySpecializationFilter']);
+  Route::get('/apply-filter', [UniversityCourseListFc::class, 'applyFilter']);
+  Route::get('/remove-filter', [UniversityCourseListFc::class, 'removeFilter']);
+  Route::get('/remove-all-filter', [UniversityCourseListFc::class, 'removeAllFilter']);
+});
+Route::prefix('/university-scholarship-list')->group(function () {
+  Route::get('/level', [UniversityScholarshipListFc::class, 'applyLevelFilter']);
+  Route::get('/category', [UniversityScholarshipListFc::class, 'applyCategoryFilter']);
+  Route::get('/specialization', [UniversityScholarshipListFc::class, 'applySpecializationFilter']);
+  Route::get('/apply-filter', [UniversityScholarshipListFc::class, 'applyFilter']);
+  Route::get('/remove-filter', [UniversityScholarshipListFc::class, 'removeFilter']);
+  Route::get('/remove-all-filter', [UniversityScholarshipListFc::class, 'removeAllFilter']);
+});
+
+Route::get('/{university_slug}/', [UniversityProfileFc::class, 'index']);
+Route::get('/{university_slug}/courses', [UniversityCourseListFc::class, 'index']);
+Route::get('/{university_slug}/course/{program_slug}', [UniversityCourseListFc::class, 'programDetail']);
+
+$ulevel = UniversityProgram::select('level_id')->where(['status' => 1])->distinct()->get();
+foreach ($ulevel as $row2) {
+  Route::get('/{university_slug}/' . $row2->getLevel->slug . '-courses', [UniversityCourseListFc::class, 'index']);
+}
+$ucat = UniversityProgram::select('course_category_id')->where(['status' => 1])->distinct()->get();
+foreach ($ucat as $row2) {
+  Route::get('/{university_slug}/' . $row2->getCategory->category_slug . '-courses', [UniversityCourseListFc::class, 'index']);
+}
+$uspc = UniversityProgram::select('specialization_id')->where(['status' => 1])->distinct()->get();
+foreach ($uspc as $row2) {
+  Route::get('/{university_slug}/' . $row2->getSpecialization->specialization_slug . '-courses', [UniversityCourseListFc::class, 'index']);
+}
+
+Route::get('/{university_slug}' . '/scholarship', [UniversityScholarshipListFc::class, 'index']);
+Route::get('/{university_slug}' . '/scholarship/{scholarship_slug}', [UniversityScholarshipListFc::class, 'scholarshipDetail']);
+
+Route::get('/{university_slug}/reviews', [UniversityReviewFc::class, 'index']);
+Route::get('/{university_slug}/write-a-review', [UniversityReviewFc::class, 'writeReview']);
+Route::post('/university/write-review', [UniversityReviewFc::class, 'addReview']);
+
+Route::get('/{university_slug}/{tab_slug}', [UniversityOtherTabFc::class, 'index']);

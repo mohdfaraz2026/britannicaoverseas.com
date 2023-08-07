@@ -138,7 +138,7 @@ class UniversityCourseListFc extends Controller
     session()->forget('UCF_specialization');
     session()->forget('UCF_study_mode');
   }
-  public function programDetail($program_slug, Request $request)
+  public function programDetail($university_slug, $program_slug, Request $request)
   {
     $slug = $request->segment(1);
     $university = University::where(['slug' => $slug])->first();
