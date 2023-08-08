@@ -31,7 +31,7 @@ $og_image_path = $seo->og_image_path??'';
 
 <meta name="description" content="<?php echo $meta_description; ?>">
 <meta name="keywords" content="<?php echo $meta_keyword; ?>">
-<link rel="canonical" href="<?php echo $page_url; ?>/" />
+<link rel="canonical" href="<?php echo $page_url; ?>" />
 <meta name="copyright" content="TutelageStudy.com" />
 <meta name="author" content="Tutelage Study" />
 <meta name="email" content="info@studyabroad.britannicaoverseas.com" />
