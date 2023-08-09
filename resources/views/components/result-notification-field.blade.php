@@ -1,4 +1,3 @@
-
 @if (session()->has('smsg'))
 <div class="alert alert-success alert-dismissible fade show" role="alert">
   {{ session()->get('smsg') }}
