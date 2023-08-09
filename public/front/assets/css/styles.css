@@ -5046,16 +5046,16 @@ ul.cources_facts_list li:after {
     width: 100%;
 	margin-bottom:25px;
     border-radius: 0.4rem;
-    background: #f4f5f7;
+    background:#f4f8fa;
     padding:1rem;
     display: flex;
     align-items: center;
-	cursor:pointer;
 	transition:all ease 0.4s;
 }
 .edu_cat_2:hover,.edu_cat_2:focus {
 	box-shadow: 0px 0px 20px rgba(0,0,0,.075);
 	-webkit-box-shadow: 0px 0px 20px rgba(0,0,0,.075);
+	background:#fff
 }
 .edu_cat_icons {
     width: 80px;
@@ -5067,7 +5067,9 @@ ul.cources_facts_list li:after {
     justify-content: center;
 }
 .edu_cat_icons img{
-    max-width:40px;
+    /*max-width:40px;*/
+	border-radius: 50%;
+	
 }
 .edu_cat_data {
     padding-left: 15px;
@@ -8354,6 +8356,12 @@ h4.widget-title {
     font-weight: 500;
     font-size: 17px;
 }
+span.widget-title {
+    margin-bottom:10px;
+    font-weight: 500;
+    font-size: 17px;
+	color: #ffffff;
+}
 .footer-widget ul {
     padding: 0;
     margin: 0;
@@ -9848,9 +9856,15 @@ ul.cources_facts_list li {
   }
 
   .show-more-box ul li::before {
-    content: "\2B9E";
+    /*content: "\2B9E";
     color: #da0b4e;
-    padding-right: 4px
+    padding-right: 4px*/
+    content: "\e64d";
+    font-size: 16px;
+    font-family: 'themify';
+    color:#da0b4e;
+    display: inline-block;
+    width: 1.3em;
   }
 
   .show-more-box p {
@@ -9938,9 +9952,15 @@ ul.cources_facts_list li {
   }
 
 .show-more-box-country ul li::before {
-    content: "\2B9E";
+    /*content: "\2B9E";
     color:#da0b4e;
-    padding-right: 4px
+    padding-right: 4px*/
+	content: "\e64d";
+    font-size: 16px;
+    font-family: 'themify';
+    color:#da0b4e;
+    display: inline-block;
+    width: 1.3em;
   }
 
 .show-more-box-country p {
@@ -9974,7 +9994,10 @@ ul.cources_facts_list li {
 	color:#da0b4e;
 	text-decoration: 
   }
- 
+.show-more-box-country ul li.nav-item::before {
+	display:none;
+    padding-right:0px
+  } 
   
 /* Ion.RangeSlider
 // css version 2.0.3
@@ -10632,7 +10655,8 @@ ul.cources_facts_list li {
 .courses svg{margin-bottom:5px; height:50px}
 .courses a{text-decoration:none; display:block; padding:20px 0px;}
 .courses h3{ font-size:16px; margin-bottom:0px;text-transform:uppercase; font-weight:500}
-.courses p{ font-size:14px; color:#aaa; margin-bottom:0px;text-transform:uppercase}
+.courses span{ font-size:16px; margin-bottom:0px;text-transform:uppercase; font-weight:500; display:block}
+.courses p{ font-size:14px; color:#aaa; margin-bottom:0px;text-transform:uppercase; text-align:center}
 .courses:hover{/*box-shadow: 0 0 36px 0 rgb(217 217 217 / 30%)*/ box-shadow: 0 0 26px 0 rgb(173 173 173 / 50%); transform: translate(0,-2px);}
 .courses:hover h3{color:#da0b4e; text-decoration:underline;}
 .courses:hover p{color:#000; text-decoration:underline;}
@@ -10996,7 +11020,8 @@ ul.nav.nav-second-level.collapse.show {
 .dashboard_single_course_caption {
     width: 100%;
     flex: 1;
-	padding-left: 20px;
+	/*padding-left: 20px;*/
+	padding-left:0px;
     position: relative;
 }
 .dashboard_single_course_head {
@@ -11302,12 +11327,34 @@ span.payment_status.cancel {
 	End Dashboard Design 
 ===================================================*/
 
+.show-more-box-country h2{ font-size:27px}
+table{ width:100%; border-collapse:collapse; margin-bottom:15px}
+table td, table customers th {
+  border: 1px solid #ddd;
+  padding: 8px;
+}
 
+table tr:nth-child(even){background-color: #f2f2f2;}
 
+table th {
+  padding:12px 0px 12px 8px;
+  text-align: left;
+  background-color:#252c41;
+  color: white;
+}
 
-
+.collapse h2{font-size:22px!important; margin-bottom:5px!important}
+.collapse h3{font-size:22px!important; margin-bottom:5px!important}
+.collapse h4{font-size:22px!important; margin-bottom:5px!important}
+.collapse h5{font-size:22px!important; margin-bottom:5px!important}
+ p{ text-align:justify}
 
 @media screen and (max-width:767px){
+table {display:block; overflow:auto}
+.collapse h2{font-size:16px!important; margin-bottom:5px!important; line-height:normal; font-weight:500}
+.collapse h3{font-size:16px!important; margin-bottom:5px!important; line-height:normal; font-weight:500}
+.collapse h4{font-size:16px!important; margin-bottom:5px!important; line-height:normal; font-weight:500}
+.collapse h5{font-size:16px!important; margin-bottom:5px!important; line-height:normal; font-weight:500}
 
 .proHead {background:transparent; padding:10px 5px 0px 10px}
 .proHead ul.links{ display:block; margin-bottom:0px!important; padding-bottom:10px}
@@ -11410,9 +11457,10 @@ section.min-sec{ padding:30px 0px}
 .rating-overview-box{ border:0px; padding-right:0px; margin-right:0px}
 
 .dashboard_single_course{ display:block}
+.dashboard_single_course img{ display:block; border:1px solid #dadfea; background:#fff; width:115px!important; border-radius:100%; padding:5px; margin:auto}
 .dashboard_single_course .btn.btn-modern{ float:none; margin-top:10px}
 .filter_wraps{justify-content: flex-start;}
-.dashboard_single_course_caption{ padding-left:0px}
+.dashboard_single_course_caption{ padding-left:15px; margin-top:15px}
 
 .pbm-20{ padding-bottom:20px}
 
