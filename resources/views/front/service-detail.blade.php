@@ -35,12 +35,12 @@
               <h2>{{ $row->title }}</h2>
             </div>
             <hr>
-            <img src="{{ asset($row->thumbnail_path) }}" class="img-fluid w-100 mb-3" alt="">
+            <img src="{{ asset($row->thumbnail_path) }}" class="img-fluid w-100 mb-3" alt="{{ $row->title }}">
           </div>
         </div>
 
         @foreach($servicecontent as $cont)
-        <div class="card">
+        <div class="card show-more-box-country">
           <div class="card-body p-4">
             @if($cont->title !=null)
             <h3>{{ $cont->title }}</h3>

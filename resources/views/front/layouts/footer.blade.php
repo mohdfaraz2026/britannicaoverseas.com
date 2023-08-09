@@ -6,7 +6,7 @@
 
         <div class="col-lg-2 col-md-3">
           <div class="footer-widget">
-            <h4 class="widget-title">Top Colleges</h4>
+            <span class="widget-title">Top Colleges</span>
             <ul class="footer-menu">
               <li><a href="{{ url('/') }}"><i class="ti-arrow-right"></i> M.B.A</a></li>
               <li><a href="{{ url('/') }}"><i class="ti-arrow-right"></i> B.TECH/B.E</a></li>
@@ -21,7 +21,7 @@
 
         <div class="col-lg-2 col-md-3">
           <div class="footer-widget">
-            <h4 class="widget-title">Top Universities</h4>
+            <span class="widget-title">Top Universities</span>
             <ul class="footer-menu">
               <li><a href="{{ url('/') }}"><i class="ti-arrow-right"></i> ENGINEERING</a></li>
               <li><a href="{{ url('/') }}"><i class="ti-arrow-right"></i> MANAGEMENT</a></li>
@@ -36,7 +36,7 @@
 
         <div class="col-lg-2 col-md-3">
           <div class="footer-widget">
-            <h4 class="widget-title">Top Exam</h4>
+            <span class="widget-title">Top Exam</span>
             <ul class="footer-menu">
               <li><a href="{{ url('/') }}"><i class="ti-arrow-right"></i> CAT</a></li>
               <li><a href="{{ url('/') }}"><i class="ti-arrow-right"></i> GATE</a></li>
@@ -51,7 +51,7 @@
 
         <div class="col-lg-2 col-md-3">
           <div class="footer-widget">
-            <h4 class="widget-title">Study Abroad</h4>
+            <span class="widget-title">Study Abroad</span>
             <ul class="footer-menu">
               <li><a href="{{ url('/') }}"><i class="ti-arrow-right"></i> CANADA</a></li>
               <li><a href="{{ url('/') }}"><i class="ti-arrow-right"></i> USA</a></li>
@@ -66,7 +66,7 @@
 
         <div class="col-lg-2 col-md-3">
           <div class="footer-widget">
-            <h4 class="widget-title">&nbsp;</h4>
+            <span class="widget-title">&nbsp;</span>
             <ul class="footer-menu">
               <li><a href="{{ url('/') }}"><i class="ti-arrow-right"></i> IRELAND</a></li>
               <li><a href="{{ url('/') }}"><i class="ti-arrow-right"></i> NEW ZEALAND</a></li>
@@ -81,7 +81,7 @@
 
         <div class="col-lg-2 col-md-3">
           <div class="footer-widget">
-            <h4 class="widget-title">Other Links</h4>
+            <span class="widget-title">Other Links</span>
             <ul class="footer-menu">
               <li><a href="{{ url('about') }}"><i class="ti-arrow-right"></i> ABOUT BRITANNICA</a></li>
               <li><a href="{{ url('contact') }}"><i class="ti-arrow-right"></i> CONTACT US</a></li>
