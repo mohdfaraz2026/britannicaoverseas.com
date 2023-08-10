@@ -8,6 +8,7 @@ use App\Http\Controllers\admin\CourseCategoryC;
 use App\Http\Controllers\admin\CourseModeC;
 use App\Http\Controllers\admin\CourseSpecializationC;
 use App\Http\Controllers\admin\DestinationC;
+use App\Http\Controllers\admin\DestinationFaqC;
 use App\Http\Controllers\admin\DynamicPageSeoC;
 use App\Http\Controllers\admin\ExamC;
 use App\Http\Controllers\admin\ExamContentC;
@@ -196,6 +197,14 @@ Route::middleware(['adminLoggedIn'])->group(function () {
       Route::get('/delete/{id}', [DestinationC::class, 'delete']);
       Route::get('/update/{id}', [DestinationC::class, 'index']);
       Route::post('/update/{id}', [DestinationC::class, 'update']);
+    });
+    Route::prefix('/destination-faqs')->group(function () {
+      Route::get('/get-data', [DestinationFaqC::class, 'getData']);
+      Route::get('/delete/{id}', [DestinationFaqC::class, 'delete']);
+      Route::post('/store-ajax', [DestinationFaqC::class, 'storeAjax']);
+      Route::get('/{destination_id}/', [DestinationFaqC::class, 'index']);
+      Route::get('/{destination_id}/update/{id}', [DestinationFaqC::class, 'index']);
+      Route::post('/{destination_id}/update/{id}', [DestinationFaqC::class, 'update']);
     });
 
     Route::prefix('/course-category')->group(function () {
