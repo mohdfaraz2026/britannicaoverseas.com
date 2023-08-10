@@ -29,6 +29,7 @@ use App\Http\Controllers\admin\UniversityReviewC;
 use App\Http\Controllers\admin\UniversityScholarshipC;
 use App\Http\Controllers\admin\UniversityScholarshipContentC;
 use App\Http\Controllers\admin\UniversityVideoGalleryC;
+use App\Http\Controllers\admin\UploadFilesC;
 use App\Http\Controllers\admin\UserC;
 use App\Http\Controllers\CommonController;
 use App\Http\Controllers\front\AboutFc;
@@ -415,6 +416,14 @@ Route::middleware(['adminLoggedIn'])->group(function () {
       Route::post('/store-ajax', [UniversityReviewC::class, 'storeAjax']);
       Route::get('/update/{id}', [UniversityReviewC::class, 'index']);
       Route::post('/update/{id}', [UniversityReviewC::class, 'update']);
+    });
+    Route::prefix('/upload-files')->group(function () {
+      Route::get('/', [UploadFilesC::class, 'index']);
+      Route::get('/get-data', [UploadFilesC::class, 'getData']);
+      Route::get('/delete/{id}', [UploadFilesC::class, 'delete']);
+      Route::post('/store-ajax', [UploadFilesC::class, 'storeAjax']);
+      Route::get('/update/{id}', [UploadFilesC::class, 'index']);
+      Route::post('/update/{id}', [UploadFilesC::class, 'update']);
     });
   });
 });
