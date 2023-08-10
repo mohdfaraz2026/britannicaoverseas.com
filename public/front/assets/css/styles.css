@@ -9846,6 +9846,8 @@ ul.cources_facts_list li {
     overflow: hidden;
   }
 
+.show-more-box img{ width:800px!important; display:flex!important; margin:auto;}
+
   .show-more-box ul {
     background: white;
     padding-left:0px
@@ -9917,7 +9919,6 @@ ul.cources_facts_list li {
     position: relative;
     display: block;
   }
-
 .show-more-box-country .show-more {
     background:#f8f9fa;
     color:#da0b4e;
@@ -9941,6 +9942,7 @@ ul.cources_facts_list li {
     height:310px;
     overflow: hidden;
   }
+.show-more-box-country img{ width:800px!important; display:flex!important; margin:auto;}
 
 .show-more-box-country ul {
     background: white;
@@ -10750,7 +10752,7 @@ border-bottom: 3px solid #da0b4e;}
 
 .author{ width:100%; display:flex; align-items:center; padding-top:10px; padding-bottom:10px; margin-bottom:10px; border-bottom:1px dashed #e2e2e2}
 .author .img-div{width:50px; height:50px; margin-right:13px}
-.author .img-div img{width:45px; height:45px; border-radius:100%;}
+.author .img-div img{width:45px!important; height:45px!important; border-radius:100%;display: initial!important;}
 .author .img-div i{padding:2px; color:green; border-radius:100%; margin-left:-8px; margin-top:5px; position:absolute; background: #fff;}
 
 .author .cont-div{width:100%}
@@ -11350,6 +11352,9 @@ table th {
  p{ text-align:justify}
 
 @media screen and (max-width:767px){
+.show-more-box img{ width:100%!important; display:flex!important; margin:0px;}
+.show-more-box-country img{ width:100%!important; display:flex!important; margin:0px;}
+
 table {display:block; overflow:auto}
 .collapse h2{font-size:16px!important; margin-bottom:5px!important; line-height:normal; font-weight:500}
 .collapse h3{font-size:16px!important; margin-bottom:5px!important; line-height:normal; font-weight:500}
