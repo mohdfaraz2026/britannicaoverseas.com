@@ -220,7 +220,7 @@ src="{{ asset($exam->thumbnail_path) }}" class="img-fluid" alt=""></a></div>
 </div>
 
 <div class="col-lg-4">
-<div class="edu_cat_2 bg-white">
+<div class="edu_cat_2">
 <div class="d-flex align-items-center">
 <div class="edu_cat_icons border">
 <span class="pic-main"><img src="https://studyabroad.britannicaoverseas.com/front/assets/img/usa-flag.jpg" class="img-fluid" alt="Country Flag"></span>
@@ -236,82 +236,82 @@ src="{{ asset($exam->thumbnail_path) }}" class="img-fluid" alt=""></a></div>
 </div>
 
 <div class="col-lg-4">
-<div class="edu_cat_2 bg-white">
-<a href="#" class="d-flex align-items-center">
+<div class="edu_cat_2">
+<div class="d-flex align-items-center">
 <div class="edu_cat_icons border">
 <span class="pic-main"><img src="https://studyabroad.britannicaoverseas.com/front/assets/img/canada-flag.jpg" class="img-fluid" alt="Country Flag"></span>
 </div>
 <div class="edu_cat_data">
-<h4 class="title">Universities in Canada</h4>
+<h4 class="title"><a href="#">Universities in Canada</a></h4>
 <ul class="meta">
 <li class="video"><i class="ti-video-clapper"></i>150 Universities</li>
 </ul>
 </div>
-</a>
+</div>
 </div>
 </div>
 
 <div class="col-lg-4">
-<div class="edu_cat_2 bg-white">
-<a href="#" class="d-flex align-items-center">
+<div class="edu_cat_2">
+<div class="d-flex align-items-center">
 <div class="edu_cat_icons border">
 <span class="pic-main"><img src="https://studyabroad.britannicaoverseas.com/front/assets/img/australia-flag.jpg" class="img-fluid" alt="Country Flag"></span>
 </div>
 <div class="edu_cat_data">
-<h4 class="title">Universities in Australia</h4>
+<h4 class="title"><a href="#">Universities in Australia</a></h4>
 <ul class="meta">
 <li class="video"><i class="ti-video-clapper"></i>118 Universities</li>
 </ul>
 </div>
-</a>
+</div>
 </div>
 </div>
 
 <div class="col-lg-4">
-<div class="edu_cat_2 bg-white">
-<a href="#" class="d-flex align-items-center">
+<div class="edu_cat_2">
+<div class="d-flex align-items-center">
 <div class="edu_cat_icons border">
 <span class="pic-main"><img src="https://studyabroad.britannicaoverseas.com/front/assets/img/uk-flag.jpg" class="img-fluid" alt="Country Flag"></span>
 </div>
 <div class="edu_cat_data">
-<h4 class="title">Universities in UK</h4>
+<h4 class="title"><a href="#">Universities in UK</a></h4>
 <ul class="meta">
 <li class="video"><i class="ti-video-clapper"></i>167 Universities</li>
 </ul>
 </div>
-</a>
+</div>
 </div>
 </div>
 
 <div class="col-lg-4">
-<div class="edu_cat_2 bg-white">
-<a href="#" class="d-flex align-items-center">
+<div class="edu_cat_2">
+<div class="d-flex align-items-center">
 <div class="edu_cat_icons border">
 <span class="pic-main"><img src="https://studyabroad.britannicaoverseas.com/front/assets/img/ireland-flag.jpg" class="img-fluid" alt="Country Flag"></span>
 </div>
 <div class="edu_cat_data">
-<h4 class="title">Universities in Ireland</h4>
+<h4 class="title"><a href="#">Universities in Ireland</a></h4>
 <ul class="meta">
 <li class="video"><i class="ti-video-clapper"></i>28 Universities</li>
 </ul>
 </div>
-</a>
+</div>
 </div>
 </div>
 
 <div class="col-lg-4">
-<div class="edu_cat_2 bg-white">
-<a href="#" class="d-flex align-items-center">
+<div class="edu_cat_2">
+<div class="d-flex align-items-center">
 <div class="edu_cat_icons border">
 <span class="pic-main"><img src="https://studyabroad.britannicaoverseas.com/front/assets/img/newzealand-flag.jpg" class="img-fluid" alt="Country Flag"></span>
 </div>
 <div class="edu_cat_data">
-<h4 class="title">Universities in New Zealand</h4>
+<h4 class="title"><a href="#">Universities in New Zealand</a></h4>
 <ul class="meta">
 <li class="video"><i class="ti-video-clapper"></i>71 Universities</li>
 </ul>
 </div>
-</a>
+</div>
 </div>
 </div>
 
