@@ -104,9 +104,11 @@
 </div>
 <!-- ============================ Hero Banner End ================================== -->
 <section class="bg-light">
+  @if ($destination->description!=null)
   <div class="container">
     <div class="edu_wraper mb-0">
       <div class="show-more-box-country">
+
         <div class="text show-more-height">
           <div class="sec-heading mb-2">
             <h2><span class="theme-cl">Study in {{ $destination->country }}:</span> {{ $destination->title }}</h2>
@@ -122,25 +124,26 @@
           {!! $destination->description !!}
 
           <hr />
-
+          @if ($faqs->count()>0)
           <div class="row mt-4">
             <div class="col-lg-12 col-md-12">
               <div class="sec-heading mb-0">
                 <h2>Study In {{ $destination->country }} FAQs</h2>
               </div>
             </div>
-
             <div class="col-lg-12 col-md-12 col-sm-12">
               <div id="accordionExample" class="accordion circullum">
 
                 @foreach ($faqs as $row)
                 <div class="card mb-0 shadow-0">
-                  <div id="headingOne" class="card-header bg-white border-0 b-b pl-0 pr-4">
-                    <div class="mb-0 accordion_title"><a href="#" data-toggle="collapse" data-target="#collapseOne"
-                        aria-expanded="false" aria-controls="collapseOne"
+                  <div id="headingOne{{ $row->id }}" class="card-header bg-white border-0 b-b pl-0 pr-4">
+                    <div class="mb-0 accordion_title"><a href="#" data-toggle="collapse"
+                        data-target="#collapseOne{{ $row->id }}" aria-expanded="false"
+                        aria-controls="collapseOne{{ $row->id }}"
                         class="d-block position-relative collapsible-link py-1">{{ $row->question }}</a></div>
                   </div>
-                  <div id="collapseOne" aria-labelledby="headingOne" data-parent="#accordionExample" class="collapse">
+                  <div id="collapseOne{{ $row->id }}" aria-labelledby="headingOne{{ $row->id }}"
+                    data-parent="#accordionExample" class="collapse">
                     <div class="card-body pt-3 pl-0 pr-0">
                       {{ $row->answer }}
                     </div>
@@ -177,13 +180,14 @@
               </div>
             </div>
           </div>
-
+          @endif
 
         </div>
         <div class="show-more">(Show More)</div>
       </div>
     </div>
   </div>
+  @endif
   <div class="fuc">
     <div class="container">
       <div class="sec-heading mb-4">
