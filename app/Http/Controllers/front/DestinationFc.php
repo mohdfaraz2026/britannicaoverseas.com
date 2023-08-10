@@ -4,6 +4,7 @@ namespace App\Http\Controllers\front;
 
 use App\Http\Controllers\Controller;
 use App\Models\Destination;
+use App\Models\DestinationFaq;
 use App\Models\DynamicPageSeo;
 use App\Models\University;
 use Illuminate\Http\Request;
@@ -15,6 +16,10 @@ class DestinationFc extends Controller
     $destination_slug = $request->segment(1);
     $destinations = Destination::where(['status' => 1])->where('destination_slug', '!=', $destination_slug)->limit(10)->get();
     $destination = Destination::where(['destination_slug' => $destination_slug])->first();
+
+    $faqs = DestinationFaq::where('destination_id', $destination->id)->get();
+    $states = University::where('destination_id', $destination->id)->groupBy('state')->get();
+    $universities = University::where('destination_id', $destination->id)->limit(12)->get();
 
     $page_url = url()->current();
 
@@ -39,7 +44,7 @@ class DestinationFc extends Controller
 
     $og_image_path = null;
 
-    $data = compact('destination', 'destinations', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path');
+    $data = compact('destination', 'destinations', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path', 'faqs', 'states', 'universities');
     return view('front.destination')->with($data);
   }
   public function destinationList(Request $request)
