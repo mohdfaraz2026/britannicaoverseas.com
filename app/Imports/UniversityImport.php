@@ -44,6 +44,8 @@ class UniversityImport implements ToCollection, WithHeadingRow, WithChunkReading
           'country' => $row['country'],
           'founded' => $row['founded'],
           'university_rank' => $row['university_rank'],
+          'qs_rank' => $row['qs_rank'],
+          'us_world_rank' => $row['us_world_rank'],
           'institute_type_id' => $row['institute_type_id'],
           'destination_id' => $row['destination_id'],
         ]);

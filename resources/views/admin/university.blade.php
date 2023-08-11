@@ -83,8 +83,16 @@
                   </x-InputField>
                 </div>
                 <div class="col-md-3 col-sm-12 mb-3">
-                  <x-InputField type="text" label="University Rank" name="university_rank" id="university_rank"
+                  <x-InputField type="number" label="University Rank" name="university_rank" id="university_rank"
                     :ft="$ft" :sd="$sd"></x-InputField>
+                </div>
+                <div class="col-md-3 col-sm-12 mb-3">
+                  <x-InputField type="number" label="QS Rank" name="qs_rank" id="qs_rank" :ft="$ft" :sd="$sd">
+                  </x-InputField>
+                </div>
+                <div class="col-md-3 col-sm-12 mb-3">
+                  <x-InputField type="number" label="US World Rank" name="us_world_rank" id="us_world_rank" :ft="$ft"
+                    :sd="$sd"></x-InputField>
                 </div>
                 <div class="col-md-3 col-sm-12 mb-3">
                   <x-InputField type="file" label="Logo" name="logo" id="logo" :ft="$ft" :sd="$sd"></x-InputField>
@@ -180,6 +188,8 @@
                   <td>
                     Founded : {{ $row->founded }} <br>
                     University Rank : {{ $row->university_rank }} <br>
+                    QS Rank : {{ $row->qs_rank }} <br>
+                    US World Rank : {{ $row->us_world_rank }} <br>
                     Inst Type : {{ $row->getInstType->type??'N/A' }} <br>
                   </td>
                   <td>

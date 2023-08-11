@@ -106,6 +106,8 @@ class UniversityC extends Controller
     $field->institute_type_id = $request['institute_type_id'];
     $field->founded = $request['founded'];
     $field->university_rank = $request['university_rank'];
+    $field->qs_rank = $request['qs_rank'];
+    $field->us_world_rank = $request['us_world_rank'];
     $field->meta_title = $request['meta_title'];
     $field->meta_keyword = $request['meta_keyword'];
     $field->meta_description = $request['meta_description'];
@@ -172,6 +174,8 @@ class UniversityC extends Controller
     $field->institute_type_id = $request['institute_type_id'];
     $field->founded = $request['founded'];
     $field->university_rank = $request['university_rank'];
+    $field->qs_rank = $request['qs_rank'];
+    $field->us_world_rank = $request['us_world_rank'];
     $field->meta_title = $request['meta_title'];
     $field->meta_keyword = $request['meta_keyword'];
     $field->meta_description = $request['meta_description'];

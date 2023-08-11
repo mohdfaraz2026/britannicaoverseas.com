@@ -197,7 +197,7 @@
 
         @foreach ($states as $row)
         <div class="item singles_item">
-          <a href="all-city-university">
+          <a href="{{ url($destination->destination_slug.'/'.$row->state_slug.'-universities') }}">
             <div class="fuc-box justify-content-center">
               <span><img src="{{ url('front/') }}/assets/img/city-icon.png"></span>
               <p>{{ $row->state }} <i class="fa fa-angle-right float-right"></i></p>
@@ -1145,278 +1145,27 @@
               </tr>
             </thead>
             <tbody>
+
+              @foreach ($universities as $row)
               <tr>
-                <td width="60" class="d-none d-sm-block"><img src="{{ url('front/') }}/assets/img/u-logo.jpeg" alt="">
+                <td width="60" class="d-none d-sm-block"><img src="{{ universityLogo($row->logo_path) }}"
+                    alt="{{ $row->name }}">
                 </td>
-                <td><a href="university-profile">University of Toronto - U of T</a><br>
-                  <a href="all-programs">VIEW ALL COURSES <i class=" ti-arrow-right"></i></a>
-                </td>
-                <td>
-                  <div class="circle-g">n/a</div>
+                <td><a href="{{ url($row->slug) }}">{{ $row->name }}</a><br>
+                  <a href="{{ url($row->slug.'/courses') }}">VIEW ALL COURSES <i class=" ti-arrow-right"></i></a>
                 </td>
                 <td>
-                  <div class="circle-c">13</div>
+                  <div class="circle-{{ $row->university_rank!=null?'c':'g' }}">{{ $row->university_rank??'N/A' }}</div>
                 </td>
                 <td>
-                  <div class="circle-c">49</div>
+                  <div class="circle-{{ $row->qs_rank!=null?'c':'g' }}">{{ $row->qs_rank??'N/A' }}</div>
+                </td>
+                <td>
+                  <div class="circle-{{ $row->us_world_rank!=null?'c':'g' }}">{{ $row->us_world_rank??'N/A' }}</div>
                 </td>
               </tr>
-              <tr>
-                <td width="60" class="d-none d-sm-block"><img src="{{ url('front/') }}/assets/img/u-logo.jpeg" alt="">
-                </td>
-                <td><a href="university-profile">The University of British Columbia - UBC</a><br>
-                  <a href="all-programs">VIEW ALL COURSES <i class=" ti-arrow-right"></i></a>
-                </td>
-                <td>
-                  <div class="circle-c">43</div>
-                </td>
-                <td>
-                  <div class="circle-g">n/a</div>
-                </td>
-                <td>
-                  <div class="circle-c">29</div>
-                </td>
-              </tr>
-              <tr>
-                <td width="60" class="d-none d-sm-block"><img src="{{ url('front/') }}/assets/img/u-logo.jpeg" alt="">
-                </td>
-                <td><a href="university-profile">McGill University</a><br>
-                  <a href="all-programs">VIEW ALL COURSES <i class=" ti-arrow-right"></i></a>
-                </td>
-                <td>
-                  <div class="circle-c">13</div>
-                </td>
-                <td>
-                  <div class="circle-c">49</div>
-                </td>
-                <td>
-                  <div class="circle-g">n/a</div>
-                </td>
-              </tr>
-              <tr>
-                <td width="60" class="d-none d-sm-block"><img src="{{ url('front/') }}/assets/img/u-logo.jpeg" alt="">
-                </td>
-                <td><a href="university-profile">University of Montreal - U de M</a><br>
-                  <a href="all-programs">VIEW ALL COURSES <i class=" ti-arrow-right"></i></a>
-                </td>
-                <td>
-                  <div class="circle-c">43</div>
-                </td>
-                <td>
-                  <div class="circle-g">n/a</div>
-                </td>
-                <td>
-                  <div class="circle-c">29</div>
-                </td>
-              </tr>
-              <tr>
-                <td width="60" class="d-none d-sm-block"><img src="{{ url('front/') }}/assets/img/u-logo.jpeg" alt="">
-                </td>
-                <td><a href="university-profile">University of Alberta - UAlberta</a><br>
-                  <a href="all-programs">VIEW ALL COURSES <i class=" ti-arrow-right"></i></a>
-                </td>
-                <td>
-                  <div class="circle-c">13</div>
-                </td>
-                <td>
-                  <div class="circle-c">49</div>
-                </td>
-                <td>
-                  <div class="circle-g">n/a</div>
-                </td>
-              </tr>
-              <tr>
-                <td width="60" class="d-none d-sm-block"><img src="{{ url('front/') }}/assets/img/u-logo.jpeg" alt="">
-                </td>
-                <td><a href="university-profile">McMaster University</a><br>
-                  <a href="all-programs">VIEW ALL COURSES <i class=" ti-arrow-right"></i></a>
-                </td>
-                <td>
-                  <div class="circle-c">43</div>
-                </td>
-                <td>
-                  <div class="circle-g">n/a</div>
-                </td>
-                <td>
-                  <div class="circle-c">29</div>
-                </td>
-              </tr>
-              <tr>
-                <td width="60" class="d-none d-sm-block"><img src="{{ url('front/') }}/assets/img/u-logo.jpeg" alt="">
-                </td>
-                <td><a href="university-profile">University of Calgary - UCalgary</a><br>
-                  <a href="all-programs">VIEW ALL COURSES <i class=" ti-arrow-right"></i></a>
-                </td>
-                <td>
-                  <div class="circle-c">13</div>
-                </td>
-                <td>
-                  <div class="circle-c">49</div>
-                </td>
-                <td>
-                  <div class="circle-g">n/a</div>
-                </td>
-              </tr>
-              <tr>
-                <td width="60" class="d-none d-sm-block"><img src="{{ url('front/') }}/assets/img/u-logo.jpeg" alt="">
-                </td>
-                <td><a href="university-profile">University of Waterloo - UWaterloo</a><br>
-                  <a href="all-programs">VIEW ALL COURSES <i class=" ti-arrow-right"></i></a>
-                </td>
-                <td>
-                  <div class="circle-c">43</div>
-                </td>
-                <td>
-                  <div class="circle-g">n/a</div>
-                </td>
-                <td>
-                  <div class="circle-c">29</div>
-                </td>
-              </tr>
-              <tr>
-                <td width="60" class="d-none d-sm-block"><img src="{{ url('front/') }}/assets/img/u-logo.jpeg" alt="">
-                </td>
-                <td><a href="university-profile">Western University - UWO</a><br>
-                  <a href="all-programs">VIEW ALL COURSES <i class=" ti-arrow-right"></i></a>
-                </td>
-                <td>
-                  <div class="circle-c">13</div>
-                </td>
-                <td>
-                  <div class="circle-c">49</div>
-                </td>
-                <td>
-                  <div class="circle-g">n/a</div>
-                </td>
-              </tr>
-              <tr>
-                <td width="60" class="d-none d-sm-block"><img src="{{ url('front/') }}/assets/img/u-logo.jpeg" alt="">
-                </td>
-                <td><a href="university-profile">Dalhousie University - Dal</a><br>
-                  <a href="all-programs">VIEW ALL COURSES <i class=" ti-arrow-right"></i></a>
-                </td>
-                <td>
-                  <div class="circle-c">43</div>
-                </td>
-                <td>
-                  <div class="circle-g">n/a</div>
-                </td>
-                <td>
-                  <div class="circle-c">29</div>
-                </td>
-              </tr>
-              <tr>
-                <td width="60" class="d-none d-sm-block"><img src="{{ url('front/') }}/assets/img/u-logo.jpeg" alt="">
-                </td>
-                <td><a href="university-profile">Laval University</a><br>
-                  <a href="all-programs">VIEW ALL COURSES <i class=" ti-arrow-right"></i></a>
-                </td>
-                <td>
-                  <div class="circle-c">13</div>
-                </td>
-                <td>
-                  <div class="circle-c">49</div>
-                </td>
-                <td>
-                  <div class="circle-g">n/a</div>
-                </td>
-              </tr>
-              <tr>
-                <td width="60" class="d-none d-sm-block"><img src="{{ url('front/') }}/assets/img/u-logo.jpeg" alt="">
-                </td>
-                <td><a href="university-profile">Simon Fraser University - SFU</a><br>
-                  <a href="all-programs">VIEW ALL COURSES <i class=" ti-arrow-right"></i></a>
-                </td>
-                <td>
-                  <div class="circle-c">43</div>
-                </td>
-                <td>
-                  <div class="circle-g">n/a</div>
-                </td>
-                <td>
-                  <div class="circle-c">29</div>
-                </td>
-              </tr>
-              <tr>
-                <td width="60" class="d-none d-sm-block"><img src="{{ url('front/') }}/assets/img/u-logo.jpeg" alt="">
-                </td>
-                <td><a href="university-profile">University of Manitoba - U of M</a><br>
-                  <a href="all-programs">VIEW ALL COURSES <i class=" ti-arrow-right"></i></a>
-                </td>
-                <td>
-                  <div class="circle-c">13</div>
-                </td>
-                <td>
-                  <div class="circle-c">49</div>
-                </td>
-                <td>
-                  <div class="circle-g">n/a</div>
-                </td>
-              </tr>
-              <tr>
-                <td width="60" class="d-none d-sm-block"><img src="{{ url('front/') }}/assets/img/u-logo.jpeg" alt="">
-                </td>
-                <td><a href="university-profile">University of Victoria - UVic</a><br>
-                  <a href="all-programs">VIEW ALL COURSES <i class=" ti-arrow-right"></i></a>
-                </td>
-                <td>
-                  <div class="circle-c">43</div>
-                </td>
-                <td>
-                  <div class="circle-g">n/a</div>
-                </td>
-                <td>
-                  <div class="circle-c">29</div>
-                </td>
-              </tr>
-              <tr>
-                <td width="60" class="d-none d-sm-block"><img src="{{ url('front/') }}/assets/img/u-logo.jpeg" alt="">
-                </td>
-                <td><a href="university-profile">University of Ottawa - uOttawa</a><br>
-                  <a href="all-programs">VIEW ALL COURSES <i class=" ti-arrow-right"></i></a>
-                </td>
-                <td>
-                  <div class="circle-c">13</div>
-                </td>
-                <td>
-                  <div class="circle-c">49</div>
-                </td>
-                <td>
-                  <div class="circle-g">n/a</div>
-                </td>
-              </tr>
-              <tr>
-                <td width="60" class="d-none d-sm-block"><img src="{{ url('front/') }}/assets/img/u-logo.jpeg" alt="">
-                </td>
-                <td><a href="university-profile">University of Saskatchewan - USask</a><br>
-                  <a href="all-programs">VIEW ALL COURSES <i class=" ti-arrow-right"></i></a>
-                </td>
-                <td>
-                  <div class="circle-c">43</div>
-                </td>
-                <td>
-                  <div class="circle-g">n/a</div>
-                </td>
-                <td>
-                  <div class="circle-c">29</div>
-                </td>
-              </tr>
-              <tr>
-                <td width="60" class="d-none d-sm-block"><img src="{{ url('front/') }}/assets/img/u-logo.jpeg" alt="">
-                </td>
-                <td><a href="university-profile">York University</a><br>
-                  <a href="all-programs">VIEW ALL COURSES <i class=" ti-arrow-right"></i></a>
-                </td>
-                <td>
-                  <div class="circle-c">13</div>
-                </td>
-                <td>
-                  <div class="circle-c">49</div>
-                </td>
-                <td>
-                  <div class="circle-g">n/a</div>
-                </td>
-              </tr>
+              @endforeach
+
             </tbody>
           </table>
         </div>
@@ -1750,14 +1499,7 @@
       <div class="col-lg-12 col-md-12 col-sm-12 p-0">
         <div class="container">
           <div class="custom-tab customize-tab tabs_creative mb-0">
-            {{-- <ul class="nav nav-tabs pb-2 b-0 vertically-scrollbar mb-2" id="myTab" role="tablist">
-              <li class="nav-item"><a class="nav-link active" id="artical1-tab" data-toggle="tab" href="#artical1"
-                  role="tab" aria-controls="home" aria-selected="true" aria-expanded="true">Artical Name 1</a></li>
-              <li class="nav-item"><a class="nav-link" id="artical2-tab" data-toggle="tab" href="#artical2" role="tab"
-                  aria-controls="profile" aria-selected="false" aria-expanded="false">Artical Name 2</a></li>
-              <li class="nav-item"><a class="nav-link" id="artical3-tab" data-toggle="tab" href="#artical3" role="tab"
-                  aria-controls="contact" aria-selected="false" aria-expanded="false">Artical Name 3</a></li>
-            </ul> --}}
+
             <div class="tab-content" id="myTabContent" style="margin:0px -10px">
               <div class="tab-pane fade active show pb-0" id="artical1" role="tabpanel" aria-labelledby="artical1-tab"
                 aria-expanded="true">
