@@ -175,7 +175,7 @@ class UserC extends Controller
 
     $field = User::find($id);
     if ($request->hasFile('profile_picture')) {
-      $fileOriginalName = $request->file('file')->getClientOriginalName();
+      $fileOriginalName = $request->file('profile_picture')->getClientOriginalName();
       $fileNameWithoutExtention = pathinfo($fileOriginalName, PATHINFO_FILENAME);
       $file_name_slug = slugify($fileNameWithoutExtention);
       $fileExtention = $request->file('profile_picture')->getClientOriginalExtension();
