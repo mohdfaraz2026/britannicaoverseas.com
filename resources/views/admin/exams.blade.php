@@ -45,19 +45,24 @@
               @csrf
               <div class="row">
                 <div class="col-md-4 col-sm-12 mb-3">
-                  <x-InputField type="text" label="Exam Name" name="exam_name" id="exam_name" :ft="$ft" :sd="$sd"></x-InputField>
+                  <x-InputField type="text" label="Exam Name" name="exam_name" id="exam_name" :ft="$ft" :sd="$sd">
+                  </x-InputField>
                 </div>
                 <div class="col-md-4 col-sm-12 mb-3">
-                  <x-InputField type="file" label="Thumbnail" name="thumbnail" id="thumbnail" :ft="$ft" :sd="$sd"></x-InputField>
+                  <x-InputField type="file" label="Thumbnail" name="thumbnail" id="thumbnail" :ft="$ft" :sd="$sd">
+                  </x-InputField>
                 </div>
                 <div class="col-md-12 col-sm-12 mb-3">
-                  <x-InputField type="text" label="Enter Heading" name="title" id="title" :ft="$ft" :sd="$sd"></x-InputField>
+                  <x-InputField type="text" label="Enter Heading" name="title" id="title" :ft="$ft" :sd="$sd">
+                  </x-InputField>
                 </div>
                 <div class="col-md-12 col-sm-12 mb-3">
-                  <x-TextareaField label="Shortnote" name="shortnote" id="shortnote" :ft="$ft" :sd="$sd"></x-TextareaField>
+                  <x-TextareaField label="Shortnote" name="shortnote" id="shortnote" :ft="$ft" :sd="$sd">
+                  </x-TextareaField>
                 </div>
                 <div class="col-md-12 col-sm-12 mb-3">
-                  <x-TextareaField label="Description" name="description" id="description" :ft="$ft" :sd="$sd"></x-TextareaField>
+                  <x-TextareaField label="Description" name="description" id="description" :ft="$ft" :sd="$sd">
+                  </x-TextareaField>
                 </div>
               </div>
               <hr>
@@ -65,10 +70,10 @@
               <x-SeoField :ft="$ft" :sd="$sd"></x-SeoField>
               <!--  SEO INPUT FILED COMPONENT END  -->
               @if ($ft == 'add')
-                <button type="reset" class="btn btn-sm btn-warning  mr-1"><i class="ti-trash"></i> Reset</button>
+              <button type="reset" class="btn btn-sm btn-warning  mr-1"><i class="ti-trash"></i> Reset</button>
               @endif
               @if ($ft == 'edit')
-                <a href="{{ aurl($page_route) }}" class="btn btn-sm btn-info "><i class="ti-trash"></i> Cancel</a>
+              <a href="{{ aurl($page_route) }}" class="btn btn-sm btn-info "><i class="ti-trash"></i> Cancel</a>
               @endif
               <button class="btn btn-sm btn-primary" type="submit">Submit</button>
             </form>
@@ -81,7 +86,7 @@
       <div class="col-12">
         <div class="card">
           <div class="card-body">
-            <table id="datatable" class="table table-bordered dt-responsive nowrap w-100">
+            <table id="datatable" class="table table-bordered dt-responsiv nowra w-100">
               <thead>
                 <tr>
                   <th>Sr. No.</th>
@@ -105,7 +110,8 @@
                   <td>{{ $row->title }}</td>
                   <td>
                     @if ($row->shortnote != null)
-                    <button type="button" class="btn btn-xs btn-outline-info waves-effect waves-light" data-bs-toggle="modal" data-bs-target="#SModalScrollable{{ $row->id }}">View</button>
+                    <button type="button" class="btn btn-xs btn-outline-info waves-effect waves-light"
+                      data-bs-toggle="modal" data-bs-target="#SModalScrollable{{ $row->id }}">View</button>
                     <div class="modal fade" id="SModalScrollable{{ $row->id }}" tabindex="-1" role="dialog"
                       aria-labelledby="SModalScrollableTitle{{ $row->id }}" aria-hidden="true">
                       <div class="modal-dialog modal-dialog-scrollable">
@@ -131,7 +137,8 @@
                   </td>
                   <td>
                     @if ($row->description != null)
-                    <button type="button" class="btn btn-xs btn-outline-info waves-effect waves-light" data-bs-toggle="modal" data-bs-target="#DesModalScrollable{{ $row->id }}">View</button>
+                    <button type="button" class="btn btn-xs btn-outline-info waves-effect waves-light"
+                      data-bs-toggle="modal" data-bs-target="#DesModalScrollable{{ $row->id }}">View</button>
                     <div class="modal fade" id="DesModalScrollable{{ $row->id }}" tabindex="-1" role="dialog"
                       aria-labelledby="DesModalScrollableTitle{{ $row->id }}" aria-hidden="true">
                       <div class="modal-dialog modal-dialog-scrollable">
@@ -164,7 +171,8 @@
                   </td>
                   <td>
                     @if ($row->meta_title != null)
-                    <button type="button" class="btn btn-xs btn-outline-info waves-effect waves-light" data-bs-toggle="modal" data-bs-target="#SeoModalScrollable{{ $row->id }}">View</button>
+                    <button type="button" class="btn btn-xs btn-outline-info waves-effect waves-light"
+                      data-bs-toggle="modal" data-bs-target="#SeoModalScrollable{{ $row->id }}">View</button>
                     <div class="modal fade" id="SeoModalScrollable{{ $row->id }}" tabindex="-1" role="dialog"
                       aria-labelledby="SeoModalScrollableTitle{{ $row->id }}" aria-hidden="true">
                       <div class="modal-dialog modal-dialog-scrollable">
@@ -196,6 +204,10 @@
                     <a href="{{ url('/admin/exam-content/'.$row->id) }}"
                       class="waves-effect waves-light btn btn-xs btn-outline btn-success">
                       <i class="fa fa-eye" aria-hidden="true"></i>
+                    </a>
+                    <a href="{{ url('/admin/exam-faqs/'.$row->id) }}"
+                      class="waves-effect waves-light btn btn-xs btn-outline btn-primary">
+                      Faq
                     </a>
                     <a href="javascript:void()" onclick="DeleteAjax('{{ $row->id }}')"
                       class="waves-effect waves-light btn btn-xs btn-outline btn-danger">

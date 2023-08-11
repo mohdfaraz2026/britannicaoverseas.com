@@ -12,6 +12,7 @@ use App\Http\Controllers\admin\DestinationFaqC;
 use App\Http\Controllers\admin\DynamicPageSeoC;
 use App\Http\Controllers\admin\ExamC;
 use App\Http\Controllers\admin\ExamContentC;
+use App\Http\Controllers\admin\ExamFaqC;
 use App\Http\Controllers\admin\FeesAndDeadlineC;
 use App\Http\Controllers\admin\InstituteTypeC;
 use App\Http\Controllers\admin\LevelC;
@@ -340,6 +341,14 @@ Route::middleware(['adminLoggedIn'])->group(function () {
       Route::get('/delete/{id}', [ExamC::class, 'delete']);
       Route::get('/update/{id}', [ExamC::class, 'index']);
       Route::post('/update/{id}', [ExamC::class, 'update']);
+    });
+    Route::prefix('/exam-faqs')->group(function () {
+      Route::get('/get-data', [ExamFaqC::class, 'getData']);
+      Route::get('/delete/{id}', [ExamFaqC::class, 'delete']);
+      Route::post('/store-ajax', [ExamFaqC::class, 'storeAjax']);
+      Route::get('/{exam_id}/', [ExamFaqC::class, 'index']);
+      Route::get('/{exam_id}/update/{id}', [ExamFaqC::class, 'index']);
+      Route::post('/{exam_id}/update/{id}', [ExamFaqC::class, 'update']);
     });
     Route::prefix('/exam-content')->group(function () {
       Route::get('/{exam_id}', [ExamContentC::class, 'index']);
