@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\DynamicPageSeo;
 use App\Models\Exam;
 use App\Models\ExamContent;
+use App\Models\ExamFaq;
 use Illuminate\Http\Request;
 
 class ExamFc extends Controller
@@ -22,6 +23,7 @@ class ExamFc extends Controller
     $row = Exam::where('exam_slug', $slug)->first();
     $exams = Exam::where(['status' => 1])->where('exam_slug', '!=', $slug)->get();
     $examcontent = ExamContent::where(['exam_id' => $row->id])->get();
+    $faqs = ExamFaq::where(['exam_id' => $row->id])->get();
 
     $page_url = url()->current();
 
@@ -46,7 +48,7 @@ class ExamFc extends Controller
 
     $og_image_path = null;
 
-    $data = compact('exams', 'examcontent', 'row', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path');
+    $data = compact('exams', 'examcontent', 'row', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path', 'faqs');
     return view('front.exam-detail')->with($data);
   }
 }
