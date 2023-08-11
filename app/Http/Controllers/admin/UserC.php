@@ -35,51 +35,6 @@ class UserC extends Controller
     $data = compact('roles', 'sd', 'ft', 'title', 'page_title', 'page_route', 'page_no', 'url');
     return view('admin.users')->with($data);
   }
-  public function storeAjax(Request $request)
-  {
-    $validator = Validator::make($request->all(), [
-      'name' => 'required',
-      'email' => 'nullable|unique:users,email',
-      'mobile' => 'nullable|unique:users,mobile',
-      'profile_picture' => 'nullable|max:5000|mimes:jpg,jpeg,png,gif',
-    ]);
-
-    if ($validator->fails()) {
-      return response()->json([
-        'error' => $validator->errors(),
-      ]);
-    }
-
-    $field = new User();
-    if ($request->hasFile('profile_picture')) {
-      $fileOriginalName = $request->file('profile_picture')->getClientOriginalName();
-      $fileNameWithoutExtention = pathinfo($fileOriginalName, PATHINFO_FILENAME);
-      $file_name_slug = slugify($fileNameWithoutExtention);
-      $fileExtention = $request->file('profile_picture')->getClientOriginalExtension();
-      $file_name = $file_name_slug . '_' . time() . '.' . $fileExtention;
-      $move = $request->file('profile_picture')->move('uploads/users/', $file_name);
-      if ($move) {
-        $field->profile_picture = 'uploads/users/' . $file_name;
-      }
-    }
-    $field->name = $request['name'];
-    $field->email = $request['email'];
-    $field->username = $request['email'];
-    $field->password = Str::random(10);
-    $field->mobile = $request['mobile'];
-    $field->role = 'author';
-    $field->shortnote = $request['shortnote'];
-    $field->highlights = $request['highlights'];
-    $field->experiance = $request['experiance'];
-    $field->education = $request['education'];
-    $field->save();
-    return response()->json(['success' => 'Record hase been added succesfully.']);
-  }
-  public function delete($id)
-  {
-    //echo $id;
-    echo $result = User::find($id)->delete();
-  }
   public function getData(Request $request)
   {
     // return $request;
@@ -166,6 +121,47 @@ class UserC extends Controller
     $output .= '<div>' . $rows->links('pagination::bootstrap-5') . '</div>';
     return $output;
   }
+  public function storeAjax(Request $request)
+  {
+    $validator = Validator::make($request->all(), [
+      'name' => 'required',
+      'email' => 'nullable|unique:users,email',
+      'mobile' => 'nullable|unique:users,mobile',
+      'profile_picture' => 'nullable|max:5000|mimes:jpg,jpeg,png,gif',
+    ]);
+
+    if ($validator->fails()) {
+      return response()->json([
+        'error' => $validator->errors(),
+      ]);
+    }
+
+    $field = new User();
+    if ($request->hasFile('profile_picture')) {
+      $fileOriginalName = $request->file('profile_picture')->getClientOriginalName();
+      $fileNameWithoutExtention = pathinfo($fileOriginalName, PATHINFO_FILENAME);
+      $file_name_slug = slugify($fileNameWithoutExtention);
+      $fileExtention = $request->file('profile_picture')->getClientOriginalExtension();
+      $file_name = $file_name_slug . '_' . time() . '.' . $fileExtention;
+      $move = $request->file('profile_picture')->move('uploads/users/', $file_name);
+      if ($move) {
+        $field->profile_picture = 'uploads/users/' . $file_name;
+      }
+    }
+    $field->name = $request['name'];
+    $field->slug = slugify($request['name']);
+    $field->email = $request['email'];
+    $field->username = $request['email'];
+    $field->password = Str::random(10);
+    $field->mobile = $request['mobile'];
+    $field->role = 'author';
+    $field->shortnote = $request['shortnote'];
+    $field->highlights = $request['highlights'];
+    $field->experiance = $request['experiance'];
+    $field->education = $request['education'];
+    $field->save();
+    return response()->json(['success' => 'Record hase been added succesfully.']);
+  }
   public function update($id, Request $request)
   {
     $request->validate(
@@ -190,6 +186,7 @@ class UserC extends Controller
       }
     }
     $field->name = $request['name'];
+    $field->slug = slugify($request['name']);
     $field->email = $request['email'];
     $field->username = $request['email'];
     $field->password = Str::random(10);
@@ -202,5 +199,10 @@ class UserC extends Controller
     $field->save();
     session()->flash('smsg', 'Record has been updated successfully.');
     return redirect('admin/users');
+  }
+  public function delete($id)
+  {
+    //echo $id;
+    echo $result = User::find($id)->delete();
   }
 }
