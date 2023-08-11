@@ -36,6 +36,7 @@ use App\Http\Controllers\admin\UploadFilesC;
 use App\Http\Controllers\admin\UserC;
 use App\Http\Controllers\CommonController;
 use App\Http\Controllers\front\AboutFc;
+use App\Http\Controllers\front\AuthorFc;
 use App\Http\Controllers\front\BlogFc;
 use App\Http\Controllers\front\ContactFc;
 use App\Http\Controllers\front\DestinationFc;
@@ -485,6 +486,8 @@ Route::get('/terms-conditions', [HomeFc::class, 'termsConditions']);
 Route::get('/privacy-policy', [HomeFc::class, 'privacyPolicy']);
 Route::get('/faqs', [HomeFc::class, 'faqs']);
 Route::get('/cities', [DestinationFc::class, 'destinationList']);
+
+Route::get('/author/{author_slug}', [AuthorFc::class, 'index']);
 
 $destinations = Destination::where(['status' => 1])->get();
 foreach ($destinations as $row) {
