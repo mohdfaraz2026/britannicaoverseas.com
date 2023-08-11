@@ -50,7 +50,7 @@
   </div>
   <div class="container text-center" style="position:absolute">
     <div class="hero-caption mb-2">
-      <h1 class="big-header-capt cl_2 mb-0">Study in Canada</h1>
+      <h1 class="big-header-capt cl_2 mb-0">Study in {{ $destination->country }}</h1>
       <p>Study any topic, anytime. Explore thousands of courses for the lowest price ever!</p>
     </div>
     <div class="row justify-content-center">
@@ -216,7 +216,7 @@
       <div class="col-lg-12 col-md-12 col-sm-12">
         <div class="sec-heading">
           <div class="sec-heading">
-            <h2>Top <span class="theme-cl">College Collections</span> Of Canada</h2>
+            <h2>Top <span class="theme-cl">College Collections</span> Of {{ $destination->country }}</h2>
           </div>
         </div>
       </div>
@@ -230,7 +230,7 @@
               <div class="education_block_thumb n-shadow"><img src="{{ url('front/') }}/assets/img/d1.jpg"
                   class="img-fluid" alt=""></div>
               <div class="education_block_body">
-                <h4 class="bl-title">Best Colleges for Data Science and Analytics in Canada</h4>
+                <h4 class="bl-title">Best Colleges for Data Science and Analytics in {{ $destination->country }}</h4>
                 <p>Check Details of Best colleges for Data Science and Analytics for ranking fees and admission details
                 </p>
                 <a href="all-city-university" class="btn btn-modern float-left mt-3 mb-4">View Colleges<span><i
@@ -244,7 +244,7 @@
               <div class="education_block_thumb n-shadow"><img src="{{ url('front/') }}/assets/img/d2.jpg"
                   class="img-fluid" alt=""></div>
               <div class="education_block_body">
-                <h4 class="bl-title">Best Colleges for Data Science and Analytics in Canada</h4>
+                <h4 class="bl-title">Best Colleges for Data Science and Analytics in {{ $destination->country }}</h4>
                 <p>Check Details of Best colleges for Data Science and Analytics for ranking fees and admission details
                 </p>
                 <a href="all-city-university" class="btn btn-modern float-left mt-3 mb-4">View Colleges<span><i
@@ -258,7 +258,7 @@
               <div class="education_block_thumb n-shadow"><img src="{{ url('front/') }}/assets/img/d3.jpg"
                   class="img-fluid" alt=""></div>
               <div class="education_block_body">
-                <h4 class="bl-title">Best Colleges for Data Science and Analytics in Canada</h4>
+                <h4 class="bl-title">Best Colleges for Data Science and Analytics in {{ $destination->country }}</h4>
                 <p>Check Details of Best colleges for Data Science and Analytics for ranking fees and admission details
                 </p>
                 <a href="all-city-university" class="btn btn-modern float-left mt-3 mb-4">View Colleges<span><i
@@ -272,7 +272,7 @@
               <div class="education_block_thumb n-shadow"><img src="{{ url('front/') }}/assets/img/d4.jpg"
                   class="img-fluid" alt=""></div>
               <div class="education_block_body">
-                <h4 class="bl-title">Best Colleges for Data Science and Analytics in Canada</h4>
+                <h4 class="bl-title">Best Colleges for Data Science and Analytics in {{ $destination->country }}</h4>
                 <p>Check Details of Best colleges for Data Science and Analytics for ranking fees and admission details
                 </p>
                 <a href="all-city-university" class="btn btn-modern float-left mt-3 mb-4">View Colleges<span><i
@@ -1073,7 +1073,7 @@
       <div class="col-lg-12 col-md-12 col-sm-12">
         <div class="sec-heading">
           <div class="sec-heading">
-            <h2>Top <span class="theme-cl">Universities</span> In Canada</h2>
+            <h2>Top <span class="theme-cl">Universities</span> In {{ $destination->country }}</h2>
           </div>
         </div>
       </div>
@@ -1427,7 +1427,7 @@
 <section class="bg-light" style="display: none">
   <div class="container">
     <div class="sec-heading">
-      <h2>Popular <span class="theme-cl">Scholarship</span> For Canada</h2>
+      <h2>Popular <span class="theme-cl">Scholarship</span> For {{ $destination->country }}</h2>
     </div>
     <div class="row card-items">
       <div class="col-lg-4 col-md-4 col-sm-6">
@@ -1580,7 +1580,7 @@
     <div class="row">
       <div class="col-lg-12 col-md-12 col-sm-12">
         <div class="sec-heading">
-          <h2>Exams For <span class="theme-cl">Canada</span></h2>
+          <h2>Exams For <span class="theme-cl">{{ $destination->country }}</span></h2>
         </div>
       </div>
     </div>
@@ -1735,6 +1735,8 @@
     </div>
   </div>
 </section>
+
+@if ($blogs->count()>0)
 <section class="min-sec bg-light">
   <div class="container">
     <div class="row justify-content-center">
@@ -1748,280 +1750,43 @@
       <div class="col-lg-12 col-md-12 col-sm-12 p-0">
         <div class="container">
           <div class="custom-tab customize-tab tabs_creative mb-0">
-            <ul class="nav nav-tabs pb-2 b-0 vertically-scrollbar mb-2" id="myTab" role="tablist">
+            {{-- <ul class="nav nav-tabs pb-2 b-0 vertically-scrollbar mb-2" id="myTab" role="tablist">
               <li class="nav-item"><a class="nav-link active" id="artical1-tab" data-toggle="tab" href="#artical1"
                   role="tab" aria-controls="home" aria-selected="true" aria-expanded="true">Artical Name 1</a></li>
               <li class="nav-item"><a class="nav-link" id="artical2-tab" data-toggle="tab" href="#artical2" role="tab"
                   aria-controls="profile" aria-selected="false" aria-expanded="false">Artical Name 2</a></li>
               <li class="nav-item"><a class="nav-link" id="artical3-tab" data-toggle="tab" href="#artical3" role="tab"
                   aria-controls="contact" aria-selected="false" aria-expanded="false">Artical Name 3</a></li>
-            </ul>
+            </ul> --}}
             <div class="tab-content" id="myTabContent" style="margin:0px -10px">
               <div class="tab-pane fade active show pb-0" id="artical1" role="tabpanel" aria-labelledby="artical1-tab"
                 aria-expanded="true">
                 <div class="arrow_slide three_slide arrow_middle">
-                  <!-- Single Slide -->
+
+                  @foreach ($blogs as $row)
                   <div class="singles_items">
                     <div class="education_block_grid style_2">
                       <div class="education_block_thumb n-shadow">
-                        <a href="article-detail"><img src="{{ url('front/') }}/assets/img/co-1.jpg" class="img-fluid"
-                            alt=""></a>
-                        <div class="cources_price">MBBS</div>
+                        <a href="{{ url($row->slug) }}">
+                          <img src="{{ asset($row->thumbnail_path) }}" class="img-fluid" alt="{{ $row->title }}">
+                        </a>
+                        <div class="cources_price">{{ $row->getCategory->category_name }}</div>
                       </div>
                       <div class="education_block_body">
-                        <h4 class="bl-title"><a href="article-detail">Lorem Ipsum is simply dummy text of the
-                            printing.</a></h4>
+                        <h4 class="bl-title">
+                          <a href="{{ url($row->slug) }}">{{ $row->title }}</a>
+                        </h4>
                       </div>
                       <div class="cources_info_style3">
                         <ul>
                           <li><i class="ti-calendar mr-2"></i>24 Aug 22</li>
-                          <li><i class="ti-eye mr-2"></i>55 Views</li>
-                          <li><i class="ti-star text-warning mr-2"></i>4.7 Rating</li>
+                          {{-- <li><i class="ti-eye mr-2"></i>55 Views</li>
+                          <li><i class="ti-star text-warning mr-2"></i>4.7 Rating</li> --}}
                         </ul>
                       </div>
                     </div>
                   </div>
-                  <!-- Single Slide -->
-                  <div class="singles_items">
-                    <div class="education_block_grid style_2">
-                      <div class="education_block_thumb n-shadow">
-                        <a href="article-detail"><img src="{{ url('front/') }}/assets/img/co-2.jpg" class="img-fluid"
-                            alt=""></a>
-                        <div class="cources_price">MBA</div>
-                      </div>
-                      <div class="education_block_body">
-                        <h4 class="bl-title"><a href="article-detail">Lorem Ipsum is simply dummy text of the
-                            printing.</a></h4>
-                      </div>
-                      <div class="cources_info_style3">
-                        <ul>
-                          <li><i class="ti-calendar mr-2"></i>24 Aug 22</li>
-                          <li><i class="ti-eye mr-2"></i>55 Views</li>
-                          <li><i class="ti-star text-warning mr-2"></i>4.7 Rating</li>
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-                  <!-- Single Slide -->
-                  <div class="singles_items">
-                    <div class="education_block_grid style_2">
-                      <div class="education_block_thumb n-shadow">
-                        <a href="article-detail"><img src="{{ url('front/') }}/assets/img/co-3.jpg" class="img-fluid"
-                            alt=""></a>
-                        <div class="cources_price">LAW</div>
-                      </div>
-                      <div class="education_block_body">
-                        <h4 class="bl-title"><a href="article-detail">Lorem Ipsum is simply dummy text of the
-                            printing.</a></h4>
-                      </div>
-                      <div class="cources_info_style3">
-                        <ul>
-                          <li><i class="ti-calendar mr-2"></i>24 Aug 22</li>
-                          <li><i class="ti-eye mr-2"></i>55 Views</li>
-                          <li><i class="ti-star text-warning mr-2"></i>4.7 Rating</li>
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-                  <!-- Single Slide -->
-                  <div class="singles_items">
-                    <div class="education_block_grid style_2">
-                      <div class="education_block_thumb n-shadow">
-                        <a href="article-detail"><img src="{{ url('front/') }}/assets/img/co-4.jpg" class="img-fluid"
-                            alt=""></a>
-                        <div class="cources_price">P.HD</div>
-                      </div>
-                      <div class="education_block_body">
-                        <h4 class="bl-title"><a href="article-detail">Lorem Ipsum is simply dummy text of the
-                            printing.</a></h4>
-                      </div>
-                      <div class="cources_info_style3">
-                        <ul>
-                          <li><i class="ti-calendar mr-2"></i>24 Aug 22</li>
-                          <li><i class="ti-eye mr-2"></i>55 Views</li>
-                          <li><i class="ti-star text-warning mr-2"></i>4.7 Rating</li>
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="tab-pane fade pb-0" id="artical2" role="tabpanel" aria-labelledby="artical2-tab"
-                aria-expanded="false">
-                <div class="arrow_slide three_slide arrow_middle">
-                  <!-- Single Slide -->
-                  <div class="singles_items">
-                    <div class="education_block_grid style_2">
-                      <div class="education_block_thumb n-shadow">
-                        <a href="article-detail"><img src="{{ url('front/') }}/assets/img/co-1.jpg" class="img-fluid"
-                            alt=""></a>
-                        <div class="cources_price">MBBS2</div>
-                      </div>
-                      <div class="education_block_body">
-                        <h4 class="bl-title"><a href="article-detail">Lorem Ipsum is simply dummy text of the
-                            printing.</a></h4>
-                      </div>
-                      <div class="cources_info_style3">
-                        <ul>
-                          <li><i class="ti-calendar mr-2"></i>24 Aug 22</li>
-                          <li><i class="ti-eye mr-2"></i>55 Views</li>
-                          <li><i class="ti-star text-warning mr-2"></i>4.7 Rating</li>
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-                  <!-- Single Slide -->
-                  <div class="singles_items">
-                    <div class="education_block_grid style_2">
-                      <div class="education_block_thumb n-shadow">
-                        <a href="article-detail"><img src="{{ url('front/') }}/assets/img/co-2.jpg" class="img-fluid"
-                            alt=""></a>
-                        <div class="cources_price">MBA</div>
-                      </div>
-                      <div class="education_block_body">
-                        <h4 class="bl-title"><a href="article-detail">Lorem Ipsum is simply dummy text of the
-                            printing.</a></h4>
-                      </div>
-                      <div class="cources_info_style3">
-                        <ul>
-                          <li><i class="ti-calendar mr-2"></i>24 Aug 22</li>
-                          <li><i class="ti-eye mr-2"></i>55 Views</li>
-                          <li><i class="ti-star text-warning mr-2"></i>4.7 Rating</li>
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-                  <!-- Single Slide -->
-                  <div class="singles_items">
-                    <div class="education_block_grid style_2">
-                      <div class="education_block_thumb n-shadow">
-                        <a href="article-detail"><img src="{{ url('front/') }}/assets/img/co-3.jpg" class="img-fluid"
-                            alt=""></a>
-                        <div class="cources_price">LAW</div>
-                      </div>
-                      <div class="education_block_body">
-                        <h4 class="bl-title"><a href="article-detail">Lorem Ipsum is simply dummy text of the
-                            printing.</a></h4>
-                      </div>
-                      <div class="cources_info_style3">
-                        <ul>
-                          <li><i class="ti-calendar mr-2"></i>24 Aug 22</li>
-                          <li><i class="ti-eye mr-2"></i>55 Views</li>
-                          <li><i class="ti-star text-warning mr-2"></i>4.7 Rating</li>
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-                  <!-- Single Slide -->
-                  <div class="singles_items">
-                    <div class="education_block_grid style_2">
-                      <div class="education_block_thumb n-shadow">
-                        <a href="article-detail"><img src="{{ url('front/') }}/assets/img/co-4.jpg" class="img-fluid"
-                            alt=""></a>
-                        <div class="cources_price">P.HD</div>
-                      </div>
-                      <div class="education_block_body">
-                        <h4 class="bl-title"><a href="article-detail">Lorem Ipsum is simply dummy text of the
-                            printing.</a></h4>
-                      </div>
-                      <div class="cources_info_style3">
-                        <ul>
-                          <li><i class="ti-calendar mr-2"></i>24 Aug 22</li>
-                          <li><i class="ti-eye mr-2"></i>55 Views</li>
-                          <li><i class="ti-star text-warning mr-2"></i>4.7 Rating</li>
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="tab-pane fade pb-0" id="artical3" role="tabpanel" aria-labelledby="artical3-tab"
-                aria-expanded="false">
-                <div class="arrow_slide three_slide arrow_middle">
-                  <!-- Single Slide -->
-                  <div class="singles_items">
-                    <div class="education_block_grid style_2">
-                      <div class="education_block_thumb n-shadow">
-                        <a href="article-detail"><img src="{{ url('front/') }}/assets/img/co-1.jpg" class="img-fluid"
-                            alt=""></a>
-                        <div class="cources_price">MBBS3</div>
-                      </div>
-                      <div class="education_block_body">
-                        <h4 class="bl-title"><a href="article-detail">Lorem Ipsum is simply dummy text of the
-                            printing.</a></h4>
-                      </div>
-                      <div class="cources_info_style3">
-                        <ul>
-                          <li><i class="ti-calendar mr-2"></i>24 Aug 22</li>
-                          <li><i class="ti-eye mr-2"></i>55 Views</li>
-                          <li><i class="ti-star text-warning mr-2"></i>4.7 Rating</li>
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-                  <!-- Single Slide -->
-                  <div class="singles_items">
-                    <div class="education_block_grid style_2">
-                      <div class="education_block_thumb n-shadow">
-                        <a href="article-detail"><img src="{{ url('front/') }}/assets/img/co-2.jpg" class="img-fluid"
-                            alt=""></a>
-                        <div class="cources_price">MBA</div>
-                      </div>
-                      <div class="education_block_body">
-                        <h4 class="bl-title"><a href="article-detail">Lorem Ipsum is simply dummy text of the
-                            printing.</a></h4>
-                      </div>
-                      <div class="cources_info_style3">
-                        <ul>
-                          <li><i class="ti-calendar mr-2"></i>24 Aug 22</li>
-                          <li><i class="ti-eye mr-2"></i>55 Views</li>
-                          <li><i class="ti-star text-warning mr-2"></i>4.7 Rating</li>
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-                  <!-- Single Slide -->
-                  <div class="singles_items">
-                    <div class="education_block_grid style_2">
-                      <div class="education_block_thumb n-shadow">
-                        <a href="article-detail"><img src="{{ url('front/') }}/assets/img/co-3.jpg" class="img-fluid"
-                            alt=""></a>
-                        <div class="cources_price">LAW</div>
-                      </div>
-                      <div class="education_block_body">
-                        <h4 class="bl-title"><a href="article-detail">Lorem Ipsum is simply dummy text of the
-                            printing.</a></h4>
-                      </div>
-                      <div class="cources_info_style3">
-                        <ul>
-                          <li><i class="ti-calendar mr-2"></i>24 Aug 22</li>
-                          <li><i class="ti-eye mr-2"></i>55 Views</li>
-                          <li><i class="ti-star text-warning mr-2"></i>4.7 Rating</li>
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-                  <!-- Single Slide -->
-                  <div class="singles_items">
-                    <div class="education_block_grid style_2">
-                      <div class="education_block_thumb n-shadow">
-                        <a href="article-detail"><img src="{{ url('front/') }}/assets/img/co-4.jpg" class="img-fluid"
-                            alt=""></a>
-                        <div class="cources_price">P.HD</div>
-                      </div>
-                      <div class="education_block_body">
-                        <h4 class="bl-title"><a href="article-detail">Lorem Ipsum is simply dummy text of the
-                            printing.</a></h4>
-                      </div>
-                      <div class="cources_info_style3">
-                        <ul>
-                          <li><i class="ti-calendar mr-2"></i>24 Aug 22</li>
-                          <li><i class="ti-eye mr-2"></i>55 Views</li>
-                          <li><i class="ti-star text-warning mr-2"></i>4.7 Rating</li>
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
+                  @endforeach
                 </div>
               </div>
             </div>
@@ -2030,12 +1795,14 @@
       </div>
     </div>
     <div class="row justify-content-center">
-      <a href="articles" class="btn btn-modern float-none">View all Articals<span><i
-            class="ti-arrow-right"></i></span></a>
+      <a href="{{ url('articles') }}" class="btn btn-modern float-none">
+        View all Articals<span><i class="ti-arrow-right"></i></span>
+      </a>
     </div>
   </div>
 </section>
 
+@endif
 
 <!-- ============================== Start Newsletter ================================== -->
 <section class="bg-cover newsletter inverse-theme" style="background:url({{ url('/front/') }}/assets/img/banner-2.jpg);"

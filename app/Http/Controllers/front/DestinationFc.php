@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\front;
 
 use App\Http\Controllers\Controller;
+use App\Models\Blog;
 use App\Models\Destination;
 use App\Models\DestinationFaq;
 use App\Models\DynamicPageSeo;
@@ -44,7 +45,9 @@ class DestinationFc extends Controller
 
     $og_image_path = null;
 
-    $data = compact('destination', 'destinations', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path', 'faqs', 'states', 'universities');
+    $blogs = Blog::limit(9)->orderBy('id', 'desc')->get();
+
+    $data = compact('destination', 'destinations', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path', 'faqs', 'states', 'universities', 'blogs');
     return view('front.destination')->with($data);
   }
   public function destinationList(Request $request)
