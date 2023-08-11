@@ -12,7 +12,7 @@ class DestinationC extends Controller
 {
   public function index($id = null)
   {
-    $users = User::where('role','!=','admin')->get();
+    $users = User::where('role', '!=', 'admin')->get();
     $countries = Country::all();
     $rows = Destination::get();
     if ($id != null) {
@@ -32,7 +32,7 @@ class DestinationC extends Controller
     }
     $page_title = "Destination";
     $page_route = "destinations";
-    $data = compact('rows', 'sd', 'ft', 'url', 'title', 'page_title', 'page_route','countries','users');
+    $data = compact('rows', 'sd', 'ft', 'url', 'title', 'page_title', 'page_route', 'countries', 'users');
     return view('admin.destinations')->with($data);
   }
   public function store(Request $request)
@@ -43,7 +43,7 @@ class DestinationC extends Controller
       [
         'destination_name' => 'required|unique:destinations,destination_name',
         'country' => 'required',
-        'author_id' => 'numeric|nullable',
+        'author_id' => 'required',
       ]
     );
     $field = new Destination;
@@ -73,7 +73,7 @@ class DestinationC extends Controller
       [
         'destination_name' => 'required|unique:destinations,destination_name,' . $id,
         'country' => 'required',
-        'author_id' => 'numeric|nullable',
+        'author_id' => 'required',
       ]
     );
     $field = Destination::find($id);
@@ -92,5 +92,4 @@ class DestinationC extends Controller
     session()->flash('smsg', 'Record has been updated successfully.');
     return redirect('admin/destinations');
   }
-
 }

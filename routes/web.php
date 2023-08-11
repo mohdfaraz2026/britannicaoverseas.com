@@ -452,6 +452,14 @@ Route::middleware(['adminLoggedIn'])->group(function () {
       Route::get('/update/{id}', [AuthorC::class, 'index']);
       Route::post('/update/{id}', [AuthorC::class, 'update']);
     });
+    Route::prefix('/users')->group(function () {
+      Route::get('/', [UserC::class, 'index']);
+      Route::get('/get-data', [UserC::class, 'getData']);
+      Route::get('/delete/{id}', [UserC::class, 'delete']);
+      Route::post('/store-ajax', [UserC::class, 'storeAjax']);
+      Route::get('/update/{id}', [UserC::class, 'index']);
+      Route::post('/update/{id}', [UserC::class, 'update']);
+    });
   });
 });
 
