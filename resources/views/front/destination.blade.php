@@ -115,7 +115,7 @@
           </div>
           <div class="author">
             <div class="img-div">
-              <img src="{{ userIcon($destination->getUser->profile_picture) }}"
+              <img src="{{ userIcon($destination->getUser->profile_picture??null) }}"
                 alt="{{ $destination->getUser->name??'Author' }}"><i class="fa fa-check-circle"></i>
             </div>
             <div class="cont-div">

@@ -112,7 +112,7 @@ if (!function_exists('getPerc')) {
 if (!function_exists('userIcon')) {
   function userIcon($path = null)
   {
-    if ($path != '') {
+    if ($path != null || $path != '') {
       return asset($path);
     } else {
       return asset('default/user-icon.jpg');
