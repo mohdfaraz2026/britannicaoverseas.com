@@ -109,3 +109,13 @@ if (!function_exists('getPerc')) {
     return $result = ($mult * 100) / $div;
   }
 }
+if (!function_exists('userIcon')) {
+  function userIcon($path = null)
+  {
+    if ($path != '') {
+      return asset($path);
+    } else {
+      return asset('default/user-icon.jpg');
+    }
+  }
+}

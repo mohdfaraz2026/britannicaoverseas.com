@@ -115,10 +115,13 @@
           </div>
           <div class="author">
             <div class="img-div">
-              <img src="{{ url('front/') }}/assets/img/user-3.jpg" alt=""><i class="fa fa-check-circle"></i>
+              <img src="{{ userIcon($destination->getUser->profile_picture) }}"
+                alt="{{ $destination->getUser->name??'Author' }}"><i class="fa fa-check-circle"></i>
             </div>
             <div class="cont-div">
-              <a href="author">Mohd Abdul Rafay</a><span>Updated on - Jan 5, 2023</span>
+              <a href="{{ url('author/'.$destination->getUser->id.'-'.$destination->getUser->slug) }}">{{
+                $destination->getUser->name??'Author' }} </a><span> Updated on - {{
+                getFormattedDate($destination->updated_at,'M d, Y') }}</span>
             </div>
           </div>
           {!! $destination->description !!}
