@@ -511,6 +511,7 @@ foreach ($destinations as $row) {
 }
 
 Route::get('/remove-filter', [UniversityFc::class, 'removeFilter']);
+Route::get('/remove-all-filter', [UniversityFc::class, 'removeAllFilter']);
 
 Route::get('services', [ServiceFc::class, 'index']);
 $services = Service::where(['status' => 1])->get();

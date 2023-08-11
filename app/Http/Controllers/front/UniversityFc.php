@@ -78,6 +78,8 @@ class UniversityFc extends Controller
 
     $rows = $rows->paginate(10)->withQueryString();
 
+    $currentInstType = $institute_type->type;
+
     $total = $rows->total();
     $cp = $rows->currentPage();
     $pp = $rows->perPage();
@@ -106,7 +108,7 @@ class UniversityFc extends Controller
     $meta_description = replaceTag($dseo->meta_description, $tagArray);
     $og_image_path = null;
 
-    $data = compact('destination', 'rows', 'i', 'instTYpe', 'institute_type', 'states', 'seg2', 'total', 'cities', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path');
+    $data = compact('destination', 'rows', 'i', 'instTYpe', 'institute_type', 'states', 'seg2', 'total', 'cities', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path', 'currentInstType');
     return view('front.universities')->with($data);
   }
   public function universitybyState(Request $request)
@@ -120,8 +122,10 @@ class UniversityFc extends Controller
     $request->session()->put('FilterState', $state_slug);
 
     $rows = University::where(['destination_id' => $destination->id, 'state_slug' => $state_slug, 'status' => 1]);
-
+    $currentInstType = null;
     if (session()->has('FilterInstituteType')) {
+      $ist = InstituteType::find(session()->get('FilterInstituteType'));
+      $currentInstType = $ist->type;
       $rows = $rows->where(['institute_type_id' => session()->get('FilterInstituteType')]);
     }
     if (session()->has('FilterCity')) {
@@ -129,6 +133,8 @@ class UniversityFc extends Controller
     }
 
     $rows = $rows->paginate(10)->withQueryString();
+
+
 
     $total = $rows->total();
     $cp = $rows->currentPage();
@@ -158,7 +164,7 @@ class UniversityFc extends Controller
     $meta_description = replaceTag($dseo->meta_description, $tagArray);
     $og_image_path = null;
 
-    $data = compact('destination', 'rows', 'i', 'instTYpe', 'states', 'total', 'cities', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path');
+    $data = compact('destination', 'rows', 'i', 'instTYpe', 'states', 'total', 'cities', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path', 'currentInstType');
     return view('front.universities')->with($data);
   }
   public function universitybyCity(Request $request)
@@ -172,8 +178,10 @@ class UniversityFc extends Controller
     $request->session()->put('FilterCity', $city_slug);
 
     $rows = University::where(['destination_id' => $destination->id, 'city_slug' => $city_slug, 'status' => 1]);
-
+    $currentInstType = null;
     if (session()->has('FilterInstituteType')) {
+      $ist = InstituteType::find(session()->get('FilterInstituteType'));
+      $currentInstType = $ist->type;
       $rows = $rows->where(['institute_type_id' => session()->get('FilterInstituteType')]);
     }
     if (session()->has('FilterState')) {
@@ -211,7 +219,7 @@ class UniversityFc extends Controller
     $meta_description = replaceTag($dseo->meta_description, $tagArray);
     $og_image_path = null;
 
-    $data = compact('destination', 'rows', 'i', 'instTYpe', 'states', 'total', 'cities', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path');
+    $data = compact('destination', 'rows', 'i', 'instTYpe', 'states', 'total', 'cities', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path', 'currentInstType');
     return view('front.universities')->with($data);
   }
 
@@ -219,5 +227,11 @@ class UniversityFc extends Controller
   public function removeFilter(Request $request)
   {
     session()->forget($request->value);
+  }
+  public function removeAllFilter(Request $request)
+  {
+    session()->forget('FilterInstituteType');
+    session()->forget('FilterState');
+    session()->forget('FilterCity');
   }
 }

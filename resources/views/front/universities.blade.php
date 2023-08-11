@@ -40,22 +40,38 @@
       <div class="col-lg-9 col-md-12 col-12">
         <div class="row align-items-center mb-3">
           <div class="col-lg-6 col-md-6 col-sm-12">We found <strong>{{ $total }}</strong> Universities for you</div>
+
+
+
           <div class="col-lg-6 col-md-6 col-sm-12 ordering">
             <div class="filter_wraps">
               <div class="dn db-991 mt30 mb0 show-23">
-                <div id="main2"><a href="javascript:void(0)" class="btn btn-theme filter_open" onClick="openNav()"
-                    id="open2">Show Filter<span class="ml-2"><i class="ti-arrow-right"></i></span></a></div>
-              </div>
-              <div class="dropdown">
-                <a class="btn btn-custom text-white rounded dropdown-toggle" href="#" role="button"
-                  data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Sort by</a>
-                <div class="dropdown-menu" aria-labelledby="dropdownMenuLink" x-placement="bottom-start">
-                  <a class="dropdown-item" href="#">Popularity</a>
-                  <a class="dropdown-item" href="#">Admin Rating</a>
-                  <a class="dropdown-item" href="#">Highest Fees</a>
-                  <a class="dropdown-item" href="#">Lowest Fees</a>
+                <div id="main2">
+                  <a href="javascript:void(0)" class="btn btn-theme filter_open" onClick="openNav()" id="open2">
+                    Show Filter <span class="ml-2"><i class="ti-arrow-right"></i></span>
+                  </a>
                 </div>
               </div>
+            </div>
+            <div class="portal-filter">
+              <ul>
+                @if (session()->has('FilterInstituteType'))
+                <li><a onclick="removeFilter('FilterInstituteType')" href="javascript:void(0)">{{ $currentInstType
+                    }}<span class="cross">×</span></a></li>
+                @endif
+                @if (session()->has('FilterState'))
+                <li><a onclick="removeFilter('FilterState')" href="javascript:void(0)">{{
+                    session()->get('FilterState') }}<span class="cross">×</span></a></li>
+                @endif
+                @if (session()->has('FilterCity'))
+                <li><a onclick="removeFilter('FilterCity')" href="javascript:void(0)">{{
+                    session()->get('FilterCity') }}<span class="cross">×</span></a></li>
+                @endif
+              </ul>
+              @if (session()->has('FilterInstituteType') || session()->has('FilterState')
+              ||session()->has('FilterCity'))
+              <a onclick="removeAllFilter()" href="javascript:void(0)" class="clearAll">Clear All</a>
+              @endif
             </div>
           </div>
         </div>
@@ -197,6 +213,19 @@
         data: {
           value: a
         },
+        success: function(b) {
+          window.open("{{ url($destination->destination_slug.'/universities/') }}", '_SELF');
+        }
+      })
+    }
+  }
+
+  function removeAllFilter(a) {
+    //alert(a);
+    if (a != "") {
+      $.ajax({
+        url: "{{ url('remove-all-filter') }}",
+        method: "GET",
         success: function(b) {
           window.open("{{ url($destination->destination_slug.'/universities/') }}", '_SELF');
         }
