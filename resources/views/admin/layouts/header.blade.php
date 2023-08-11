@@ -310,6 +310,10 @@
                       id="topnav-auth" role="button">
                       <span data-key="t-authentication">Upload Files</span>
                     </a>
+                    <a class="dropdown-item dropdown-toggle arrow-none" href="{{ aurl('authors') }}" id="topnav-auth"
+                      role="button">
+                      <span data-key="t-authentication">Authors</span>
+                    </a>
                   </div>
                 </div>
               </li>

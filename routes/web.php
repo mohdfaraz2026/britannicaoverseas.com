@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\admin\AdminDashboard;
 use App\Http\Controllers\admin\AdminLogin;
+use App\Http\Controllers\admin\AuthorC;
 use App\Http\Controllers\admin\BlogC;
 use App\Http\Controllers\admin\BlogCategoryC;
 use App\Http\Controllers\admin\CourseCategoryC;
@@ -442,6 +443,14 @@ Route::middleware(['adminLoggedIn'])->group(function () {
       Route::post('/store-ajax', [UploadFilesC::class, 'storeAjax']);
       Route::get('/update/{id}', [UploadFilesC::class, 'index']);
       Route::post('/update/{id}', [UploadFilesC::class, 'update']);
+    });
+    Route::prefix('/authors')->group(function () {
+      Route::get('/', [AuthorC::class, 'index']);
+      Route::get('/get-data', [AuthorC::class, 'getData']);
+      Route::get('/delete/{id}', [AuthorC::class, 'delete']);
+      Route::post('/store-ajax', [AuthorC::class, 'storeAjax']);
+      Route::get('/update/{id}', [AuthorC::class, 'index']);
+      Route::post('/update/{id}', [AuthorC::class, 'update']);
     });
   });
 });
