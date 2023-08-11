@@ -6,7 +6,7 @@
 </title>
 <meta name="description" content="<?php echo $meta_description; ?>">
 <meta name="keywords" content="<?php echo $meta_keyword; ?>">
-<link rel="canonical" href="<?php echo $page_url; ?>/" />
+<link rel="canonical" href="<?php echo $page_url; ?>" />
 <meta name="copyright" content="TutelageStudy.com" />
 <meta name="page-topic" content="<?php echo $page_content; ?>" />
 <meta property="og:title" content="<?php echo $meta_title; ?>" />
