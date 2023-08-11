@@ -13,10 +13,10 @@ use Illuminate\Http\Request;
 
 class UniversityProfileFc extends Controller
 {
-  public function index(Request $request)
+  public function index($university_slug, Request $request)
   {
     $slug = $request->segment(1);
-    $university = University::where(['slug' => $slug])->first();
+    $university = University::where(['slug' => $slug])->firstOrFail();
     $overview = UniversityOverview::where(['university_id' => $university->id])->get();
     $gallery = UniversityGallery::where(['university_id' => $university->id])->get();
     $video = UniversityVideoGallery::where(['university_id' => $university->id])->get();

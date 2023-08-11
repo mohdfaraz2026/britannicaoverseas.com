@@ -12,10 +12,10 @@ use Illuminate\Http\Request;
 
 class UniversityScholarshipListFc extends Controller
 {
-  public function index(Request $request)
+  public function index($university_slug, Request $request)
   {
     $university_slug = $request->segment(1);
-    $university = University::where(['slug' => $university_slug])->first();
+    $university = University::where(['slug' => $university_slug])->firstOrFail();
     $rows = UniversityScholarship::where(['university_id' => $university->id]);
 
     if (session()->has('USF_level')) {
@@ -83,10 +83,10 @@ class UniversityScholarshipListFc extends Controller
   {
     session()->forget('USF_level');
   }
-  public function scholarshipDetail($scholarship_slug, Request $request)
+  public function scholarshipDetail($university_slug, $scholarship_slug, Request $request)
   {
     $slug = $request->segment(1);
-    $university = University::where(['slug' => $slug])->first();
+    $university = University::where(['slug' => $slug])->firstOrFail();
     $trendingUniversity = University::where(['destination_id' => $university->destination_id])->limit(10)->get();
 
     $scholarship_slug = $scholarship_slug;

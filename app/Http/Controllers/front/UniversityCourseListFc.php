@@ -14,10 +14,10 @@ use Illuminate\Http\Request;
 
 class UniversityCourseListFc extends Controller
 {
-  public function index(Request $request)
+  public function index($university_slug, Request $request)
   {
     $university_slug = $request->segment(1);
-    $university = University::where(['slug' => $university_slug])->first();
+    $university = University::where(['slug' => $university_slug])->firstOrFail();
     $rows = UniversityProgram::where(['university_id' => $university->id, 'status' => 1]);
 
     if (session()->has('UCF_level')) {
@@ -95,7 +95,6 @@ class UniversityCourseListFc extends Controller
     $data = compact('university', 'rows', 'i', 'levels', 'categories', 'specializations', 'study_modes', 'total', 'filter_level', 'filter_category', 'filter_specialization', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path');
     return view('front.university-course-list')->with($data);
   }
-
   public function applyLevelFilter(Request $request)
   {
     session()->forget('UCF_course_category');
@@ -141,7 +140,7 @@ class UniversityCourseListFc extends Controller
   public function programDetail($university_slug, $program_slug, Request $request)
   {
     $slug = $request->segment(1);
-    $university = University::where(['slug' => $slug])->first();
+    $university = University::where(['slug' => $slug])->firstOrFail();
     $trendingUniversity = University::where(['destination_id' => $university->destination_id])->limit(10)->get();
 
     $program_slug = $program_slug;

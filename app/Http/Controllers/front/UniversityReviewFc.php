@@ -11,10 +11,10 @@ use Illuminate\Http\Request;
 
 class UniversityReviewFc extends Controller
 {
-  public function index(Request $request)
+  public function index($university_slug, Request $request)
   {
     $university_slug = $request->segment(1);
-    $university = University::where(['slug' => $university_slug])->first();
+    $university = University::where(['slug' => $university_slug])->firstOrFail();
 
     $totalrating = UniversityReviews::where(['university_id' => $university->id, 'status' => 1])->sum('rating');
     $tcir = UniversityReviews::where(['university_id' => $university->id, 'status' => 1])->sum('infrastructure_rating');
@@ -63,10 +63,10 @@ class UniversityReviewFc extends Controller
     $data = compact('university', 'rows', 'i', 'total', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path', 'avrgRating', 'air', 'afr', 'apr', 'ahr');
     return view('front.university-reviews')->with($data);
   }
-  public function writeReview(Request $request)
+  public function writeReview($university_slug, Request $request)
   {
     $university_slug = $request->segment(1);
-    $university = University::where(['slug' => $university_slug])->first();
+    $university = University::where(['slug' => $university_slug])->firstOrFail();
     $programs = UniversityProgram::where(['university_id' => $university->id])->get();
 
     $page_url = url()->current();
