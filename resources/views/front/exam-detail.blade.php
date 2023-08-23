@@ -78,7 +78,8 @@
             <div class="col-8">
               <div class="new-author">
                 <div class="img-div">
-                  <img src="assets/img/user-3.jpg" alt="Britannica Team"><i class="fa fa-check-circle"></i>
+                  <img src="{{ url('front/') }}/assets/img/user-3.jpg" alt="Britannica Team"><i
+                    class="fa fa-check-circle"></i>
                 </div>
                 <div class="cont-div">
                   <a href="#">Britannica Team </a><span> Updated on - Aug 11, 2023</span>
@@ -102,7 +103,7 @@
             </div>
           </div>
 
-          <img src="assets/img/pte-exam.webp">
+          <img src="{{ url('front/') }}/assets/img/pte-exam.webp">
 
           <a href="#" class="big-center-btn">PTE Exam Pattern Guide</a>
 
@@ -270,7 +271,7 @@
               <div class="row mt-3">
                 <div class="col-lg-5">
                   <div class="card shadow-0">
-                    <img src="assets/img/PTE_Exam_Pattern_Guide.webp" class="img-fluid" alt="">
+                    <img src="{{ url('front/') }}/assets/img/PTE_Exam_Pattern_Guide.webp" class="img-fluid" alt="">
                     <div class="card-header bg-light pl-4 pr-4">
                       <a href="#" class="btn btn_apply w-100">Download E-Book</a>
                     </div>
@@ -279,7 +280,7 @@
 
                 <div class="col-lg-5">
                   <div class="card shadow-0">
-                    <img src="assets/img/PTE__Syllabus.webp" class="img-fluid" alt="">
+                    <img src="{{ url('front/') }}/assets/img/PTE__Syllabus.webp" class="img-fluid" alt="">
                     <div class="card-header bg-light pl-4 pr-4">
                       <a href="#" class="btn btn_apply w-100">Download E-Book</a>
                     </div>
