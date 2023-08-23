@@ -329,6 +329,52 @@ $(function() {
 
 
 
+
+
+
+
+// city slide
+	$('.new-exam-links').slick({
+	  slidesToShow:5,
+	  arrows: true,
+	  autoplay:false,
+	  dots: false,
+	  responsive: [
+		{
+		  breakpoint:1199,
+		  settings: {
+			arrows: true,
+			slidesToShow:4
+		  }
+		},
+		{
+		  breakpoint: 768,
+		  settings: {
+			arrows: true,
+			slidesToShow:3
+		  }
+		},
+		{
+		  breakpoint: 480,
+		  settings: {
+			arrows: true,
+			slidesToShow:2
+		  }
+		}
+	  ]
+	});
+
+
+
+
+
+
+
+
+
+
+
+
 	// smart_textimonials_style
 	$('#four_slide').slick({
 	  slidesToShow:4,
