@@ -151,6 +151,7 @@
               var msg = data.success;
               var type = 'success';
               getData();
+              getTabs();
             }else{
               var h = 'Failed';
               var msg = data.failed;
@@ -216,6 +217,7 @@
         success: function(data) {
           if (data == '1') {
             getData();
+            getTabs();
             var h = 'Success';
             var msg = 'Record deleted successfully';
             var type = 'success';
@@ -268,5 +270,28 @@
       $description2.updateElement();
     });
   });
+
+  function getTabs(){
+    var exam_id = '{{ $exam->id }}';
+    alert(exam_id);
+    return new Promise(function(resolve,reject) {
+      setTimeout(() => {
+        $.ajax({
+        url: "{{ aurl($page_route.'/get-tabs') }}",
+        method: "GET",
+        data: {
+          exam_id: exam_id,
+        },
+        success: function(data) {
+          alert(data);
+          $("#parent_id").html(data);
+        }
+      }).fail(err => {
+          // $("#migrateBtn").attr('class','btn btn-danger');
+          // $("#migrateBtn").text('Migration Failed');
+        });
+      });
+    });
+  }
 </script>
 @endsection

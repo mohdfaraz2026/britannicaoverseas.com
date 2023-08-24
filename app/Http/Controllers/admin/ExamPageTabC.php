@@ -16,7 +16,7 @@ class ExamPageTabC extends Controller
     $users = User::all();
     $exam = Exam::find($exam_id);
     $page_no = $_GET['page'] ?? 1;
-    $rows = ExamTab::where('exam_id', $exam_id)->get();
+    $rows = ExamTab::where('exam_id', $exam_id)->where('parent_id', null)->get();
     if ($id != null) {
       $sd = ExamTab::find($id);
       if (!is_null($sd)) {
@@ -262,5 +262,14 @@ class ExamPageTabC extends Controller
       session()->flash('emsg', 'Tab URl already exist.');
     }
     return redirect('admin/exam-page-tabs/' . $exam_id);
+  }
+  public function getTabs(Request $request)
+  {
+    $rows = ExamTab::where('exam_id', $request->exam_id)->where('parent_id', null)->get();
+    $output = '<option value="">Select</option>';
+    foreach ($rows as $row) {
+      $output .= '<option value="' . $row->id . '">' . $row->tab_name . '</option>';
+    }
+    return $output;
   }
 }
