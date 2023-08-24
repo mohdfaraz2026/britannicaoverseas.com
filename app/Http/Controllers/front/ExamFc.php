@@ -9,6 +9,7 @@ use App\Models\Exam;
 use App\Models\ExamContent;
 use App\Models\ExamFaq;
 use App\Models\ExamTab;
+use App\Models\ExamTabFaq;
 use Illuminate\Http\Request;
 
 class ExamFc extends Controller
@@ -29,8 +30,8 @@ class ExamFc extends Controller
     // die;
 
     $exams = Exam::where(['status' => 1])->where('exam_slug', '!=', $exam_slug)->get();
-    $faqs = ExamFaq::where(['exam_id' => $exam->id])->get();
-    $destinations = Destination::where(['status' => 1])->get();
+    $faqs = ExamTabFaq::where(['tab_id' => $examtab->id])->get();
+    $destinations = Destination::where(['status' => 1])->limit(10)->get();
 
     $page_url = url()->current();
 

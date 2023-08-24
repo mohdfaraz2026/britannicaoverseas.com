@@ -126,7 +126,12 @@
                           @endif
                         </li>
                         @endforeach
-
+                        @if ($faqs->count()>0)
+                        <li><a href="#Frequently-Asked-Questions">Frequently Asked Questions</a></li>
+                        @endif
+                        @if ($destinations->count()>0)
+                        <li><a href="#Popular-Study-Abroad-Destinations">Popular Study Abroad Destinations</a></li>
+                        @endif
                       </ul>
                     </div>
                   </div>
@@ -152,6 +157,7 @@
             @endif
             @endforeach
 
+            @if ($faqs->count()>0)
             <div id="Frequently-Asked-Questions" class="mt-3 card shadow-0 bg-light pt-4 pr-4 pl-4">
               <h3>Frequently Asked Questions</h3>
               <div class="row">
@@ -179,7 +185,6 @@
                 </div>
               </div>
             </div>
-
             @push('breadcrumb_schema')
             <!-- FAQ SCHEMA START -->
             <script type="application/ld+json">
@@ -207,7 +212,9 @@
             </script>
             <!-- FAQ SCHEMA END -->
             @endpush
+            @endif
 
+            @if ($destinations->count()>0)
             <div id="Popular-Study-Abroad-Destinations" class="mt-3">
               <h3>Popular Study Abroad Destinations</h3>
 
@@ -226,7 +233,7 @@
                 @endforeach
               </div>
             </div>
-
+            @endif
           </div>
         </div>
       </div>
