@@ -20,4 +20,16 @@ class ExamTab extends Model
   {
     return $this->hasOne(Exam::class, 'id', 'exam_id');
   }
+  public function getAllMasterContent()
+  {
+    return $this->hasMany(ExamTabContent::class, 'tab_id', 'id')->where('parent_id', null);
+  }
+  public function getAllContent()
+  {
+    return $this->hasMany(ExamTabContent::class, 'tab_id', 'id');
+  }
+  public function getAllChild()
+  {
+    return $this->hasMany(ExamTab::class, 'parent_id', 'id');
+  }
 }
