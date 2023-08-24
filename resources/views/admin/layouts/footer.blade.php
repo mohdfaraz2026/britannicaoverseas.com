@@ -149,6 +149,14 @@
 <!-- /Right-bar -->
 <script>
   function showToastr(h,msg,type){
+    if(h=='Success'){
+      $("#smsgd").show();
+      $("#smsg").text(msg);
+    }
+    if(h=='Failed'){
+      $("#emsgd").show();
+      $("#emsg").text(msg);
+    }
     $('#toastDiv').attr('class','align-items-center text-white bg-'+type+' border-0');
     $('#toastMsg').text(msg);
     $('#liveToast').show();

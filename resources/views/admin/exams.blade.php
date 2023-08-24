@@ -201,9 +201,9 @@
                     @endif
                   </td>
                   <td>
-                    <a href="{{ url('/admin/exam-content/'.$row->id) }}"
+                    <a href="{{ url('/admin/exam-page-tabs/'.$row->id) }}"
                       class="waves-effect waves-light btn btn-xs btn-outline btn-success">
-                      <i class="fa fa-eye" aria-hidden="true"></i>
+                      Tabs
                     </a>
                     <a href="{{ url('/admin/exam-faqs/'.$row->id) }}"
                       class="waves-effect waves-light btn btn-xs btn-outline btn-primary">

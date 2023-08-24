@@ -14,6 +14,8 @@ use App\Http\Controllers\admin\DynamicPageSeoC;
 use App\Http\Controllers\admin\ExamC;
 use App\Http\Controllers\admin\ExamContentC;
 use App\Http\Controllers\admin\ExamFaqC;
+use App\Http\Controllers\admin\ExamPageTabC;
+use App\Http\Controllers\admin\ExamPageTabContentC;
 use App\Http\Controllers\admin\FeesAndDeadlineC;
 use App\Http\Controllers\admin\InstituteTypeC;
 use App\Http\Controllers\admin\LevelC;
@@ -343,6 +345,22 @@ Route::middleware(['adminLoggedIn'])->group(function () {
       Route::get('/delete/{id}', [ExamC::class, 'delete']);
       Route::get('/update/{id}', [ExamC::class, 'index']);
       Route::post('/update/{id}', [ExamC::class, 'update']);
+    });
+    Route::prefix('/exam-page-tabs')->group(function () {
+      Route::get('/get-data', [ExamPageTabC::class, 'getData']);
+      Route::get('/delete/{id}', [ExamPageTabC::class, 'delete']);
+      Route::post('/store-ajax', [ExamPageTabC::class, 'storeAjax']);
+      Route::get('/{exam_id}/', [ExamPageTabC::class, 'index']);
+      Route::get('/{exam_id}/update/{id}', [ExamPageTabC::class, 'index']);
+      Route::post('/{exam_id}/update/{id}', [ExamPageTabC::class, 'update']);
+    });
+    Route::prefix('/exam-page-tab-contents')->group(function () {
+      Route::get('/get-data', [ExamPageTabContentC::class, 'getData']);
+      Route::get('/delete/{id}', [ExamPageTabContentC::class, 'delete']);
+      Route::post('/store-ajax', [ExamPageTabContentC::class, 'storeAjax']);
+      Route::get('/{tab_id}/', [ExamPageTabContentC::class, 'index']);
+      Route::get('/{tab_id}/update/{id}', [ExamPageTabContentC::class, 'index']);
+      Route::post('/{tab_id}/update/{id}', [ExamPageTabContentC::class, 'update']);
     });
     Route::prefix('/exam-faqs')->group(function () {
       Route::get('/get-data', [ExamFaqC::class, 'getData']);

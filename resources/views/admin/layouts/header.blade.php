@@ -76,6 +76,7 @@
       border: 1px solid #6d70738f !important;
     }
   </style>
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
 </head>
 
 <body data-layout="horizontal" data-layout-size="boxed" data-layout-mode="light" data-topbar="dark"

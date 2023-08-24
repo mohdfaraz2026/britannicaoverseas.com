@@ -9,31 +9,31 @@ use Illuminate\Http\Request;
 
 class ExamContentC extends Controller
 {
-  public function index($exam_id,$id = null)
+  public function index($exam_id, $id = null)
   {
     $exam = Exam::find($exam_id);
-    $rows = ExamContent::where('exam_id',$exam_id)->get();
+    $rows = ExamContent::where('exam_id', $exam_id)->get();
     if ($id != null) {
       $sd = ExamContent::find($id);
       if (!is_null($sd)) {
         $ft = 'edit';
-        $url = url('admin/exam-content/'.$exam_id.'/update/' . $id);
+        $url = url('admin/exam-content/' . $exam_id . '/update/' . $id);
         $title = 'Update';
       } else {
         return redirect('admin/exam-content');
       }
     } else {
       $ft = 'add';
-      $url = url('admin/exam-content/'.$exam_id.'/store');
+      $url = url('admin/exam-content/' . $exam_id . '/store');
       $title = 'Add New';
       $sd = '';
     }
     $page_title = "Exam Content";
     $page_route = "exam-content";
-    $data = compact('rows', 'sd', 'ft', 'url', 'title', 'page_title', 'page_route','exam');
+    $data = compact('rows', 'sd', 'ft', 'url', 'title', 'page_title', 'page_route', 'exam');
     return view('admin.exam-content')->with($data);
   }
-  public function store($exam_id,Request $request)
+  public function store($exam_id, Request $request)
   {
     // printArray($request->all());
     // die;
@@ -63,14 +63,14 @@ class ExamContentC extends Controller
     $field->description = $request['description'];
     $field->save();
     session()->flash('smsg', 'New record has been added successfully.');
-    return redirect('admin/exam-content/'.$exam_id);
+    return redirect('admin/exam-content/' . $exam_id);
   }
   public function delete($id)
   {
     //echo $id;
     echo $result = ExamContent::find($id)->delete();
   }
-  public function update($exam_id,$id, Request $request)
+  public function update($exam_id, $id, Request $request)
   {
     $request->validate(
       [
@@ -98,6 +98,6 @@ class ExamContentC extends Controller
     $field->description = $request['description'];
     $field->save();
     session()->flash('smsg', 'Record has been updated successfully.');
-    return redirect('admin/exam-content/'.$exam_id);
+    return redirect('admin/exam-content/' . $exam_id);
   }
 }
