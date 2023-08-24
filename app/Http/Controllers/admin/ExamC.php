@@ -38,8 +38,8 @@ class ExamC extends Controller
     $request->validate(
       [
         'exam_name' => 'required|unique:exams,exam_name',
-        'title' => 'required',
-        'thumbnail' => 'required|max:5000|mimes:jpg,jpeg,png,gif',
+        // 'title' => 'required',
+        'thumbnail' => 'nullable|max:5000|mimes:jpg,jpeg,png,gif',
         'shortnote' => 'required',
       ]
     );
@@ -82,7 +82,7 @@ class ExamC extends Controller
     $request->validate(
       [
         'exam_name' => 'required|unique:exams,exam_name,' . $id,
-        'title' => 'required',
+        // 'title' => 'required',
         'thumbnail' => 'nullable|max:5000|mimes:jpg,jpeg,png,gif',
         'shortnote' => 'required',
       ]

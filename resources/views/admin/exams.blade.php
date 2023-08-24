@@ -52,7 +52,7 @@
                   <x-InputField type="file" label="Thumbnail" name="thumbnail" id="thumbnail" :ft="$ft" :sd="$sd">
                   </x-InputField>
                 </div>
-                <div class="col-md-12 col-sm-12 mb-3">
+                <div class="col-md-12 col-sm-12 mb-3 hide-this">
                   <x-InputField type="text" label="Enter Heading" name="title" id="title" :ft="$ft" :sd="$sd">
                   </x-InputField>
                 </div>
@@ -60,7 +60,7 @@
                   <x-TextareaField label="Shortnote" name="shortnote" id="shortnote" :ft="$ft" :sd="$sd">
                   </x-TextareaField>
                 </div>
-                <div class="col-md-12 col-sm-12 mb-3">
+                <div class="col-md-12 col-sm-12 mb-3 hide-this">
                   <x-TextareaField label="Description" name="description" id="description" :ft="$ft" :sd="$sd">
                   </x-TextareaField>
                 </div>
@@ -91,9 +91,9 @@
                 <tr>
                   <th>Sr. No.</th>
                   <th>Exam Name</th>
-                  <th>Heading</th>
+                  {{-- <th>Heading</th> --}}
                   <th>Shortnote</th>
-                  <th>Description</th>
+                  {{-- <th>Description</th> --}}
                   <th>Thumbnail</th>
                   <th>SEO</th>
                   <th>Action</th>
@@ -107,7 +107,7 @@
                 <tr id="row{{ $row->id }}">
                   <td>{{ $i }}</td>
                   <td>{{ $row->exam_name }}</td>
-                  <td>{{ $row->title }}</td>
+                  {{-- <td>{{ $row->title }}</td> --}}
                   <td>
                     @if ($row->shortnote != null)
                     <button type="button" class="btn btn-xs btn-outline-info waves-effect waves-light"
@@ -135,7 +135,7 @@
                     Null
                     @endif
                   </td>
-                  <td>
+                  <td class="hide-this">
                     @if ($row->description != null)
                     <button type="button" class="btn btn-xs btn-outline-info waves-effect waves-light"
                       data-bs-toggle="modal" data-bs-target="#DesModalScrollable{{ $row->id }}">View</button>
