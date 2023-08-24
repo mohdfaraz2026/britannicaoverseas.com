@@ -17,7 +17,7 @@ class ExamPageTabContentC extends Controller
     $users = User::all();
     $examtab = ExamTab::find($tab_id);
     $page_no = $_GET['page'] ?? 1;
-    $rows = ExamTabContent::where('tab_id', $tab_id)->orderBy('id', 'desc')->get();
+    $rows = ExamTabContent::where('tab_id', $tab_id)->where('parent_id', null)->orderBy('id', 'desc')->get();
     if ($id != null) {
       $sd = ExamTabContent::find($id);
       if (!is_null($sd)) {
