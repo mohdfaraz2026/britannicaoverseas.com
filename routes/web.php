@@ -16,6 +16,7 @@ use App\Http\Controllers\admin\ExamContentC;
 use App\Http\Controllers\admin\ExamFaqC;
 use App\Http\Controllers\admin\ExamPageTabC;
 use App\Http\Controllers\admin\ExamPageTabContentC;
+use App\Http\Controllers\admin\ExamTabFaqC;
 use App\Http\Controllers\admin\FeesAndDeadlineC;
 use App\Http\Controllers\admin\InstituteTypeC;
 use App\Http\Controllers\admin\LevelC;
@@ -361,6 +362,14 @@ Route::middleware(['adminLoggedIn'])->group(function () {
       Route::get('/{tab_id}/', [ExamPageTabContentC::class, 'index']);
       Route::get('/{tab_id}/update/{id}', [ExamPageTabContentC::class, 'index']);
       Route::post('/{tab_id}/update/{id}', [ExamPageTabContentC::class, 'update']);
+    });
+    Route::prefix('/exam-tab-faqs')->group(function () {
+      Route::get('/get-data', [ExamTabFaqC::class, 'getData']);
+      Route::get('/delete/{id}', [ExamTabFaqC::class, 'delete']);
+      Route::post('/store-ajax', [ExamTabFaqC::class, 'storeAjax']);
+      Route::get('/{exam_id}/', [ExamTabFaqC::class, 'index']);
+      Route::get('/{exam_id}/update/{id}', [ExamTabFaqC::class, 'index']);
+      Route::post('/{exam_id}/update/{id}', [ExamTabFaqC::class, 'update']);
     });
     Route::prefix('/exam-faqs')->group(function () {
       Route::get('/get-data', [ExamFaqC::class, 'getData']);

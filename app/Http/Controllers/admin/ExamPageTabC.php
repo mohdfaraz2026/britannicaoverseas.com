@@ -158,6 +158,7 @@ class ExamPageTabC extends Controller
           class="waves-effect waves-light btn btn-xs btn-outline btn-info">
           <i class="fa fa-edit" aria-hidden="true"></i>
         </a>
+        <a href="' . url('/admin/exam-tab-faqs/' . $row->id) . '" class="waves-effect waves-light btn btn-xs btn-outline btn-primary">Faq</a>
       </td>
     </tr>';
       $i++;

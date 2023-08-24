@@ -205,10 +205,10 @@
                       class="waves-effect waves-light btn btn-xs btn-outline btn-success">
                       Tabs
                     </a>
-                    <a href="{{ url('/admin/exam-faqs/'.$row->id) }}"
+                    {{-- <a href="{{ url('/admin/exam-faqs/'.$row->id) }}"
                       class="waves-effect waves-light btn btn-xs btn-outline btn-primary">
                       Faq
-                    </a>
+                    </a> --}}
                     <a href="javascript:void()" onclick="DeleteAjax('{{ $row->id }}')"
                       class="waves-effect waves-light btn btn-xs btn-outline btn-danger">
                       <i class="fa fa-trash" aria-hidden="true"></i>
