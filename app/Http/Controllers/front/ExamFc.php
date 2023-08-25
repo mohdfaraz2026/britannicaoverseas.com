@@ -88,6 +88,6 @@ class ExamFc extends Controller
     $og_image_path = null;
 
     $data = compact('exams', 'examcontent', 'row', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path', 'faqs');
-    return view('front.exam-detail')->with($data);
+    return view('front.exam-detail-old')->with($data);
   }
 }

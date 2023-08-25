@@ -1,3 +1,6 @@
+@php
+$hva = ['Yes' => '1','No' => '0'];
+@endphp
 @extends('admin.layouts.main')
 @push('title')
 <title>{{ $page_title }}</title>
@@ -64,9 +67,7 @@
                 <div class="col-md-3 col-sm-12 mb-3">
                   <x-SelectField label="Parent Tab" name="parent_id" id="parent_id" savev="id" showv="tab_name" :list="$rows" :ft="$ft" :sd="$sd"></x-SelectField>
                 </div>
-                @php
-                  $hva = [' Yes'=>1,'No'=>0];
-              @endphp
+
               <div class="col-md-3 col-sm-12 mb-3">
                 <x-SDASelectField label="Header View" name="header_view" id="header_view" savev="id" showv="tab_name"
                   :list="$hva" :ft="$ft" :sd="$sd"></x-SDASelectField>
@@ -89,33 +90,33 @@
           <x-SeoField :ft="$ft" :sd="$sd"></x-SeoField>
           <!--  SEO INPUT FILED COMPONENT END  -->
           @if ($ft == ' add') <button type="reset" class="btn btn-sm btn-warning  mr-1"><i class="ti-trash"></i>
-            Reset</button>
-          @endif
-          @if ($ft == 'edit')
-          <a href="{{ aurl($page_route) }}" class="btn btn-sm btn-info "><i class="ti-trash"></i> Cancel</a>
-          @endif
-          <button class="btn btn-sm btn-primary" type="submit">Submit</button>
-          </form>
+              Reset</button>
+              @endif
+              @if ($ft == 'edit')
+              <a href="{{ aurl($page_route) }}" class="btn btn-sm btn-info "><i class="ti-trash"></i> Cancel</a>
+              @endif
+              <button class="btn btn-sm btn-primary" type="submit">Submit</button>
+            </form>
+          </div>
         </div>
-      </div>
-      <!-- end card -->
-    </div>
-  </div>
-  <div class="row">
-    <div class="col-12">
-      <div class="card">
-        <div class="card-header">
-          <h4 class="card-title">{{ $page_title }} List </h4>
-        </div>
-        <div class="card-body" id="trdata">
-
-
-
-        </div>
+        <!-- end card -->
       </div>
     </div>
+    <div class="row">
+      <div class="col-12">
+        <div class="card">
+          <div class="card-header">
+            <h4 class="card-title">{{ $page_title }} List </h4>
+          </div>
+          <div class="card-body" id="trdata">
+
+
+
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
-</div>
 </div>
 <script>
   $.ajaxSetup({
