@@ -241,6 +241,7 @@
       <!-- Sidebar -->
       <div class="col-lg-4 col-md-4">
 
+        @if ($exams->count()>0)
         <div class="single_widgets widget_category">
           <h5 class="title">Important Exams</h5>
           <ul>
@@ -253,7 +254,8 @@
             @endforeach
           </ul>
         </div>
-
+        @endif
+        @if ($exam->getAllTabsForSide->count()>0)
         <div class="single_widgets widget_category">
           <h5 class="title">Important Resources for {{ $exam->exam_name }} Exam</h5>
           <ul>
@@ -263,8 +265,7 @@
             @endforeach
           </ul>
         </div>
-
-
+        @endif
       </div>
 
     </div>

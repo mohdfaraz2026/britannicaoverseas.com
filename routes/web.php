@@ -548,7 +548,7 @@ foreach ($services as $row) {
 }
 
 Route::get('exams', [ExamFc::class, 'index']);
-//Route::get('exam/{exam_slug}/{tab_slug}', [ExamFc::class, 'examDetailPage']);
+Route::get('exam/{exam_slug}/{tab_slug}', [ExamFc::class, 'examDetailPage']);
 
 $exams = Exam::where(['status' => 1])->get();
 foreach ($exams as $row) {

@@ -12,14 +12,6 @@ class ExamTab extends Model
   {
     return $this->hasOne(ExamTab::class, 'id', 'parent_id');
   }
-  public function getUser()
-  {
-    return $this->hasOne(User::class, 'id', 'author_id');
-  }
-  public function getExam()
-  {
-    return $this->hasOne(Exam::class, 'id', 'exam_id');
-  }
   public function getAllMasterContent()
   {
     return $this->hasMany(ExamTabContent::class, 'tab_id', 'id')->where('parent_id', null);
@@ -31,5 +23,13 @@ class ExamTab extends Model
   public function getAllChild()
   {
     return $this->hasMany(ExamTab::class, 'parent_id', 'id');
+  }
+  public function getUser()
+  {
+    return $this->hasOne(User::class, 'id', 'author_id');
+  }
+  public function getExam()
+  {
+    return $this->hasOne(Exam::class, 'id', 'exam_id');
   }
 }

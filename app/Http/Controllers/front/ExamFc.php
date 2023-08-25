@@ -26,9 +26,6 @@ class ExamFc extends Controller
 
     $examtab = ExamTab::where(['exam_id' => $exam->id])->where('tab_slug', $tab_slug)->firstOrFail();
 
-    // printArray($exam->toArray());
-    // die;
-
     $exams = Exam::where(['status' => 1])->where('exam_slug', '!=', $exam_slug)->get();
     $faqs = ExamTabFaq::where(['tab_id' => $examtab->id])->get();
     $destinations = Destination::where(['status' => 1])->limit(10)->get();
