@@ -26,6 +26,8 @@ class ExamFc extends Controller
 
     $examtab = ExamTab::where(['exam_id' => $exam->id])->where('tab_slug', $tab_slug)->firstOrFail();
 
+    $active_tab = $examtab->parent_id == null ? $tab_slug : $examtab->getParentTab->tab_slug;
+
     $exams = Exam::where(['status' => 1])->where('exam_slug', '!=', $exam_slug)->get();
     $faqs = ExamTabFaq::where(['tab_id' => $examtab->id])->get();
     $destinations = Destination::where(['status' => 1])->limit(10)->get();
@@ -53,7 +55,7 @@ class ExamFc extends Controller
 
     $og_image_path = null;
 
-    $data = compact('exam', 'examtab', 'exams', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path', 'faqs', 'destinations');
+    $data = compact('exam', 'examtab', 'exams', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path', 'faqs', 'destinations', 'tab_slug', 'active_tab');
     return view('front.exam-detail')->with($data);
   }
   public function examDetail(Request $request)

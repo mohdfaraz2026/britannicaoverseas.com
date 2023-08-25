@@ -11374,16 +11374,29 @@ table th {
 .collapse h5{font-size:22px!important; margin-bottom:5px!important}
  p{ text-align:justify}
 
+
+
 /* ---- new design pages ----*/
 
 .booking{padding:40px;}
 .booking .form-control{color:#647b9c!important; height:48px!important;}
-.booking .mini{ font-size:13px; color:#647b9c; margin-bottom:20px}
+.booking .mini{ font-size:13px; color:#647b9c; margin-bottom:20px; margin-top:4px}
 .booking .slot-btn{background:#da0b4e;font-size:18px;height:48px;width:100%;border-radius:5px;
 color:#ffffff;border:0px;}
 .booking .slot-btn:hover{background:#c60845;cursor:pointer}
-.booking .slot-btn:focus{ border:0px; outline:none}
+.booking .slot-btn:focus{border:0px; outline:none}
+.booking .course-btns{ margin-top:8px}
+.booking .course-btn{font-size:12px; text-decoration:none; background:#eee; padding:5px 24px 5px 10px; margin-right:7px; border-radius:4px}
+.booking .course-btn .cross{font-size:24px; line-height:18px; position:absolute;padding-left: 3px;}
+.booking .bck-arrow{ font-size:26px; border-radius:100%; background:#eee; width:45px; height:45px; line-height:45px; text-align:center; display:block; padding-top:2px}
+.booking .bck-arrow:hover{background:#f8f8f8;}
 
+.booking .mcod{font-size:14px}
+.booking .mcod a{ color:#da0b4e; font-weight:800; margin-left:7px;}
+.booking .mcod a i{text-decoration:underline}
+
+.booking .enter-resend{font-size:16px; font-weight:600;}
+.booking .enter-resend a{ color:#da0b4e;}
 
 .new-exam-page{}
 .new-exam-links .slick-prev{left:-18px!important; opacity:1}
@@ -11393,6 +11406,7 @@ color:#ffffff;border:0px;}
 
 .new-exam-links{background:#fff; width:100%; padding:0px 15px; margin-bottom:30px; height:43px; z-index:999!important;}
 .new-exam-links a{color:#363636;display:block;text-decoration:none;padding:10px 0px;border-bottom:1px solid #fff; text-align:center; position:relative; display: block; font-size:14px}
+.new-exam-links a.active{color:#da0b4e;border-bottom:1px solid #da0b4e;}
 .new-exam-links a:hover{color:#da0b4e; border-bottom:1px solid #da0b4e}
 .new-exam-links .item a i{ font-size:10px;}
 

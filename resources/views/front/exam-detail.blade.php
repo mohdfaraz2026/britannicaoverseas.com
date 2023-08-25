@@ -39,7 +39,8 @@
           <div class="new-exam-links arrow_middle">
             @foreach ($exam->getAllMasterTabs as $row)
             <div class="item singles_item">
-              <a href="{{ url('exam/'.$exam->exam_slug.'/'.$row->tab_slug) }}">
+              <a href="{{ url('exam/'.$exam->exam_slug.'/'.$row->tab_slug) }}"
+                class="{{ $active_tab==$row->tab_slug?'active':'notactive' }}">
                 {{ $row->tab_name }}
                 @if ($row->getAllChild->count()>0)
                 <i class="fa fa-angle-down"></i>
@@ -48,7 +49,8 @@
               <ul>
                 @if ($row->getAllChild->count()>0)
                 @foreach ($row->getAllChild as $ct)
-                <li><a href="{{ url('exam/'.$exam->exam_slug.'/'.$ct->tab_slug) }}">{{ $ct->tab_name }}</a></li>
+                <li><a href="{{ url('exam/'.$exam->exam_slug.'/'.$ct->tab_slug) }}"
+                    class="{{ $tab_slug==$ct->tab_slug?'active':'notactive' }}">{{ $ct->tab_name }}</a></li>
                 @endforeach
                 @endif
               </ul>
@@ -273,5 +275,25 @@
   </div>
 </section>
 <!-- Content -->
-<!-- Content -->
+<script>
+  $('a[href*="#"]')
+  .not('[href="#"]')
+  .not('[href="#0"]')
+  .click(function(event) {
+  if (
+  location.pathname.replace(/^\//, '') == this.pathname.replace(/^\//, '')
+  &&
+  location.hostname == this.hostname
+  ) {
+  var target = $(this.hash);
+  target = target.length ? target : $('[name=' + this.hash.slice(1) + ']');
+  if (target.length) {
+  event.preventDefault();
+  $('html, body').animate({
+  scrollTop: target.offset().top - 80
+  }, 500, function() {});
+  }
+  }
+  });
+</script>
 @endsection
