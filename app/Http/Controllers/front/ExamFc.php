@@ -37,7 +37,7 @@ class ExamFc extends Controller
     $wrdseo = ['url' => 'exam-single-page'];
     $dseo = DynamicPageSeo::where($wrdseo)->first();
 
-    $title = $examtab->exam_name;
+    $title = $examtab->heading;
     $site =  'studyabroad.britannicaoverseas.com';
     $tagArray = ['title' => $title, 'currentmonth' => date('M'), 'currentyear' => date('Y'), 'site' => $site, 'examname' => $exam->exam_name, 'tabname' => $examtab->tab_name];
 
