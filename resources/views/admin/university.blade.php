@@ -34,12 +34,12 @@
             <h4 class="card-title">
               {{ $title }} Record
               <span style="float:right;">
-                <button class="btn btn-xs btn-info tglBtn">+</button>
-                <button class="btn btn-xs btn-info tglBtn hide-this">-</button>
+                <button class="btn btn-xs btn-info tglBtn hide-this">+</button>
+                <button class="btn btn-xs btn-info tglBtn">-</button>
               </span>
             </h4>
           </div>
-          <div class="card-body {{ $ft=='edit'?'':'hide-this' }}" id="tblCDiv">
+          <div class="card-body {{ $ft=='edit'?'':'hide-thi' }}" id="tblCDiv">
             <!-- IMPORT FORM START -->
             <x-ImportForm :pageRoute="$page_route" fileName="university"></x-ImportForm>
             <hr>

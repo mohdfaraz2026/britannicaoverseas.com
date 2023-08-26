@@ -307,16 +307,18 @@
                       role="button">
                       <span data-key="t-authentication">Exams</span>
                     </a>
-                    <a class="dropdown-item dropdown-toggle arrow-none" href="{{ aurl('upload-files') }}"
-                      id="topnav-auth" role="button">
-                      <span data-key="t-authentication">Upload Files</span>
-                    </a>
                     <a class="dropdown-item dropdown-toggle arrow-none" href="{{ aurl('users') }}" id="topnav-auth"
                       role="button">
                       <span data-key="t-authentication">Users</span>
                     </a>
                   </div>
                 </div>
+              </li>
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle arrow-none" href="{{ aurl('upload-files') }}" id="topnav-dashboard"
+                  role="button" title="Dashboard">
+                  Upload Files
+                </a>
               </li>
             </ul>
           </div>

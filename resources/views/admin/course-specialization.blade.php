@@ -34,12 +34,12 @@
             <h4 class="card-title">
               {{ $title }} Record
               <span style="float:right;">
-                <button class="btn btn-xs btn-info tglBtn">+</button>
-                <button class="btn btn-xs btn-info tglBtn hide-this">-</button>
+                <button class="btn btn-xs btn-info tglBtn hide-this">+</button>
+                <button class="btn btn-xs btn-info tglBtn">-</button>
               </span>
             </h4>
           </div>
-          <div class="card-body {{ $ft=='edit'?'':'hide-this' }}" id="tblCDiv">
+          <div class="card-body {{ $ft=='edit'?'':'hide-thi' }}" id="tblCDiv">
             <!-- IMPORT FORM START -->
             <x-ImportForm :pageRoute="$page_route" fileName="course-specializations"></x-ImportForm>
             <hr>
@@ -48,23 +48,25 @@
               @csrf
               <div class="row">
                 <div class="col-md-3 col-sm-12 mb-3">
-                  <x-SelectField label="Course Category" name="course_category_id" id="course_category_id" savev="id" showv="category_name" :list="$category" :ft="$ft" :sd="$sd"></x-SelectField>
+                  <x-SelectField label="Course Category" name="course_category_id" id="course_category_id" savev="id"
+                    showv="category_name" :list="$category" :ft="$ft" :sd="$sd"></x-SelectField>
                 </div>
                 <div class="col-md-3 col-sm-12 mb-3">
-                  <x-InputField type="text" label="Specialization" name="specialization_name" id="specialization_name" :ft="$ft" :sd="$sd"></x-InputField>
+                  <x-InputField type="text" label="Specialization" name="specialization_name" id="specialization_name"
+                    :ft="$ft" :sd="$sd"></x-InputField>
                 </div>
               </div>
               <hr>
 
-              {{--  SEO INPUT FILED COMPONENT  --}}
+              {{-- SEO INPUT FILED COMPONENT --}}
               <x-SeoField :ft="$ft" :sd="$sd"></x-SeoField>
-              {{--  SEO INPUT FILED COMPONENT END  --}}
+              {{-- SEO INPUT FILED COMPONENT END --}}
 
               @if ($ft == 'add')
-                <button type="reset" class="btn btn-sm btn-warning  mr-1"><i class="ti-trash"></i> Reset</button>
+              <button type="reset" class="btn btn-sm btn-warning  mr-1"><i class="ti-trash"></i> Reset</button>
               @endif
               @if ($ft == 'edit')
-                <a href="{{ aurl($page_route) }}" class="btn btn-sm btn-info "><i class="ti-trash"></i> Cancel</a>
+              <a href="{{ aurl($page_route) }}" class="btn btn-sm btn-info "><i class="ti-trash"></i> Cancel</a>
               @endif
               <button class="btn btn-sm btn-primary" type="submit">Submit</button>
             </form>
@@ -78,7 +80,7 @@
         <div class="card">
           <div class="card-header">
             <h4 class="card-title">
-              {{ $page_title }}  List
+              {{ $page_title }} List
               <span style="float:right;">
                 <a href="{{ aurl($page_route.'/export/') }}" class="btn btn-xs btn-success">Export</a>
               </span>
@@ -105,7 +107,8 @@
                   <td>{{ $row->getCategory->category_name }}</td>
                   <td>
                     @if ($row->meta_title != null)
-                    <button type="button" class="btn btn-xs btn-outline-info waves-effect waves-light" data-bs-toggle="modal" data-bs-target="#SeoModalScrollable{{ $row->id }}">View</button>
+                    <button type="button" class="btn btn-xs btn-outline-info waves-effect waves-light"
+                      data-bs-toggle="modal" data-bs-target="#SeoModalScrollable{{ $row->id }}">View</button>
                     <div class="modal fade" id="SeoModalScrollable{{ $row->id }}" tabindex="-1" role="dialog"
                       aria-labelledby="SeoModalScrollableTitle{{ $row->id }}" aria-hidden="true">
                       <div class="modal-dialog modal-dialog-scrollable">
