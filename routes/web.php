@@ -357,6 +357,7 @@ Route::middleware(['adminLoggedIn'])->group(function () {
       Route::post('/{exam_id}/update/{id}', [ExamPageTabC::class, 'update']);
     });
     Route::prefix('/exam-page-tab-contents')->group(function () {
+      Route::get('/get-headings', [ExamPageTabContentC::class, 'getHeadings']);
       Route::get('/get-data', [ExamPageTabContentC::class, 'getData']);
       Route::get('/delete/{id}', [ExamPageTabContentC::class, 'delete']);
       Route::post('/store-ajax', [ExamPageTabContentC::class, 'storeAjax']);

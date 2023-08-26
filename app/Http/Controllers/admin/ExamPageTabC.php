@@ -195,6 +195,11 @@ class ExamPageTabC extends Controller
       $field->description = $request['description'];
       $field->description2 = $request['description2'];
       $field->header_view = $request['header_view'];
+      $field->meta_title = $request['meta_title'];
+      $field->meta_keyword = $request['meta_keyword'];
+      $field->meta_description = $request['meta_description'];
+      $field->page_content = $request['page_content'];
+      $field->seo_rating = $request['seo_rating'];
       if ($request->hasFile('thumbnail')) {
         $fileOriginalName = $request->file('thumbnail')->getClientOriginalName();
         $fileNameWithoutExtention = pathinfo($fileOriginalName, PATHINFO_FILENAME);
@@ -242,6 +247,11 @@ class ExamPageTabC extends Controller
       $field->description = $request['description'];
       $field->description2 = $request['description2'];
       $field->header_view = $request['header_view'];
+      $field->meta_title = $request['meta_title'];
+      $field->meta_keyword = $request['meta_keyword'];
+      $field->meta_description = $request['meta_description'];
+      $field->page_content = $request['page_content'];
+      $field->seo_rating = $request['seo_rating'];
       if ($request->hasFile('thumbnail')) {
         $fileOriginalName = $request->file('thumbnail')->getClientOriginalName();
         $fileNameWithoutExtention = pathinfo($fileOriginalName, PATHINFO_FILENAME);

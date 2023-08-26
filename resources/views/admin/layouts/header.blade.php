@@ -37,6 +37,7 @@
   <link href="{{ url('backend/') }}/assets/css/app.min.css" id="app-style" rel="stylesheet" type="text/css" />
   <script src="{{ url('/') }}/ckeditor/ckeditor.js"></script>
   <script src="{{ url('backend/') }}/assets/libs/jquery/jquery.min.js"></script>
+  <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
   <style>
     .hide-this {
       display: none;
@@ -76,7 +77,6 @@
       border: 1px solid #6d70738f !important;
     }
   </style>
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
 </head>
 
 <body data-layout="horizontal" data-layout-size="boxed" data-layout-mode="light" data-topbar="dark"

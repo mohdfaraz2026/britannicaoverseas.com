@@ -274,7 +274,7 @@ $hva = ['Yes' => '1','No' => '0'];
 
   function getTabs(){
     var exam_id = '{{ $exam->id }}';
-    alert(exam_id);
+    //alert(exam_id);
     return new Promise(function(resolve,reject) {
       setTimeout(() => {
         $.ajax({
@@ -284,7 +284,7 @@ $hva = ['Yes' => '1','No' => '0'];
           exam_id: exam_id,
         },
         success: function(data) {
-          alert(data);
+          //alert(data);
           $("#parent_id").html(data);
         }
       }).fail(err => {

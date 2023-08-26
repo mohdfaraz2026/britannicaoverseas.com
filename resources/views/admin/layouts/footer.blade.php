@@ -228,7 +228,12 @@
 <!-- init js -->
 <script src="{{ url('backend/') }}/assets/js/pages/form-advanced.init.js"></script>
 <script src="{{ url('backend/') }}/assets/js/pages/modal.init.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 <script>
+  $(document).ready(function() {
+    $('.js-example-basic-single').select2();
+  });
+
   var myModal = document.getElementById('myModal')
   var myInput = document.getElementById('myInput')
 

@@ -150,4 +150,13 @@ class ExamPageTabContentC extends Controller
     session()->flash('smsg', 'Record has been updated successfully.');
     return redirect('admin/exam-page-tab-contents/' . $tab_id);
   }
+  public function getHeadings(Request $request)
+  {
+    $rows = ExamTabContent::where('tab_id', $request->tab_id)->where('parent_id', null)->get();
+    $output = '<option value="">Select</option>';
+    foreach ($rows as $row) {
+      $output .= '<option value="' . $row->id . '">' . $row->heading . '</option>';
+    }
+    return $output;
+  }
 }

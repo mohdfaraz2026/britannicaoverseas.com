@@ -124,6 +124,7 @@
               var msg = data.success;
               var type = 'success';
               getData();
+              getHeadings();
             }else{
               var h = 'Failed';
               var msg = data.failed;
@@ -189,6 +190,7 @@
         success: function(data) {
           if (data == '1') {
             getData();
+            getHeadings();
             var h = 'Success';
             var msg = 'Record deleted successfully';
             var type = 'success';
@@ -208,5 +210,28 @@
       $description.updateElement();
     });
   });
+
+  function getHeadings(){
+    var tab_id = '{{ $examtab->id }}';
+    //alert(tab_id);
+    return new Promise(function(resolve,reject) {
+      setTimeout(() => {
+        $.ajax({
+        url: "{{ aurl($page_route.'/get-headings') }}",
+        method: "GET",
+        data: {
+          tab_id: tab_id,
+        },
+        success: function(data) {
+          //alert(data);
+          $("#parent_id").html(data);
+        }
+      }).fail(err => {
+          // $("#migrateBtn").attr('class','btn btn-danger');
+          // $("#migrateBtn").text('Migration Failed');
+        });
+      });
+    });
+  }
 </script>
 @endsection
