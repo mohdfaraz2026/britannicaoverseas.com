@@ -192,6 +192,7 @@
     </div>
   </div>
   @endif
+  @if ($states->count()>0)
   <div class="fuc">
     <div class="container">
       <div class="sec-heading mb-4">
@@ -213,82 +214,10 @@
       </div>
     </div>
   </div>
+  @endif
 </section>
-<section style="display: none">
-  <div class="container">
-    <div class="row">
-      <div class="col-lg-12 col-md-12 col-sm-12">
-        <div class="sec-heading">
-          <div class="sec-heading">
-            <h2>Top <span class="theme-cl">College Collections</span> Of {{ $destination->country }}</h2>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="row">
-      <div class="col-lg-12 col-md-12 col-sm-12 p-0">
-        <div class="arrow_slide three_slide arrow_middle">
-          <!-- Single Slide -->
-          <div class="singles_items">
-            <div class="education_block_grid style_2">
-              <div class="education_block_thumb n-shadow"><img src="{{ url('front/') }}/assets/img/d1.jpg"
-                  class="img-fluid" alt=""></div>
-              <div class="education_block_body">
-                <h4 class="bl-title">Best Colleges for Data Science and Analytics in {{ $destination->country }}</h4>
-                <p>Check Details of Best colleges for Data Science and Analytics for ranking fees and admission details
-                </p>
-                <a href="all-city-university" class="btn btn-modern float-left mt-3 mb-4">View Colleges<span><i
-                      class="ti-arrow-right"></i></span></a>
-              </div>
-            </div>
-          </div>
-          <!-- Single Slide -->
-          <div class="singles_items">
-            <div class="education_block_grid style_2">
-              <div class="education_block_thumb n-shadow"><img src="{{ url('front/') }}/assets/img/d2.jpg"
-                  class="img-fluid" alt=""></div>
-              <div class="education_block_body">
-                <h4 class="bl-title">Best Colleges for Data Science and Analytics in {{ $destination->country }}</h4>
-                <p>Check Details of Best colleges for Data Science and Analytics for ranking fees and admission details
-                </p>
-                <a href="all-city-university" class="btn btn-modern float-left mt-3 mb-4">View Colleges<span><i
-                      class="ti-arrow-right"></i></span></a>
-              </div>
-            </div>
-          </div>
-          <!-- Single Slide -->
-          <div class="singles_items">
-            <div class="education_block_grid style_2">
-              <div class="education_block_thumb n-shadow"><img src="{{ url('front/') }}/assets/img/d3.jpg"
-                  class="img-fluid" alt=""></div>
-              <div class="education_block_body">
-                <h4 class="bl-title">Best Colleges for Data Science and Analytics in {{ $destination->country }}</h4>
-                <p>Check Details of Best colleges for Data Science and Analytics for ranking fees and admission details
-                </p>
-                <a href="all-city-university" class="btn btn-modern float-left mt-3 mb-4">View Colleges<span><i
-                      class="ti-arrow-right"></i></span></a>
-              </div>
-            </div>
-          </div>
-          <!-- Single Slide -->
-          <div class="singles_items">
-            <div class="education_block_grid style_2">
-              <div class="education_block_thumb n-shadow"><img src="{{ url('front/') }}/assets/img/d4.jpg"
-                  class="img-fluid" alt=""></div>
-              <div class="education_block_body">
-                <h4 class="bl-title">Best Colleges for Data Science and Analytics in {{ $destination->country }}</h4>
-                <p>Check Details of Best colleges for Data Science and Analytics for ranking fees and admission details
-                </p>
-                <a href="all-city-university" class="btn btn-modern float-left mt-3 mb-4">View Colleges<span><i
-                      class="ti-arrow-right"></i></span></a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+
+@if ($universities->count()>0)
 <section class="bg-light">
   <div class="container">
     <div class="row justify-content-center">
@@ -978,6 +907,8 @@
     </div>
   </div>
 </section>
+@endif
+
 <section>
   <div class="container">
     <div class="row align-items-center">
@@ -1071,6 +1002,8 @@
     </div>
   </div>
 </section>
+
+@if ($universities->count()>0)
 <section class="bg-light">
   <div class="container">
     <div class="row">
@@ -1120,6 +1053,8 @@
     </div>
   </div>
 </section>
+@endif
+@if ($universities->count()>0)
 <section>
   <div class="container">
     <div class="row">
@@ -1177,317 +1112,7 @@
     </div>
   </div>
 </section>
-<section class="bg-light" style="display: none">
-  <div class="container">
-    <div class="sec-heading">
-      <h2>Popular <span class="theme-cl">Scholarship</span> For {{ $destination->country }}</h2>
-    </div>
-    <div class="row card-items">
-      <div class="col-lg-4 col-md-4 col-sm-6">
-        <div class="card">
-          <div class="card-body pb-2">
-            <div class="cources_facts p-0 mb-3">
-              <ul class="cources_facts_list">
-                <li class="facts-3">Merit-Based</li>
-              </ul>
-            </div>
-            <h4 class="card-title mb-1">Ontario Trillium Scholarship</h4>
-            <p class="card-text mb-0">International Student Eligible <span
-                class="float-right font-weight-bold">YES</span></p>
-            <p class="card-text mb-0">Amount <span class="float-right font-weight-bold">$28,961</span></p>
-            <p class="card-text mb-0">Level of Study <span class="float-right font-weight-bold">Doctorate</span></p>
-            <p class="card-text mb-0">Number of Scholarships <span class="float-right font-weight-bold">75</span></p>
-          </div>
-          <div class="education_block_footer align-items-center pt-3 pr-4 pb-3 pl-4">
-            <div class="education_block_author"><a href="{{ url('/sign-up/?return_to=') }}" class="card-btn">Apply
-                Now</a></div>
-            <div class=""><a href="scholarship-detail" class="_cr_detail_arrow"><i class="fa fa-arrow-right"></i></a>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="col-lg-4 col-md-4 col-sm-6">
-        <div class="card">
-          <div class="card-body pb-2">
-            <div class="cources_facts p-0 mb-3">
-              <ul class="cources_facts_list">
-                <li class="facts-3">Merit-Based</li>
-              </ul>
-            </div>
-            <h4 class="card-title mb-1">Ontario Trillium Scholarship</h4>
-            <p class="card-text mb-0">International Student Eligible <span
-                class="float-right font-weight-bold">YES</span></p>
-            <p class="card-text mb-0">Amount <span class="float-right font-weight-bold">$28,961</span></p>
-            <p class="card-text mb-0">Level of Study <span class="float-right font-weight-bold">Doctorate</span></p>
-            <p class="card-text mb-0">Number of Scholarships <span class="float-right font-weight-bold">75</span></p>
-          </div>
-          <div class="education_block_footer align-items-center pt-3 pr-4 pb-3 pl-4">
-            <div class="education_block_author"><a href="{{ url('/sign-up/?return_to=') }}" class="card-btn">Apply
-                Now</a></div>
-            <div class=""><a href="scholarship-detail" class="_cr_detail_arrow"><i class="fa fa-arrow-right"></i></a>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="col-lg-4 col-md-4 col-sm-6">
-        <div class="card">
-          <div class="card-body pb-2">
-            <div class="cources_facts p-0 mb-3">
-              <ul class="cources_facts_list">
-                <li class="facts-3">Merit-Based</li>
-              </ul>
-            </div>
-            <h4 class="card-title mb-1">Ontario Trillium Scholarship</h4>
-            <p class="card-text mb-0">International Student Eligible <span
-                class="float-right font-weight-bold">YES</span></p>
-            <p class="card-text mb-0">Amount <span class="float-right font-weight-bold">$28,961</span></p>
-            <p class="card-text mb-0">Level of Study <span class="float-right font-weight-bold">Doctorate</span></p>
-            <p class="card-text mb-0">Number of Scholarships <span class="float-right font-weight-bold">75</span></p>
-          </div>
-          <div class="education_block_footer align-items-center pt-3 pr-4 pb-3 pl-4">
-            <div class="education_block_author"><a href="{{ url('/sign-up/?return_to=') }}" class="card-btn">Apply
-                Now</a></div>
-            <div class=""><a href="scholarship-detail" class="_cr_detail_arrow"><i class="fa fa-arrow-right"></i></a>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="col-lg-4 col-md-4 col-sm-6">
-        <div class="card">
-          <div class="card-body pb-2">
-            <div class="cources_facts p-0 mb-3">
-              <ul class="cources_facts_list">
-                <li class="facts-3">Merit-Based</li>
-              </ul>
-            </div>
-            <h4 class="card-title mb-1">Ontario Trillium Scholarship</h4>
-            <p class="card-text mb-0">International Student Eligible <span
-                class="float-right font-weight-bold">YES</span></p>
-            <p class="card-text mb-0">Amount <span class="float-right font-weight-bold">$28,961</span></p>
-            <p class="card-text mb-0">Level of Study <span class="float-right font-weight-bold">Doctorate</span></p>
-            <p class="card-text mb-0">Number of Scholarships <span class="float-right font-weight-bold">75</span></p>
-          </div>
-          <div class="education_block_footer align-items-center pt-3 pr-4 pb-3 pl-4">
-            <div class="education_block_author"><a href="{{ url('/sign-up/?return_to=') }}" class="card-btn">Apply
-                Now</a></div>
-            <div class=""><a href="scholarship-detail" class="_cr_detail_arrow"><i class="fa fa-arrow-right"></i></a>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="col-lg-4 col-md-4 col-sm-6">
-        <div class="card">
-          <div class="card-body pb-2">
-            <div class="cources_facts p-0 mb-3">
-              <ul class="cources_facts_list">
-                <li class="facts-3">Merit-Based</li>
-              </ul>
-            </div>
-            <h4 class="card-title mb-1">Ontario Trillium Scholarship</h4>
-            <p class="card-text mb-0">International Student Eligible <span
-                class="float-right font-weight-bold">YES</span></p>
-            <p class="card-text mb-0">Amount <span class="float-right font-weight-bold">$28,961</span></p>
-            <p class="card-text mb-0">Level of Study <span class="float-right font-weight-bold">Doctorate</span></p>
-            <p class="card-text mb-0">Number of Scholarships <span class="float-right font-weight-bold">75</span></p>
-          </div>
-          <div class="education_block_footer align-items-center pt-3 pr-4 pb-3 pl-4">
-            <div class="education_block_author"><a href="{{ url('/sign-up/?return_to=') }}" class="card-btn">Apply
-                Now</a></div>
-            <div class=""><a href="scholarship-detail" class="_cr_detail_arrow"><i class="fa fa-arrow-right"></i></a>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="col-lg-4 col-md-4 col-sm-6">
-        <div class="card">
-          <div class="card-body pb-2">
-            <div class="cources_facts p-0 mb-3">
-              <ul class="cources_facts_list">
-                <li class="facts-3">Merit-Based</li>
-              </ul>
-            </div>
-            <h4 class="card-title mb-1">Ontario Trillium Scholarship</h4>
-            <p class="card-text mb-0">International Student Eligible <span
-                class="float-right font-weight-bold">YES</span></p>
-            <p class="card-text mb-0">Amount <span class="float-right font-weight-bold">$28,961</span></p>
-            <p class="card-text mb-0">Level of Study <span class="float-right font-weight-bold">Doctorate</span></p>
-            <p class="card-text mb-0">Number of Scholarships <span class="float-right font-weight-bold">75</span></p>
-          </div>
-          <div class="education_block_footer align-items-center pt-3 pr-4 pb-3 pl-4">
-            <div class="education_block_author"><a href="{{ url('/sign-up/?return_to=') }}" class="card-btn">Apply
-                Now</a></div>
-            <div class=""><a href="scholarship-detail" class="_cr_detail_arrow"><i class="fa fa-arrow-right"></i></a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="row justify-content-center">
-      <a href="scholarships" class="btn btn-modern float-none">View all Popular Scholarships<span><i
-            class="ti-arrow-right"></i></span></a>
-    </div>
-  </div>
-</section>
-<section style="display: none">
-  <div class="container">
-    <div class="row">
-      <div class="col-lg-12 col-md-12 col-sm-12">
-        <div class="sec-heading">
-          <h2>Exams For <span class="theme-cl">{{ $destination->country }}</span></h2>
-        </div>
-      </div>
-    </div>
-    <div class="row">
-      <div class="col-lg-4 col-md-4 col-sm-6 col-12 p-0">
-        <div class="singles_items">
-          <div class="education_block_grid style_2">
-            <div class="education_block_body pt-3">
-              <div class="row align-items-center">
-                <div class="col-2"><img src="{{ url('front/') }}/assets/img/u-logo.jpeg" width="50"
-                    class="circle b-all"></div>
-                <div class="col-10">
-                  <h4 class="bl-title">International English Language Testing System [IELTS]</h4>
-                </div>
-              </div>
-            </div>
-            <div class="uni-footer">
-              <ul>
-                <li>International English Language Testing System (IELTS) is an international standardized test that
-                  measures the level...</li>
-                <li><a href="exam-detail-page">Read More <i class="fas fa-angle-right"></i></a></li>
-                <li><a href="{{ url('/sign-up/?return_to=') }}">IELTS Registration<i class="fas fa-angle-right"></i></a>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="col-lg-4 col-md-4 col-sm-6 col-12 p-0">
-        <div class="singles_items">
-          <div class="education_block_grid style_2">
-            <div class="education_block_body pt-3">
-              <div class="row align-items-center">
-                <div class="col-2"><img src="{{ url('front/') }}/assets/img/u-logo.jpeg" width="50"
-                    class="circle b-all"></div>
-                <div class="col-10">
-                  <h4 class="bl-title">Test of English as a Foreign Language [TOEFL]</h4>
-                </div>
-              </div>
-            </div>
-            <div class="uni-footer">
-              <ul>
-                <li>Test of English as a Foreign Language (TOEFL) is an international standardised test conducted to
-                  assess the level of English fluency of non-native speakers...</li>
-                <li><a href="exam-detail-page">Read More <i class="fas fa-angle-right"></i></a></li>
-                <li><a href="{{ url('/sign-up/?return_to=') }}">TOEFL Registration<i class="fas fa-angle-right"></i></a>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="col-lg-4 col-md-4 col-sm-6 col-12 p-0">
-        <div class="singles_items">
-          <div class="education_block_grid style_2">
-            <div class="education_block_body pt-3">
-              <div class="row align-items-center">
-                <div class="col-2"><img src="{{ url('front/') }}/assets/img/u-logo.jpeg" width="50"
-                    class="circle b-all"></div>
-                <div class="col-10">
-                  <h4 class="bl-title">Pearson Test of English [PTE]</h4>
-                </div>
-              </div>
-            </div>
-            <div class="uni-footer">
-              <ul>
-                <li>PTE (Pearson Test of English) is an English language proficiency test conducted by Pearson PCL group
-                  in association with Edexcel. Any person whose na...</li>
-                <li><a href="exam-detail-page">Read More <i class="fas fa-angle-right"></i></a></li>
-                <li><a href="{{ url('/sign-up/?return_to=') }}">PTE Registration<i class="fas fa-angle-right"></i></a>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="col-lg-4 col-md-4 col-sm-6 col-12 p-0">
-        <div class="singles_items">
-          <div class="education_block_grid style_2">
-            <div class="education_block_body pt-3">
-              <div class="row align-items-center">
-                <div class="col-2"><img src="{{ url('front/') }}/assets/img/u-logo.jpeg" width="50"
-                    class="circle b-all"></div>
-                <div class="col-10">
-                  <h4 class="bl-title">Graduate Record Examination [GRE]</h4>
-                </div>
-              </div>
-            </div>
-            <div class="uni-footer">
-              <ul>
-                <li>Graduate Record Examination (GRE) is an international standardized test required for admission into
-                  Graduate schools in the US...</li>
-                <li><a href="exam-detail-page">Read More <i class="fas fa-angle-right"></i></a></li>
-                <li><a href="{{ url('/sign-up/?return_to=') }}">GRE Registration<i class="fas fa-angle-right"></i></a>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="col-lg-4 col-md-4 col-sm-6 col-12 p-0">
-        <div class="singles_items">
-          <div class="education_block_grid style_2">
-            <div class="education_block_body pt-3">
-              <div class="row align-items-center">
-                <div class="col-2"><img src="{{ url('front/') }}/assets/img/u-logo.jpeg" width="50"
-                    class="circle b-all"></div>
-                <div class="col-10">
-                  <h4 class="bl-title">Graduate Management Admission Test [GMAT]</h4>
-                </div>
-              </div>
-            </div>
-            <div class="uni-footer">
-              <ul>
-                <li>Graduate Management Admission Test (GMAT) is conducted by GMAC for admission to nearly 5400
-                  management courses in various Business Schools...</li>
-                <li><a href="exam-detail-page">Read More <i class="fas fa-angle-right"></i></a></li>
-                <li><a href="{{ url('/sign-up/?return_to=') }}">GMAT Registration<i class="fas fa-angle-right"></i></a>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="col-lg-4 col-md-4 col-sm-6 col-12 p-0">
-        <div class="singles_items">
-          <div class="education_block_grid style_2">
-            <div class="education_block_body pt-3">
-              <div class="row align-items-center">
-                <div class="col-2"><img src="{{ url('front/') }}/assets/img/u-logo.jpeg" width="50"
-                    class="circle b-all"></div>
-                <div class="col-10">
-                  <h4 class="bl-title">Scholastic Aptitude Test [SAT]</h4>
-                </div>
-              </div>
-            </div>
-            <div class="uni-footer">
-              <ul>
-                <li>SAT is an international standardized test required for admission into most of the colleges in the
-                  United States. It is also accepted...</li>
-                <li><a href="exam-detail-page">Read More <i class="fas fa-angle-right"></i></a></li>
-                <li><a href="{{ url('/sign-up/?return_to=') }}">IELTS Registration<i class="fas fa-angle-right"></i></a>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="row justify-content-center">
-      <a href="exams" class="btn btn-modern float-none">View all Exams<span><i class="ti-arrow-right"></i></span></a>
-    </div>
-  </div>
-</section>
+@endif
 
 @if ($blogs->count()>0)
 <section class="min-sec bg-light">
@@ -1547,7 +1172,6 @@
     </div>
   </div>
 </section>
-
 @endif
 
 <!-- ============================== Start Newsletter ================================== -->

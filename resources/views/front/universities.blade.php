@@ -12,10 +12,11 @@
         <div class="ed_detail_wrap light">
           <ul class="cources_facts_list">
             <li class="facts-1"><a href="{{ url('/') }}">Home</a></li>
-            <li class="facts-1"><a href="#">Universities In Canada</a></li>
+            <li class="facts-1">Universities in {{ $destination->destination_name }}</li>
           </ul>
           <div class="ed_header_caption mb-0">
-            <h1 class="ed_title mb-0">Top Universities & Colleges in Canada- Universities, Rankings, Subjects & Top
+            <h1 class="ed_title mb-0">Top Universities & Colleges in {{ $destination->destination_name }} -
+              Universities, Rankings, Subjects & Top
               Programs</h1>
           </div>
         </div>
