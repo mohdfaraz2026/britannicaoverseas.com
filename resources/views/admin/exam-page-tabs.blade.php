@@ -159,6 +159,8 @@ $hva = ['Yes' => '1','No' => '0'];
               var type = 'danger';
             }
             $('#dataForm')[0].reset();
+            CKEDITOR.instances.description.setData('');
+            CKEDITOR.instances.description2.setData('');
           }else{
             //alert(data.error);
             printErrorMsg(data.error);

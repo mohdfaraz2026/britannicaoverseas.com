@@ -131,6 +131,7 @@
               var type = 'danger';
             }
             $('#dataForm')[0].reset();
+            CKEDITOR.instances.description.setData('');
           }else{
             //alert(data.error);
             printErrorMsg(data.error);
