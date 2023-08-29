@@ -160,23 +160,23 @@
             @endforeach
 
             @if ($faqs->count()>0)
-            <div id="Frequently-Asked-Questions" class="mt-3 card shadow-0 bg-light pt-4 pr-4 pl-4">
+            <div id="Frequently-Asked-Questions" class="mt-3 card shadow-0 bg-light pt-4 pb-4 pr-4 pl-4">
               <h3>Frequently Asked Questions</h3>
-              <div class="row">
+              <div class="row mt-3">
                 <div class="col-lg-12 col-md-12 col-sm-12 p-0">
                   <div class="container">
                     <div id="accordionExample" class="accordion circullum">
                       @foreach ($faqs as $row)
                       <div class="card mb-0 shadow-0">
-                        <div id="faqheadingOne{{ $row->id }}" class="card-header bg-white border-0 b-b pl-0 pr-4">
+                        <div id="faqheadingOne{{ $row->id }}" class="card-header bg-white border-0 b-b pr-4">
                           <div class="mb-0 accordion_title"><a href="#" data-toggle="collapse"
                               data-target="#faqcollapseOne{{ $row->id }}" aria-expanded="false"
                               aria-controls="faqcollapseOne{{ $row->id }}"
-                              class="d-block position-relative collapsible-link py-1">{{ $row->question }}</a></div>
+                              class="d-block position-relative collapsible-link py-1"><strong>Q:</strong> {{ $row->question }}</a></div>
                         </div>
                         <div id="faqcollapseOne{{ $row->id }}" aria-labelledby="faqheadingOne{{ $row->id }}"
                           data-parent="#accordionExample" class="collapse">
-                          <div class="card-body pt-3 pl-0 pr-0">
+                          <div class="card-body pt-3"><strong>Ans:</strong> 
                             {{ $row->answer }}
                           </div>
                         </div>
