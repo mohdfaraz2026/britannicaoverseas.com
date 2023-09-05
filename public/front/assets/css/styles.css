@@ -6369,8 +6369,8 @@ a.btn-br-more {
     font-family: themify;
 }
 .course_overlay_cat_thumb img {
-    height: 100%;
-    max-height:196px;
+    height:135px;
+    max-height:135px;
     object-fit: cover;
 	width: 100%;
 }
@@ -9356,12 +9356,6 @@ p.description{
 .list_jobs_header {
   display: block;
 }
-.course_overlay_cat_thumb img {
-    height: 100%;
-    max-height: 196px;
-    object-fit: cover;
-    width: 100%;
-}
 .rating-bars-item {
     width: calc(100% - 30px);
 }
@@ -9468,12 +9462,6 @@ ul.edu_list li {
 }
 .fs-left-map-box {
     float: none;
-}
-.course_overlay_cat_thumb img {
-    height: 100%;
-    max-height: 196px;
-    object-fit: cover;
-    width: 100%;
 }
 .ed_detail_wrap {
     padding-top: 1rem;

@@ -92,7 +92,7 @@
                               fill="#da0b4e"></path>
                           </g>
                         </svg>
-                        <h3>BUSINESS</h3>
+                        <span>BUSINESS</span>
                         <p>1573 COLLEGES</p>
                       </a>
                     </div>
@@ -110,7 +110,7 @@
                               fill="#da0b4e"></path>
                           </g>
                         </svg>
-                        <h3>Sciences</h3>
+                        <span>Sciences</span>
                         <p>1573 COLLEGES</p>
                       </a>
                     </div>
@@ -148,7 +148,7 @@
                             d="M-471.6 992c-.3 0-.7-.2-.7-.7v-8.2l-.1-.2c-7.7-4.7-12.4-13.1-12.4-22s4.7-17.4 12.5-22l.1-.1v-8.4c0-.3.2-.7.7-.7h24.6c.3 0 .7.2.7.7v8.1l.1.1c7.9 4.6 12.8 13.1 12.8 22.3 0 9.1-4.9 17.6-12.8 22.3l-.1.1v8.1c0 .3-.2.7-.7.7l-24.7-.1zm.7-1.3h23.4v-6.8l-.2.1c-3.5 1.7-7.4 2.6-11.3 2.6-4.1 0-8-1-11.7-2.8l-.2-.1v7zm11.9-54.1c-13.5 0-24.5 11-24.5 24.5s11 24.5 24.5 24.5 24.5-11 24.5-24.5c-.1-13.5-11-24.5-24.5-24.5zm-11.9 1.7.2-.1c3.7-1.9 7.6-2.8 11.7-2.8 3.9 0 7.8.9 11.3 2.6l.2.1v-6.8h-23.4v7z">
                           </path>
                         </svg>
-                        <h3>Social Studies</h3>
+                        <span>Social Studies</span>
                         <p>1573 COLLEGES</p>
                       </a>
                     </div>
@@ -166,7 +166,7 @@
                               fill="#aaa"></path>
                           </g>
                         </svg>
-                        <h3>ARTS</h3>
+                        <span>ARTS</span>
                         <p>1573 COLLEGES</p>
                       </a>
                     </div>
@@ -184,7 +184,7 @@
                               fill="#da0b4e"></path>
                           </g>
                         </svg>
-                        <h3>ENGINEERING</h3>
+                        <span>ENGINEERING</span>
                         <p>1573 COLLEGES</p>
                       </a>
                     </div>
@@ -202,7 +202,7 @@
                               fill="#da0b4e"></path>
                           </g>
                         </svg>
-                        <h3>MEDICINE</h3>
+                        <span>MEDICINE</span>
                         <p>1573 COLLEGES</p>
                       </a>
                     </div>
@@ -267,7 +267,7 @@
                             d="M-458.9 928.4c-18 0-32.6 14.6-32.6 32.6s14.6 32.6 32.6 32.6c.4 0 .8-.3.8-.8 0-.4-.3-.8-.8-.8-17 0-30.9-13.9-30.9-30.9s13.9-30.9 30.9-30.9 30.9 13.9 30.9 30.9c0 9.2-4 17.8-11 23.6v-4.1c0-.4-.3-.8-.8-.8s-.8.3-.8.8v5.8c0 .4.3.8.8.8h6c.4 0 .8-.3.8-.8 0-.4-.3-.8-.8-.8h-3.8c7.2-6.2 11.2-15 11.2-24.6.1-18-14.6-32.6-32.5-32.6z">
                           </path>
                         </svg>
-                        <h3>BIOLOGY</h3>
+                        <span>BIOLOGY</span>
                         <p>1573 COLLEGES</p>
                       </a>
                     </div>
@@ -301,7 +301,7 @@
                             d="M23.93 34.1h12.05v10.1H23.93zM44.02 34.1h12.05v10.1H44.02zM23.93 52.32h12.05v10.1H23.93zM44.02 52.32h12.05v10.1H44.02z">
                           </path>
                         </svg>
-                        <h3>Accounting</h3>
+                        <span>Accounting</span>
                         <p>1573 COLLEGES</p>
                       </a>
                     </div>
@@ -317,7 +317,7 @@
                             d="M46.09 43.83H45a9.57 9.57 0 0 1-8.64-10.43 8.21 8.21 0 0 1 7.92-7.4h.66a6.79 6.79 0 0 1 4.48 2.15 5.57 5.57 0 0 1 1.47 4.3 5.28 5.28 0 0 1-5.22 4.75h-.25a1.14 1.14 0 0 1-.76-.38 1.13 1.13 0 0 1 .85-1.82h.21a3 3 0 0 0 2.92-2.68c.21-2.34-1.86-3.81-3.91-4a3.55 3.55 0 0 0-.46 0 5.9 5.9 0 0 0-5.65 5.36 7.29 7.29 0 0 0 6.59 7.92h.86a9.39 9.39 0 0 0 6-2.17A9.26 9.26 0 0 0 55.41 33a11 11 0 0 0-2.73-8.43 12.39 12.39 0 0 0-8.2-4c-.41 0-.81-.06-1.21-.06-6.78 0-11.64 5.31-12.4 13.54a1.16 1.16 0 0 1-1.15 1h-.1a1.06 1.06 0 0 1-.74-.4 1.09 1.09 0 0 1-.26-.83c.85-9.33 6.75-15.59 14.67-15.59.46 0 .92 0 1.4.06a14.7 14.7 0 0 1 9.68 4.73 13.29 13.29 0 0 1 3.3 10.15 11.66 11.66 0 0 1-11.58 10.6Z"
                             style="fill: #da0b4e;"></path>
                         </svg>
-                        <h3>Psychology</h3>
+                        <span>Psychology</span>
                         <p>1573 COLLEGES</p>
                       </a>
                     </div>
@@ -333,7 +333,7 @@
                             d="M41.73 30.09a.69.69 0 0 1-.53-.23l-5.7-6.6a.85.85 0 0 1-.22-.56v-.31a.77.77 0 0 1 .76-.76h3a4.35 4.35 0 0 0 .51 0 2.52 2.52 0 0 0 .65-.18 3.16 3.16 0 0 0 .56-.33 2.5 2.5 0 0 0 .46-.46 2.66 2.66 0 0 0 .33-.57.36.36 0 0 0 0-.11H36a.76.76 0 0 1 0-1.52h5.65a3.38 3.38 0 0 0-.11-.34 3.25 3.25 0 0 0-.33-.57 4 4 0 0 0-.46-.46 4 4 0 0 0-.57-.33 2.83 2.83 0 0 0-.65-.17H36a.78.78 0 0 1-.76-.76.73.73 0 0 1 .06-.3.77.77 0 0 1 .7-.53h9a.77.77 0 0 1 0 1.53h-2.59a3.84 3.84 0 0 1 .49.79 4 4 0 0 1 .34 1.1H45A.76.76 0 0 1 45 20h-1.79v.07a4 4 0 0 1-1.3 2.13 4.25 4.25 0 0 1-1.19.72 4 4 0 0 1-1.27.27h-2l4.85 5.61a.77.77 0 0 1 0 1.07.8.8 0 0 1-.57.22Z"
                             style="fill: #da0b4e;"></path>
                         </svg>
-                        <h3>Finance</h3>
+                        <span>Finance</span>
                         <p>1573 COLLEGES</p>
                       </a>
                     </div>
@@ -363,7 +363,7 @@
                             d="M-329.9 974.1h-38.5v-.9c0-10.6 8.6-19.3 19.3-19.3 10.6 0 19.3 8.6 19.3 19.3v.9zm-36.8-1.7h35c-.5-9.3-8.1-16.6-17.5-16.6-9.4-.1-17 7.3-17.5 16.6z">
                           </path>
                         </svg>
-                        <h3>Humanities</h3>
+                        <span>Humanities</span>
                         <p>1573 COLLEGES</p>
                       </a>
                     </div>
@@ -381,7 +381,7 @@
                               fill="#da0b4e"></path>
                           </g>
                         </svg>
-                        <h3>Education</h3>
+                        <span>Education</span>
                         <p>1573 COLLEGES</p>
                       </a>
                     </div>
@@ -404,7 +404,7 @@
                             d="M45.54 51a1.15 1.15 0 0 1-.41-.08 1 1 0 0 1-.33-.2 1.15 1.15 0 0 1-.3-1.26 1.29 1.29 0 0 1 .41-.53l.29-.19.57-.4A23.38 23.38 0 0 0 48 46.51a21.3 21.3 0 0 0 1.86-2L51 43.12 49.63 42a25 25 0 0 1-3.7-4 17.58 17.58 0 0 1-1.12-1.75 3.63 3.63 0 0 1-.36-.78 1.17 1.17 0 0 1 .27-1 1.51 1.51 0 0 1 .28-.22 1.18 1.18 0 0 1 .5-.13h.31a1.13 1.13 0 0 1 .67.52l.39.7a19.71 19.71 0 0 0 3.53 4.33l1.79 1.69 1.06-2.24a28.27 28.27 0 0 0 2.14-6.31 30.25 30.25 0 0 0 .51-3.21l.22-2h-4.77c-2.92 0-5.89 0-8.83-.11a1.18 1.18 0 0 1-.47-.15 1.15 1.15 0 0 1-.47-1.38 1.45 1.45 0 0 1 .18-.32 1.4 1.4 0 0 1 .33-.27 1.33 1.33 0 0 1 .52-.13c1.88-.05 3.85-.08 5.82-.1h1.81V20.4a.92.92 0 0 1 0-.28 1.18 1.18 0 0 1 .59-.67 1.74 1.74 0 0 1 .38-.1h.16a1.3 1.3 0 0 1 .33.07 1.16 1.16 0 0 1 .64.68 1.43 1.43 0 0 1 .07.37v4.67h1.79q3 0 5.91.1a1 1 0 0 1 .41.13 1 1 0 0 1 .33.27 1.12 1.12 0 0 1 .2.33 1.13 1.13 0 0 1 .06.31 1.1 1.1 0 0 1-1.1 1.21h-1.78l-.14 1.63c0 .42-.08.83-.13 1.24s-.13 1-.22 1.46a31 31 0 0 1-3.07 9.24L54 42.57l1.44.89A30.93 30.93 0 0 0 58.23 45c.5.23 1 .45 1.5.64l.51.19.32.12h.09a1.11 1.11 0 0 1 .38.37 1.15 1.15 0 0 1 .14.32 1.17 1.17 0 0 1-.23 1 1 1 0 0 1-.26.23 1.12 1.12 0 0 1-.59.17h-.17a5.14 5.14 0 0 1-.63-.21A28.36 28.36 0 0 1 55.36 46c-.43-.24-.85-.5-1.27-.76l-1.35-.83-1 1.24a25.3 25.3 0 0 1-2.83 3 24.06 24.06 0 0 1-2.78 2.16 1.29 1.29 0 0 1-.57.19ZM37.8 48.09a1.12 1.12 0 0 1-.31-.05 1.14 1.14 0 0 1-.37-.18 1.35 1.35 0 0 1-.35-.45c-.59-1.31-1.21-2.7-1.82-4.1l-.48-1.11H23.56l-.48 1.11-1.75 4.1a1.29 1.29 0 0 1-.36.47 2.23 2.23 0 0 1-.31.15 1 1 0 0 1-.34.06 1.07 1.07 0 0 1-.74-.28 1.12 1.12 0 0 1-.26-.33 1.45 1.45 0 0 1-.11-.4 1.05 1.05 0 0 1 .08-.54c1.7-4.37 3.63-8.83 5.5-13.14l.27-.63c1-2.33 2-4.61 3-6.89a.81.81 0 0 1 .11-.2 1 1 0 0 1 .25-.27l.11-.08h.12a.85.85 0 0 1 .28-.08h.3a.63.63 0 0 1 .21.05l.1.05.15.08a.85.85 0 0 1 .26.24 1.64 1.64 0 0 1 .14.22c2 4.43 3.91 9 5.85 13.72l.73 1.76c.72 1.74 1.44 3.48 2.17 5.2a1.13 1.13 0 0 1-.61 1.43 1.06 1.06 0 0 1-.35.09ZM27.42 33.25l-.64 1.5-1.11 2.58-1.1 2.56h8.92l-4.4-10.61Z">
                           </path>
                         </svg>
-                        <h3>Language</h3>
+                        <span>Language</span>
                         <p>1573 COLLEGES</p>
                       </a>
                     </div>
@@ -420,7 +420,7 @@
                             d="M16.49 70a4.78 4.78 0 0 1-4.77-4.77V11.15a1.17 1.17 0 0 1 2.33 0v54.09a2.44 2.44 0 0 0 2.44 2.44h50.63a1.17 1.17 0 0 1 0 2.33Z"
                             style="fill: #aaa;"></path>
                         </svg>
-                        <h3>Economics</h3>
+                        <span>Economics</span>
                         <p>1573 COLLEGES</p>
                       </a>
                     </div>
@@ -540,7 +540,7 @@
                             d="M-455.7 979.3c-.1-.1-.2-.1-.2-.1h-6c-.1 0-.2.1-.2.1-.2.2-.3.3-.3.6v6c0 .2.1.4.3.5.1.1.2.1.2.1h6c.1 0 .2 0 .2-.1.2-.1.3-.2.3-.5v-6c0-.2-.2-.5-.3-.6zm-1.1 5.8h-4.3v-4.3h4.3v4.3z">
                           </path>
                         </svg>
-                        <h3>Mathematics</h3>
+                        <span>Mathematics</span>
                         <p>1573 COLLEGES</p>
                       </a>
                     </div>
@@ -558,7 +558,7 @@
                               fill="#da0b4e"></path>
                           </g>
                         </svg>
-                        <h3>History</h3>
+                        <span>History</span>
                         <p>1573 COLLEGES</p>
                       </a>
                     </div>
@@ -610,7 +610,7 @@
                             d="M-458.4 954.7c-.1-.1-.3-.2-.5-.2s-.4.1-.5.2c-.4.4-10.1 9.6-10.1 17.7 0 5.6 4.3 10.4 9.7 10.8h.2v3c0 .4.3.7.7.7.4 0 .7-.3.7-.7v-3h.2c2.5-.2 4.8-1.4 6.6-3.2 2-2.1 3.1-4.8 3.1-7.7 0-7.6-9.7-17.1-10.1-17.6zm-6 8.2c1.5-2.4 3.4-4.4 4.6-5.7l.3-.3v10.8l-4.9-4.6v-.2zm4.8 19h-.2c-4.7-.5-8.3-4.6-8.3-9.5 0-.4 0-.8.1-1.2v-.4l8.4 7.9v3.2zm-7.9-12.5c.5-1.6 1.2-3.3 2.2-4.9l.1-.2 5.6 5.4v7.4l-7.9-7.7zm9.4-12.5.3.4c1.2 1.3 2.9 3.4 4.5 5.7l.1.1-4.8 4.6v-10.8zm0 12.7 5.6-5.4.1.2c1 1.7 1.8 3.4 2.3 4.8v.1l-8 7.6v-7.3zm5.7 9.6c-1.5 1.5-3.5 2.5-5.6 2.7h-.2v-3.1l8.4-7.9v.4c.1.4.1.8.1 1.2 0 2.5-1 4.9-2.7 6.7z">
                           </path>
                         </svg>
-                        <h3>Chemistry</h3>
+                        <span>Chemistry</span>
                         <p>1573 COLLEGES</p>
                       </a>
                     </div>
@@ -628,7 +628,7 @@
                               fill="#da0b4e"></path>
                           </g>
                         </svg>
-                        <h3>Law</h3>
+                        <span>Law</span>
                         <p>1573 COLLEGES</p>
                       </a>
                     </div>
@@ -644,7 +644,7 @@
                             d="M40 44.79A4.79 4.79 0 1 1 44.79 40 4.8 4.8 0 0 1 40 44.79Zm0-7.62A2.83 2.83 0 1 0 42.83 40 2.84 2.84 0 0 0 40 37.17Z"
                             style="fill: #da0b4e;"></path>
                         </svg>
-                        <h3>Physics</h3>
+                        <span>Physics</span>
                         <p>1573 COLLEGES</p>
                       </a>
                     </div>
@@ -667,7 +667,7 @@
                             </g>
                           </g>
                         </svg>
-                        <h3>Journalism</h3>
+                        <span>Journalism</span>
                         <p>1573 COLLEGES</p>
                       </a>
                     </div>
@@ -693,7 +693,7 @@
                             d="M28.3 63.49a1.13 1.13 0 0 1 0-2.25h23.4a1.13 1.13 0 0 1 0 2.25ZM32.68 55.15a1.13 1.13 0 1 1 0-2.25h14.64a1.13 1.13 0 1 1 0 2.25Z">
                           </path>
                         </svg>
-                        <h3>Biotechnology</h3>
+                        <span>Biotechnology</span>
                         <p>1573 COLLEGES</p>
                       </a>
                     </div>
@@ -711,7 +711,7 @@
                               fill="#da0b4e"></path>
                           </g>
                         </svg>
-                        <h3>Nursing</h3>
+                        <span>Nursing</span>
                         <p>1573 COLLEGES</p>
                       </a>
                     </div>
@@ -729,7 +729,7 @@
                               fill="#da0b4e"></path>
                           </g>
                         </svg>
-                        <h3>Design</h3>
+                        <span>Design</span>
                         <p>1573 COLLEGES</p>
                       </a>
                     </div>
@@ -747,7 +747,7 @@
                               fill="#da0b4e"></path>
                           </g>
                         </svg>
-                        <h3>Architecture</h3>
+                        <span>Architecture</span>
                         <p>1573 COLLEGES</p>
                       </a>
                     </div>
@@ -830,8 +830,7 @@
             <div id="headingFive" class="card-header bg-white shadow-sm border-0">
               <h6 class="mb-0 accordion_title"><a href="#" data-toggle="collapse" data-target="#collapseFive"
                   aria-expanded="true" aria-controls="collapseFive"
-                  class="d-block position-relative collapsed text-dark collapsible-link py-2">Top
-                  Trending Universities</a>
+                  class="d-block position-relative collapsed text-dark collapsible-link py-2">Top Trending Universities</a>
               </h6>
             </div>
             <div id="collapseFive" aria-labelledby="headingFive" data-parent="#accordionExample" class="collapse show">
@@ -841,45 +840,40 @@
                     <div class="arrow_slide two_slide-dots arrow_middle">
                       @foreach ($trendingUniversity as $tu)
                       <!-- Single Slide -->
-                      <div class="singles_items">
-                        <div class="education_block_grid style_2">
-                          <div class="education_block_thumb n-shadow">
-                            <img src="{{ asset($tu->banner_path) }}" class="img-fluid" alt="{{$tu->name}}">
-                          </div>
-                          <div class="education_block_body">
-                            <h4 class="bl-title">
-                              <a href="{{ url($tu->slug) }}">{{ $tu->name }}</a>
-                            </h4>
-                          </div>
-                          <div class="cources_info_style3">
-                            <ul>
-                              <li><i class="ti-eye mr-2"></i>{{ $tu->getInstType->type??'N/A' }}</li>
-                              <li><i class="ti-location-pin mr-2"></i>{{ $tu->city }}, {{ $tu->state }}</li>
-                            </ul>
-                          </div>
-                          <div class="education_block_footer pl-3 pr-3">
-                            <div class="education_block_author">
-                              <div class="path-img border-primary border">
-                                <a href="{{ url($tu->slug) }}">
-                                  <img src="{{ asset($tu->logo_path) }}" class="img-fluid" alt="">
-                                </a>
-                              </div>
-                            </div>
-                            <a href="{{ url($tu->slug.'/courses') }}">
-                              <div class="btn btn-theme size-xs"><i class="ti-eye mr-2"></i>View all courses</div>
-                            </a>
-                          </div>
-                        </div>
-                      </div>
-                      @endforeach
 
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          @endif
+<div class="singles_items">
+
+<div class="education_block_grid style_2 mb-3">
+<div class="education_block_body mb-0">
+<div class="row align-items-center mb-2">
+<div class="col-3 pr-0">
+<div class="path-img border-primary border rounded">
+<img src="{{ asset($tu->logo_path) }}" class="img-fluid rounded" alt="">
+</div>
+</div>
+<div class="col-9">
+<h6 class="mb-1">{{ $tu->name }}</h6>
+<i class="ti-location-pin mr-2"></i>{{ $tu->city }}, {{ $tu->state }}<br />
+<i class="ti-eye mr-2"></i>{{ $tu->getInstType->type??'N/A' }}
+</div>
+</div>
+</div>
+
+<div class="education_block_footer pl-3 pr-3">
+<a href="{{ url($tu->slug) }}" class="card-btn mr-3" style="font-size:13px">View detials</a>
+<a href="{{ url($tu->slug.'/courses') }}" class="card-btn" style="font-size:13px">View courses</a>
+</div>
+</div>
+</div>
+@endforeach
+
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+@endif
         </div>
 
       </div>
