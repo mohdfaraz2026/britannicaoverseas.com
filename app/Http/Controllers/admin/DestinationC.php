@@ -47,6 +47,20 @@ class DestinationC extends Controller
       ]
     );
     $field = new Destination;
+    if ($request->hasFile('thumbnail')) {
+      $fileOriginalName = $request->file('thumbnail')->getClientOriginalName();
+      $fileNameWithoutExtention = pathinfo($fileOriginalName, PATHINFO_FILENAME);
+      $file_name_slug = slugify($fileNameWithoutExtention);
+      $fileExtention = $request->file('thumbnail')->getClientOriginalExtension();
+      $file_name = $file_name_slug . '_' . time() . '.' . $fileExtention;
+      $move = $request->file('thumbnail')->move('uploads/destination/', $file_name);
+      if ($move) {
+        $field->thumbnail_name = $file_name;
+        $field->thumbnail_path = 'uploads/destination/' . $file_name;
+      } else {
+        session()->flash('emsg', 'Some problem occured. File not uploaded.');
+      }
+    }
     $field->destination_name = $request['destination_name'];
     $field->destination_slug = slugify($request['destination_name']);
     $field->country = $request['country'];
@@ -77,6 +91,20 @@ class DestinationC extends Controller
       ]
     );
     $field = Destination::find($id);
+    if ($request->hasFile('thumbnail')) {
+      $fileOriginalName = $request->file('thumbnail')->getClientOriginalName();
+      $fileNameWithoutExtention = pathinfo($fileOriginalName, PATHINFO_FILENAME);
+      $file_name_slug = slugify($fileNameWithoutExtention);
+      $fileExtention = $request->file('thumbnail')->getClientOriginalExtension();
+      $file_name = $file_name_slug . '_' . time() . '.' . $fileExtention;
+      $move = $request->file('thumbnail')->move('uploads/destination/', $file_name);
+      if ($move) {
+        $field->thumbnail_name = $file_name;
+        $field->thumbnail_path = 'uploads/destination/' . $file_name;
+      } else {
+        session()->flash('emsg', 'Some problem occured. File not uploaded.');
+      }
+    }
     $field->destination_name = $request['destination_name'];
     $field->destination_slug = slugify($request['destination_name']);
     $field->country = $request['country'];

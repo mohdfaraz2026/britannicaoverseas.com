@@ -59,6 +59,11 @@
                   <x-SelectField label="Author" name="author_id" id="author_id" savev="id" showv="name" :list="$users"
                     :ft="$ft" :sd="$sd"></x-SelectField>
                 </div>
+                <div class="col-md-3 col-sm-12 mb-3">
+                  <x-InputField type="file" label="Upload Thumbnail" name="thumbnail" id="thumbnail" :ft="$ft"
+                    :sd="$sd">
+                  </x-InputField>
+                </div>
                 <div class="col-md-12 col-sm-12 mb-3">
                   <x-InputField type="text" label="Heading/Title" name="title" id="title" :ft="$ft" :sd="$sd">
                   </x-InputField>
@@ -104,6 +109,7 @@
                   <th>Author</th>
                   <th>Content</th>
                   <th>SEO</th>
+                  <th>Thumbnail</th>
                   <th>Status</th>
                   <th>Action</th>
                 </tr>
@@ -176,6 +182,13 @@
                     </div>
                     @else
                     Null
+                    @endif
+                  </td>
+                  <td>
+                    @if ($row->thumbnail_path != null)
+                    <img src="{{ asset($row->thumbnail_path) }}" alt="" height="80" width="80">
+                    @else
+                    N/A
                     @endif
                   </td>
                   <td>
