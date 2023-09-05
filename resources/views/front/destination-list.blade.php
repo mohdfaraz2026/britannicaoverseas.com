@@ -71,7 +71,7 @@ use App\Models\University;
                               @php
                               $states = University::select('state','state_slug')->where(['status' =>
                               1,'destination_id'=>$row->destination_id])->where('state', '!=',
-                              null)->groupBy('state')->get();
+                              null)->groupBy('state')->limit(20)->get();
                               @endphp
                               @foreach($states as $state)
                               <li><a
@@ -82,7 +82,7 @@ use App\Models\University;
                               @php
                               $cities = University::select('city','city_slug')->where(['status' =>
                               1,'destination_id'=>$row->destination_id])->where('city', '!=',
-                              null)->groupBy('city')->get();
+                              null)->groupBy('city')->limit(20)->get();
                               @endphp
                               @foreach($cities as $city)
                               <li><a
@@ -97,7 +97,8 @@ use App\Models\University;
                         </div>
                       </div>
                       <div class="col-md-3 d-none d-md-block">
-                        <img src="{{ url('front/') }}/assets/img/c1.jpg" class="img-fluid" alt="">
+                        <img src="{{ asset($row->getDestination->thumbnail_path) }}" class="img-fluid"
+                          alt="{{  $row->getDestination->destination_name  }}">
                       </div>
                     </div>
                   </div>
