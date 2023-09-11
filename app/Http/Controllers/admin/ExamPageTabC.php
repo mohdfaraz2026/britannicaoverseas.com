@@ -149,7 +149,7 @@ class ExamPageTabC extends Controller
       onclick="changeStatus(`' . $row->id . '`,`header_view`,`1`)">Inactive</span>';
       $output .= '</td><td>
         <a href="' . url('/admin/exam-page-tab-contents/' . $row->id) . '"
-        class="waves-effect waves-light btn btn-xs btn-outline btn-success">Content</a>
+        class="waves-effect waves-light btn btn-xs btn-outline-success">Content <span class="badge bg-dark">' . $row->getAllContent->count() . '</span></a>
         <a href="javascript:void()" onclick="DeleteAjax(' . $row->id . ')"
           class="waves-effect waves-light btn btn-xs btn-outline btn-danger">
           <i class="fa fa-trash" aria-hidden="true"></i>

@@ -202,8 +202,8 @@
                   </td>
                   <td>
                     <a href="{{ url('/admin/exam-page-tabs/'.$row->id) }}"
-                      class="waves-effect waves-light btn btn-xs btn-outline btn-success">
-                      Tabs
+                      class="waves-effect waves-light btn btn-xs btn-outline-success">
+                      Tabs <span class="badge bg-dark">{{ $row->getAllTabs->count() }}</span>
                     </a>
                     {{-- <a href="{{ url('/admin/exam-faqs/'.$row->id) }}"
                       class="waves-effect waves-light btn btn-xs btn-outline btn-primary">
