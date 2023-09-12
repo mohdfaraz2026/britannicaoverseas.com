@@ -33,7 +33,6 @@
     <div class="row">
 
       <div class="col-lg-8 col-md-8">
-
         <div class="new-exam-page">
 
           <div class="new-exam-links arrow_middle">
@@ -172,11 +171,12 @@
                           <div class="mb-0 accordion_title"><a href="#" data-toggle="collapse"
                               data-target="#faqcollapseOne{{ $row->id }}" aria-expanded="false"
                               aria-controls="faqcollapseOne{{ $row->id }}"
-                              class="d-block position-relative collapsible-link py-1"><strong>Q:</strong> {{ $row->question }}</a></div>
+                              class="d-block position-relative collapsible-link py-1"><strong>Q:</strong> {{
+                              $row->question }}</a></div>
                         </div>
                         <div id="faqcollapseOne{{ $row->id }}" aria-labelledby="faqheadingOne{{ $row->id }}"
                           data-parent="#accordionExample" class="collapse">
-                          <div class="card-body pt-3"><strong>Ans:</strong> 
+                          <div class="card-body pt-3"><strong>Ans:</strong>
                             {{ $row->answer }}
                           </div>
                         </div>
@@ -268,6 +268,109 @@
           </ul>
         </div>
         @endif
+
+        @if (session()->has('smsg'))
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+          <span id="smsg">{{ session()->get('smsg') }}</span>
+        </div>
+        @endif
+        @if (session()->has('emsg'))
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+          <span id="emsg">{{ session()->get('emsg') }}</span>
+        </div>
+        @endif
+
+        <div class="single_widgets widget_category">
+          <h5 class="title mb-3">Get in touch</h5>
+          <div class="row align-items-center booking p-0">
+
+            <form action="{{ url('inquiry/exam-page') }}" method="post">
+              @csrf
+              <input type="hidden" name="retpath" value="{{ 'exam/'.$exam->exam_slug.'/'.$examtab->tab_slug }}">
+              <input type="hidden" name="intrest" value="{{ $exam->exam_name }}">
+              <div class="col-lg-12">
+                <div class="form-group">
+                  <div class="input-group">
+                    <input name="name" type="text" class="form-control b-0" placeholder="Full Name*"
+                      value="{{ old('name') }}" required="">
+                  </div>
+                  @error('name')
+                  <span class="text-danger">{{ $message }}</span>
+                  @enderror
+                </div>
+              </div>
+
+              {{-- <div class="col-lg-12">
+                <div class="form-group">
+                  <div class="input-group">
+                    <input name="lname" type="text" class="form-control b-0" placeholder="Last name*" value=""
+                      required="">
+                  </div>
+                </div>
+              </div> --}}
+
+              <div class="col-12">
+                <div class="row">
+                  <div class="col-4 pr-0">
+                    <select name="c_code" class="form-control bg-white p-2" style="height:50px" required>
+                      <option value="">Select</option>
+                      @foreach ($countries as $row)
+                      <option value="{{ $row->phonecode }}" {{ $row->phonecode==91?'selected':'' }}>{{ $row->iso3 }}
+                        +({{
+                        $row->phonecode }})</option>
+                      @endforeach
+                    </select>
+                    @error('c_code')
+                    <span class="text-danger">{{ $message }}</span>
+                    @enderror
+                  </div>
+                  <div class="col-8 pl-1">
+                    <div class="form-group">
+                      <div class="input-group">
+                        <input name="mobile" type="text" class="form-control b-0 bg-white"
+                          placeholder="Mobile/WhatsApp No*" value="{{ old('mobile') }}" required="">
+                      </div>
+                      @error('mobile')
+                      <span class="text-danger">{{ $message }}</span>
+                      @enderror
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-lg-12">
+                <div class="form-group">
+                  <div class="input-group">
+                    <input name="email" type="email" class="form-control b-0" placeholder="Email ID"
+                      value="{{ old('email') }}" required="">
+                  </div>
+                  @error('email')
+                  <span class="text-danger">{{ $message }}</span>
+                  @enderror
+                </div>
+              </div>
+
+              <div class="col-lg-12">
+                <div class="social-login mb-3 d-flex align-items-center">
+                  <ul>
+                    <li class="b-0 p-0" style="width:auto">
+                      <input id="reg" class="checkbox-custom m-0" name="reg" type="checkbox" required>
+                      <label for="reg" class="checkbox-custom-label m-0 float-left">I accept the</label>
+                      <a href="{{ url('terms-conditions') }}" class="theme-cl font-size-13 m-0">
+                        <u class="ml-2">Terms & Conditions</u>
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="col-lg-12">
+                <div class="form-group"><button class="slot-btn" type="submit">Submit</button></div>
+              </div>
+            </form>
+
+          </div>
+        </div>
       </div>
 
     </div>

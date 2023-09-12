@@ -45,6 +45,7 @@ use App\Http\Controllers\front\ContactFc;
 use App\Http\Controllers\front\DestinationFc;
 use App\Http\Controllers\front\ExamFc;
 use App\Http\Controllers\front\HomeFc;
+use App\Http\Controllers\front\InquiryController;
 use App\Http\Controllers\front\ServiceFc;
 use App\Http\Controllers\front\UniversityCourseListFc;
 use App\Http\Controllers\front\UniversityFc;
@@ -608,3 +609,7 @@ Route::get('/{university_slug}/write-a-review', [UniversityReviewFc::class, 'wri
 Route::post('/university/write-review', [UniversityReviewFc::class, 'addReview']);
 
 Route::get('/{university_slug}/{tab_slug}', [UniversityOtherTabFc::class, 'index']);
+
+Route::prefix('/inquiry')->group(function () {
+  Route::post('/exam-page', [InquiryController::class, 'examPage']);
+});

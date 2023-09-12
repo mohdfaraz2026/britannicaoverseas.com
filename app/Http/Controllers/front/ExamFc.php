@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\front;
 
 use App\Http\Controllers\Controller;
+use App\Models\Country;
 use App\Models\Destination;
 use App\Models\DynamicPageSeo;
 use App\Models\Exam;
@@ -22,6 +23,7 @@ class ExamFc extends Controller
   }
   public function examDetailPage($exam_slug, $tab_slug, Request $request)
   {
+    $countries = Country::orderBy('phonecode', 'asc')->where('phonecode', '!=', '0')->get();
     $exam = Exam::where(['status' => 1])->where('exam_slug', $exam_slug)->firstOrFail();
 
     $examtab = ExamTab::where(['exam_id' => $exam->id])->where('tab_slug', $tab_slug)->firstOrFail();
@@ -55,7 +57,7 @@ class ExamFc extends Controller
 
     $og_image_path = null;
 
-    $data = compact('exam', 'examtab', 'exams', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path', 'faqs', 'destinations', 'tab_slug', 'active_tab');
+    $data = compact('exam', 'examtab', 'exams', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path', 'faqs', 'destinations', 'tab_slug', 'active_tab', 'countries');
     return view('front.exam-detail')->with($data);
   }
   public function examDetail(Request $request)
