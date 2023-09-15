@@ -178,8 +178,6 @@ class StudentC extends Controller
       <br><i class="fas fa-mail-bulk text-danger"></i> : ' . $student->mobile . '';
     echo $output;
   }
-
-
   public function add2()
   {
     $ft = 'add';

@@ -61,10 +61,6 @@
                   <th>Action</th>
                   <th>Date</th>
                   <th>Contact</th>
-                  <th>Company</th>
-                  <th>Age</th>
-                  <th>Weight</th>
-                  <th>Height</th>
                   <th>Status</th>
                 </tr>
               </thead>
@@ -91,10 +87,6 @@
                     <i class="fas fa-mobile text-danger"></i> : {{ $row->mobile }} <br>
                     <i class="fas fa-mail-bulk text-danger"></i> : {{ $row->email }}
                   </td>
-                  <td>{{ $row->company }}</td>
-                  <td>{{ $row->age }} year</td>
-                  <td>{{ $row->weight }} kg</td>
-                  <td>{{ $row->height }} cm</td>
                   <td>
                     <?php if ($row->status == 1) { ?>
                     <a id=" hvperon{{ $row->id }}" onclick="onOffAjax('{{ $row->id }}','0')" data-toggle="tooltip"
