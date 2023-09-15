@@ -4967,12 +4967,13 @@ ul.cources_facts_list li:after {
     display: flex;
     align-items: center;
     width: 100%;
-    margin-bottom:1.5rem;
+    margin-bottom:15px;
+	margin-left:15px
 }
 .list_facts_icons {
-    width: 45px;
-    height: 45px;
-    background: rgba(217, 11, 78,0.1);
+    width:36px;
+    height:36px;
+    background:#fff;
 	box-shadow:0 7px 15px rgba(0, 22, 84, 0.1);
 	-webkit-box-shadow:0 7px 15px rgba(0, 22, 84, 0.1);
     border-radius: 6px;
@@ -9171,7 +9172,7 @@ a._cr_detail_arrow:hover{
 /*------------------- Testimonials Design ------------------------*/
 .testimonial-wraps {
     width: 100%;
-    padding:1em 2rem;
+    padding:1em 1.5rem;
     text-align: center;
     background: #ffffff;
     transition: all ease .4s;
@@ -9179,13 +9180,11 @@ a._cr_detail_arrow:hover{
     -webkit-box-shadow: 0px 0px 20px rgba(0,0,0,.075);
     border-radius: 0.5rem;
 }
-.testimonial-icon {
-    margin-bottom: 1rem;
-}
+
 .testimonial-icon-thumb {
     position: relative;
-    width: 80px;
-    height: 80px;
+    width:50px;
+    height:50px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -9193,7 +9192,6 @@ a._cr_detail_arrow:hover{
 }
 .testimonial-icon-thumb .quotes {
     position: absolute;
-    left: -13px;
     width: 30px;
     height: 30px;
     display: inline-flex;
@@ -9202,7 +9200,6 @@ a._cr_detail_arrow:hover{
     align-items: center;
     justify-content: center;
     font-size: 12px;
-    bottom: 20px;
     color: #ffffff;
 }
 .testimonial-icon img {
@@ -11455,6 +11452,31 @@ color:#ffffff;border:0px;}
 
 
 
+
+
+
+
+
+
+.strengths h3{font-size:40px; font-weight:bold; margin-bottom:20px}
+.strengths h4{font-size:20px; font-weight:bold}
+.strengths .orange{color:#e38800}
+.strengths .green{color:#5fb000}
+.strengths .blue{color:#001eaf}
+
+.course-short{display:inline-block; left:15px; background:#da0b4e; padding:4px 15px; border-radius:2px; box-shadow: 0px 0px 0px 4px rgba(218, 11, 78,0.2); font-weight:600; color:#fff; font-size:15px; margin-bottom:20px}
+
+.article-img{width:100%; height:250px}
+
+.new-testi .rating-box{ padding:15px 0px 15px 15px}
+.new-testi .rating{padding:2.1em 1.5rem; text-align:center; background:#f4f8fa; transition: all ease .4s; /* box-shadow: 0px 0px 20px rgba(0,0,0,.075); -webkit-box-shadow: 0px 0px 20px rgba(0,0,0,.075);*/ border-radius:0.5rem;}
+.new-testi .rating p{ text-align:center; font-size:16px}
+.new-testi .rating h3{font-size:50px; margin:20px 0px; color:#da0b4e;}
+.new-testi .rating .testi-rate i{ font-size:25px;}
+
+.new-testi .testimonial-wraps h4{font-size:18px; margin-bottom:5px}
+.new-testi .testimonial-wraps h5{color:#da0b4e; font-size:15px; font-weight:500}
+.new-testi .testimonial-wraps p{ text-align:center; margin-bottom:5px}
 
 
 
