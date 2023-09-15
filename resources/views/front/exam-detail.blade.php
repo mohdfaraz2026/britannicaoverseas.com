@@ -101,18 +101,18 @@
           <div class="edu_wraper">
 
             {!! $examtab->description !!}
+             <a href="#contact" class="big-center-btn btn-theme text-white rounded"> Enquiry Now</a>
 
             <div id="accordionExample" class="accordion circullum">
               <div class="card mt-4 mb-4 shadow-0">
                 <div id="headingOne" class="card-header border-0 pl-4 pr-4 bg-light">
-                  <h3 class="mb-0"><a href="#" data-toggle="collapse" data-target="#collapseOne" aria-expanded="false"
+                  <h3 class="mb-0"><a href="javascript:void(0)" data-toggle="collapse" data-target="#collapseOne" aria-expanded="false"
                       aria-controls="collapseOne" class="d-block position-relative text-dark collapsible-link ">Table of
                       Content</a></h3>
                 </div>
 
                 <div id="collapseOne" aria-labelledby="headingOne" data-parent="#accordionExample" class="collapse">
                   <div class="card-body pl-4 pr-4 bg-light">
-
                     <div class="table-of-content">
                       <ul>
 
@@ -131,7 +131,7 @@
                         <li><a href="#Frequently-Asked-Questions">Frequently Asked Questions</a></li>
                         @endif
                         @if ($destinations->count()>0)
-                        <li><a href="#Popular-Study-Abroad-Destinations">Popular Study Abroad Destinations</a></li>
+                        <li><a href="#Destinations">Study Abroad Destinations</a></li>
                         @endif
                       </ul>
                     </div>
@@ -226,9 +226,8 @@
                   <div class="card shadow-0 mb-0">
                     <img src="{{ asset($row->thumbnail_path) }}" class="img-fluid" alt="{{ $row->destination_name }}">
                     <div class="card-header bg-light border-0 pl-4 pr-4">
-                      <h4>{{ $row->destination_name }}</h4>
-                      <a href="{{ url($row->destination_slug) }}" class="btn btn_apply w-100">{{ $row->destination_name
-                        }}</a>
+                      <h4 class="text-center" style="font-size:18px; font-weight:600;">Study in {{ $row->destination_name }}</h4>
+                      <a href="{{ url($row->destination_slug) }}" class="btn btn_apply w-100">View Details</a>
                     </div>
                   </div>
                 </div>
@@ -262,7 +261,7 @@
           <h5 class="title">Important Resources for {{ $exam->exam_name }} Exam</h5>
           <ul>
             @foreach ($exam->getAllTabsForSide as $row)
-            <li><a href="{{ url('exam/'.$exam->exam_slug.'/'.$row->tab_slug) }}">{{ $row->tab_name }}<span><i
+            <li id="contact"><a href="{{ url('exam/'.$exam->exam_slug.'/'.$row->tab_slug) }}">{{ $row->tab_name }}<span><i
                     class="ti-arrow-right"></i></span></a></li>
             @endforeach
           </ul>

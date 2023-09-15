@@ -52,7 +52,7 @@
   <div class="container text-center" style="position:absolute">
     <div class="hero-caption mb-2">
       <h1 class="big-header-capt cl_2 mb-0">Find Study Abroad Universities and Programs</h1>
-      <p>Study any topic, anytime. Explore thousands of courses for the lowest price ever!</p>
+      <p class="text-center">Expand Your International Audience Promote with us</p>
     </div>
     <!-- Type -->
     <div class="row justify-content-center">
@@ -89,7 +89,7 @@
       <div class="row justify-content-center mt-3 text-left">
         <div class="col-lg-9 col-md-12 col-sm-12">
           <div class="row align-items-center">
-            <div class="col-lg-2 col-md-2 col-sm-12 text-white text-right">Choose Study Destination:</div>
+            <div class="col-lg-2 col-md-2 col-sm-12 text-white text-right">Choose Destination:</div>
             <div class="col-lg-10 col-md-10 col-sm-12 mini-btns pl-0">
 
               @foreach($destinations as $row)
@@ -100,14 +100,60 @@
         </div>
       </div>
     </div>
-    <div class="row justify-content-center mt-3 mb-3">
-      <div class="col-lg-9 col-md-12 col-sm-12">
-        <a href="{{ url('/sign-up/?return_to=') }}" class="banner-center-btn">Need Help? Get 1 on 1 counselling</a>
-      </div>
-    </div>
   </div>
 </div>
 <!-- ============================ Hero Banner End ================================== -->
+			<!-- ============================ Trips Facts Start ================================== -->
+			<div class="trips_wrap full colored">
+				<div class="container">
+					<div class="row m-0">
+					
+						<div class="col-lg-4 col-md-4 col-sm-12">
+							<div class="trips">
+								<div class="trips_icons">
+									<i class="ti-video-camera"></i>
+								</div>
+								<div class="trips_detail">
+									<h4>100,000 online courses</h4>
+									<p>Nor again is there anyone who loves or pursues or desires</p>
+								</div>
+							</div>
+						</div>
+						
+						<div class="col-lg-4 col-md-4 col-sm-12">
+							<div class="trips">
+								<div class="trips_icons">
+									<i class="ti-medall"></i>
+								</div>
+								<div class="trips_detail">
+									<h4>Expert instruction</h4>
+									<p>Nam libero tempore, cum soluta and nobis est eligendi optio</p>
+								</div>
+							</div>
+						</div>
+						
+						<div class="col-lg-4 col-md-4 col-sm-12">
+							<div class="trips none">
+								<div class="trips_icons">
+									<i class="ti-infinite"></i>
+								</div>
+								<div class="trips_detail">
+									<h4>Lifetime access</h4>
+									<p>These cases are perfectly simple and easy to distinguish</p>
+								</div>
+							</div>
+						</div>
+						
+					</div>
+				</div>
+				
+    <div class="row justify-content-center mt-3 mb-3 text-center">
+      <div class="col-lg-9 col-md-12 col-sm-12">
+        <a href="{{ url('/sign-up/?return_to=') }}" style="background: #252c41"class=" banner-center-btn btn-modern dark rounded">Need Help? Get 1 on 1 counselling</a>
+      </div>
+    </div>
+			</div>
+			<!-- ============================ Trips Facts Start ================================== -->
 
 <!-- ============================ Trips Facts Start ================================== -->
 <section class="we-offer-area text-center bg-gray">
@@ -169,6 +215,9 @@
     </div>
   </div>
 </section>
+
+
+<!--
 <section class="bg-light">
   <div class="container">
     <div class="sec-heading center">
@@ -244,7 +293,10 @@
     </div>
   </div>
 </section>
-<section>
+-->
+
+
+<section class="bg-light">
   <div class="container">
     <div class="row align-items-center">
       <div class="col-lg-6 col-md-6 col-sm-12">
@@ -274,124 +326,255 @@
     </div>
   </div>
 </section>
-<section class="bg-light">
+
+
+<section class="strengths">
+<div class="container">
+<div class="row">
+<div class="col-lg-12 col-sm-12 text-center">
+<h2>Our Core Strengths</h2>
+</div>      
+</div>
+
+<div class="row mt-3">
+<div class="col-lg-4 text-center">
+<h3 class="orange">700+</h3>
+<h4>Global University Tie Ups</h4>
+<p class="text-center">Our students aren’t just pursuing their higher education, but their dreams and ambitions in eminent universities across the globe</p>
+</div>
+
+<div class="col-lg-4 text-center">
+<h3 class="green">65+</h3>
+<h4>Offices across the Globe</h4>
+<p class="text-center">We’re growing, we’re expanding and we’re doing that fast! Join the fastest growing EdTech brand in South and South-East Asia.</p>
+</div>
+
+<div class="col-lg-4 text-center">
+<h3 class="blue">25+</h3>
+<h4>Years of Industry Presence</h4>
+<p class="text-center">With over two decades of industry expertise, we know what’s best for you and that makes us really good at what we do!</p>
+</div>      
+</div>
+
+</div>
+</section>
+
+
+<section class="bg-light-1">
+<div class="container">
+ 
+<div class="row">
+<div class="col-lg-12 col-sm-12 text-center">
+<h2>Britannica <span class="theme-cl">Services & </span> Offerings</h2>
+</div>      
+</div>  
+  <hr class="mb-5">
+<div class="row align-items-center edu_cat_2 cat-10">
+<div class="col-lg-7">
+<div class="about-short">
+<h3>For Students</h3>
+<p class="mb-4">With a keen ear for your choices and preferences, our counselling experience is so seamless that you will land in your dream university!</p>
+
+<h5 class="mb-3">Offerings</h5>
+<div class="list_facts">
+<div class="list_facts_icons"><i class="ti-star"></i></div>
+<div class="list_facts_caption">
+<h4>Virtual Coaching and Counselling</h4>
+</div>
+</div>
+
+<div class="list_facts">
+<div class="list_facts_icons"><i class="ti-star"></i></div>
+<div class="list_facts_caption">
+<h4>Applications, Admissions & Visas</h4>
+</div>
+</div>
+
+<div class="list_facts">
+<div class="list_facts_icons"><i class="ti-star"></i></div>
+<div class="list_facts_caption">
+<h4>High Value Scholarships and Study Loans</h4>
+</div>
+</div>
+
+<a href="#" class="btn btn-modern float-left mt-3">Know More<span><i class="ti-arrow-right"></i></span></a>
+</div>
+</div>
+
+<div class="col-lg-5">
+<div class="list_facts_wrap_img"><img src="{{ url('front/') }}/assets/img/edu_2.png" class="img-fluid" alt="">
+</div>
+</div>
+</div>
+
+<hr class="mt-5 mb-5">
+
+<div class="row align-items-center edu_cat_2 cat-3">
+
+<div class="col-lg-5">
+<div class="list_facts_wrap_img"><img src="{{ url('front/') }}/assets/img/edu_2.png" class="img-fluid" alt="">
+</div>
+</div>
+
+<div class="col-lg-7">
+<div class="about-short">
+<h3>For <b class="theme-cl">Partners</h3>
+<p class="mb-4">Work with our team and state-of-the-art technology and experience how they can be a game changer for your business</p>
+
+<h5 class="mb-3">Offerings</h5>
+<div class="list_facts">
+<div class="list_facts_icons"><i class="ti-star"></i></div>
+<div class="list_facts_caption">
+<h4>Innovative technology customized for your business</h4>
+</div>
+</div>
+
+<div class="list_facts">
+<div class="list_facts_icons"><i class="ti-star"></i></div>
+<div class="list_facts_caption">
+<h4>Webinars by University Delegates and KC Experts</h4>
+</div>
+</div>
+
+<div class="list_facts">
+<div class="list_facts_icons"><i class="ti-star"></i></div>
+<div class="list_facts_caption">
+<h4>Unparalleled end-to-end support</h4>
+</div>
+</div>
+
+<a href="#" class="btn btn-modern float-left mt-3">Know More<span><i class="ti-arrow-right"></i></span></a>
+</div>
+</div>
+
+</div>
+
+<hr class="mt-5 mb-5">
+
+<div class="row align-items-center edu_cat_2 cat-4">
+
+<div class="col-lg-7">
+<div class="about-short">
+<h3>For <b class="theme-cl">Franchisees</b></h3>
+<p class="mb-4">Kickstart your business by joining the fastest growing and most trusted EdTech brand in the overseas education industry</p>
+
+<h5 class="mb-3">Offerings</h5>
+<div class="list_facts">
+<div class="list_facts_icons"><i class="ti-star"></i></div>
+<div class="list_facts_caption">
+<h4>Business solutions tailor made for your market</h4>
+</div>
+</div>
+
+<div class="list_facts">
+<div class="list_facts_icons"><i class="ti-star"></i></div>
+<div class="list_facts_caption">
+<h4>Support for Operations, Events and Marketing</h4>
+</div>
+</div>
+
+<div class="list_facts">
+<div class="list_facts_icons"><i class="ti-star"></i></div>
+<div class="list_facts_caption">
+<h4>Access to Britannica's rich Knowledge Repository</h4>
+</div>
+</div>
+
+<a href="#" class="btn btn-modern float-left mt-3">Know More<span><i class="ti-arrow-right"></i></span></a>
+</div>
+</div>
+
+<div class="col-lg-5">
+<div class="list_facts_wrap_img"><img src="{{ url('front/') }}/assets/img/edu_2.png" class="img-fluid" alt="">
+</div>
+</div>
+
+</div>
+
+<hr class="mt-5 mb-5">
+
+<div class="row align-items-center edu_cat_2 cat-6">
+
+<div class="col-lg-5">
+<div class="list_facts_wrap_img"><img src="{{ url('front/') }}/assets/img/edu_2.png" class="img-fluid" alt="">
+</div>
+</div>
+
+<div class="col-lg-7">
+<div class="about-short">
+<h3>For <b class="theme-cl">Universities</b></h3>
+<p class="mb-4">Maximize your reach across geographies and exceed your student recruitment goals without compromising on quality.</p>
+
+<h5 class="mb-3">Offerings</h5>
+<div class="list_facts">
+<div class="list_facts_icons"><i class="ti-star"></i></div>
+<div class="list_facts_caption">
+<h4>Recruit students from diverse nationalities</h4>
+</div>
+</div>
+
+<div class="list_facts">
+<div class="list_facts_icons"><i class="ti-star"></i></div>
+<div class="list_facts_caption">
+<h4>Access to KC’s extensive recruitment network</h4>
+</div>
+</div>
+
+<div class="list_facts">
+<div class="list_facts_icons"><i class="ti-star"></i></div>
+<div class="list_facts_caption">
+<h4>Enhance brand visibility</h4>
+</div>
+</div>
+
+<a href="#" class="btn btn-modern float-left mt-3">Know More<span><i class="ti-arrow-right"></i></span></a>
+</div>
+</div>
+
+</div>
+
+</div>
+</section>
+
+
+<section>
   <div class="container">
     <div class="row justify-content-center">
       <div class="col-lg-12 col-md-12 col-sm-12">
         <div class="sec-heading center">
-          <h2>Choose <span class="theme-cl">Your Study</span> Destination</h2>
+          <h2>Let’s <span class="theme-cl"> help you live</span> your dream</h2>
         </div>
       </div>
     </div>
     <div class="row">
       <div class="col-lg-12 col-md-12 col-sm-12 p-0">
-        <div class="arrow_slide three_slide arrow_middle">
-          <!-- Single Slide -->
-          <div class="singles_items">
-            <div class="education_block_grid style_2">
-              <div class="education_block_thumb n-shadow"><img src="{{ url('front/') }}/assets/img/d1.jpg"
-                  class="img-fluid" alt=""></div>
-              <div class="education_block_body">
-                <h4 class="bl-title"><a href="country-page">Destination name type here</a></h4>
-              </div>
-              <div class="cources_info_style3">
-                <ul>
-                  <li><strong>1063 Total</strong><br>Colleges</li>
-                  <li><strong>INR 25.1 L/Yr</strong><br>Avg. Study Cost</li>
-                  <li><strong>INR 31.3 L/Yr</strong><br>Avg. Living Cost</li>
-                </ul>
-              </div>
-              <div class="education_block_footer">
-                <a href="{{ url('/sign-up/?return_to=') }}" class="btn btn-theme-2">GET FREE COUNSELING</a>
-                <div class="education_block_author justify-content-end">
-                  <div class="path-img border-secondary border mr-0"><a href="country-page"><img
-                        src="{{ url('front/') }}/assets/img/usa.jpg" class="img-fluid" alt=""></a></div>
+                    @if ($destinations->count()>0)
+
+              <div class="row mt-3 arrow_slide five_slide arrow_middle _wrk_prc_wrap active">
+                @foreach ($destinations as $row)
+                <div class="singles_items _wrk_prc_wrap">
+                  <div class="card shadow-0 mb-0">
+                    <img src="{{ asset($row->thumbnail_path) }}" class="img-fluid" alt="{{ $row->destination_name }}">
+                    <div class="card-header bg-light border-0 pl-4 pr-4">
+                      <h4 class="text-center" style="font-size:15px; font-weight:600;">Study in {{ $row->destination_name }}</h4>
+                      <a href="{{ url($row->destination_slug) }}" class="btn btn_apply w-100">View Details</a>
+                    </div>
+                  </div>
                 </div>
+                @endforeach
               </div>
-            </div>
-          </div>
-          <!-- Single Slide -->
-          <div class="singles_items">
-            <div class="education_block_grid style_2">
-              <div class="education_block_thumb n-shadow"><img src="{{ url('front/') }}/assets/img/d2.jpg"
-                  class="img-fluid" alt=""></div>
-              <div class="education_block_body">
-                <h4 class="bl-title"><a href="country-page">Destination name type here</a></h4>
-              </div>
-              <div class="cources_info_style3">
-                <ul>
-                  <li><strong>1063 Total</strong><br>Colleges</li>
-                  <li><strong>INR 25.1 L/Yr</strong><br>Avg. Study Cost</li>
-                  <li><strong>INR 31.3 L/Yr</strong><br>Avg. Living Cost</li>
-                </ul>
-              </div>
-              <div class="education_block_footer">
-                <a href="{{ url('/sign-up/?return_to=') }}" class="btn btn-theme-2">GET FREE COUNSELING</a>
-                <div class="education_block_author justify-content-end">
-                  <div class="path-img border-secondary border mr-0"><a href="country-page"><img
-                        src="{{ url('front/') }}/assets/img/usa.jpg" class="img-fluid" alt=""></a></div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <!-- Single Slide -->
-          <div class="singles_items">
-            <div class="education_block_grid style_2">
-              <div class="education_block_thumb n-shadow"><img src="{{ url('front/') }}/assets/img/d3.jpg"
-                  class="img-fluid" alt=""></div>
-              <div class="education_block_body">
-                <h4 class="bl-title"><a href="country-page">Destination name type here</a></h4>
-              </div>
-              <div class="cources_info_style3">
-                <ul>
-                  <li><strong>1063 Total</strong><br>Colleges</li>
-                  <li><strong>INR 25.1 L/Yr</strong><br>Avg. Study Cost</li>
-                  <li><strong>INR 31.3 L/Yr</strong><br>Avg. Living Cost</li>
-                </ul>
-              </div>
-              <div class="education_block_footer">
-                <a href="{{ url('/sign-up/?return_to=') }}" class="btn btn-theme-2">GET FREE COUNSELING</a>
-                <div class="education_block_author justify-content-end">
-                  <div class="path-img border-secondary border mr-0"><a href="country-page"><img
-                        src="{{ url('front/') }}/assets/img/usa.jpg" class="img-fluid" alt=""></a></div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <!-- Single Slide -->
-          <div class="singles_items">
-            <div class="education_block_grid style_2">
-              <div class="education_block_thumb n-shadow"><img src="{{ url('front/') }}/assets/img/d4.jpg"
-                  class="img-fluid" alt=""></div>
-              <div class="education_block_body">
-                <h4 class="bl-title"><a href="country-page">Destination name type here</a></h4>
-              </div>
-              <div class="cources_info_style3">
-                <ul>
-                  <li><strong>1063 Total</strong><br>Colleges</li>
-                  <li><strong>INR 25.1 L/Yr</strong><br>Avg. Study Cost</li>
-                  <li><strong>INR 31.3 L/Yr</strong><br>Avg. Living Cost</li>
-                </ul>
-              </div>
-              <div class="education_block_footer">
-                <a href="{{ url('/sign-up/?return_to=') }}" class="btn btn-theme-2">GET FREE COUNSELING</a>
-                <div class="education_block_author justify-content-end">
-                  <div class="path-img border-secondary border mr-0"><a href="country-page"><img
-                        src="{{ url('front/') }}/assets/img/usa.jpg" class="img-fluid" alt=""></a></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+            @endif
       </div>
     </div>
-    <div class="row justify-content-center">
+    <div class="row justify-content-center mt-5">
       <a href="universities" class="btn btn-modern float-none">View all Destinations<span><i
             class="ti-arrow-right"></i></span></a>
     </div>
   </div>
 </section>
-<section>
+
+
+<section class="bg-light">
   <div class="container">
     <div class="row justify-content-center">
       <div class="col-lg-12 col-md-12 mb-3">
@@ -400,133 +583,191 @@
         </div>
       </div>
     </div>
+    
     <div class="row">
+    
       <div class="col-lg-4 col-md-4 col-sm-6">
         <div class="education_block_grid style_2 mb-4">
-          <div class="education_block_thumb n-shadow">
-            <img src="{{ url('front/') }}/assets/img/co-1.jpg" class="img-fluid" alt="">
-            <div class="cources_price">IELTS</div>
-          </div>
           <div class="education_block_body">
+          <div class="course-short">IELTS</div>
             <h4 class="bl-title"><a href="exam-detail">International English Language Testing System</a></h4>
           </div>
           <div class="cources_info_style3">
-            <p class="mb-0">International English Language Testing System (IELTS) is an international standardized test
-              that measures the level...</p>
+            <p class="mb-0">International English Language Testing System (IELTS) is an international standardized test that measures the level...</p>
           </div>
           <div class="education_block_footer align-items-center p-3">
-            <div class="education_block_author"><a href="{{ url('/sign-up/?return_to=') }}" class="card-btn">IELTS
-                Registration</a></div>
-            <div class=""><a href="exam-detail" class="_cr_detail_arrow"><i class="fa fa-arrow-right"></i></a></div>
+            <div class="education_block_author"><a href="#" class="card-btn">Click more info <i class="fa fa-arrow-right ml-1"></i></a></div>
           </div>
         </div>
       </div>
+      
       <div class="col-lg-4 col-md-4 col-sm-6">
         <div class="education_block_grid style_2 mb-4">
-          <div class="education_block_thumb n-shadow">
-            <img src="{{ url('front/') }}/assets/img/co-2.jpg" class="img-fluid" alt="">
-            <div class="cources_price">TOEFL</div>
-          </div>
           <div class="education_block_body">
+          <div class="course-short">TOEFL</div>
             <h4 class="bl-title"><a href="exam-detail">Test of English as a Foreign Language</a></h4>
           </div>
           <div class="cources_info_style3">
-            <p class="mb-0">Test of English as a Foreign Language (TOEFL) is an international standardised test
-              conducted to assess the level of English fluency of non-native speakers...<br>&nbsp;</p>
+            <p class="mb-0">Test of English as a Foreign Language (TOEFL) is an international standardised test conducted to assess the level of English fluency of non-native speakers...</p>
           </div>
           <div class="education_block_footer align-items-center p-3">
-            <div class="education_block_author"><a href="{{ url('/sign-up/?return_to=') }}" class="card-btn">TOEFL
-                Registration</a></div>
-            <div class=""><a href="exam-detail" class="_cr_detail_arrow"><i class="fa fa-arrow-right"></i></a></div>
+            <div class="education_block_author"><a href="#" class="card-btn">Click more info <i class="fa fa-arrow-right ml-1"></i></a></div>
           </div>
         </div>
       </div>
+      
       <div class="col-lg-4 col-md-4 col-sm-6">
         <div class="education_block_grid style_2 mb-4">
-          <div class="education_block_thumb n-shadow">
-            <img src="{{ url('front/') }}/assets/img/co-3.jpg" class="img-fluid" alt="">
-            <div class="cources_price">PTE</div>
-          </div>
           <div class="education_block_body">
+          <div class="course-short">PTE</div>
             <h4 class="bl-title"><a href="exam-detail">Pearson Test of English [PTE]</a></h4>
           </div>
           <div class="cources_info_style3">
-            <p class="mb-0">PTE (Pearson Test of English) is an English language proficiency test conducted by Pearson
-              PCL group in association with Edexcel. Any person whose na...<br>&nbsp;</p>
+            <p class="mb-0">PTE (Pearson Test of English) is an English language proficiency test conducted by Pearson PCL group in association with Edexcel. Any person whose na...</p>
           </div>
           <div class="education_block_footer align-items-center p-3">
-            <div class="education_block_author"><a href="{{ url('/sign-up/?return_to=') }}" class="card-btn">PTE
-                Registration</a></div>
-            <div class=""><a href="exam-detail" class="_cr_detail_arrow"><i class="fa fa-arrow-right"></i></a></div>
+            <div class="education_block_author"><a href="#" class="card-btn">Click more info <i class="fa fa-arrow-right ml-1"></i></a></div>
           </div>
         </div>
       </div>
+      
       <div class="col-lg-4 col-md-4 col-sm-6">
         <div class="education_block_grid style_2 mb-4">
-          <div class="education_block_thumb n-shadow">
-            <img src="{{ url('front/') }}/assets/img/co-4.jpg" class="img-fluid" alt="">
-            <div class="cources_price">GRE</div>
-          </div>
           <div class="education_block_body">
+          <div class="course-short">GRE</div>
             <h4 class="bl-title"><a href="exam-detail">Graduate Record Examination</a></h4>
           </div>
           <div class="cources_info_style3">
-            <p class="mb-0">Graduate Record Examination (GRE) is an international standardized test required for
-              admission into Graduate schools in the US...</p>
+            <p class="mb-0">Graduate Record Examination (GRE) is an international standardized test required for admission into Graduate schools in the US...</p>
           </div>
           <div class="education_block_footer align-items-center p-3">
-            <div class="education_block_author"><a href="{{ url('/sign-up/?return_to=') }}" class="card-btn">GRE
-                Registration</a></div>
-            <div class=""><a href="exam-detail" class="_cr_detail_arrow"><i class="fa fa-arrow-right"></i></a></div>
+            <div class="education_block_author"><a href="#" class="card-btn">Click more info <i class="fa fa-arrow-right ml-1"></i></a></div>
           </div>
         </div>
       </div>
+      
       <div class="col-lg-4 col-md-4 col-sm-6">
         <div class="education_block_grid style_2 mb-4">
-          <div class="education_block_thumb n-shadow">
-            <img src="{{ url('front/') }}/assets/img/co-5.jpg" class="img-fluid" alt="">
-            <div class="cources_price">GMAT</div>
-          </div>
           <div class="education_block_body">
+          <div class="course-short">GMAT</div>
             <h4 class="bl-title"><a href="exam-detail">Graduate Management Admission Test</a></h4>
           </div>
           <div class="cources_info_style3">
-            <p class="mb-0">Graduate Management Admission Test (GMAT) is conducted by GMAC for admission to nearly 5400
-              management courses in various Business Schools...</p>
+            <p class="mb-0">Graduate Management Admission Test (GMAT) is conducted by GMAC for admission to nearly 5400 management courses in various Business...</p>
           </div>
           <div class="education_block_footer align-items-center p-3">
-            <div class="education_block_author"><a href="{{ url('/sign-up/?return_to=') }}" class="card-btn">GMAT
-                Registration</a></div>
-            <div class=""><a href="exam-detail" class="_cr_detail_arrow"><i class="fa fa-arrow-right"></i></a></div>
+            <div class="education_block_author"><a href="#" class="card-btn">Click more info <i class="fa fa-arrow-right ml-1"></i></a></div>
           </div>
         </div>
       </div>
+      
       <div class="col-lg-4 col-md-4 col-sm-6">
         <div class="education_block_grid style_2 mb-4">
-          <div class="education_block_thumb n-shadow">
-            <img src="{{ url('front/') }}/assets/img/co-6.jpg" class="img-fluid" alt="">
-            <div class="cources_price">SAT</div>
-          </div>
           <div class="education_block_body">
+          <div class="course-short">SAT</div>
             <h4 class="bl-title"><a href="exam-detail">Scholastic Aptitude Test</a></h4>
           </div>
           <div class="cources_info_style3">
-            <p class="mb-0">SAT is an international standardized test required for admission into most of the colleges
-              in the United States. It is also accepted...</p>
+            <p class="mb-0">SAT is an international standardized test required for admission into most of the colleges in the United States. It is also accepted...</p>
           </div>
           <div class="education_block_footer align-items-center p-3">
-            <div class="education_block_author"><a href="{{ url('/sign-up/?return_to=') }}" class="card-btn">SAT
-                Registration</a></div>
-            <div class=""><a href="exam-detail" class="_cr_detail_arrow"><i class="fa fa-arrow-right"></i></a></div>
+            <div class="education_block_author"><a href="#" class="card-btn">Click more info <i class="fa fa-arrow-right ml-1"></i></a></div>
           </div>
         </div>
       </div>
     </div>
     <div class="row justify-content-center">
-      <a href="exams" class="btn btn-modern float-none">View all Exams<span><i class="ti-arrow-right"></i></span></a>
+      <a href="#" class="btn btn-modern float-none">View all Exams<span><i class="ti-arrow-right"></i></span></a>
     </div>
   </div>
 </section>
+
+
+
+
+
+<section class="new-testi">
+<div class="container">
+<div class="row">
+<div class="col-lg-12 col-sm-12 text-center">
+<h2>What our <span class="theme-cl">students</span> are saying</h2>
+</div>      
+</div>
+
+<div class="row mt-3 edu_cat_2 cat-3">
+<div class="col-lg-3 rating-box">
+<div class="rating _wrk_prc_wrap active">
+<p>42,150+ reviews</p>
+<div class="testi-rate">
+<i class="fa fa-star filled"></i>
+<i class="fa fa-star filled"></i>
+<i class="fa fa-star filled"></i>
+<i class="fa fa-star filled"></i>
+<i class="fa fa-star filled"></i>
+</div>
+<h3>4.9/5</h3>
+<div class="row justify-content-center"><a href="#" class="btn btn-modern float-none">Get free counselling <span><i class="ti-arrow-right"></i></span></a></div>
+</div>
+</div>
+
+<div class="col-lg-9 text-center">
+<div class="reviews_third" id="reviews-slide">
+								
+<div class="testimonial-wraps">
+<div class="testimonial-icon">
+<div class="testimonial-icon-thumb"><span class="quotes"><i class="fas fa-quote-left"></i></span></div>
+<h4>Student Name</h4>
+</div>
+<div class="facts-detail">
+<p>Faucibus tristique felis potenti ultrices ornare rhoncus semper hac facilisi Rutrum tellus lorem sem velit nisi.</p>
+<h5>Student from Delhi</h5>
+</div>
+</div>
+
+<div class="testimonial-wraps">
+<div class="testimonial-icon">
+<div class="testimonial-icon-thumb"><span class="quotes"><i class="fas fa-quote-left"></i></span></div>
+<h4>Student Name</h4>
+</div>
+<div class="facts-detail">
+<p>Faucibus tristique felis potenti ultrices ornare rhoncus semper hac facilisi Rutrum tellus lorem sem velit nisi.</p>
+<h5>Student from Delhi</h5>
+</div>
+</div>
+
+<div class="testimonial-wraps">
+<div class="testimonial-icon">
+<div class="testimonial-icon-thumb"><span class="quotes"><i class="fas fa-quote-left"></i></span></div>
+<h4>Student Name</h4>
+</div>
+<div class="facts-detail">
+<p>Faucibus tristique felis potenti ultrices ornare rhoncus semper hac facilisi Rutrum tellus lorem sem velit nisi.</p>
+<h5>Student from Delhi</h5>
+</div>
+</div>
+
+<div class="testimonial-wraps">
+<div class="testimonial-icon">
+<div class="testimonial-icon-thumb"><span class="quotes"><i class="fas fa-quote-left"></i></span></div>
+<h4>Student Name</h4>
+</div>
+<div class="facts-detail">
+<p>Faucibus tristique felis potenti ultrices ornare rhoncus semper hac facilisi Rutrum tellus lorem sem velit nisi.</p>
+<h5>Student from Delhi</h5>
+</div>
+</div>
+
+</div>
+</div>      
+</div>
+
+</div>
+</section>
+
+
+
+
+
 
 <section class="min-sec bg-light">
   <div class="container">
@@ -558,8 +799,7 @@
                   <div class="singles_items">
                     <div class="education_block_grid style_2">
                       <div class="education_block_thumb n-shadow">
-                        <a href="{{ url($row->slug) }}"><img src="{{ asset($row->thumbnail_path) }}" class="img-fluid"
-                            alt="{{ $row->title }}"></a>
+                        <a href="{{ url($row->slug) }}"><img src="{{ asset($row->thumbnail_path) }}" class="article-img" alt="{{ $row->title }}"></a>
                         <div class="cources_price">{{ $row->getCategory->category_name }}</div>
                       </div>
                       <div class="education_block_body">
@@ -584,8 +824,7 @@
       </div>
     </div>
     <div class="row justify-content-center">
-      <a href="{{ url('/articles') }}" class="btn btn-modern float-none">View all Articals<span><i
-            class="ti-arrow-right"></i></span></a>
+      <a href="{{ url('/articles') }}" class="btn btn-modern float-none">View all Articals<span><i class="ti-arrow-right"></i></span></a>
     </div>
   </div>
 </section>
