@@ -372,7 +372,7 @@
 <div class="row align-items-center edu_cat_2 cat-10">
 <div class="col-lg-7">
 <div class="about-short">
-<h3>For Students</h3>
+<h3> Services For <b class="theme-cl">Students</b></h3>
 <p class="mb-4">With a keen ear for your choices and preferences, our counselling experience is so seamless that you will land in your dream university!</p>
 
 <h5 class="mb-3">Offerings</h5>
@@ -418,7 +418,7 @@
 
 <div class="col-lg-7">
 <div class="about-short">
-<h3>For <b class="theme-cl">Partners</h3>
+<h3>Services For <b class="theme-cl">Partners</b></h3>
 <p class="mb-4">Work with our team and state-of-the-art technology and experience how they can be a game changer for your business</p>
 
 <h5 class="mb-3">Offerings</h5>
@@ -455,7 +455,7 @@
 
 <div class="col-lg-7">
 <div class="about-short">
-<h3>For <b class="theme-cl">Franchisees</b></h3>
+<h3>Services For <b class="theme-cl">Franchisees</b></h3>
 <p class="mb-4">Kickstart your business by joining the fastest growing and most trusted EdTech brand in the overseas education industry</p>
 
 <h5 class="mb-3">Offerings</h5>
@@ -502,7 +502,7 @@
 
 <div class="col-lg-7">
 <div class="about-short">
-<h3>For <b class="theme-cl">Universities</b></h3>
+<h3>Services For <b class="theme-cl">Universities</b></h3>
 <p class="mb-4">Maximize your reach across geographies and exceed your student recruitment goals without compromising on quality.</p>
 
 <h5 class="mb-3">Offerings</h5>
