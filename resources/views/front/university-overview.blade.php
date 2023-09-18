@@ -830,7 +830,8 @@
             <div id="headingFive" class="card-header bg-white shadow-sm border-0">
               <h6 class="mb-0 accordion_title"><a href="#" data-toggle="collapse" data-target="#collapseFive"
                   aria-expanded="true" aria-controls="collapseFive"
-                  class="d-block position-relative collapsed text-dark collapsible-link py-2">Top Trending Universities</a>
+                  class="d-block position-relative collapsed text-dark collapsible-link py-2">Top Trending
+                  Universities</a>
               </h6>
             </div>
             <div id="collapseFive" aria-labelledby="headingFive" data-parent="#accordionExample" class="collapse show">
@@ -841,39 +842,40 @@
                       @foreach ($trendingUniversity as $tu)
                       <!-- Single Slide -->
 
-<div class="singles_items">
+                      <div class="singles_items">
 
-<div class="education_block_grid style_2 mb-3">
-<div class="education_block_body mb-0">
-<div class="row align-items-center mb-2">
-<div class="col-3 pr-0">
-<div class="path-img border-primary border rounded">
-<img src="{{ asset($tu->logo_path) }}" class="img-fluid rounded" alt="">
-</div>
-</div>
-<div class="col-9">
-<h6 class="mb-1">{{ $tu->name }}</h6>
-<i class="ti-location-pin mr-2"></i>{{ $tu->city }}, {{ $tu->state }}<br />
-<i class="ti-eye mr-2"></i>{{ $tu->getInstType->type??'N/A' }}
-</div>
-</div>
-</div>
+                        <div class="education_block_grid style_2 mb-3">
+                          <div class="education_block_body mb-0">
+                            <div class="row align-items-center mb-2">
+                              <div class="col-3 pr-0">
+                                <div class="path-img border-primary border rounded">
+                                  <img src="{{ asset($tu->logo_path) }}" class="img-fluid rounded" alt="">
+                                </div>
+                              </div>
+                              <div class="col-9">
+                                <h6 class="mb-1">{{ $tu->name }}</h6>
+                                <i class="ti-location-pin mr-2"></i>{{ $tu->city }}, {{ $tu->state }}<br />
+                                <i class="ti-eye mr-2"></i>{{ $tu->getInstType->type??'N/A' }}
+                              </div>
+                            </div>
+                          </div>
 
-<div class="education_block_footer pl-3 pr-3">
-<a href="{{ url($tu->slug) }}" class="card-btn mr-3" style="font-size:13px">View detials</a>
-<a href="{{ url($tu->slug.'/courses') }}" class="card-btn" style="font-size:13px">View courses</a>
-</div>
-</div>
-</div>
-@endforeach
+                          <div class="education_block_footer pl-3 pr-3">
+                            <a href="{{ url($tu->slug) }}" class="card-btn mr-3" style="font-size:13px">View detials</a>
+                            <a href="{{ url($tu->slug.'/courses') }}" class="card-btn" style="font-size:13px">View
+                              courses</a>
+                          </div>
+                        </div>
+                      </div>
+                      @endforeach
 
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-@endif
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          @endif
         </div>
 
       </div>

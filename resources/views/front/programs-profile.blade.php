@@ -98,61 +98,52 @@ $check = AppliedProgram::where($where)->count();
         <div id="accordionExample" class="accordion shadow circullum">
 
           @if ($trendingUniversity->count()>0)
-          <!-- Top Trending Universities -->
           <div class="card">
             <div id="headingFive" class="card-header bg-white shadow-sm border-0">
               <h6 class="mb-0 accordion_title"><a href="#" data-toggle="collapse" data-target="#collapseFive"
                   aria-expanded="true" aria-controls="collapseFive"
                   class="d-block position-relative collapsed text-dark collapsible-link py-2">Top Trending
-                  Universities</a></h6>
+                  Universities</a>
+              </h6>
             </div>
             <div id="collapseFive" aria-labelledby="headingFive" data-parent="#accordionExample" class="collapse show">
               <div class="card-body pl-4 pr-4">
-
                 <div class="row">
                   <div class="col-lg-12 col-md-12 col-sm-12 p-0">
-
                     <div class="arrow_slide two_slide-dots arrow_middle">
                       @foreach ($trendingUniversity as $tu)
                       <!-- Single Slide -->
+
                       <div class="singles_items">
-                        <div class="education_block_grid style_2">
-                          <div class="education_block_thumb n-shadow">
-                            <img src="{{ asset($tu->banner_path) }}" class="img-fluid" alt="{{$tu->name}}">
-                          </div>
-                          <div class="education_block_body">
-                            <h4 class="bl-title">
-                              <a href="{{ url($tu->slug) }}">{{ $tu->name }}</a>
-                            </h4>
-                          </div>
-                          <div class="cources_info_style3">
-                            <ul>
-                              <li><i class="ti-eye mr-2"></i>{{ $tu->getInstType->type??'' }}</li>
-                              <li><i class="ti-location-pin mr-2"></i>{{ $tu->city }}, {{ $tu->state }}</li>
-                            </ul>
-                          </div>
-                          <div class="education_block_footer pl-3 pr-3">
-                            <div class="education_block_author">
-                              <div class="path-img border-primary border">
-                                <a href="{{ url($tu->slug) }}">
-                                  <img src="{{ asset($tu->logo_path) }}" class="img-fluid" alt="">
-                                </a>
+
+                        <div class="education_block_grid style_2 mb-3">
+                          <div class="education_block_body mb-0">
+                            <div class="row align-items-center mb-2">
+                              <div class="col-3 pr-0">
+                                <div class="path-img border-primary border rounded">
+                                  <img src="{{ asset($tu->logo_path) }}" class="img-fluid rounded" alt="">
+                                </div>
+                              </div>
+                              <div class="col-9">
+                                <h6 class="mb-1">{{ $tu->name }}</h6>
+                                <i class="ti-location-pin mr-2"></i>{{ $tu->city }}, {{ $tu->state }}<br />
+                                <i class="ti-eye mr-2"></i>{{ $tu->getInstType->type??'N/A' }}
                               </div>
                             </div>
-                            <a href="{{ url($tu->slug.'/courses') }}">
-                              <div class="btn btn-theme size-xs"><i class="ti-eye mr-2"></i>View all courses</div>
-                            </a>
+                          </div>
+
+                          <div class="education_block_footer pl-3 pr-3">
+                            <a href="{{ url($tu->slug) }}" class="card-btn mr-3" style="font-size:13px">View detials</a>
+                            <a href="{{ url($tu->slug.'/courses') }}" class="card-btn" style="font-size:13px">View
+                              courses</a>
                           </div>
                         </div>
                       </div>
                       @endforeach
 
-
                     </div>
-
                   </div>
                 </div>
-
               </div>
             </div>
           </div>
@@ -202,6 +193,7 @@ $check = AppliedProgram::where($where)->count();
         </div>
       </div>
       @endif
+
     </div>
   </div>
 </section>
