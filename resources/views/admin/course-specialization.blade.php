@@ -34,12 +34,12 @@
             <h4 class="card-title">
               {{ $title }} Record
               <span style="float:right;">
-                <button class="btn btn-xs btn-info tglBtn hide-this">+</button>
-                <button class="btn btn-xs btn-info tglBtn">-</button>
+                <button class="btn btn-xs btn-info tglBtn">+</button>
+                <button class="btn btn-xs btn-info tglBtn hide-this">-</button>
               </span>
             </h4>
           </div>
-          <div class="card-body {{ $ft=='edit'?'':'hide-thi' }}" id="tblCDiv">
+          <div class="card-body {{ $ft=='edit'?'':'hide-this' }}" id="tblCDiv">
             <!-- IMPORT FORM START -->
             <x-ImportForm :pageRoute="$page_route" fileName="course-specializations"></x-ImportForm>
             <hr>
@@ -69,6 +69,25 @@
               <a href="{{ aurl($page_route) }}" class="btn btn-sm btn-info "><i class="ti-trash"></i> Cancel</a>
               @endif
               <button class="btn btn-sm btn-primary" type="submit">Submit</button>
+            </form>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body">
+            <form class="needs-validation" method="get" enctype="multipart/form-data" novalidate>
+              <div class="row">
+                <div class="col-md-5 col-sm-12 mb-3">
+                  <div class="form-group">
+                    <label for="">Search By Name</label>
+                    <input type="text" name="keyword" class="form-control"
+                      value="{{ isset($_GET['keyword']) ? $_GET['keyword']:'';  }}">
+                  </div>
+                </div>
+                <div class="col-md-6 col-sm-12 mb-3">
+                  <a href="{{ aurl($page_route) }}" class="btn btn-sm btn-info "><i class="ti-trash"></i> Clear</a>
+                  <button class="btn btn-sm btn-primary" type="submit">Submit</button>
+                </div>
+              </div>
             </form>
           </div>
         </div>

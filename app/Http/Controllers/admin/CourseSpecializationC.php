@@ -12,10 +12,16 @@ use Maatwebsite\Excel\Facades\Excel;
 
 class CourseSpecializationC extends Controller
 {
-  public function index($id = null)
+  public function index(Request $request, $id = null)
   {
     $category = CourseCategory::all();
-    $rows = CourseSpecialization::paginate(10);
+
+    $rows = CourseSpecialization::orderBy('specialization_name', 'ASC');
+    if ($request->has('keyword') && $request->keyword != '') {
+      $rows = $rows->where('specialization_name', 'like', '%' . $request->keyword . '%');
+    }
+    $rows = $rows->paginate(20);
+
     $cp = $rows->currentPage();
     $pp = $rows->perPage();
     $i = ($cp - 1) * $pp + 1;
@@ -36,7 +42,7 @@ class CourseSpecializationC extends Controller
     }
     $page_title = "Course Specialization";
     $page_route = "course-specialization";
-    $data = compact('rows', 'sd', 'ft', 'url', 'title', 'page_title', 'page_route','category','i');
+    $data = compact('rows', 'sd', 'ft', 'url', 'title', 'page_title', 'page_route', 'category', 'i');
     return view('admin.course-specialization')->with($data);
   }
   public function store(Request $request)
@@ -114,7 +120,7 @@ class CourseSpecializationC extends Controller
   {
     // printArray($data->all());
     // die;
-    $rows = CourseSpecialization::where(['course_category_id'=>$request->course_category_id])->get();
+    $rows = CourseSpecialization::where(['course_category_id' => $request->course_category_id])->get();
     $output = '<option value="">Select</option>';
     foreach ($rows as $row) {
       $output .= '<option value="' . $row->id . '">' . $row->specialization_name . '</option>';
