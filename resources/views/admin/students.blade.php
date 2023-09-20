@@ -379,264 +379,264 @@ $qs = http_build_query($url_arr);
 @include('common.view-all-follow-up')
 <script>
   $(document).ready(function() {
-      $('#f_lead_status').on('change', function(event) {
-        var status_id = $('#f_lead_status').val();
-        $.ajax({
-          url: "{{ url('common/get-lead-sub-status-by-status') }}",
-          method: "GET",
-          data: {
-            status_id: status_id
-          },
-          success: function(result) {
-            $('#f_lead_sub_status').html(result);
-          }
-        })
-      });
-    });
-
-    function unAsignLeads(user_id) {
-      //alert(user_id);
-      var deleteConfirm = confirm("Are you sure?");
-      if (deleteConfirm == true) {
-        var student_id = [];
-        $(".checkbox:checked").each(function() {
-          var userid = $(this).val();
-          student_id.push(userid);
-        });
-        //alert(student_id);
-        $.ajax({
-          url: "{{ url('common/unasign-leads') }}",
-          type: 'GET',
-          data: {
-            student_id: student_id,
-            user_id: user_id,
-          },
-          success: function(response) {
-            //alert(response);
-            if (response > 0) {
-              location.reload(true);
-            } else {
-              var h = 'Danger';
-              var msg = 'No data found';
-              var type = 'danger';
-              showToastr(h, msg, type);
-            }
-          }
-        });
-      }
-    }
-
-    function asignLeads(user_id) {
-      var users_arr = [];
-      $(".checkbox:checked").each(function() {
-        var userid = $(this).val();
-        users_arr.push(userid);
-      });
+    $('#f_lead_status').on('change', function(event) {
+      var status_id = $('#f_lead_status').val();
       $.ajax({
-        url: "{{ url('common/asign-leads') }}",
-        type: 'get',
+        url: "{{ url('common/get-lead-sub-status-by-status') }}",
+        method: "GET",
         data: {
-          ids: users_arr,
-          user_id: user_id
+          status_id: status_id
         },
-        success: function(response) {
-          if (response == 0) {
-            var h = 'Danger';
-            var msg = 'Leads already asigned';
-            var type = 'danger';
-          } else if (response > 0) {
-            var h = 'Success';
-            var msg = response + ' leads has been asigned successfully';
-            var type = 'success';
-            $("#" + user_id).attr("class", "btn btn-sm btn-success");
-          }
-          $('#toastMsg').text(msg);
-          $('#liveToast').show();
-          //location.reload(true);
+        success: function(result) {
+          $('#f_lead_sub_status').html(result);
         }
-      });
-    }
+      })
+    });
+  });
 
-    function changeStatusModelFunc(id) {
-      $('#leadStatusForm')[0].reset();
-      $('#csId').val(id);
-      var user_id = "{{ session()->get('adminLoggedIn')['user_id'] }}";
-      $('#user_id').val(user_id);
-    }
-
-    function viewCompleteFollowup(id) {
-      //alert(id);
-      if (id != '') {
-        $.ajax({
-          url: "{{ url('common/get-all-follow-up') }}",
-          method: "GET",
-          data: {
-            student_id: id
-          },
-          success: function(data) {
-            //alert(data);
-            $('#allcommentsmodelid').html(data);
-          }
-        });
-      }
-    }
-
-    function showTeam() {
-      $('#CnslrBtnDiv').toggle();
-    }
-
-    function showTeam2() {
-      $('#CnslrBtnDiv2').toggle();
-    }
-
-    function showLtypeBtnDiv() {
-      $('#ltypeBtnDiv').toggle();
-    }
-
-    function ajaxBulkUpdate(col, val) {
-      var tbl = 'students';
-      var users_arr = [];
+  function unAsignLeads(user_id) {
+    //alert(user_id);
+    var deleteConfirm = confirm("Are you sure?");
+    if (deleteConfirm == true) {
+      var student_id = [];
       $(".checkbox:checked").each(function() {
         var userid = $(this).val();
-        users_arr.push(userid);
+        student_id.push(userid);
       });
-      //alert(users_arr + ' , ' + col + ' , ' + val);
+      //alert(student_id);
       $.ajax({
-        url: "{{ url('common/update-bulk-field') }}",
+        url: "{{ url('common/unasign-leads') }}",
         type: 'GET',
         data: {
-          ids: users_arr,
-          val: val,
-          col: col,
-          tbl: tbl
+          student_id: student_id,
+          user_id: user_id,
         },
         success: function(response) {
           //alert(response);
-          if (response > '0') {
-            var h = 'Success';
-            var msg = response + ' rows updated successfully';
-            var type = 'success';
-            $('#toastMsg').text(msg);
-            $('#liveToast').show();
-          }
-          if (col == 'called' && val == 1) {
-            $('tr.selectedRow span.tempCalled').show();
-            $('tr.selectedRow span.permCalled').hide();
-          } else if (col == 'called' && val == 0) {
-            $('tr.selectedRow span.tempCalled').hide();
-            $('tr.selectedRow span.permCalled').hide();
-          } else if (col == 'wapp' && val == 1) {
-            $('tr.selectedRow span.tempWapp').show();
-            $('tr.selectedRow span.permWapp').hide();
-          } else if (col == 'wapp' && val == 0) {
-            $('tr.selectedRow span.tempWapp').hide();
-            $('tr.selectedRow span.permWapp').hide();
+          if (response > 0) {
+            location.reload(true);
           } else {
+            var h = 'Danger';
+            var msg = 'No data found';
+            var type = 'danger';
+            showToastr(h, msg, type);
+          }
+        }
+      });
+    }
+  }
+
+  function asignLeads(user_id) {
+    var users_arr = [];
+    $(".checkbox:checked").each(function() {
+      var userid = $(this).val();
+      users_arr.push(userid);
+    });
+    $.ajax({
+      url: "{{ url('common/asign-leads') }}",
+      type: 'get',
+      data: {
+        ids: users_arr,
+        user_id: user_id
+      },
+      success: function(response) {
+        if (response == 0) {
+          var h = 'Danger';
+          var msg = 'Leads already asigned';
+          var type = 'danger';
+        } else if (response > 0) {
+          var h = 'Success';
+          var msg = response + ' leads has been asigned successfully';
+          var type = 'success';
+          $("#" + user_id).attr("class", "btn btn-sm btn-success");
+        }
+        $('#toastMsg').text(msg);
+        $('#liveToast').show();
+        //location.reload(true);
+      }
+    });
+  }
+
+  function changeStatusModelFunc(id) {
+    $('#leadStatusForm')[0].reset();
+    $('#csId').val(id);
+    var user_id = "{{ session()->get('adminLoggedIn')['user_id'] }}";
+    $('#user_id').val(user_id);
+  }
+
+  function viewCompleteFollowup(id) {
+    //alert(id);
+    if (id != '') {
+      $.ajax({
+        url: "{{ url('common/get-all-follow-up') }}",
+        method: "GET",
+        data: {
+          student_id: id
+        },
+        success: function(data) {
+          //alert(data);
+          $('#allcommentsmodelid').html(data);
+        }
+      });
+    }
+  }
+
+  function showTeam() {
+    $('#CnslrBtnDiv').toggle();
+  }
+
+  function showTeam2() {
+    $('#CnslrBtnDiv2').toggle();
+  }
+
+  function showLtypeBtnDiv() {
+    $('#ltypeBtnDiv').toggle();
+  }
+
+  function ajaxBulkUpdate(col, val) {
+    var tbl = 'students';
+    var users_arr = [];
+    $(".checkbox:checked").each(function() {
+      var userid = $(this).val();
+      users_arr.push(userid);
+    });
+    //alert(users_arr + ' , ' + col + ' , ' + val);
+    $.ajax({
+      url: "{{ url('common/update-bulk-field') }}",
+      type: 'GET',
+      data: {
+        ids: users_arr,
+        val: val,
+        col: col,
+        tbl: tbl
+      },
+      success: function(response) {
+        //alert(response);
+        if (response > '0') {
+          var h = 'Success';
+          var msg = response + ' rows updated successfully';
+          var type = 'success';
+          $('#toastMsg').text(msg);
+          $('#liveToast').show();
+        }
+        if (col == 'called' && val == 1) {
+          $('tr.selectedRow span.tempCalled').show();
+          $('tr.selectedRow span.permCalled').hide();
+        } else if (col == 'called' && val == 0) {
+          $('tr.selectedRow span.tempCalled').hide();
+          $('tr.selectedRow span.permCalled').hide();
+        } else if (col == 'wapp' && val == 1) {
+          $('tr.selectedRow span.tempWapp').show();
+          $('tr.selectedRow span.permWapp').hide();
+        } else if (col == 'wapp' && val == 0) {
+          $('tr.selectedRow span.tempWapp').hide();
+          $('tr.selectedRow span.permWapp').hide();
+        } else {
+          location.reload(true);
+        }
+      }
+    });
+  }
+
+  $("#search").keyup(function() {
+    var value = this.value.toLowerCase().trim();
+    $("table tr").each(function(index) {
+      if (!index) return;
+      $(this).find("td").each(function() {
+        var id = $(this).text().toLowerCase().trim();
+        var not_found = (id.indexOf(value) == -1);
+        $(this).closest('tr').toggle(!not_found);
+        return not_found;
+      });
+    });
+  });
+
+  $(document).ready(function() {
+    $('#check_all').on('click', function() {
+      if (this.checked) {
+        $('.checkbox').each(function() {
+          this.checked = true;
+          $(this).closest('tr').addClass('selectedRow');
+        });
+      } else {
+        $('.checkbox').each(function() {
+          this.checked = false;
+          $(this).closest('tr').removeClass('selectedRow');
+        });
+      }
+    });
+    $('.checkbox').on('click', function() {
+      if ($('.checkbox:checked').length == $('.checkbox').length) {
+        $('#check_all').prop('checked', true);
+      } else {
+        $('#check_all').prop('checked', false);
+      }
+    });
+    $('.checkbox').on('click', function() {
+      if ($('.checkbox:checked').length > 0) {
+        $('#submitBtn').show();
+      } else {
+        $('#submitBtn').hide();
+      }
+    });
+    $('#check_all').on('click', function() {
+      if ($('.checkbox:checked').length > 0) {
+        $('#submitBtn').show();
+      } else {
+        $('#submitBtn').hide();
+      }
+    });
+    $('.checkbox').click(function() {
+      if ($(this).is(':checked')) {
+        $(this).closest('tr').addClass('selectedRow');
+      } else {
+        $(this).closest('tr').removeClass('selectedRow');
+      }
+    });
+  });
+
+  function DeleteAjax(id) {
+    //alert(id);
+    var cd = confirm("Are you sure ?");
+    if (cd == true) {
+      $.ajax({
+        url: "{{ url('admin/student/delete') }}" + "/" + id,
+        success: function(data) {
+          if (data == '1') {
+            $('#row' + id).remove();
+            var h = 'Success';
+            var msg = 'Record deleted successfully';
+            var type = 'success';
+            showToastr(h, msg, type);
+          }
+        }
+      });
+    }
+  }
+
+  function bulkSoftDelete() {
+    var deleteConfirm = confirm("Are you sure?");
+    if (deleteConfirm == true) {
+      var users_arr = [];
+      $(".checkbox:checked").each(function() {
+        var userid = $(this).val();
+        users_arr.push(userid);
+      });
+      //alert(users_arr);
+      $.ajax({
+        url: "{{ url('admin/student/bulk-delete') }}",
+        type: 'GET',
+        data: {
+          ids: users_arr
+        },
+        success: function(response) {
+          //alert(response);
+          if (response > 0) {
             location.reload(true);
           }
         }
       });
     }
-
-    $("#search").keyup(function() {
-      var value = this.value.toLowerCase().trim();
-      $("table tr").each(function(index) {
-        if (!index) return;
-        $(this).find("td").each(function() {
-          var id = $(this).text().toLowerCase().trim();
-          var not_found = (id.indexOf(value) == -1);
-          $(this).closest('tr').toggle(!not_found);
-          return not_found;
-        });
-      });
-    });
-
-    $(document).ready(function() {
-      $('#check_all').on('click', function() {
-        if (this.checked) {
-          $('.checkbox').each(function() {
-            this.checked = true;
-            $(this).closest('tr').addClass('selectedRow');
-          });
-        } else {
-          $('.checkbox').each(function() {
-            this.checked = false;
-            $(this).closest('tr').removeClass('selectedRow');
-          });
-        }
-      });
-      $('.checkbox').on('click', function() {
-        if ($('.checkbox:checked').length == $('.checkbox').length) {
-          $('#check_all').prop('checked', true);
-        } else {
-          $('#check_all').prop('checked', false);
-        }
-      });
-      $('.checkbox').on('click', function() {
-        if ($('.checkbox:checked').length > 0) {
-          $('#submitBtn').show();
-        } else {
-          $('#submitBtn').hide();
-        }
-      });
-      $('#check_all').on('click', function() {
-        if ($('.checkbox:checked').length > 0) {
-          $('#submitBtn').show();
-        } else {
-          $('#submitBtn').hide();
-        }
-      });
-      $('.checkbox').click(function() {
-        if ($(this).is(':checked')) {
-          $(this).closest('tr').addClass('selectedRow');
-        } else {
-          $(this).closest('tr').removeClass('selectedRow');
-        }
-      });
-    });
-
-    function DeleteAjax(id) {
-      //alert(id);
-      var cd = confirm("Are you sure ?");
-      if (cd == true) {
-        $.ajax({
-          url: "{{ url('admin/student/delete') }}" + "/" + id,
-          success: function(data) {
-            if (data == '1') {
-              $('#row' + id).remove();
-              var h = 'Success';
-              var msg = 'Record deleted successfully';
-              var type = 'success';
-              showToastr(h, msg, type);
-            }
-          }
-        });
-      }
-    }
-
-    function bulkSoftDelete() {
-      var deleteConfirm = confirm("Are you sure?");
-      if (deleteConfirm == true) {
-        var users_arr = [];
-        $(".checkbox:checked").each(function() {
-          var userid = $(this).val();
-          users_arr.push(userid);
-        });
-        //alert(users_arr);
-        $.ajax({
-          url: "{{ url('admin/student/bulk-delete') }}",
-          type: 'GET',
-          data: {
-            ids: users_arr
-          },
-          success: function(response) {
-            //alert(response);
-            if (response > 0) {
-              location.reload(true);
-            }
-          }
-        });
-      }
-    }
+  }
 </script>
 @endsection
