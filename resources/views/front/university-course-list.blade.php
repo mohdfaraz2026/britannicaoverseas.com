@@ -129,8 +129,10 @@
     </div>
   </div>
 </section>
+
+
 <br>
-<section class="bg-light pt-0 pb-4">
+<section class="bg-light pt-4 pb-4">
   <div class="container">
     <div class="row">
       <div class="col-lg-3 col-md-3 col-sm-12">
@@ -340,56 +342,68 @@
             <a onclick="removeAllFilter()" href="javascript:void(0)" class="clearAll">Clear All</a>
             @endif
           </div>
-        </div>
-        <div class="dashboard_container">
-          <div class="dashboard_container_body">
-            <div class="dashboard_single_course align-items-center pt-3 pb-2">
-              <h4 class="mb-0">Showing courses based on your selection</h4>
-            </div>
+          
+<h4 class="mt-3 mb-2">Showing courses based on your selection</h4>           
+          
+</div>
 
-            @foreach ($rows as $row)
-            @php
-            $study_modes = $row->study_mode!=null?json_decode($row->study_mode):'';
-            $study_modes = $study_modes!=null?implode(', ',$study_modes):'';
-            $exams = $row->exam_accepted!=null?json_decode($row->exam_accepted):'';
-            $exams = $exams!=null?implode(', ',$exams):'';
-            @endphp
-            <!-- Single University -->
-            <div class="dashboard_single_course pl-4 pr-4">
-              <div class="dashboard_single_course_caption pl-0">
-                <div class="dashboard_single_course_head">
-                  <div class="dashboard_single_course_head_flex">
-                    <h4 class="dashboard_course_title"><a
-                        href="{{ url($university->slug.'/course/'.$row->program_slug) }}">{{ $row->program_name }}</a>
-                    </h4>
-                  </div>
-                </div>
-                <div class="row align-items-center">
-                  <div class="col-md-9">
-                    <div class="row">
-                      <div class="col-md-3 col-6 mt-1 mb-1">Mode:<br><strong>{{ $study_modes }}</strong></div>
-                      <div class="col-md-3 col-6 mt-1 mb-1">Deadline:<br><strong>21 Month</strong></div>
-                      <div class="col-md-3 col-6 mt-1 mb-1">Intake:<br><strong>JANUARY</strong></div>
-                      <div class="col-md-3 col-6 mt-1 mb-1">Duration:<br><strong>{{ $row->duration }}</strong></div>
-                    </div>
-                  </div>
-                </div>
-                <div class="row">
-                  <div class="col-md-9 mt-1">Exams Accepted:<br><strong>{{ $exams }}</strong></div>
-                  <div class="col-md-3">
-                    <a href="{{ url($university->slug.'/course/'.$row->program_slug) }}" class="btn btn-modern">View
-                      Details<span><i class="ti-arrow-right"></i></span></a>
-                  </div>
-                </div>
-              </div>
-            </div>
-            @endforeach
-            {!! $rows->links('pagination::bootstrap-4') !!}
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+       
+        
+<div class="dashboard_container">
+<div class="dashboard_container_body">
+
+@foreach ($rows as $row)
+@php
+$study_modes = $row->study_mode!=null?json_decode($row->study_mode):'';
+$study_modes = $study_modes!=null?implode(', ',$study_modes):'';
+$exams = $row->exam_accepted!=null?json_decode($row->exam_accepted):'';
+$exams = $exams!=null?implode(', ',$exams):'';
+@endphp
+
+<!-- Single University -->
+<div class="dashboard_single_course pl-4 pr-4">
+<div class="dashboard_single_course_caption pl-0 mt-0">
+<div class="dashboard_single_course_head">
+<div class="dashboard_single_course_head_flex">
+<h4 class="dashboard_course_title"><a
+href="{{ url($university->slug.'/course/'.$row->program_slug) }}">{{ $row->program_name }}</a>
+<div class="woo_buttons float-right"><a href="javascript:void(0)" class="btn woo_btn_light" data-toggle="tooltip" data-placement="top" title="Add To Shortlist"><i class="ti-heart"></i></a>
+</div>
+</h4>
+</div>
+</div>
+
+<div class="row align-items-center">
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-3 col-6 mt-1 mb-1"><span class="theme-cl">Study Mode:</span><br>{{ $study_modes }}</div>
+<div class="col-md-3 col-6 mt-1 mb-1"><span class="theme-cl">Duration:</span><br>{{ $row->duration }}</div>
+<div class="col-md-3 col-6 mt-1 mb-1"><span class="theme-cl">Deadline:</span><br>21 Month</div>
+<div class="col-md-3 col-6 mt-1 mb-1"><span class="theme-cl">Exams Accepted:</span><br><strong>{{ $exams }}</strong></div>
+</div>
+</div>
+</div>
+
+<div class="row">
+<div class="col-md-12 mt-1"><span class="theme-cl">Intakes:</span><br> May, June, July, August, September, October, November, December</div>
+</div>
+
+<div class="row mt-3 align-items-center">
+<div class="col-md-12">
+<a href="{{ url($university->slug.'/course/'.$row->program_slug) }}" class="card-btn2">Apply Now</a>
+<a href="{{ url($university->slug.'/course/'.$row->program_slug) }}" class="btn btn-modern2">Compare<span><i class="ti-reload"></i></span></a>
+</div>
+</div>
+
+</div>
+</div>
+@endforeach
+{!! $rows->links('pagination::bootstrap-4') !!}
+</div>
+</div>
+</div>
+</div>
+</div>
 </section>
 <!-- Content -->
 <!-- Mobile Filter -->

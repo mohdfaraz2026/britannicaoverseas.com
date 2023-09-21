@@ -328,7 +328,7 @@
 </section>
 
 
-<section class="strengths">
+<section class="strengths pb-0">
 <div class="container">
 <div class="row">
 <div class="col-lg-12 col-sm-12 text-center">
@@ -360,16 +360,18 @@
 </section>
 
 
-<section class="bg-light-1">
+<section class="bg-light-1 pb-0">
 <div class="container">
  
-<div class="row">
+<div class="row mb-2">
 <div class="col-lg-12 col-sm-12 text-center">
 <h2>Britannica <span class="theme-cl">Services & </span> Offerings</h2>
 </div>      
-</div>  
-  <hr class="mb-5">
-<div class="row align-items-center edu_cat_2 cat-10">
+</div> 
+
+
+<div class="edu_cat_2 cat-10 pl-4 pr-4">
+<div class="row align-items-center">
 <div class="col-lg-7">
 <div class="about-short">
 <h3> Services For <b class="theme-cl">Students</b></h3>
@@ -402,17 +404,18 @@
 </div>
 
 <div class="col-lg-5">
-<div class="list_facts_wrap_img"><img src="{{ url('front/') }}/assets/img/edu_2.png" class="img-fluid" alt="">
+<div class="list_facts_wrap_img"><img src="{{ url('front/') }}/assets/img/student2.png" class="img-fluid" alt="">
+</div>
 </div>
 </div>
 </div>
 
-<hr class="mt-5 mb-5">
 
-<div class="row align-items-center edu_cat_2 cat-3">
+<div class="edu_cat_2 cat-3 pl-4 pr-4">
+<div class="row align-items-center">
 
 <div class="col-lg-5">
-<div class="list_facts_wrap_img"><img src="{{ url('front/') }}/assets/img/edu_2.png" class="img-fluid" alt="">
+<div class="list_facts_wrap_img"><img src="{{ url('front/') }}/assets/img/partners.png" class="img-fluid" alt="">
 </div>
 </div>
 
@@ -448,10 +451,11 @@
 </div>
 
 </div>
+</div>
 
-<hr class="mt-5 mb-5">
 
-<div class="row align-items-center edu_cat_2 cat-4">
+<div class="edu_cat_2 cat-4 pl-4 pr-4">
+<div class="row align-items-center">
 
 <div class="col-lg-7">
 <div class="about-short">
@@ -485,18 +489,19 @@
 </div>
 
 <div class="col-lg-5">
-<div class="list_facts_wrap_img"><img src="{{ url('front/') }}/assets/img/edu_2.png" class="img-fluid" alt="">
+<div class="list_facts_wrap_img"><img src="{{ url('front/') }}/assets/img/franchise.png" class="img-fluid" alt="">
 </div>
 </div>
 
 </div>
+</div>
 
-<hr class="mt-5 mb-5">
 
-<div class="row align-items-center edu_cat_2 cat-6">
+<div class="edu_cat_2 cat-6 mb-0 pl-4 pr-4">
+<div class="row align-items-center">
 
 <div class="col-lg-5">
-<div class="list_facts_wrap_img"><img src="{{ url('front/') }}/assets/img/edu_2.png" class="img-fluid" alt="">
+<div class="list_facts_wrap_img"><img src="{{ url('front/') }}/assets/img/university2.png" class="img-fluid" alt="">
 </div>
 </div>
 
@@ -532,6 +537,8 @@
 </div>
 
 </div>
+</div>
+
 
 </div>
 </section>
@@ -546,27 +553,24 @@
         </div>
       </div>
     </div>
-    <div class="row">
-      <div class="col-lg-12 col-md-12 col-sm-12 p-0">
-                    @if ($destinations->count()>0)
+      @if ($destinations->count()>0)
 
               <div class="row mt-3 arrow_slide five_slide arrow_middle _wrk_prc_wrap active">
                 @foreach ($destinations as $row)
-                <div class="singles_items _wrk_prc_wrap">
+                <div class="singles_items">
                   <div class="card shadow-0 mb-0">
                     <img src="{{ asset($row->thumbnail_path) }}" class="img-fluid" alt="{{ $row->destination_name }}">
                     <div class="card-header bg-light border-0 pl-4 pr-4">
                       <h4 class="text-center" style="font-size:15px; font-weight:600;">Study in {{ $row->destination_name }}</h4>
-                      <a href="{{ url($row->destination_slug) }}" class="btn btn_apply w-100">View Details</a>
+                      <a href="{{ url($row->destination_slug) }}" class="btn btn_apply w-100" style="height:40px">View Details</a>
                     </div>
                   </div>
                 </div>
                 @endforeach
               </div>
             @endif
-      </div>
-    </div>
-    <div class="row justify-content-center mt-5">
+            
+    <div class="row justify-content-center mt-4">
       <a href="universities" class="btn btn-modern float-none">View all Destinations<span><i
             class="ti-arrow-right"></i></span></a>
     </div>

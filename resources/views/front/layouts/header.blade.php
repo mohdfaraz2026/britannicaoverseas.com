@@ -34,7 +34,7 @@
               @endif
             </ul>
             <ul class="nav-menu align-to-right">
-              <li class="active">
+              <!--li class="active">
                 <a href="{{ url('/') }}/all-programs">Courses<span class="submenu-indicator"></span></a>
                 <ul class="nav-dropdown nav-submenu">
                   <li><a href="{{ url('/') }}/programs-profile">Courses submenu</a></li>
@@ -44,7 +44,69 @@
                   <li><a href="{{ url('/') }}/programs-profile">Courses submenu</a></li>
                   <li><a href="{{ url('/') }}/programs-profile">Courses submenu</a></li>
                 </ul>
-              </li>
+              </li-->
+              
+<li class="mega-dropdown"><a href="">Courses<span class="submenu-indicator"></span></a>
+<ul class="nav-dropdown nav-submenu mega-dropdown-menu">
+<div class="row">
+<li class="col-md-4">
+<ul>
+<li><a href="#"><i class="ti-arrow-right"></i> MBA</a></li>
+<li><a href="#"><i class="ti-arrow-right"></i> Management</a></li>
+<li><a href="#"><i class="ti-arrow-right"></i> Data Science</a></li>
+<li><a href="#"><i class="ti-arrow-right"></i> Business Analytics</a></li>
+<li><a href="#"><i class="ti-arrow-right"></i> Artificial Intelligence & Machine learning</a></li>
+</ul>
+</li>
+<li class="col-md-4">
+<ul>
+<li><a href="#"><i class="ti-arrow-right"></i> Computer Science</a></li>
+<li><a href="#"><i class="ti-arrow-right"></i> Information Technology</a></li>
+<li><a href="#"><i class="ti-arrow-right"></i> Cybersecurity</a></li>
+<li><a href="#"><i class="ti-arrow-right"></i> Accounting</a></li>
+<li><a href="#"><i class="ti-arrow-right"></i> Bachelors Management</a></li>
+</ul>
+</li>
+<li class="col-md-4">
+<ul>
+<li><a href="#"><i class="ti-arrow-right"></i> Bachelors Technology</a></li>
+<li><a href="#"><i class="ti-arrow-right"></i> Project Management</a></li>
+<li><a href="#"><i class="ti-arrow-right"></i> Marketing</a></li>
+<li><a href="#"><i class="ti-arrow-right"></i> Entreprenuership</a></li>
+</div>
+</ul>             
+</li>         
+              
+              
+<li class="mega-dropdown"><a href="">Study Destination<span class="submenu-indicator"></span></a>
+<ul class="nav-dropdown nav-submenu mega-dropdown-menu">
+<div class="row">
+<li class="col-md-4">
+<ul>
+<li><a href="#"><img src="https://studyabroad.britannicaoverseas.com/front/assets/img/flags/usaflag.svg"> USA</a></li>
+<li><a href="#"><img src="https://studyabroad.britannicaoverseas.com/front/assets/img/flags/canadaflag.svg"> Canada</a></li>
+<li><a href="#"><img src="https://studyabroad.britannicaoverseas.com/front/assets/img/flags/unitedkingdomflag.svg"> United Kingdom</a></li>
+</ul>
+</li>
+<li class="col-md-4">
+<ul>
+<li><a href="#"><img src="https://studyabroad.britannicaoverseas.com/front/assets/img/flags/irelandflag.svg"> Ireland</a></li>
+<li><a href="#"><img src="https://studyabroad.britannicaoverseas.com/front/assets/img/flags/australiaflag.svg"> Australia</a></li>
+<li><a href="#"><img src="https://studyabroad.britannicaoverseas.com/front/assets/img/flags/newzealandflag.svg"> New Zealand</a></li>
+</ul>
+</li>
+<li class="col-md-4">
+<ul>
+<li><a href="#"><img src="https://studyabroad.britannicaoverseas.com/front/assets/img/flags/europeflag.svg"> Europe</a></li>
+<li><a href="#"><img src="https://studyabroad.britannicaoverseas.com/front/assets/img/flags/asiaflag.svg"> Asia</a></li>
+</ul>
+</li>
+</div>
+</ul>             
+</li>         
+              
+              
+              
               <li><a href="{{ url('/') }}/cities">Universities</a></li>
               <li><a href="{{ url('/') }}/scholarships">Scholarships</a></li>
               <li><a href="{{ url('/') }}/#">Study guide</a></li>
