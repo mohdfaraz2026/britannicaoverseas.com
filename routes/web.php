@@ -41,6 +41,7 @@ use App\Http\Controllers\CommonController;
 use App\Http\Controllers\front\AboutFc;
 use App\Http\Controllers\front\AuthorFc;
 use App\Http\Controllers\front\BlogFc;
+use App\Http\Controllers\front\CompareFc;
 use App\Http\Controllers\front\ContactFc;
 use App\Http\Controllers\front\DestinationFc;
 use App\Http\Controllers\front\ExamFc;
@@ -516,6 +517,7 @@ Route::get('/terms-conditions', [HomeFc::class, 'termsConditions']);
 Route::get('/privacy-policy', [HomeFc::class, 'privacyPolicy']);
 Route::get('/faqs', [HomeFc::class, 'faqs']);
 Route::get('/cities', [DestinationFc::class, 'destinationList']);
+Route::get('compare', [CompareFc::class, 'index']);
 
 Route::get('/author/{author_slug}', [AuthorFc::class, 'index']);
 

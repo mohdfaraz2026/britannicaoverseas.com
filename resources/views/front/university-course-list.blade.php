@@ -153,10 +153,10 @@
                       @foreach ($levels as $row)
                         <li>
                           <input id="level{{ $row->getLevel->id }}" class="checkbox-custom" name="institute_type"
-                            type="checkbox" onclick="<?php echo session()->get('UCF_level') == $row->getLevel->id
-                                ? "
-                                                    removeFilter('UCF_level')"
-                                : "ApplyLevelFilter('" . $row->getLevel->id . "')"; ?>"
+                            type="checkbox"
+                            onclick="{{ session()->get('UCF_level') == $row->getLevel->id
+                                ? 'removeFilter(`UCF_level`)'
+                                : 'ApplyLevelFilter(`' . $row->getLevel->id . '`)' }}"
                             {{ session()->get('UCF_level') == $row->getLevel->id ? 'checked' : '' }}>
                           <label for="level{{ $row->getLevel->id }}"
                             class="checkbox-custom-label">{{ $row->getLevel->level }}</label>
@@ -180,10 +180,8 @@
                       @foreach ($categories as $row)
                         <li>
                           <input id="category{{ $row->getCategory->id }}" class="checkbox-custom" name="institute_type"
-                            type="checkbox" onclick="<?php echo session()->get('UCF_course_category') == $row->getCategory->id
-                                ? "
-                                                    removeFilter('UCF_course_category')"
-                                : "ApplyCategoryFilter('" . $row->getCategory->id . "')"; ?>"
+                            type="checkbox"
+                            onclick="{{ session()->get('UCF_course_category') == $row->getCategory->id ? 'removeFilter(`UCF_course_category`)' : 'ApplyCategoryFilter(`.$row->getCategory->id.`)' }}"
                             {{ session()->get('UCF_course_category') == $row->getCategory->id ? 'checked' : '' }}>
                           <label for="category{{ $row->getCategory->id }}"
                             class="checkbox-custom-label">{{ $row->getCategory->category_name }}</label>
@@ -210,7 +208,7 @@
                           <input id="spc{{ $row->getSpecialization->id }}" class="checkbox-custom"
                             name="institute_type" type="checkbox" onclick="<?php echo session()->get('UCF_specialization') == $row->getSpecialization->id
                                 ? "
-                                                    removeFilter('UCF_specialization')"
+                                                                                                                                                                                                                            removeFilter('UCF_specialization')"
                                 : "ApplySpecializationFilter('" . $row->getSpecialization->id . "')";
                             ?>"
                             {{ session()->get('UCF_specialization') == $row->getSpecialization->id ? 'checked' : '' }}>
@@ -303,7 +301,7 @@
                           <input id="sm{{ $row->id }}" class="checkbox-custom" name="institute_type"
                             type="checkbox" onclick="<?php echo session()->get('UCF_study_mode') == $row->study_mode
                                 ? "
-                                                    removeFilter('UCF_study_mode')"
+                                                                                                                                                                                                                            removeFilter('UCF_study_mode')"
                                 : "ApplyFilter('UCF_study_mode','" . $row->study_mode . "')"; ?>"
                             {{ session()->get('UCF_study_mode') == $row->study_mode ? 'checked' : '' }}>
                           <label for="sm{{ $row->id }}"
@@ -375,14 +373,17 @@
                 <!-- Single University -->
                 <div class="dashboard_single_course pl-4 pr-4">
                   <div class="dashboard_single_course_caption pl-0 mt-0">
+
                     <div class="dashboard_single_course_head">
                       <div class="dashboard_single_course_head_flex">
                         <h4 class="dashboard_course_title"><a
                             href="{{ url($university->slug . '/course/' . $row->program_slug) }}">{{ $row->program_name }}</a>
-                          <div class="woo_buttons float-right"><a href="javascript:void(0)" class="btn woo_btn_light"
-                              data-toggle="tooltip" data-placement="top" title="Add To Shortlist"><i
-                                class="ti-heart"></i></a>
-                          </div>
+                          @if (session()->has('studentLoggedIn'))
+                            <div class="woo_buttons float-right"><a href="javascript:void(0)" class="btn woo_btn_light"
+                                data-toggle="tooltip" data-placement="top" title="Add To Shortlist"><i
+                                  class="ti-heart"></i></a>
+                            </div>
+                          @endif
                         </h4>
                       </div>
                     </div>
@@ -409,7 +410,8 @@
 
                     <div class="row mt-3 align-items-center">
                       <div class="col-md-12">
-                        <a href="{{ url($university->slug . '/course/' . $row->program_slug) }}" class="card-btn2">Apply
+                        <a href="{{ url($university->slug . '/course/' . $row->program_slug) }}"
+                          class="card-btn2">Apply
                           Now</a>
                         <a href="{{ url($university->slug . '/course/' . $row->program_slug) }}"
                           class="btn btn-modern2">Compare<span><i class="ti-reload"></i></span></a>

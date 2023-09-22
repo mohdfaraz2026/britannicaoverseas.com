@@ -39,37 +39,38 @@
                       </div>
                     </div> --}}
                   </div>
-                  <div class="row align-items-center">
-                    <div class="col-md-7">
-                      <div class="row">
-                        <div class="col-md-3 col-6 mt-1 mb-1">Mode:<br>
-                          <strong>{{ j2s($row->getProgram->study_mode) }}</strong>
-                        </div>
-                        <div class="col-md-3 col-6 mt-1 mb-1">Deadline:<br>
-                          <strong>{{ $row->getProgram->application_deadline??'N/A' }}</strong>
-                        </div>
-                        <div class="col-md-3 col-6 mt-1 mb-1">Intake:<br>
-                          <strong>{{ $row->getProgram->intake??'N/A'}}</strong>
-                        </div>
-                        <div class="col-md-3 col-6 mt-1 mb-1">Duration:<br>
-                          <strong>{{ $row->getProgram->duration??'N/A' }}</strong>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="row">
-                    <div class="col-md-12 mt-1">
-                      University : <strong>{{ $row->getProgram->getUniversity->name }}</strong>
 
-                      <a href="javascript:void()" onclick="deleteAppliedProgram('{{ $row->id }}')"
-                        class="btn btn-sm btn-danger" style="float:right"><span><i class="ti-trash"></i></span></a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              @endforeach
+<div class="row align-items-center">
+<div class="col-md-7">
+<div class="row">
+<div class="col-md-3 col-6 mt-1 mb-1"><span class="theme-cl">Study Mode:</span><br>
+{{ j2s($row->getProgram->study_mode) }}
+</div>
+<div class="col-md-3 col-6 mt-1 mb-1"><span class="theme-cl">Duration:</span><br>
+{{ $row->getProgram->duration??'N/A' }}
+</div>
+<div class="col-md-3 col-6 mt-1 mb-1"><span class="theme-cl">Deadline:</span><br>
+{{ $row->getProgram->application_deadline??'N/A' }}
+</div>
+<div class="col-md-3 col-6 mt-1 mb-1">Intake:<br>
+<strong>{{ $row->getProgram->intake??'N/A'}}</strong>
+</div>
+</div>
+</div>
+</div>
 
-            </div>
+<div class="row">
+<div class="col-md-12 mt-1">
+<span class="theme-cl">University :</span> {{ $row->getProgram->getUniversity->name }}
+<a href="javascript:void()" onclick="deleteAppliedProgram('{{ $row->id }}')" class="btn btn-sm btn-danger" style="float:right"><span><i class="ti-trash"></i></span></a>
+</div>
+</div>
+
+</div>
+</div>
+@endforeach
+
+</div>
           </div>
           @else
           <div class="row justify-content-center">

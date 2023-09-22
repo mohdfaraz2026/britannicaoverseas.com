@@ -33,23 +33,26 @@
                       </div>
                     </div>
                   </div>
-                  <div class="row align-items-center">
-                    <div class="col-md-7">
-                      <div class="row">
-                        <div class="col-md-3 col-6 mt-1 mb-1">Mode:<br><strong>Full Time</strong></div>
-                        <div class="col-md-3 col-6 mt-1 mb-1">Deadline:<br><strong>21 Month</strong></div>
-                        <div class="col-md-3 col-6 mt-1 mb-1">Intake:<br><strong>JANUARY</strong></div>
-                        <div class="col-md-3 col-6 mt-1 mb-1">Duration:<br><strong>21 Month</strong></div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="row">
-                    <div class="col-md-12 mt-1">Exams Accepted:<br><strong>GMAT, GRE, IELTS, TOEFL, PTE</strong></div>
-                  </div>
-                </div>
-              </div>
-              <div class="dashboard_single_course align-items-center">
-                <div class="dashboard_single_course_caption p-0">
+
+<div class="row align-items-center">
+<div class="col-md-7">
+<div class="row">
+<div class="col-md-3 col-6 mt-1 mb-1"><span class="theme-cl">Study Mode:</span><br>Full Time</div>
+<div class="col-md-3 col-6 mt-1 mb-1"><span class="theme-cl">Duration:</span><br>21 Month</div>
+<div class="col-md-3 col-6 mt-1 mb-1"><span class="theme-cl">Deadline:</span><br>21 Month</div>
+<div class="col-md-3 col-6 mt-1 mb-1"><span class="theme-cl">Intake:</span><br>JANUARY</div>
+</div>
+</div>
+</div>
+
+<div class="row">
+<div class="col-md-12 mt-1"><span class="theme-cl">Exams Accepted:</span><br>GMAT, GRE, IELTS, TOEFL, PTE</div>
+</div>
+</div>
+</div>
+
+<div class="dashboard_single_course align-items-center">
+<div class="dashboard_single_course_caption p-0">
                   <div class="dashboard_single_course_head">
                     <div class="dashboard_single_course_head_flex">
                       <h4 class="dashboard_course_title">Your course name type here</h4>
@@ -64,19 +67,21 @@
                       </div>
                     </div>
                   </div>
-                  <div class="row align-items-center">
-                    <div class="col-md-7">
-                      <div class="row">
-                        <div class="col-md-3 col-6 mt-1 mb-1">Mode:<br><strong>Full Time</strong></div>
-                        <div class="col-md-3 col-6 mt-1 mb-1">Deadline:<br><strong>21 Month</strong></div>
-                        <div class="col-md-3 col-6 mt-1 mb-1">Intake:<br><strong>JANUARY</strong></div>
-                        <div class="col-md-3 col-6 mt-1 mb-1">Duration:<br><strong>21 Month</strong></div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="row">
-                    <div class="col-md-12 mt-1">Exams Accepted:<br><strong>GMAT, GRE, IELTS, TOEFL, PTE</strong></div>
-                  </div>
+                  
+<div class="row align-items-center">
+<div class="col-md-7">
+<div class="row">
+<div class="col-md-3 col-6 mt-1 mb-1"><span class="theme-cl">Study Mode:</span><br>Full Time</div>
+<div class="col-md-3 col-6 mt-1 mb-1"><span class="theme-cl">Duration:</span><br>21 Month</div>
+<div class="col-md-3 col-6 mt-1 mb-1"><span class="theme-cl">Deadline:</span><br>21 Month</div>
+<div class="col-md-3 col-6 mt-1 mb-1"><span class="theme-cl">Intake:</span><br>JANUARY</div>
+</div>
+</div>
+</div>                  
+                  
+<div class="row">
+<div class="col-md-12 mt-1"><span class="theme-cl">Exams Accepted:</span><br>GMAT, GRE, IELTS, TOEFL, PTE</div>
+</div>                  
                 </div>
               </div>
             </div>
