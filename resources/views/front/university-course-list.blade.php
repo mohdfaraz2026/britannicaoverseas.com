@@ -1,3 +1,6 @@
+@php
+  use App\Models\ShortlistedProgram;
+@endphp
 @extends('front.layouts.main')
 @push('seo_meta_tag')
   @include('front.layouts.dynamic_page_meta_tag')
@@ -134,6 +137,7 @@
   <section class="bg-light pt-4 pb-4">
     <div class="container">
       <div class="row">
+        <!-- Desktop Filter -->
         <div class="col-lg-3 col-md-3 col-sm-12">
           <form class="form-inline addons hide-23 mb-2">
             <input class="form-control img-fluid" type="search" placeholder="Search Courses" aria-label="Search">
@@ -208,7 +212,7 @@
                           <input id="spc{{ $row->getSpecialization->id }}" class="checkbox-custom"
                             name="institute_type" type="checkbox" onclick="<?php echo session()->get('UCF_specialization') == $row->getSpecialization->id
                                 ? "
-                                                                                                                                                                                                                            removeFilter('UCF_specialization')"
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    removeFilter('UCF_specialization')"
                                 : "ApplySpecializationFilter('" . $row->getSpecialization->id . "')";
                             ?>"
                             {{ session()->get('UCF_specialization') == $row->getSpecialization->id ? 'checked' : '' }}>
@@ -301,7 +305,7 @@
                           <input id="sm{{ $row->id }}" class="checkbox-custom" name="institute_type"
                             type="checkbox" onclick="<?php echo session()->get('UCF_study_mode') == $row->study_mode
                                 ? "
-                                                                                                                                                                                                                            removeFilter('UCF_study_mode')"
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    removeFilter('UCF_study_mode')"
                                 : "ApplyFilter('UCF_study_mode','" . $row->study_mode . "')"; ?>"
                             {{ session()->get('UCF_study_mode') == $row->study_mode ? 'checked' : '' }}>
                           <label for="sm{{ $row->id }}"
@@ -315,6 +319,8 @@
             </div>
           </div>
         </div>
+        <!-- Desktop Filter -->
+
         <div class="col-lg-9 col-md-12 col-12">
           <div class="dn db-991 mt30 mb0 show-23 mb-3">
             <div id="main2"><a href="javascript:void(0)" class="btn btn-theme filter_open" onClick="openNav()"
@@ -368,6 +374,10 @@
                   $study_modes = $study_modes != null ? implode(', ', $study_modes) : '';
                   $exams = $row->exam_accepted != null ? json_decode($row->exam_accepted) : '';
                   $exams = $exams != null ? implode(', ', $exams) : '';
+                  if (session()->has('studentLoggedIn')) {
+                      $where = ['program_id' => $row->id, 'student_id' => session()->get('student_id')];
+                      $check = ShortlistedProgram::where($where)->count();
+                  }
                 @endphp
 
                 <!-- Single University -->
@@ -378,12 +388,26 @@
                       <div class="dashboard_single_course_head_flex">
                         <h4 class="dashboard_course_title"><a
                             href="{{ url($university->slug . '/course/' . $row->program_slug) }}">{{ $row->program_name }}</a>
+
                           @if (session()->has('studentLoggedIn'))
-                            <div class="woo_buttons float-right"><a href="javascript:void(0)" class="btn woo_btn_light"
-                                data-toggle="tooltip" data-placement="top" title="Add To Shortlist"><i
-                                  class="ti-heart"></i></a>
+                            <div id="shortlisted_mark{{ $row->id }}"
+                              class="woo_buttons float-right {{ $check > 0 ? '' : 'hide-this' }}">
+                              <a href="javascript:void(0)" class="btn woo_btn_light" data-toggle="tooltip"
+                                data-placement="top" title="Shortlisted">
+                                <i style="background-color: red" class="ti-heart"></i>
+                              </a>
+                            </div>
+
+                            <div id="add_to_shortlist_mark{{ $row->id }}"
+                              class="woo_buttons float-right {{ $check > 0 ? 'hide-this' : '' }}">
+                              <a href="javascript:void(0)" onclick="shortlistProgram('{{ $row->id }}')"
+                                class="btn woo_btn_light" data-toggle="tooltip" data-placement="top"
+                                title="Add To Shortlist">
+                                <i class="ti-heart"></i>
+                              </a>
                             </div>
                           @endif
+
                         </h4>
                       </div>
                     </div>
@@ -425,6 +449,7 @@
             </div>
           </div>
         </div>
+
       </div>
     </div>
   </section>
@@ -796,6 +821,50 @@
           window.open("{{ url($university->slug . '/courses/') }}", '_SELF');
         }
       })
+    }
+
+    function applyProgram(program_id, btn_id) {
+      //alert(id);
+      return new Promise(function(resolve, reject) {
+        $("#" + btn_id).text('Applying...');
+        $.ajax({
+          url: "{{ url('/student/apply-program') }}",
+          method: "GET",
+          data: {
+            program_id: program_id,
+          },
+          success: function(data) {
+            //alert(data);
+            $("#" + btn_id).attr('class', 'btn btn-success');
+            $("#" + btn_id).text('Applied');
+          }
+        }).fail(err => {
+          $("#" + btn_id).attr('class', 'btn btn-danger');
+          $("#" + btn_id).text('Failed');
+        });
+      });
+    }
+
+    function shortlistProgram(program_id) {
+      //alert(id);
+      return new Promise(function(resolve, reject) {
+        //$("#" + btn_id).text('Applying...');
+        $.ajax({
+          url: "{{ url('/student/shortlist-program') }}",
+          method: "GET",
+          data: {
+            program_id: program_id,
+          },
+          success: function(data) {
+            //alert(data);
+            $("#shortlisted_mark" + program_id).show();
+            $("#add_to_shortlist_mark" + program_id).hide();
+          }
+        }).fail(err => {
+          // $("#" + btn_id).attr('class', 'btn btn-danger');
+          // $("#" + btn_id).text('Failed');
+        });
+      });
     }
   </script>
 @endsection

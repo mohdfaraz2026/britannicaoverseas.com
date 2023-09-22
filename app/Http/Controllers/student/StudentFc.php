@@ -9,6 +9,7 @@ use App\Models\Gender;
 use App\Models\Level;
 use App\Models\MaritalStatus;
 use App\Models\SchoolAttended;
+use App\Models\ShortlistedProgram;
 use App\Models\Student;
 use App\Models\StudentDocument;
 use Illuminate\Http\Request;
@@ -111,7 +112,8 @@ class StudentFc extends Controller
   {
     $id = session()->get('student_id');
     $student = Student::find($id);
-    $data = compact('student');
+    $rows = ShortlistedProgram::with('getProgram')->where('student_id', $id)->get();
+    $data = compact('student', 'rows');
     return view('front.student.shortlist')->with($data);
   }
   public function settings()

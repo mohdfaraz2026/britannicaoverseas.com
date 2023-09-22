@@ -1,224 +1,226 @@
 @php
-use App\Models\AppliedProgram;
-if (session()->has('studentLoggedIn')){
-$where = ['program_id' => $program->id, 'student_id' => session()->get('student_id')];
-$check = AppliedProgram::where($where)->count();
-}
+  use App\Models\AppliedProgram;
+  if (session()->has('studentLoggedIn')) {
+      $where = ['program_id' => $program->id, 'student_id' => session()->get('student_id')];
+      $check = AppliedProgram::where($where)->count();
+  }
 @endphp
 @extends('front.layouts.main')
 @push('seo_meta_tag')
-@include('front.layouts.dynamic_page_meta_tag')
+  @include('front.layouts.dynamic_page_meta_tag')
 @endpush
 @section('main-section')
-<!-- Breadcrumb -->
-@include('front.university-profile')
-<!-- Breadcrumb -->
-<!-- Menu -->
-@include('front.university-profile-menu')
-<!-- Menu -->
-<!-- Content -->
-<section class="bg-light pt-4 pb-4">
-  <div class="container">
-    <div class="row">
+  <!-- Breadcrumb -->
+  @include('front.university-profile')
+  <!-- Breadcrumb -->
+  <!-- Menu -->
+  @include('front.university-profile-menu')
+  <!-- Menu -->
+  <!-- Content -->
+  <section class="bg-light pt-4 pb-4">
+    <div class="container">
+      <div class="row">
 
-      <div class="col-lg-8 col-md-8">
-        <x-FrontResultNotification></x-FrontResultNotification>
-        <!-- Course details -->
-        <div class="edu_wraper">
-          <h2 class="edu_title">Showing courses based on your selection</h2>
-          <table class="table table-striped mb-0 mt-3 b-l b-r b-b">
-            <tbody>
-              <tr>
-                <th colspan="4" class="bg-primary text-white" style="font-size:18px">{{ $program->program_name }}</th>
-              </tr>
-              <tr>
-                <td width="10"><i class="ti-flag-alt text-primary"></i></td>
-                <td><strong>Study Mode</strong></td>
-                <td>:</td>
-                <td>{{ j2s($program->study_mode)??'' }}</td>
-              </tr>
-              <tr>
-                <td><i class="ti-files text-primary"></i></td>
-                <td><strong>Level</strong></td>
-                <td>:</td>
-                <td>{{ $program->getLevel->level }}</td>
-              </tr>
-              <tr>
-                <td><i class="ti-time text-primary"></i></td>
-                <td><strong>Duration</strong></td>
-                <td>:</td>
-                <td>{{ $program->duration }}</td>
-              </tr>
-              <tr>
-                <td><i class="ti-calendar text-primary"></i></td>
-                <td><strong>Intake</strong></td>
-                <td>:</td>
-                <td>{{ $program->intake??'N/A' }}</td>
-              </tr>
-              <tr>
-                <td><i class="ti-money text-primary"></i></td>
-                <td><strong>Tution Fees</strong></td>
-                <td>:</td>
-                <td>{{ $program->tution_fees??'N/A' }}</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        @if ($program->overview!=null)
-        <!-- Overview -->
-        <div class="edu_wraper">
-          <div class="show-more-box">
-            <div class="text show-more-height">
-              <h2 class="edu_title">Course Overview</h2>
-              {!! $program->overview !!}
-            </div>
-            <div class="show-more">(Show More)</div>
+        <div class="col-lg-8 col-md-8">
+          <x-FrontResultNotification></x-FrontResultNotification>
+          <!-- Course details -->
+          <div class="edu_wraper">
+            <h2 class="edu_title">Showing courses based on your selection</h2>
+            <table class="table table-striped mb-0 mt-3 b-l b-r b-b">
+              <tbody>
+                <tr>
+                  <th colspan="4" class="bg-primary text-white" style="font-size:18px">{{ $program->program_name }}</th>
+                </tr>
+                <tr>
+                  <td width="10"><i class="ti-flag-alt text-primary"></i></td>
+                  <td><strong>Study Mode</strong></td>
+                  <td>:</td>
+                  <td>{{ j2s($program->study_mode) ?? '' }}</td>
+                </tr>
+                <tr>
+                  <td><i class="ti-files text-primary"></i></td>
+                  <td><strong>Level</strong></td>
+                  <td>:</td>
+                  <td>{{ $program->getLevel->level }}</td>
+                </tr>
+                <tr>
+                  <td><i class="ti-time text-primary"></i></td>
+                  <td><strong>Duration</strong></td>
+                  <td>:</td>
+                  <td>{{ $program->duration }}</td>
+                </tr>
+                <tr>
+                  <td><i class="ti-calendar text-primary"></i></td>
+                  <td><strong>Intake</strong></td>
+                  <td>:</td>
+                  <td>{{ $program->intake ?? 'N/A' }}</td>
+                </tr>
+                <tr>
+                  <td><i class="ti-money text-primary"></i></td>
+                  <td><strong>Tution Fees</strong></td>
+                  <td>:</td>
+                  <td>{{ $program->tution_fees ?? 'N/A' }}</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
-        </div>
-        @endif
 
-        <!-- Call to action -->
-        <div class="justify-content-center align-content-center text-center mb-4 font-weight-bold">
-          GET DETAILS ON FEE, ADMISSION, INTAKE
-          @if (session()->has('studentLoggedIn'))
-
-          @if ($check>0)
-          <a id="applyBtn1" href="javascript:void()" class="btn btn-theme-2 ml-2 rounded rounded-circle">Applied</a>
-          @else
-          <a id="applyBtn1" href="javascript:void()" onclick="applyProgram('{{ $program->id }}','applyBtn1')"
-            class="btn btn-theme-2 ml-2 rounded rounded-circle">Apply</a>
-          @endif
-          @else
-          <a href="{{ url('/sign-in/?return_to='.$path.'&program_id='.$program->id) }}"
-            class="btn btn-theme-2 ml-2 rounded rounded-circle">Apply</a>
-          @endif
-        </div>
-
-        <div id="accordionExample" class="accordion shadow circullum">
-
-          @if ($trendingUniversity->count()>0)
-          <div class="card">
-            <div id="headingFive" class="card-header bg-white shadow-sm border-0">
-              <h6 class="mb-0 accordion_title"><a href="#" data-toggle="collapse" data-target="#collapseFive"
-                  aria-expanded="true" aria-controls="collapseFive"
-                  class="d-block position-relative collapsed text-dark collapsible-link py-2">Top Trending
-                  Universities</a>
-              </h6>
+          @if ($program->overview != null)
+            <!-- Overview -->
+            <div class="edu_wraper">
+              <div class="show-more-box">
+                <div class="text show-more-height">
+                  <h2 class="edu_title">Course Overview</h2>
+                  {!! $program->overview !!}
+                </div>
+                <div class="show-more">(Show More)</div>
+              </div>
             </div>
-            <div id="collapseFive" aria-labelledby="headingFive" data-parent="#accordionExample" class="collapse show">
-              <div class="card-body pl-4 pr-4">
-                <div class="row">
-                  <div class="col-lg-12 col-md-12 col-sm-12 p-0">
-                    <div class="arrow_slide two_slide-dots arrow_middle">
-                      @foreach ($trendingUniversity as $tu)
-                      <!-- Single Slide -->
+          @endif
 
-                      <div class="singles_items">
+          <!-- Call to action -->
+          <div class="justify-content-center align-content-center text-center mb-4 font-weight-bold">
+            GET DETAILS ON FEE, ADMISSION, INTAKE
+            @if (session()->has('studentLoggedIn'))
+              @if ($check > 0)
+                <a id="applyBtn1" href="javascript:void()" class="btn btn-theme-2 ml-2 rounded rounded-circle">Applied</a>
+              @else
+                <a id="applyBtn1" href="javascript:void()" onclick="applyProgram('{{ $program->id }}','applyBtn1')"
+                  class="btn btn-theme-2 ml-2 rounded rounded-circle">Apply</a>
+              @endif
+            @else
+              <a href="{{ url('/sign-in/?return_to=' . $path . '&program_id=' . $program->id) }}"
+                class="btn btn-theme-2 ml-2 rounded rounded-circle">Apply</a>
+            @endif
+          </div>
 
-                        <div class="education_block_grid style_2 mb-3">
-                          <div class="education_block_body mb-0">
-                            <div class="row align-items-center mb-2">
-                              <div class="col-3 pr-0">
-                                <div class="path-img border-primary border rounded">
-                                  <img src="{{ asset($tu->logo_path) }}" class="img-fluid rounded" alt="">
+          <div id="accordionExample" class="accordion shadow circullum">
+
+            @if ($trendingUniversity->count() > 0)
+              <div class="card">
+                <div id="headingFive" class="card-header bg-white shadow-sm border-0">
+                  <h6 class="mb-0 accordion_title"><a href="#" data-toggle="collapse" data-target="#collapseFive"
+                      aria-expanded="true" aria-controls="collapseFive"
+                      class="d-block position-relative collapsed text-dark collapsible-link py-2">Top Trending
+                      Universities</a>
+                  </h6>
+                </div>
+                <div id="collapseFive" aria-labelledby="headingFive" data-parent="#accordionExample"
+                  class="collapse show">
+                  <div class="card-body pl-4 pr-4">
+                    <div class="row">
+                      <div class="col-lg-12 col-md-12 col-sm-12 p-0">
+                        <div class="arrow_slide two_slide-dots arrow_middle">
+                          @foreach ($trendingUniversity as $tu)
+                            <!-- Single Slide -->
+
+                            <div class="singles_items">
+
+                              <div class="education_block_grid style_2 mb-3">
+                                <div class="education_block_body mb-0">
+                                  <div class="row align-items-center mb-2">
+                                    <div class="col-3 pr-0">
+                                      <div class="path-img border-primary border rounded">
+                                        <img src="{{ asset($tu->logo_path) }}" class="img-fluid rounded" alt="">
+                                      </div>
+                                    </div>
+                                    <div class="col-9">
+                                      <h6 class="mb-1">{{ $tu->name }}</h6>
+                                      <i class="ti-location-pin mr-2"></i>{{ $tu->city }}, {{ $tu->state }}<br />
+                                      <i class="ti-eye mr-2"></i>{{ $tu->getInstType->type ?? 'N/A' }}
+                                    </div>
+                                  </div>
+                                </div>
+
+                                <div class="education_block_footer pl-3 pr-3">
+                                  <a href="{{ url($tu->slug) }}" class="card-btn mr-3" style="font-size:13px">View
+                                    detials</a>
+                                  <a href="{{ url($tu->slug . '/courses') }}" class="card-btn"
+                                    style="font-size:13px">View
+                                    courses</a>
                                 </div>
                               </div>
-                              <div class="col-9">
-                                <h6 class="mb-1">{{ $tu->name }}</h6>
-                                <i class="ti-location-pin mr-2"></i>{{ $tu->city }}, {{ $tu->state }}<br />
-                                <i class="ti-eye mr-2"></i>{{ $tu->getInstType->type??'N/A' }}
-                              </div>
                             </div>
-                          </div>
+                          @endforeach
 
-                          <div class="education_block_footer pl-3 pr-3">
-                            <a href="{{ url($tu->slug) }}" class="card-btn mr-3" style="font-size:13px">View detials</a>
-                            <a href="{{ url($tu->slug.'/courses') }}" class="card-btn" style="font-size:13px">View
-                              courses</a>
-                          </div>
                         </div>
                       </div>
-                      @endforeach
-
                     </div>
                   </div>
                 </div>
               </div>
-            </div>
-          </div>
-          @endif
+            @endif
 
-          <!-- Call to action -->
-          {{-- <div class="justify-content-center align-content-center text-center mb-4 font-weight-bold">
+            <!-- Call to action -->
+            {{-- <div class="justify-content-center align-content-center text-center mb-4 font-weight-bold">
             GET DETAILS ON FEE, ADMISSION, INTAKE <a href="{{ url('/sign-up/?return_to=') }}"
               class="btn btn-theme-2 ml-2 rounded rounded-circle">Call to action</a>
           </div> --}}
 
-        </div>
-
-      </div>
-
-      @if ($trendingUniversity->count()>0)
-      <!-- Sidebar -->
-      <div class="col-lg-4 col-md-4">
-        <div class="ed_view_box style_2">
-          <div class="ed_author">
-            <div class="ed_author_box">
-              <h4>Affilated Colleges</h4>
-            </div>
           </div>
 
-          @foreach ($trendingUniversity as $uni)
-          <div class="learnup-list">
-            <div class="learnup-list-thumb">
-              <a href="{{ url($uni->slug) }}">
-                <img src="{{ asset($uni->logo_path) }}" class="img-fluid" alt="{{ $uni->name }}">
-              </a>
-            </div>
-            <div class="learnup-list-caption">
-              <h6><a href="{{ url($uni->slug) }}">{{ $uni->name }}</a></h6>
-              <p class="mb-0"><i class="ti-location-pin"></i> {{ $uni->city }}, {{ $uni->state }}</p>
-              <div class="learnup-info">
-                <span class="mr-3">
-                  <a href="{{ url($uni->slug) }}"><i class="fa fa-edit"></i> Admission</a>
-                </span>
-                <span>
-                  <a href="{{ url($uni->slug.'/courses') }}"><i class="fa fa-graduation-cap"></i> Programme</a>
-                </span>
+        </div>
+
+        @if ($trendingUniversity->count() > 0)
+          <!-- Sidebar -->
+          <div class="col-lg-4 col-md-4">
+            <div class="ed_view_box style_2">
+              <div class="ed_author">
+                <div class="ed_author_box">
+                  <h4>Affilated Colleges</h4>
+                </div>
               </div>
+
+              @foreach ($trendingUniversity as $uni)
+                <div class="learnup-list">
+                  <div class="learnup-list-thumb">
+                    <a href="{{ url($uni->slug) }}">
+                      <img src="{{ asset($uni->logo_path) }}" class="img-fluid" alt="{{ $uni->name }}">
+                    </a>
+                  </div>
+                  <div class="learnup-list-caption">
+                    <h6><a href="{{ url($uni->slug) }}">{{ $uni->name }}</a></h6>
+                    <p class="mb-0"><i class="ti-location-pin"></i> {{ $uni->city }}, {{ $uni->state }}</p>
+                    <div class="learnup-info">
+                      <span class="mr-3">
+                        <a href="{{ url($uni->slug) }}"><i class="fa fa-edit"></i> Admission</a>
+                      </span>
+                      <span>
+                        <a href="{{ url($uni->slug . '/courses') }}"><i class="fa fa-graduation-cap"></i> Programme</a>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              @endforeach
             </div>
           </div>
-          @endforeach
-        </div>
-      </div>
-      @endif
+        @endif
 
+      </div>
     </div>
-  </div>
-</section>
-<!-- Content -->
-<script>
-  function applyProgram(program_id,btn_id){
-    //alert(id);
-    return new Promise(function(resolve, reject) {
-      $("#"+btn_id).text('Applying...');
-      $.ajax({
-        url: "{{ url('/student/apply-program') }}",
-        method: "GET",
-        data: {
-          program_id: program_id,
-        },
-        success: function(data) {
-          //alert(data);
-          $("#"+btn_id).attr('class','btn btn-success');
-          $("#"+btn_id).text('Applied');
-        }
-      }).fail(err => {
-        $("#"+btn_id).attr('class','btn btn-danger');
-        $("#"+btn_id).text('Failed');
+  </section>
+  <!-- Content -->
+  <script>
+    function applyProgram(program_id, btn_id) {
+      //alert(id);
+      return new Promise(function(resolve, reject) {
+        $("#" + btn_id).text('Applying...');
+        $.ajax({
+          url: "{{ url('/student/apply-program') }}",
+          method: "GET",
+          data: {
+            program_id: program_id,
+          },
+          success: function(data) {
+            //alert(data);
+            $("#" + btn_id).attr('class', 'btn btn-success');
+            $("#" + btn_id).text('Applied');
+          }
+        }).fail(err => {
+          $("#" + btn_id).attr('class', 'btn btn-danger');
+          $("#" + btn_id).text('Failed');
+        });
       });
-    });
-  }
-</script>
+    }
+  </script>
 @endsection
