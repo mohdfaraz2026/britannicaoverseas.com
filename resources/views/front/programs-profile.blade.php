@@ -3,6 +3,8 @@
   if (session()->has('studentLoggedIn')) {
       $where = ['program_id' => $program->id, 'student_id' => session()->get('student_id')];
       $check = AppliedProgram::where($where)->count();
+  } else {
+      $check = 0;
   }
 @endphp
 @extends('front.layouts.main')
@@ -91,6 +93,12 @@
             @else
               <a href="{{ url('/sign-in/?return_to=' . $path . '&program_id=' . $program->id) }}"
                 class="btn btn-theme-2 ml-2 rounded rounded-circle">Apply</a>
+
+              <a id="applyBtn1" href="javascript:void()" onclick="applyProgram('{{ $program->id }}','applyBtn1')"
+                class="btn btn-theme-2 ml-2 rounded rounded-circle">Green</a>
+
+              <a id="applyBtn1" href="javascript:void()" onclick="applyProgram('{{ $program->id }}','applyBtn1')"
+                class="btn btn-theme-2 ml-2 rounded rounded-circle">Red</a>
             @endif
           </div>
 

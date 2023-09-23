@@ -127,3 +127,11 @@ if (!function_exists('userIcon')) {
     }
   }
 }
+if (!function_exists('json_to_string')) {
+  function json_to_string($value)
+  {
+    $output = $value != null ? json_decode($value) : '';
+    $output = $output != null ? implode(', ', $output) : '';
+    return $output;
+  }
+}

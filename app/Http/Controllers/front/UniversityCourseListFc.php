@@ -144,7 +144,7 @@ class UniversityCourseListFc extends Controller
     $trendingUniversity = University::where(['destination_id' => $university->destination_id])->limit(10)->get();
 
     $program_slug = $program_slug;
-    $program = UniversityProgram::where(['program_slug' => $program_slug])->firstOrFail();
+    $program = UniversityProgram::where(['university_id' => $university->id, 'program_slug' => $program_slug])->firstOrFail();
     $path = implode('/', $request->segments());
 
     $page_url = url()->current();

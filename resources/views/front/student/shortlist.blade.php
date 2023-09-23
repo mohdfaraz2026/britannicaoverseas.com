@@ -59,8 +59,9 @@
                         </div>
 
                         <div class="row">
-                          <div class="col-md-12 mt-1"><span class="theme-cl">Exams Accepted:</span><br>GMAT, GRE, IELTS,
-                            TOEFL, PTE</div>
+                          <div class="col-md-12 mt-1"><span class="theme-cl">
+                              Exams Accepted:</span><br>{{ json_to_string($row->getProgram->exam_accepted) }}
+                          </div>
                         </div>
                       </div>
                     </div>
