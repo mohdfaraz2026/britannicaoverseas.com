@@ -48,7 +48,7 @@
                   </span>
                 </div>
                 <div class="form-group text-center add_top_20 mb-0">
-                  <input class="btn_1 medium" type="submit" value="Submit">
+                  <input class="btn btn-theme-2 rounded w-100" type="submit" value="Submit">
                 </div>
               </form>
             </div>

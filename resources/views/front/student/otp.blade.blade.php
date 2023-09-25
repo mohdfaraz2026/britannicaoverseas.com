@@ -29,10 +29,10 @@
                 </div>
               </div>
 
-              <div class="form-group"><a href="student-profile.html" class="btn btn_apply w-100">Submit</a></div>
+              <div class="form-group"><a href="student-profile.html" class="btn btn-theme-2 rounded w-100">Submit</a></div>
 
               <div class="form-group text-center mb-0">
-                Are you a already member?&nbsp;&nbsp; <a href="sign-in.html" class="theme-cl">Sign In</a>
+                Are you a already member?&nbsp;&nbsp; <a href="https://studyabroad.britannicaoverseas.com/sign-in" class="theme-cl">Sign In</a>
               </div>
 
             </div>

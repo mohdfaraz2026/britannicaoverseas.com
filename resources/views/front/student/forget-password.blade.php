@@ -89,7 +89,7 @@
                   </div>
 
                   <div class="form-group">
-                    <button type="submit" class="btn btn_apply w-100">Reset Password</button>
+                    <button type="submit" class="btn btn-theme-2 rounded w-100">Reset Password</button>
                   </div>
 
                   <div class="form-group text-center mb-0">

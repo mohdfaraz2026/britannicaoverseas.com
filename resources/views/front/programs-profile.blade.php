@@ -92,13 +92,11 @@
               @endif
             @else
               <a href="{{ url('/sign-in/?return_to=' . $path . '&program_id=' . $program->id) }}"
-                class="btn btn-theme-2 ml-2 rounded rounded-circle">Apply</a>
+                class="btn btn-theme-2 ml-2 rounded rounded-circle" style="border:0px">Apply</a>
 
-              <a id="applyBtn1" href="javascript:void()" onclick="applyProgram('{{ $program->id }}','applyBtn1')"
-                class="btn btn-theme-2 ml-2 rounded rounded-circle">Green</a>
+              {{-- <a id="applyBtn1" href="javascript:void()" onclick="applyProgram('{{ $program->id }}','applyBtn1')" class="btn btn-theme-2 ml-2 rounded rounded-circle" style="background:#60cb00; border:0px">Green</a>
 
-              <a id="applyBtn1" href="javascript:void()" onclick="applyProgram('{{ $program->id }}','applyBtn1')"
-                class="btn btn-theme-2 ml-2 rounded rounded-circle">Red</a>
+              <a id="applyBtn1" href="javascript:void()" onclick="applyProgram('{{ $program->id }}','applyBtn1')" class="btn btn-theme-2 ml-2 rounded rounded-circle" style="background:red; border:0px">Red</a> --}}
             @endif
           </div>
 

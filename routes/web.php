@@ -519,6 +519,8 @@ Route::get('/privacy-policy', [HomeFc::class, 'privacyPolicy']);
 Route::get('/faqs', [HomeFc::class, 'faqs']);
 Route::get('/cities', [DestinationFc::class, 'destinationList']);
 Route::get('compare', [CompareFc::class, 'index']);
+Route::get('compare/get-category-by-level', [CompareFc::class, 'getCategoryByLevel']);
+Route::get('compare/get-spc-by-level-and-category', [CompareFc::class, 'getSpcByLC']);
 
 Route::get('/author/{author_slug}', [AuthorFc::class, 'index']);
 

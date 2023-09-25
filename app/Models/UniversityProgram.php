@@ -19,7 +19,7 @@ class UniversityProgram extends Model
   }
   public function getLevel()
   {
-    return $this->hasOne(Level::class, 'id', 'level_id');
+    return $this->hasOne(Level::class, 'id', 'level_id')->orderBy('level');
   }
   public function getUniversity()
   {
