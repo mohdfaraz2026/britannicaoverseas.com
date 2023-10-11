@@ -26,7 +26,170 @@
         <div class="col-lg-8 col-md-8">
           <x-FrontResultNotification></x-FrontResultNotification>
           <!-- Course details -->
-          <div class="edu_wraper">
+          
+          
+<div class="edu_wraper">
+
+<h2 class="course-new-title mb-2">Master in abcd</h2>
+
+<div class="row align-items-center">
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-4 col-12 mt-2 mb-2">
+<div class="row">
+<div class="col-lg-3 col-2 course-icon-new"><i class="ti-flag-alt"></i></div>
+<div class="col-lg-9 col-10"><span class="theme-cl">Study Mode:</span><br><span class="course-new-sc">Full-time</span></div>
+</div>
+</div>
+<div class="col-md-4 col-12 mt-2 mb-2">
+<div class="row">
+<div class="col-lg-3 col-2 course-icon-new"><i class="ti-medall-alt"></i></div>
+<div class="col-lg-9 col-10"><span class="theme-cl">Qualification:</span><br><span class="course-new-sc">Bachelor's Degree</span></div>
+</div>
+</div>
+<div class="col-md-4 col-12 mt-2 mb-2">
+<div class="row">
+<div class="col-lg-3 col-2 course-icon-new"><i class="ti-files"></i></div>
+<div class="col-lg-9 col-10"><span class="theme-cl">Level:</span><br><span class="course-new-sc">N/A</span></div>
+</div>
+</div>
+<div class="col-md-4 col-12 mt-2 mb-2">
+<div class="row">
+<div class="col-lg-3 col-2 course-icon-new"><i class="ti-time"></i></div>
+<div class="col-lg-9 col-10"><span class="theme-cl">Duration:</span><br><span class="course-new-sc">3 years</span></div>
+</div>
+</div>
+<div class="col-md-4 col-12 mt-2 mb-2">
+<div class="row">
+<div class="col-lg-3 col-2 course-icon-new"><i class="ti-calendar"></i></div>
+<div class="col-lg-9 col-10"><span class="theme-cl">Intake:</span><br><span class="course-new-sc">Mar, Jun, Jul, Sept</span></div>
+</div>
+</div>
+<div class="col-md-4 col-12 mt-2 mb-2">
+<div class="row">
+<div class="col-lg-3 col-2 course-icon-new"><i class="ti-money"></i></div>
+<div class="col-lg-9 col-10"><span class="theme-cl">Tuition Fees:</span><br><span class="course-new-sc">N/A</span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+</div>         
+          
+          
+          
+<div class="edu_wraper">
+<h2 class="course-new-title mb-2">Course Overview</h2>
+<div class="row align-items-center">
+<div class="col-md-12">
+<div class="course-new-sc">
+<p>Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et voluptatem.</p>
+<p class="mb-0">Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et voluptatem.</p>
+</div>
+</div>
+</div>
+</div>
+
+
+<div class="edu_wraper p-3">
+<!-- Call to action -->
+<div class="justify-content-center align-content-center text-center font-weight-bold">
+GET DETAILS ON FEE, ADMISSION, INTAKE
+@if (session()->has('studentLoggedIn'))
+@if ($check > 0)
+<a id="applyBtn1" href="javascript:void()" class="btn btn-theme-2 ml-2 rounded rounded-circle">Applied</a>
+@else
+<a id="applyBtn1" href="javascript:void()" onclick="applyProgram('{{ $program->id }}','applyBtn1')" class="btn btn-theme-2 ml-2 rounded rounded-circle">APPLY NOW</a>
+@endif
+@else
+<a href="{{ url('/sign-in/?return_to=' . $path . '&program_id=' . $program->id) }}" class="btn btn-theme-2 ml-2 rounded rounded-circle" style="border:0px">APPLY NOW</a>
+
+{{-- <a id="applyBtn1" href="javascript:void()" onclick="applyProgram('{{ $program->id }}','applyBtn1')" class="btn btn-theme-2 ml-2 rounded rounded-circle" style="background:#60cb00; border:0px">Green</a>
+
+<a id="applyBtn1" href="javascript:void()" onclick="applyProgram('{{ $program->id }}','applyBtn1')" class="btn btn-theme-2 ml-2 rounded rounded-circle" style="background:red; border:0px">Red</a> --}}
+@endif
+</div>
+</div>
+
+
+
+<div class="edu_wraper">
+<h2 class="course-new-title mb-2">Course Intake</h2>
+<div class="row">
+<div class="col-md-9 col-12">
+<div class="course-intake">
+<span class="active">Jan</span>
+<span>Feb</span>
+<span>Mar</span>
+<span class="active">Apr</span>
+<span>May</span>
+<span>Jun</span>
+<span class="active">Jul</span>
+<span>Aug</span>
+<span>Sep</span>
+<span class="active">Oct</span>
+<span>Nov</span>
+<span class="active">Dec</span>
+</div>
+</div>
+</div>
+</div>
+
+<div class="edu_wraper">
+<h2 class="course-new-title mb-2">Entry Requirement</h2>
+<div class="row align-items-center">
+<div class="col-md-12">
+<div class="course-new-sc">
+<p>Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et voluptatem.</p>
+<p class="mb-0">Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et voluptatem.</p>
+</div>
+</div>
+</div>
+</div>        
+          
+          
+<div class="edu_wraper">
+<h2 class="course-new-title mb-2">English Exam Requirement</h2>
+<table class="table table-striped mb-0 mt-3 b-l b-r b-b">
+<tbody style="width:100%; display:inline-table;">
+<tr>
+<th class="bg-primary text-white" style="font-size:18px; width:50%">Exam</th>
+<th class="bg-primary text-white" style="font-size:18px; width:50%">Band</th>
+</tr>
+<tr>
+<td><strong>IELTS</strong></td>
+<td>7.5</td>
+</tr>
+<tr>
+<td><strong>TOEFL</strong></td>
+<td>7.5</td>
+</tr>
+<tr>
+<td><strong>PTE</strong></td>
+<td>7.5</td>
+</tr>
+<tr>
+<td><strong>DUIOLINGO</strong></td>
+<td>7.5</td>
+</tr>
+<tr>
+<td><strong>GRE</strong></td>
+<td>7.5</td>
+</tr>
+<tr>
+<td><strong>GMAT</strong></td>
+<td>7.5</td>
+</tr>
+<tr>
+<td><strong>SAT</strong></td>
+<td>7.5</td>
+</tr>
+</tbody>
+</table>
+</div>
+          
+       <!--div class="edu_wraper">
             <h2 class="edu_title">Showing courses based on your selection</h2>
             <table class="table table-striped mb-0 mt-3 b-l b-r b-b">
               <tbody>
@@ -65,7 +228,12 @@
                 </tr>
               </tbody>
             </table>
-          </div>
+          </div-->   
+          
+          
+          
+          
+          
 
           @if ($program->overview != null)
             <!-- Overview -->
@@ -80,25 +248,7 @@
             </div>
           @endif
 
-          <!-- Call to action -->
-          <div class="justify-content-center align-content-center text-center mb-4 font-weight-bold">
-            GET DETAILS ON FEE, ADMISSION, INTAKE
-            @if (session()->has('studentLoggedIn'))
-              @if ($check > 0)
-                <a id="applyBtn1" href="javascript:void()" class="btn btn-theme-2 ml-2 rounded rounded-circle">Applied</a>
-              @else
-                <a id="applyBtn1" href="javascript:void()" onclick="applyProgram('{{ $program->id }}','applyBtn1')"
-                  class="btn btn-theme-2 ml-2 rounded rounded-circle">Apply</a>
-              @endif
-            @else
-              <a href="{{ url('/sign-in/?return_to=' . $path . '&program_id=' . $program->id) }}"
-                class="btn btn-theme-2 ml-2 rounded rounded-circle" style="border:0px">Apply</a>
 
-              {{-- <a id="applyBtn1" href="javascript:void()" onclick="applyProgram('{{ $program->id }}','applyBtn1')" class="btn btn-theme-2 ml-2 rounded rounded-circle" style="background:#60cb00; border:0px">Green</a>
-
-              <a id="applyBtn1" href="javascript:void()" onclick="applyProgram('{{ $program->id }}','applyBtn1')" class="btn btn-theme-2 ml-2 rounded rounded-circle" style="background:red; border:0px">Red</a> --}}
-            @endif
-          </div>
 
           <div id="accordionExample" class="accordion shadow circullum">
 

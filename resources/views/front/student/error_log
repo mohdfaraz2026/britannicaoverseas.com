@@ -1,0 +1,64 @@
+[03-Oct-2023 08:37:22 UTC] PHP Warning:  Undefined variable $student in /home/britannicaoverse/public_html/studyabroad_code/resources/views/front/student/profile.blade.php on line 42
+[03-Oct-2023 08:37:22 UTC] PHP Warning:  Attempt to read property "name" on null in /home/britannicaoverse/public_html/studyabroad_code/resources/views/front/student/profile.blade.php on line 42
+[03-Oct-2023 08:37:22 UTC] PHP Warning:  Undefined variable $student in /home/britannicaoverse/public_html/studyabroad_code/resources/views/front/student/profile.blade.php on line 51
+[03-Oct-2023 08:37:22 UTC] PHP Warning:  Attempt to read property "email" on null in /home/britannicaoverse/public_html/studyabroad_code/resources/views/front/student/profile.blade.php on line 51
+[03-Oct-2023 08:37:22 UTC] PHP Warning:  Undefined variable $student in /home/britannicaoverse/public_html/studyabroad_code/resources/views/front/student/profile.blade.php on line 59
+[03-Oct-2023 08:37:22 UTC] PHP Warning:  Attempt to read property "c_code" on null in /home/britannicaoverse/public_html/studyabroad_code/resources/views/front/student/profile.blade.php on line 59
+[03-Oct-2023 08:37:22 UTC] PHP Warning:  Undefined variable $student in /home/britannicaoverse/public_html/studyabroad_code/resources/views/front/student/profile.blade.php on line 72
+[03-Oct-2023 08:37:22 UTC] PHP Warning:  Attempt to read property "mobile" on null in /home/britannicaoverse/public_html/studyabroad_code/resources/views/front/student/profile.blade.php on line 72
+[03-Oct-2023 08:37:22 UTC] PHP Warning:  Undefined variable $student in /home/britannicaoverse/public_html/studyabroad_code/resources/views/front/student/profile.blade.php on line 80
+[03-Oct-2023 08:37:22 UTC] PHP Warning:  Attempt to read property "father" on null in /home/britannicaoverse/public_html/studyabroad_code/resources/views/front/student/profile.blade.php on line 80
+[03-Oct-2023 08:37:22 UTC] PHP Warning:  Undefined variable $student in /home/britannicaoverse/public_html/studyabroad_code/resources/views/front/student/profile.blade.php on line 88
+[03-Oct-2023 08:37:22 UTC] PHP Warning:  Attempt to read property "mother" on null in /home/britannicaoverse/public_html/studyabroad_code/resources/views/front/student/profile.blade.php on line 88
+[03-Oct-2023 08:37:22 UTC] PHP Warning:  Undefined variable $student in /home/britannicaoverse/public_html/studyabroad_code/resources/views/front/student/profile.blade.php on line 96
+[03-Oct-2023 08:37:22 UTC] PHP Warning:  Attempt to read property "dob" on null in /home/britannicaoverse/public_html/studyabroad_code/resources/views/front/student/profile.blade.php on line 96
+[03-Oct-2023 08:37:22 UTC] PHP Warning:  Undefined variable $student in /home/britannicaoverse/public_html/studyabroad_code/resources/views/front/student/profile.blade.php on line 104
+[03-Oct-2023 08:37:22 UTC] PHP Warning:  Attempt to read property "first_language" on null in /home/britannicaoverse/public_html/studyabroad_code/resources/views/front/student/profile.blade.php on line 104
+[03-Oct-2023 08:37:22 UTC] PHP Warning:  Undefined variable $student in /home/britannicaoverse/public_html/studyabroad_code/resources/views/front/student/profile.blade.php on line 112
+[03-Oct-2023 08:37:22 UTC] PHP Warning:  Attempt to read property "nationality" on null in /home/britannicaoverse/public_html/studyabroad_code/resources/views/front/student/profile.blade.php on line 112
+[03-Oct-2023 08:37:22 UTC] PHP Warning:  Undefined variable $student in /home/britannicaoverse/public_html/studyabroad_code/resources/views/front/student/profile.blade.php on line 127
+[03-Oct-2023 08:37:22 UTC] PHP Warning:  Attempt to read property "passport_number" on null in /home/britannicaoverse/public_html/studyabroad_code/resources/views/front/student/profile.blade.php on line 127
+[03-Oct-2023 08:37:22 UTC] PHP Warning:  Undefined variable $student in /home/britannicaoverse/public_html/studyabroad_code/resources/views/front/student/profile.blade.php on line 135
+[03-Oct-2023 08:37:22 UTC] PHP Warning:  Attempt to read property "passport_expiry" on null in /home/britannicaoverse/public_html/studyabroad_code/resources/views/front/student/profile.blade.php on line 135
+[03-Oct-2023 08:37:22 UTC] PHP Warning:  Undefined variable $student in /home/britannicaoverse/public_html/studyabroad_code/resources/views/front/student/profile.blade.php on line 143
+[03-Oct-2023 08:37:22 UTC] PHP Warning:  Attempt to read property "marital_status" on null in /home/britannicaoverse/public_html/studyabroad_code/resources/views/front/student/profile.blade.php on line 143
+[03-Oct-2023 08:37:22 UTC] PHP Warning:  Undefined variable $student in /home/britannicaoverse/public_html/studyabroad_code/resources/views/front/student/profile.blade.php on line 156
+[03-Oct-2023 08:37:22 UTC] PHP Warning:  Attempt to read property "gender" on null in /home/britannicaoverse/public_html/studyabroad_code/resources/views/front/student/profile.blade.php on line 156
+[03-Oct-2023 08:37:22 UTC] PHP Warning:  Undefined variable $student in /home/britannicaoverse/public_html/studyabroad_code/resources/views/front/student/profile.blade.php on line 185
+[03-Oct-2023 08:37:22 UTC] PHP Warning:  Attempt to read property "home_address" on null in /home/britannicaoverse/public_html/studyabroad_code/resources/views/front/student/profile.blade.php on line 185
+[03-Oct-2023 08:37:22 UTC] PHP Warning:  Undefined variable $student in /home/britannicaoverse/public_html/studyabroad_code/resources/views/front/student/profile.blade.php on line 193
+[03-Oct-2023 08:37:22 UTC] PHP Warning:  Attempt to read property "city" on null in /home/britannicaoverse/public_html/studyabroad_code/resources/views/front/student/profile.blade.php on line 193
+[03-Oct-2023 08:37:22 UTC] PHP Warning:  Undefined variable $student in /home/britannicaoverse/public_html/studyabroad_code/resources/views/front/student/profile.blade.php on line 201
+[03-Oct-2023 08:37:22 UTC] PHP Warning:  Attempt to read property "state" on null in /home/britannicaoverse/public_html/studyabroad_code/resources/views/front/student/profile.blade.php on line 201
+[03-Oct-2023 08:37:22 UTC] PHP Warning:  Undefined variable $student in /home/britannicaoverse/public_html/studyabroad_code/resources/views/front/student/profile.blade.php on line 209
+[03-Oct-2023 08:37:22 UTC] PHP Warning:  Attempt to read property "country" on null in /home/britannicaoverse/public_html/studyabroad_code/resources/views/front/student/profile.blade.php on line 209
+[03-Oct-2023 08:37:22 UTC] PHP Warning:  Undefined variable $student in /home/britannicaoverse/public_html/studyabroad_code/resources/views/front/student/profile.blade.php on line 222
+[03-Oct-2023 08:37:22 UTC] PHP Warning:  Attempt to read property "zip_code" on null in /home/britannicaoverse/public_html/studyabroad_code/resources/views/front/student/profile.blade.php on line 222
+[03-Oct-2023 08:37:22 UTC] PHP Warning:  Undefined variable $student in /home/britannicaoverse/public_html/studyabroad_code/resources/views/front/student/profile.blade.php on line 230
+[03-Oct-2023 08:37:22 UTC] PHP Warning:  Attempt to read property "home_contact_number" on null in /home/britannicaoverse/public_html/studyabroad_code/resources/views/front/student/profile.blade.php on line 230
+[03-Oct-2023 08:37:22 UTC] PHP Warning:  Undefined variable $student in /home/britannicaoverse/public_html/studyabroad_code/resources/views/front/student/profile.blade.php on line 253
+[03-Oct-2023 08:37:22 UTC] PHP Warning:  Attempt to read property "country_of_education" on null in /home/britannicaoverse/public_html/studyabroad_code/resources/views/front/student/profile.blade.php on line 253
+[03-Oct-2023 08:37:22 UTC] PHP Warning:  Undefined variable $student in /home/britannicaoverse/public_html/studyabroad_code/resources/views/front/student/profile.blade.php on line 266
+[03-Oct-2023 08:37:22 UTC] PHP Warning:  Attempt to read property "highest_level_of_education" on null in /home/britannicaoverse/public_html/studyabroad_code/resources/views/front/student/profile.blade.php on line 266
+[03-Oct-2023 08:37:22 UTC] PHP Warning:  Undefined variable $student in /home/britannicaoverse/public_html/studyabroad_code/resources/views/front/student/profile.blade.php on line 280
+[03-Oct-2023 08:37:22 UTC] PHP Warning:  Attempt to read property "grading_scheme" on null in /home/britannicaoverse/public_html/studyabroad_code/resources/views/front/student/profile.blade.php on line 280
+[03-Oct-2023 08:37:22 UTC] PHP Warning:  Undefined variable $student in /home/britannicaoverse/public_html/studyabroad_code/resources/views/front/student/profile.blade.php on line 281
+[03-Oct-2023 08:37:22 UTC] PHP Warning:  Attempt to read property "grading_scheme" on null in /home/britannicaoverse/public_html/studyabroad_code/resources/views/front/student/profile.blade.php on line 281
+[03-Oct-2023 08:37:22 UTC] PHP Warning:  Undefined variable $student in /home/britannicaoverse/public_html/studyabroad_code/resources/views/front/student/profile.blade.php on line 284
+[03-Oct-2023 08:37:22 UTC] PHP Warning:  Attempt to read property "grading_scheme" on null in /home/britannicaoverse/public_html/studyabroad_code/resources/views/front/student/profile.blade.php on line 284
+[03-Oct-2023 08:37:22 UTC] PHP Warning:  Undefined variable $student in /home/britannicaoverse/public_html/studyabroad_code/resources/views/front/student/profile.blade.php on line 287
+[03-Oct-2023 08:37:22 UTC] PHP Warning:  Attempt to read property "grading_scheme" on null in /home/britannicaoverse/public_html/studyabroad_code/resources/views/front/student/profile.blade.php on line 287
+[03-Oct-2023 08:37:22 UTC] PHP Warning:  Undefined variable $student in /home/britannicaoverse/public_html/studyabroad_code/resources/views/front/student/profile.blade.php on line 297
+[03-Oct-2023 08:37:22 UTC] PHP Warning:  Attempt to read property "grade_average" on null in /home/britannicaoverse/public_html/studyabroad_code/resources/views/front/student/profile.blade.php on line 297
+[03-Oct-2023 08:37:22 UTC] PHP Warning:  Undefined variable $row in /home/britannicaoverse/public_html/studyabroad_code/resources/views/front/student/profile.blade.php on line 438
+[03-Oct-2023 08:37:22 UTC] PHP Warning:  Attempt to read property "name_of_institution" on null in /home/britannicaoverse/public_html/studyabroad_code/resources/views/front/student/profile.blade.php on line 438
+[03-Oct-2023 08:37:22 UTC] PHP Warning:  Undefined variable $row in /home/britannicaoverse/public_html/studyabroad_code/resources/views/front/student/profile.blade.php on line 441
+[03-Oct-2023 08:37:22 UTC] PHP Warning:  Attempt to read property "degree_name" on null in /home/britannicaoverse/public_html/studyabroad_code/resources/views/front/student/profile.blade.php on line 441
+[03-Oct-2023 08:37:22 UTC] PHP Warning:  Undefined variable $row in /home/britannicaoverse/public_html/studyabroad_code/resources/views/front/student/profile.blade.php on line 445
+[03-Oct-2023 08:37:22 UTC] PHP Warning:  Attempt to read property "graduated_from_this" on null in /home/britannicaoverse/public_html/studyabroad_code/resources/views/front/student/profile.blade.php on line 445
+[03-Oct-2023 08:37:22 UTC] PHP Warning:  Undefined variable $row in /home/britannicaoverse/public_html/studyabroad_code/resources/views/front/student/profile.blade.php on line 470
+[03-Oct-2023 08:37:22 UTC] PHP Warning:  Attempt to read property "level_of_education" on null in /home/britannicaoverse/public_html/studyabroad_code/resources/views/front/student/profile.blade.php on line 470
+[03-Oct-2023 08:37:22 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function getFormattedDate() in /home/britannicaoverse/public_html/studyabroad_code/resources/views/front/student/profile.blade.php:474
+Stack trace:
+#0 {main}
+  thrown in /home/britannicaoverse/public_html/studyabroad_code/resources/views/front/student/profile.blade.php on line 474

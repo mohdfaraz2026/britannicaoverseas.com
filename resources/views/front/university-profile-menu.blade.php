@@ -1,6 +1,7 @@
 @php
 $page = Request::segment(2);
 @endphp
+<div data-gssticky="1" class="addSticky">
 <div class="container">
   <div class="new-links">
     <ul class="vertically-scrollbar">
@@ -30,4 +31,5 @@ $page = Request::segment(2);
       @endif
     </ul>
   </div>
+</div>
 </div>

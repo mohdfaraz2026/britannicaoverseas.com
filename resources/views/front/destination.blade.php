@@ -51,7 +51,7 @@
   <div class="container text-center" style="position:absolute">
     <div class="hero-caption mb-2">
       <h1 class="big-header-capt cl_2 mb-0">Study in {{ $destination->country }}</h1>
-      <p>Study any topic, anytime. Explore thousands of courses for the lowest price ever!</p>
+      <p class="text-center">Study any topic, anytime. Explore thousands of courses for the lowest price ever!</p>
     </div>
     <div class="row justify-content-center">
       <div class="col-lg-9 col-md-12 col-sm-12">
@@ -67,7 +67,7 @@
                   </div>
                 </div>
               </div>
-              <div class="col-lg-2 col-md-2 col-sm-3 pl-0 col-9">
+              <div class="col-lg-2 col-md-2 col-sm-3 pl-0 col-3">
                 <div class="form-group none">
                   <a onclick="check()" href="javascript:void()" class="btn search-btn full-width">Search</a>
                 </div>
@@ -84,9 +84,9 @@
     <div class="row justify-content-center mt-3">
       <div class="col-lg-7 col-md-12 col-sm-12">
         <div class="row align-items-center justify-content-center">
-          <div class="col-lg-3 col-md-3 col-sm-3 text-white text-right d-none d-sm-inline-block pb-2 pr-0">Other
+          <div class="col-lg-2 col-md-2 col-sm-2 text-white text-right d-none d-sm-inline-block pb-2 pr-0">Other
             Countries:</div>
-          <div class="col-lg-7 col-md-6 col-sm-9 mini-btns pl-0">
+          <div class="col-lg-9 col-md-9 col-sm-9 mini-btns">
             @foreach($destinations as $row)
             <a href="{{ url($row->destination_slug) }}">{{ $row->destination_name }}</a>
             @endforeach

@@ -1,0 +1,14 @@
+[02-Oct-2023 15:07:11 UTC] PHP Warning:  Undefined variable $faqs in /home/britannicaoverse/public_html/studyabroad_code/resources/views/front/destination.blade.php on line 166
+[02-Oct-2023 15:07:11 UTC] PHP Fatal error:  Uncaught TypeError: count(): Argument #1 ($value) must be of type Countable|array, null given in /home/britannicaoverse/public_html/studyabroad_code/resources/views/front/destination.blade.php:166
+Stack trace:
+#0 {main}
+  thrown in /home/britannicaoverse/public_html/studyabroad_code/resources/views/front/destination.blade.php on line 166
+[06-Oct-2023 19:34:01 UTC] PHP Warning:  Undefined variable $faqs in /home/britannicaoverse/public_html/studyabroad_code/resources/views/front/exam-detail-old.blade.php on line 129
+[06-Oct-2023 19:34:01 UTC] PHP Fatal error:  Uncaught TypeError: count(): Argument #1 ($value) must be of type Countable|array, null given in /home/britannicaoverse/public_html/studyabroad_code/resources/views/front/exam-detail-old.blade.php:129
+Stack trace:
+#0 {main}
+  thrown in /home/britannicaoverse/public_html/studyabroad_code/resources/views/front/exam-detail-old.blade.php on line 129
+[08-Oct-2023 22:34:38 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function session() in /home/britannicaoverse/public_html/studyabroad_code/resources/views/front/university-course-list.blade.php:213
+Stack trace:
+#0 {main}
+  thrown in /home/britannicaoverse/public_html/studyabroad_code/resources/views/front/university-course-list.blade.php on line 213
