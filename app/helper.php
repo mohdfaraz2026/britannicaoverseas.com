@@ -135,3 +135,19 @@ if (!function_exists('json_to_string')) {
     return $output;
   }
 }
+if (!function_exists('json_to_list')) {
+  function json_to_list($value)
+  {
+    if ($value != null) {
+      $arr = json_decode($value);
+      $output = '<ul>';
+      foreach ($arr as $item) {
+        $output .= "<li>$item</li>";
+      }
+      $output .= '</ul>';
+    } else {
+      $output = 'N/A';
+    }
+    return $output;
+  }
+}

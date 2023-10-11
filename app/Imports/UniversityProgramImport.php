@@ -41,10 +41,14 @@ class UniversityProgramImport implements ToCollection, WithHeadingRow, WithChunk
       ];
       $data = UniversityProgram::where($where)->count();
       if ($data == 0) {
-        $study_mode = explode(',',$row['study_mode']);
+        $study_mode = explode(',', $row['study_mode']);
         $study_mode = json_encode($study_mode);
-        $course_mode = explode(',',$row['course_mode']);
+        $course_mode = explode(',', $row['course_mode']);
         $course_mode = json_encode($course_mode);
+        $exam_accepted = explode(',', $row['exam_accepted']);
+        $exam_accepted = json_encode($exam_accepted);
+        $intake = explode(',', $row['intake']);
+        $intake = json_encode($intake);
         UniversityProgram::create([
           'university_id' => $this->university_id,
           'course_category_id' => $row['course_category_id'],
@@ -55,7 +59,11 @@ class UniversityProgramImport implements ToCollection, WithHeadingRow, WithChunk
           'duration' => $row['duration'],
           'study_mode' => $study_mode,
           'course_mode' => $course_mode,
-          'tution_fees' => $row['tution_fees']??null,
+          'exam_accepted' => $exam_accepted,
+          'intake' => $intake,
+          'tution_fees' => $row['tution_fees'] ?? null,
+          'overview' => $row['overview'],
+          'entry_requirement' => $row['entry_requirement'],
         ]);
         $rowsInserted++;
       }

@@ -11,6 +11,7 @@ use App\Models\CourseMode;
 use App\Models\CourseSpecialization;
 use App\Models\Exam;
 use App\Models\Level;
+use App\Models\Month;
 use App\Models\Program;
 use App\Models\StudyMode;
 use App\Models\University;
@@ -28,6 +29,7 @@ class UniversityProgramC extends Controller
     $programs = Program::all();
     $studymodes = StudyMode::all();
     $coursemodes = CourseMode::all();
+    $months = Month::orderBy('month_number')->get();
     $university = University::find($university_id);
     //$levels = Level::where('destination_id', $university->destination_id)->get();
     $levels = Level::all();
@@ -52,7 +54,7 @@ class UniversityProgramC extends Controller
     }
     $page_title = "University Programs";
     $page_route = "university-programs";
-    $data = compact('rows', 'sd', 'ft', 'url', 'title', 'page_title', 'page_route', 'university', 'categories', 'specializations', 'programs', 'levels', 'studymodes', 'i', 'coursemodes', 'exams');
+    $data = compact('rows', 'sd', 'ft', 'url', 'title', 'page_title', 'page_route', 'university', 'categories', 'specializations', 'programs', 'levels', 'studymodes', 'i', 'coursemodes', 'exams', 'months');
     return view('admin.university-programs')->with($data);
   }
   public function store($university_id, Request $request)
@@ -94,7 +96,9 @@ class UniversityProgramC extends Controller
     $field->study_mode = json_encode($request['study_mode']);
     $field->course_mode = json_encode($request['course_mode']);
     $field->exam_accepted = json_encode($request['exam_accepted']);
+    $field->intake = json_encode($request['intake']);
     $field->overview = $request['overview'];
+    $field->entry_requirement = $request['entry_requirement'];
     $field->meta_title = $request['meta_title'];
     $field->meta_keyword = $request['meta_keyword'];
     $field->meta_description = $request['meta_description'];
@@ -145,7 +149,9 @@ class UniversityProgramC extends Controller
     $field->study_mode = json_encode($request['study_mode']);
     $field->course_mode = json_encode($request['course_mode']);
     $field->exam_accepted = json_encode($request['exam_accepted']);
+    $field->intake = json_encode($request['intake']);
     $field->overview = $request['overview'];
+    $field->entry_requirement = $request['entry_requirement'];
     $field->tution_fees = $request['tution_fees'];
     $field->meta_title = $request['meta_title'];
     $field->meta_keyword = $request['meta_keyword'];
