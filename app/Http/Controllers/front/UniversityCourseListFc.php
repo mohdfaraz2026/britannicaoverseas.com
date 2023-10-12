@@ -7,6 +7,7 @@ use App\Models\CourseCategory;
 use App\Models\CourseSpecialization;
 use App\Models\DynamicPageSeo;
 use App\Models\Level;
+use App\Models\Month;
 use App\Models\StudyMode;
 use App\Models\University;
 use App\Models\UniversityProgram;
@@ -170,7 +171,9 @@ class UniversityCourseListFc extends Controller
 
     $og_image_path = null;
 
-    $data = compact('program', 'university', 'trendingUniversity', 'path', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path');
+    $months = Month::orderBy('month_number', 'ASC')->get();
+
+    $data = compact('program', 'university', 'trendingUniversity', 'path', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path', 'months');
     return view('front.programs-profile')->with($data);
   }
 }

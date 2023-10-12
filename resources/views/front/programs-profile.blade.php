@@ -26,214 +26,62 @@
         <div class="col-lg-8 col-md-8">
           <x-FrontResultNotification></x-FrontResultNotification>
           <!-- Course details -->
-          
-          
-<div class="edu_wraper">
 
-<h2 class="course-new-title mb-2">Master in abcd</h2>
+          <div class="edu_wraper">
 
-<div class="row align-items-center">
-<div class="col-md-12">
-<div class="row">
-<div class="col-md-4 col-12 mt-2 mb-2">
-<div class="row">
-<div class="col-lg-3 col-2 course-icon-new"><i class="ti-flag-alt"></i></div>
-<div class="col-lg-9 col-10"><span class="theme-cl">Study Mode:</span><br><span class="course-new-sc">Full-time</span></div>
-</div>
-</div>
-<div class="col-md-4 col-12 mt-2 mb-2">
-<div class="row">
-<div class="col-lg-3 col-2 course-icon-new"><i class="ti-medall-alt"></i></div>
-<div class="col-lg-9 col-10"><span class="theme-cl">Qualification:</span><br><span class="course-new-sc">Bachelor's Degree</span></div>
-</div>
-</div>
-<div class="col-md-4 col-12 mt-2 mb-2">
-<div class="row">
-<div class="col-lg-3 col-2 course-icon-new"><i class="ti-files"></i></div>
-<div class="col-lg-9 col-10"><span class="theme-cl">Level:</span><br><span class="course-new-sc">N/A</span></div>
-</div>
-</div>
-<div class="col-md-4 col-12 mt-2 mb-2">
-<div class="row">
-<div class="col-lg-3 col-2 course-icon-new"><i class="ti-time"></i></div>
-<div class="col-lg-9 col-10"><span class="theme-cl">Duration:</span><br><span class="course-new-sc">3 years</span></div>
-</div>
-</div>
-<div class="col-md-4 col-12 mt-2 mb-2">
-<div class="row">
-<div class="col-lg-3 col-2 course-icon-new"><i class="ti-calendar"></i></div>
-<div class="col-lg-9 col-10"><span class="theme-cl">Intake:</span><br><span class="course-new-sc">Mar, Jun, Jul, Sept</span></div>
-</div>
-</div>
-<div class="col-md-4 col-12 mt-2 mb-2">
-<div class="row">
-<div class="col-lg-3 col-2 course-icon-new"><i class="ti-money"></i></div>
-<div class="col-lg-9 col-10"><span class="theme-cl">Tuition Fees:</span><br><span class="course-new-sc">N/A</span></div>
-</div>
-</div>
-</div>
-</div>
-</div>
+            <h2 class="course-new-title mb-2">{{ $program->program_name }}</h2>
 
-</div>         
-          
-          
-          
-<div class="edu_wraper">
-<h2 class="course-new-title mb-2">Course Overview</h2>
-<div class="row align-items-center">
-<div class="col-md-12">
-<div class="course-new-sc">
-<p>Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et voluptatem.</p>
-<p class="mb-0">Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et voluptatem.</p>
-</div>
-</div>
-</div>
-</div>
+            <div class="row align-items-center">
+              <div class="col-md-12">
+                <div class="row">
+                  <div class="col-md-4 col-12 mt-2 mb-2">
+                    <div class="row">
+                      <div class="col-lg-3 col-2 course-icon-new"><i class="ti-flag-alt"></i></div>
+                      <div class="col-lg-9 col-10"><span class="theme-cl">Study Mode:</span><br><span
+                          class="course-new-sc">{{ j2s($program->study_mode) }}</span></div>
+                    </div>
+                  </div>
+                  <div class="col-md-4 col-12 mt-2 mb-2">
+                    <div class="row">
+                      <div class="col-lg-3 col-2 course-icon-new"><i class="ti-time"></i></div>
+                      <div class="col-lg-9 col-10"><span class="theme-cl">Duration:</span><br><span
+                          class="course-new-sc">{{ $program->duration }}</span></div>
+                    </div>
+                  </div>
+                  <div class="col-md-4 col-12 mt-2 mb-2">
+                    <div class="row">
+                      <div class="col-lg-3 col-2 course-icon-new"><i class="ti-files"></i></div>
+                      <div class="col-lg-9 col-10"><span class="theme-cl">Level:</span><br><span
+                          class="course-new-sc">{{ $program->getLevel->level }}</span></div>
+                    </div>
+                  </div>
 
+                  <div class="col-md-4 col-12 mt-2 mb-2">
+                    <div class="row">
+                      <div class="col-lg-3 col-2 course-icon-new"><i class="ti-medall-alt"></i></div>
+                      <div class="col-lg-9 col-10"><span class="theme-cl">Exam Accepted:</span><br><span
+                          class="course-new-sc">{{ j2s($program->exam_accepted) }}</span></div>
+                    </div>
+                  </div>
+                  <div class="col-md-4 col-12 mt-2 mb-2">
+                    <div class="row">
+                      <div class="col-lg-3 col-2 course-icon-new"><i class="ti-calendar"></i></div>
+                      <div class="col-lg-9 col-10"><span class="theme-cl">Intake:</span><br><span
+                          class="course-new-sc">{{ j2s($program->intake) }}</span></div>
+                    </div>
+                  </div>
+                  <div class="col-md-4 col-12 mt-2 mb-2">
+                    <div class="row">
+                      <div class="col-lg-3 col-2 course-icon-new"><i class="ti-money"></i></div>
+                      <div class="col-lg-9 col-10"><span class="theme-cl">Tuition Fees:</span><br><span
+                          class="course-new-sc">{{ $program->tution_fees ?? 'N/A' }}</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
 
-<div class="edu_wraper p-3">
-<!-- Call to action -->
-<div class="justify-content-center align-content-center text-center font-weight-bold">
-GET DETAILS ON FEE, ADMISSION, INTAKE
-@if (session()->has('studentLoggedIn'))
-@if ($check > 0)
-<a id="applyBtn1" href="javascript:void()" class="btn btn-theme-2 ml-2 rounded rounded-circle">Applied</a>
-@else
-<a id="applyBtn1" href="javascript:void()" onclick="applyProgram('{{ $program->id }}','applyBtn1')" class="btn btn-theme-2 ml-2 rounded rounded-circle">APPLY NOW</a>
-@endif
-@else
-<a href="{{ url('/sign-in/?return_to=' . $path . '&program_id=' . $program->id) }}" class="btn btn-theme-2 ml-2 rounded rounded-circle" style="border:0px">APPLY NOW</a>
-
-{{-- <a id="applyBtn1" href="javascript:void()" onclick="applyProgram('{{ $program->id }}','applyBtn1')" class="btn btn-theme-2 ml-2 rounded rounded-circle" style="background:#60cb00; border:0px">Green</a>
-
-<a id="applyBtn1" href="javascript:void()" onclick="applyProgram('{{ $program->id }}','applyBtn1')" class="btn btn-theme-2 ml-2 rounded rounded-circle" style="background:red; border:0px">Red</a> --}}
-@endif
-</div>
-</div>
-
-
-
-<div class="edu_wraper">
-<h2 class="course-new-title mb-2">Course Intake</h2>
-<div class="row">
-<div class="col-md-9 col-12">
-<div class="course-intake">
-<span class="active">Jan</span>
-<span>Feb</span>
-<span>Mar</span>
-<span class="active">Apr</span>
-<span>May</span>
-<span>Jun</span>
-<span class="active">Jul</span>
-<span>Aug</span>
-<span>Sep</span>
-<span class="active">Oct</span>
-<span>Nov</span>
-<span class="active">Dec</span>
-</div>
-</div>
-</div>
-</div>
-
-<div class="edu_wraper">
-<h2 class="course-new-title mb-2">Entry Requirement</h2>
-<div class="row align-items-center">
-<div class="col-md-12">
-<div class="course-new-sc">
-<p>Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et voluptatem.</p>
-<p class="mb-0">Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et voluptatem.</p>
-</div>
-</div>
-</div>
-</div>        
-          
-          
-<div class="edu_wraper">
-<h2 class="course-new-title mb-2">English Exam Requirement</h2>
-<table class="table table-striped mb-0 mt-3 b-l b-r b-b">
-<tbody style="width:100%; display:inline-table;">
-<tr>
-<th class="bg-primary text-white" style="font-size:18px; width:50%">Exam</th>
-<th class="bg-primary text-white" style="font-size:18px; width:50%">Band</th>
-</tr>
-<tr>
-<td><strong>IELTS</strong></td>
-<td>7.5</td>
-</tr>
-<tr>
-<td><strong>TOEFL</strong></td>
-<td>7.5</td>
-</tr>
-<tr>
-<td><strong>PTE</strong></td>
-<td>7.5</td>
-</tr>
-<tr>
-<td><strong>DUIOLINGO</strong></td>
-<td>7.5</td>
-</tr>
-<tr>
-<td><strong>GRE</strong></td>
-<td>7.5</td>
-</tr>
-<tr>
-<td><strong>GMAT</strong></td>
-<td>7.5</td>
-</tr>
-<tr>
-<td><strong>SAT</strong></td>
-<td>7.5</td>
-</tr>
-</tbody>
-</table>
-</div>
-          
-       <!--div class="edu_wraper">
-            <h2 class="edu_title">Showing courses based on your selection</h2>
-            <table class="table table-striped mb-0 mt-3 b-l b-r b-b">
-              <tbody>
-                <tr>
-                  <th colspan="4" class="bg-primary text-white" style="font-size:18px">{{ $program->program_name }}</th>
-                </tr>
-                <tr>
-                  <td width="10"><i class="ti-flag-alt text-primary"></i></td>
-                  <td><strong>Study Mode</strong></td>
-                  <td>:</td>
-                  <td>{{ j2s($program->study_mode) ?? '' }}</td>
-                </tr>
-                <tr>
-                  <td><i class="ti-files text-primary"></i></td>
-                  <td><strong>Level</strong></td>
-                  <td>:</td>
-                  <td>{{ $program->getLevel->level }}</td>
-                </tr>
-                <tr>
-                  <td><i class="ti-time text-primary"></i></td>
-                  <td><strong>Duration</strong></td>
-                  <td>:</td>
-                  <td>{{ $program->duration }}</td>
-                </tr>
-                <tr>
-                  <td><i class="ti-calendar text-primary"></i></td>
-                  <td><strong>Intake</strong></td>
-                  <td>:</td>
-                  <td>{{ $program->intake ?? 'N/A' }}</td>
-                </tr>
-                <tr>
-                  <td><i class="ti-money text-primary"></i></td>
-                  <td><strong>Tution Fees</strong></td>
-                  <td>:</td>
-                  <td>{{ $program->tution_fees ?? 'N/A' }}</td>
-                </tr>
-              </tbody>
-            </table>
-          </div-->   
-          
-          
-          
-          
-          
+          </div>
 
           @if ($program->overview != null)
             <!-- Overview -->
@@ -248,7 +96,93 @@ GET DETAILS ON FEE, ADMISSION, INTAKE
             </div>
           @endif
 
+          <div class="edu_wraper p-3">
+            <!-- Call to action -->
+            <div class="justify-content-center align-content-center text-center font-weight-bold">
+              GET DETAILS ON FEE, ADMISSION, INTAKE
+              @if (session()->has('studentLoggedIn'))
+                @if ($check > 0)
+                  <a id="applyBtn1" href="javascript:void()"
+                    class="btn btn-theme-2 ml-2 rounded rounded-circle">Applied</a>
+                @else
+                  <a id="applyBtn1" href="javascript:void()" onclick="applyProgram('{{ $program->id }}','applyBtn1')"
+                    class="btn btn-theme-2 ml-2 rounded rounded-circle">APPLY NOW</a>
+                @endif
+              @else
+                <a href="{{ url('/sign-in/?return_to=' . $path . '&program_id=' . $program->id) }}"
+                  class="btn btn-theme-2 ml-2 rounded rounded-circle" style="border:0px">APPLY NOW</a>
 
+                {{-- <a id="applyBtn1" href="javascript:void()" onclick="applyProgram('{{ $program->id }}','applyBtn1')" class="btn btn-theme-2 ml-2 rounded rounded-circle" style="background:#60cb00; border:0px">Green</a><a id="applyBtn1" href="javascript:void()" onclick="applyProgram('{{ $program->id }}','applyBtn1')" class="btn btn-theme-2 ml-2 rounded rounded-circle" style="background:red; border:0px">Red</a> --}}
+              @endif
+            </div>
+          </div>
+
+          <div class="edu_wraper">
+            <h2 class="course-new-title mb-2">Course Intake</h2>
+            <div class="row">
+              <div class="col-md-9 col-12">
+                <div class="course-intake">
+                  @foreach ($months as $row)
+                    <span
+                      class="{{ in_array($row->month_short_name, json_decode($program->intake)) ? 'active' : '' }}">{{ $row->month_short_name }}</span>
+                  @endforeach
+                </div>
+              </div>
+            </div>
+          </div>
+
+          @if ($program->entry_requirement != null)
+            <div class="edu_wraper">
+              <h2 class="course-new-title mb-2">Entry Requirement</h2>
+              <div class="row align-items-center">
+                <div class="col-md-12">
+                  <div class="course-new-sc">
+                    {!! $program->entry_requirement !!}
+                  </div>
+                </div>
+              </div>
+            </div>
+          @endif
+
+          <div class="edu_wraper">
+            <h2 class="course-new-title mb-2">English Exam Requirement</h2>
+            <table class="table table-striped mb-0 mt-3 b-l b-r b-b">
+              <tbody style="width:100%; display:inline-table;">
+                <tr>
+                  <th class="bg-primary text-white" style="font-size:18px; width:50%">Exam</th>
+                  <th class="bg-primary text-white" style="font-size:18px; width:50%">Band</th>
+                </tr>
+                <tr>
+                  <td><strong>IELTS</strong></td>
+                  <td>{{ $program->ielts ?? 'N/A' }}</td>
+                </tr>
+                <tr>
+                  <td><strong>TOEFL</strong></td>
+                  <td>{{ $program->toefl ?? 'N/A' }}</td>
+                </tr>
+                <tr>
+                  <td><strong>PTE</strong></td>
+                  <td>{{ $program->pte ?? 'N/A' }}</td>
+                </tr>
+                <tr>
+                  <td><strong>DUOLINGO</strong></td>
+                  <td>{{ $program->duolingo ?? 'N/A' }}</td>
+                </tr>
+                <tr>
+                  <td><strong>GRE</strong></td>
+                  <td>{{ $program->gre ?? 'N/A' }}</td>
+                </tr>
+                <tr>
+                  <td><strong>GMAT</strong></td>
+                  <td>{{ $program->gmat ?? 'N/A' }}</td>
+                </tr>
+                <tr>
+                  <td><strong>SAT</strong></td>
+                  <td>{{ $program->sat ?? 'N/A' }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
 
           <div id="accordionExample" class="accordion shadow circullum">
 
@@ -277,12 +211,14 @@ GET DETAILS ON FEE, ADMISSION, INTAKE
                                   <div class="row align-items-center mb-2">
                                     <div class="col-3 pr-0">
                                       <div class="path-img border-primary border rounded">
-                                        <img src="{{ asset($tu->logo_path) }}" class="img-fluid rounded" alt="">
+                                        <img src="{{ asset($tu->logo_path) }}" class="img-fluid rounded"
+                                          alt="">
                                       </div>
                                     </div>
                                     <div class="col-9">
                                       <h6 class="mb-1">{{ $tu->name }}</h6>
-                                      <i class="ti-location-pin mr-2"></i>{{ $tu->city }}, {{ $tu->state }}<br />
+                                      <i class="ti-location-pin mr-2"></i>{{ $tu->city }},
+                                      {{ $tu->state }}<br />
                                       <i class="ti-eye mr-2"></i>{{ $tu->getInstType->type ?? 'N/A' }}
                                     </div>
                                   </div>

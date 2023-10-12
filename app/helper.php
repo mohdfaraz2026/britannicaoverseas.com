@@ -76,8 +76,13 @@ if (!function_exists('uurl')) {
 if (!function_exists('j2s')) {
   function j2s($data)
   {
-    $sm = $data != null ? json_decode($data) : '';
-    return $sm = $sm != null ? implode(' , ', $sm) : '';
+    if ($data != null) {
+      $arr = json_decode($data);
+      $output = implode(', ', $arr);
+    } else {
+      $output = 'N/A';
+    }
+    return $output;
   }
 }
 if (!function_exists('replaceTag')) {
