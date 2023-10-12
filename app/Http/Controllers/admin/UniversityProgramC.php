@@ -99,6 +99,13 @@ class UniversityProgramC extends Controller
     $field->intake = json_encode($request['intake']);
     $field->overview = $request['overview'];
     $field->entry_requirement = $request['entry_requirement'];
+    $field->ielts = $request['ielts'];
+    $field->toefl = $request['toefl'];
+    $field->duolingo = $request['duolingo'];
+    $field->pte = $request['pte'];
+    $field->gre = $request['gre'];
+    $field->gmat = $request['gmat'];
+    $field->sat = $request['sat'];
     $field->meta_title = $request['meta_title'];
     $field->meta_keyword = $request['meta_keyword'];
     $field->meta_description = $request['meta_description'];
@@ -152,6 +159,13 @@ class UniversityProgramC extends Controller
     $field->intake = json_encode($request['intake']);
     $field->overview = $request['overview'];
     $field->entry_requirement = $request['entry_requirement'];
+    $field->ielts = $request['ielts'];
+    $field->toefl = $request['toefl'];
+    $field->duolingo = $request['duolingo'];
+    $field->pte = $request['pte'];
+    $field->gre = $request['gre'];
+    $field->gmat = $request['gmat'];
+    $field->sat = $request['sat'];
     $field->tution_fees = $request['tution_fees'];
     $field->meta_title = $request['meta_title'];
     $field->meta_keyword = $request['meta_keyword'];

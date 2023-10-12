@@ -107,6 +107,34 @@
                     <x-InputField type="number" label="Tution Fees" name="tution_fees" id="tution_fees"
                       :ft="$ft" :sd="$sd"></x-InputField>
                   </div>
+                  <div class="col-md-2 col-sm-12 mb-3">
+                    <x-InputField type="text" label="IELTS Band" name="ielts" id="ielts" :ft="$ft"
+                      :sd="$sd"></x-InputField>
+                  </div>
+                  <div class="col-md-2 col-sm-12 mb-3">
+                    <x-InputField type="text" label="TOEFL Band" name="toefl" id="toefl" :ft="$ft"
+                      :sd="$sd"></x-InputField>
+                  </div>
+                  <div class="col-md-2 col-sm-12 mb-3">
+                    <x-InputField type="text" label="PTE Band" name="pte" id="pte" :ft="$ft"
+                      :sd="$sd"></x-InputField>
+                  </div>
+                  <div class="col-md-2 col-sm-12 mb-3">
+                    <x-InputField type="text" label="DUOLINGO Band" name="duolingo" id="duolingo"
+                      :ft="$ft" :sd="$sd"></x-InputField>
+                  </div>
+                  <div class="col-md-2 col-sm-12 mb-3">
+                    <x-InputField type="text" label="GRE Band" name="gre" id="gre" :ft="$ft"
+                      :sd="$sd"></x-InputField>
+                  </div>
+                  <div class="col-md-2 col-sm-12 mb-3">
+                    <x-InputField type="text" label="GMAT Band" name="gmat" id="gmat" :ft="$ft"
+                      :sd="$sd"></x-InputField>
+                  </div>
+                  <div class="col-md-2 col-sm-12 mb-3">
+                    <x-InputField type="text" label="SAT Band" name="sat" id="sat" :ft="$ft"
+                      :sd="$sd"></x-InputField>
+                  </div>
                   <div class="col-md-12 col-sm-12 mb-3">
                     <x-TextareaField label="Overview" name="overview" id="overview" :ft="$ft"
                       :sd="$sd">

@@ -64,6 +64,13 @@ class UniversityProgramImport implements ToCollection, WithHeadingRow, WithChunk
           'tution_fees' => $row['tution_fees'] ?? null,
           'overview' => $row['overview'],
           'entry_requirement' => $row['entry_requirement'],
+          'ielts' => $row['ielts'],
+          'toefl' => $row['toefl'],
+          'pte' => $row['pte'],
+          'duolingo' => $row['duolingo'],
+          'gre' => $row['gre'],
+          'gmat' => $row['gmat'],
+          'sat' => $row['sat'],
         ]);
         $rowsInserted++;
       }

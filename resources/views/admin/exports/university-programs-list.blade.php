@@ -14,6 +14,13 @@
       <th>tution_fees</th>
       <th>overview</th>
       <th>entry_requirement</th>
+      <th>ielts</th>
+      <th>toefl</th>
+      <th>pte</th>
+      <th>duolingo</th>
+      <th>gre</th>
+      <th>gmat</th>
+      <th>sat</th>
     </tr>
   </thead>
   <tbody>
@@ -38,6 +45,13 @@
         <td>{{ $row->tution_fees }}</td>
         <td>{{ $row->overview }}</td>
         <td>{{ $row->entry_requirement }}</td>
+        <td>{{ $row->ielts }}</td>
+        <td>{{ $row->toefl }}</td>
+        <td>{{ $row->pte }}</td>
+        <td>{{ $row->duolingo }}</td>
+        <td>{{ $row->gre }}</td>
+        <td>{{ $row->gmat }}</td>
+        <td>{{ $row->sat }}</td>
       </tr>
     @endforeach
   </tbody>
