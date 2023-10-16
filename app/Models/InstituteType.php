@@ -7,7 +7,11 @@ use Illuminate\Database\Eloquent\Model;
 
 class InstituteType extends Model
 {
-    use HasFactory;
-    protected $table = 'institute_types';
-    protected $guarded = [];
+  use HasFactory;
+  protected $table = 'institute_types';
+  protected $guarded = [];
+  public function nou()
+  {
+    return $this->hasMany(University::class, 'institute_type_id', 'id');
+  }
 }

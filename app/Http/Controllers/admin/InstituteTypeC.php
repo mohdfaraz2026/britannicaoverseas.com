@@ -11,6 +11,8 @@ class InstituteTypeC extends Controller
   public function index($id = null)
   {
     $rows = InstituteType::get();
+    // printArray($rows->toArray());
+    // die;
     if ($id != null) {
       $sd = InstituteType::find($id);
       if (!is_null($sd)) {
