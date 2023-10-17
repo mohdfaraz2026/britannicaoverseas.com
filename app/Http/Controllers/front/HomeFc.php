@@ -33,9 +33,14 @@ class HomeFc extends Controller
   {
     $keyword = $request->keyword;
     $field = DB::table('universities')->where('name', 'LIKE', '%' . $keyword . '%')->get();
-    $output = '<li class="active">UNIVERSITIES</li>';
-    foreach ($field as $row) {
-      $output .= '<li><a href="' . $row->slug . '">' . $row->name . '</a></li>';
+    if ($field->count()) {
+      $output = '<ul class="sItemsUl"><li class="active">UNIVERSITIES</li>';
+      foreach ($field as $row) {
+        $output .= '<li><a href="' . $row->slug . '">' . $row->name . '</a></li>';
+      }
+      $output .= '</ul>';
+    } else {
+      $output = '<center>No Data Found</center>';
     }
     echo $output;
   }
