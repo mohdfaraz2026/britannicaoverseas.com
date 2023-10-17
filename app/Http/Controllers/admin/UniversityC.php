@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers\admin;
 
+use App\Exports\UniversityListExport;
 use App\Http\Controllers\Controller;
 use App\Imports\UniversityImport;
+use App\Imports\UniversityListBulkUpdateImport;
 use App\Models\Country;
 use App\Models\CourseCategory;
 use App\Models\CourseSpecialization;
@@ -196,6 +198,29 @@ class UniversityC extends Controller
     if ($file) {
       try {
         $result = Excel::import(new UniversityImport, $file);
+        // session()->flash('smsg', 'Data has been imported succesfully.');
+        return redirect('admin/university');
+      } catch (\Exception $ex) {
+        dd($ex);
+      }
+    }
+  }
+  public function export()
+  {
+    //echo "faraz";
+    return Excel::download(new UniversityListExport, 'university-list-' . date('Ymd-his') . '.xlsx');
+  }
+  public function bulkUpdateImport(Request $request)
+  {
+    // printArray($data->all());
+    // die;
+    $request->validate([
+      'file' => 'required|mimes:xlsx,csv,xls'
+    ]);
+    $file = $request->file;
+    if ($file) {
+      try {
+        $result = Excel::import(new UniversityListBulkUpdateImport, $file);
         // session()->flash('smsg', 'Data has been imported succesfully.');
         return redirect('admin/university');
       } catch (\Exception $ex) {

@@ -281,6 +281,8 @@ Route::middleware(['adminLoggedIn'])->group(function () {
       Route::get('/update/{id}', [UniversityC::class, 'index']);
       Route::post('/update/{id}', [UniversityC::class, 'update']);
       Route::post('/import', [UniversityC::class, 'import']);
+      Route::post('/bulk-update-import', [UniversityC::class, 'bulkUpdateImport']);
+      Route::get('/export', [UniversityC::class, 'export']);
     });
     Route::prefix('/university-overview')->group(function () {
       Route::get('/{university_id}', [UniversityOverviewC::class, 'index']);
