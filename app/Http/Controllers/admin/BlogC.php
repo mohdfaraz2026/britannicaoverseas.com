@@ -32,7 +32,7 @@ class BlogC extends Controller
     }
     $page_title = "Blogs";
     $page_route = "blogs";
-    $data = compact('rows', 'sd', 'ft', 'url', 'title', 'page_title', 'page_route','category','users');
+    $data = compact('rows', 'sd', 'ft', 'url', 'title', 'page_title', 'page_route', 'category', 'users');
     return view('admin.blogs')->with($data);
   }
   public function store(Request $request)
@@ -85,7 +85,7 @@ class BlogC extends Controller
     $request->validate(
       [
         'category_id' => 'required',
-        'title' => 'required|unique:blogs,title,'.$id,
+        'title' => 'required|unique:blogs,title,' . $id,
         'description' => 'required',
       ]
     );
