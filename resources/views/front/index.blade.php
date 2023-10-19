@@ -63,6 +63,7 @@
                 <div class="col-lg-10 col-md-10 col-sm-9 col-9 pr-0">
                   <div class="form-group">
                     <div class="input-with-icon">
+                      {{-- <input type="file" capture="enviroment" accept="image/*"> --}}
                       <input type="text" id="search" class="form-control"
                         placeholder="Search Universities and programs" />
                       <img src="{{ url('front/') }}/assets/img/search.svg" class="search-icon" alt="" />

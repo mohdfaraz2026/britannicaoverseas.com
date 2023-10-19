@@ -1,25 +1,25 @@
 @php
-use App\Models\Seo;
-$page_url = url()->current();
-$url = Request::segment(1)??'home';
-$seo = Seo::where(['url' => $url])->first();
-$site = url('/');
-$tagArray = ['currentmonth' => date('M'), 'currentyear' => date('Y'), 'site' => $site];
+  use App\Models\Seo;
+  $page_url = url()->current();
+  $url = Request::segment(1) ?? 'home';
+  $seo = Seo::where(['url' => $url])->first();
+  $site = url('/');
+  $tagArray = ['currentmonth' => date('M'), 'currentyear' => date('Y'), 'site' => $site];
 
-$meta_title = $seo->meta_title??'';
-$meta_title = replaceTag($meta_title, $tagArray);
+  $meta_title = $seo->meta_title ?? '';
+  $meta_title = replaceTag($meta_title, $tagArray);
 
-$meta_keyword = $seo->meta_keyword??'';
-$meta_keyword = replaceTag($meta_keyword, $tagArray);
+  $meta_keyword = $seo->meta_keyword ?? '';
+  $meta_keyword = replaceTag($meta_keyword, $tagArray);
 
-$meta_description = $seo->meta_description??'';
-$meta_description = replaceTag($meta_description, $tagArray);
+  $meta_description = $seo->meta_description ?? '';
+  $meta_description = replaceTag($meta_description, $tagArray);
 
-$page_content = $seo->page_content??'';
-$page_content = replaceTag($page_content, $tagArray);
+  $page_content = $seo->page_content ?? '';
+  $page_content = replaceTag($page_content, $tagArray);
 
-$seo_rating = $seo->seo_rating??'';
-$og_image_path = $seo->og_image_path??'';
+  $seo_rating = $seo->seo_rating ?? '';
+  $og_image_path = $seo->og_image_path ?? '';
 @endphp
 
 <meta name="robots" content="index, follow" />
@@ -86,7 +86,6 @@ $og_image_path = $seo->og_image_path??'';
   })(window, document, 'script', 'dataLayer', 'GTM-T4ZDHCD');
 </script>
 <!-- End Google Tag Manager -->
-
 
 <!-- organization schema code -->
 <script type="application/ld+json">
