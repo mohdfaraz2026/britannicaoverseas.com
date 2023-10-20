@@ -43,7 +43,7 @@
                 </span>
               </h4>
             </div>
-            <div class="card-body {{ $ft == 'edit' ? '' : 'hide-this' }}" id="tblCDiv">
+            <div class="card-body {{ $ft == 'edit' ? '' : 'hide-thi' }}" id="tblCDiv">
               <!-- IMPORT FORM START -->
               <x-ImportForm :pageRoute="$page_route . '/' . $university->id" fileName="university-program-list">
               </x-ImportForm>
