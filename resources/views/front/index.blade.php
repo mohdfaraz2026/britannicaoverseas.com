@@ -51,8 +51,8 @@
     </div>
     <div class="container text-center" style="position:absolute">
       <div class="hero-caption mb-2">
-        <h1 class="big-header-capt cl_2 mb-0">Find Study Abroad Universities and Programs</h1>
-        <p class="text-center">Expand Your International Audience Promote with us</p>
+        <h1 class="big-header-capt cl_2 mb-0">Britannica Overseas Education Your Gateway to Global Education</h1>
+        <p class="text-center">Welcome to Britannica Overseas Education, your trusted partner in realizing your dreams of pursuing world-class education. We take immense pride in being the bridge that connects you to an array of global opportunities in education.</p>
       </div>
       <!-- Type -->
       <div class="row justify-content-center">
@@ -228,11 +228,7 @@
             <div class="sec-heading">
               <h2>Few <span class="theme-cl">Facts</span> About Us</h2>
             </div>
-            <p>Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non
-              numquam eius modi tempora incidunt ut labore et voluptatem.</p>
-            <p>Et harum quidem rerum facilis est et expedita distinctio. Nam libero tempore, cum soluta nobis est eligendi
-              optio cumque nihil impedit quo minus id quod maxime placeat facere possimus, omnis voluptas assumenda est,
-              omnis dolor repellendus. Temporibus autem quibusdam et aut</p>
+            <p>Britannica Overseas Education is your gateway to international education on a global stage. With over 8 years of expertise, we have established ourselves as a reliable and all-encompassing provider of educational services. We are dedicated to assisting students from every corner of the globe in realizing and accomplishing their academic aspirations. Our team of experienced consultants deeply comprehends the profound impact of education as a transformative experience. We provide customized guidance to aid you in selecting the perfect program and institution, streamlining the application procedure, and guaranteeing a smooth transition to your overseas studies.</p>
             <div class="cource_facts">
               <ul>
                 <li><span class="theme-cl">500+</span>Universities</li>
@@ -253,39 +249,39 @@
     </div>
   </section>
 
-  <section class="strengths pb-0">
-    <div class="container">
-      <div class="row">
-        <div class="col-lg-12 col-sm-12 text-center">
-          <h2>Our Core Strengths</h2>
-        </div>
-      </div>
+  <!--<section class="strengths pb-0">-->
+  <!--  <div class="container">-->
+  <!--    <div class="row">-->
+  <!--      <div class="col-lg-12 col-sm-12 text-center">-->
+  <!--        <h2>Our Core Strengths</h2>-->
+  <!--      </div>-->
+  <!--    </div>-->
 
-      <div class="row mt-3">
-        <div class="col-lg-4 text-center">
-          <h3 class="orange">700+</h3>
-          <h4>Global University Tie Ups</h4>
-          <p class="text-center">Our students aren’t just pursuing their higher education, but their dreams and ambitions
-            in eminent universities across the globe</p>
-        </div>
+  <!--    <div class="row mt-3">-->
+  <!--      <div class="col-lg-4 text-center">-->
+  <!--        <h3 class="orange">700+</h3>-->
+  <!--        <h4>Global University Tie Ups</h4>-->
+  <!--        <p class="text-center">Our students aren’t just pursuing their higher education, but their dreams and ambitions-->
+  <!--          in eminent universities across the globe</p>-->
+  <!--      </div>-->
 
-        <div class="col-lg-4 text-center">
-          <h3 class="green">65+</h3>
-          <h4>Offices across the Globe</h4>
-          <p class="text-center">We’re growing, we’re expanding and we’re doing that fast! Join the fastest growing
-            EdTech brand in South and South-East Asia.</p>
-        </div>
+  <!--      <div class="col-lg-4 text-center">-->
+  <!--        <h3 class="green">65+</h3>-->
+  <!--        <h4>Offices across the Globe</h4>-->
+  <!--        <p class="text-center">We’re growing, we’re expanding and we’re doing that fast! Join the fastest growing-->
+  <!--          EdTech brand in South and South-East Asia.</p>-->
+  <!--      </div>-->
 
-        <div class="col-lg-4 text-center">
-          <h3 class="blue">25+</h3>
-          <h4>Years of Industry Presence</h4>
-          <p class="text-center">With over two decades of industry expertise, we know what’s best for you and that makes
-            us really good at what we do!</p>
-        </div>
-      </div>
+  <!--      <div class="col-lg-4 text-center">-->
+  <!--        <h3 class="blue">25+</h3>-->
+  <!--        <h4>Years of Industry Presence</h4>-->
+  <!--        <p class="text-center">With over two decades of industry expertise, we know what’s best for you and that makes-->
+  <!--          us really good at what we do!</p>-->
+  <!--      </div>-->
+  <!--    </div>-->
 
-    </div>
-  </section>
+  <!--  </div>-->
+  <!--</section>-->
 
   <section class="bg-light-1 pb-0">
     <div class="container">
@@ -301,8 +297,7 @@
           <div class="col-lg-7">
             <div class="about-short">
               <h3> Services For <b class="theme-cl">Students</b></h3>
-              <p class="mb-4">With a keen ear for your choices and preferences, our counselling experience is so
-                seamless that you will land in your dream university!</p>
+              <p class="mb-4">When you choose Britannica Overseas Education, you are not just choosing a consultancy firm; you are choosing a partner that is dedicated to helping you achieve your dreams of studying abroad. Our services are designed to be comprehensive, empowering you to navigate every step of the study abroad journey with confidence and success.</p>
 
               <h5 class="mb-3">Offerings</h5>
               <div class="list_facts">
@@ -351,8 +346,7 @@
           <div class="col-lg-7">
             <div class="about-short">
               <h3>Services For <b class="theme-cl">Partners</b></h3>
-              <p class="mb-4">Work with our team and state-of-the-art technology and experience how they can be a game
-                changer for your business</p>
+              <p class="mb-4">At Britannica Overseas Education, we understand that in the modern world, technology is a critical component of success. We recognize that our partners in the abroad education consultancy business require customized technology solutions that align with their unique needs and objectives.</p>
 
               <h5 class="mb-3">Offerings</h5>
               <div class="list_facts">
@@ -390,8 +384,7 @@
           <div class="col-lg-7">
             <div class="about-short">
               <h3>Services For <b class="theme-cl">Franchisees</b></h3>
-              <p class="mb-4">Kickstart your business by joining the fastest growing and most trusted EdTech brand in
-                the overseas education industry</p>
+              <p class="mb-4">At Britannica Overseas Education, we understand the unique needs and challenges faced by our franchisees. We are dedicated to providing comprehensive support and resources to ensure your success as a franchise partner.</p>
 
               <h5 class="mb-3">Offerings</h5>
               <div class="list_facts">
@@ -441,8 +434,7 @@
           <div class="col-lg-7">
             <div class="about-short">
               <h3>Services For <b class="theme-cl">Universities</b></h3>
-              <p class="mb-4">Maximize your reach across geographies and exceed your student recruitment goals without
-                compromising on quality.</p>
+              <p class="mb-4">At Britannica Overseas Education, we take pride in being a bridge between universities and international students. Our dedication to facilitating academic pursuits has made us a reliable partner for universities worldwide.</p>
 
               <h5 class="mb-3">Offerings</h5>
               <div class="list_facts">

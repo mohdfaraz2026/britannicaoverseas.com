@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\front;
 
 use App\Http\Controllers\Controller;
+use App\Models\Destination;
 use App\Models\DynamicPageSeo;
 use App\Models\Service;
 use App\Models\ServiceContent;
@@ -12,8 +13,9 @@ class ServiceFc extends Controller
 {
   public function index(Request $request)
   {
+    $destinations = Destination::where(['status' => 1])->limit(10)->get();
     $services = Service::where(['status' => 1])->get();
-    $data = compact('services');
+    $data = compact('services','destinations');
     return view('front.services')->with($data);
   }
   public function serviceDetail(Request $request)

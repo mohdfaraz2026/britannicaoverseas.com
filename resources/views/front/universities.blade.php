@@ -15,9 +15,7 @@
             <li class="facts-1">Universities in {{ $destination->destination_name }}</li>
           </ul>
           <div class="ed_header_caption mb-0">
-            <h1 class="ed_title mb-0">Top Universities & Colleges in {{ $destination->destination_name }} -
-              Universities, Rankings, Subjects & Top
-              Programs</h1>
+            <h1 class="ed_title mb-0">Top Universities & Colleges in {{ $destination->destination_name }} - Universities, Rankings, Subjects & Top Programs</h1>
           </div>
         </div>
       </div>
@@ -25,6 +23,8 @@
   </div>
 </div>
 <!-- Breadcrumb -->
+
+
 <!-- Content -->
 <section class="bg-light pt-4 pb-4">
   <div class="container">
@@ -42,13 +42,10 @@
         <div class="row align-items-center mb-3">
           <div class="col-lg-6 col-md-6 col-sm-12">We found <strong>{{ $total }}</strong> Universities for you</div>
 
-
-
           <div class="col-lg-6 col-md-6 col-sm-12 ordering">
             <div class="filter_wraps">
               <div class="dn db-991 mt30 mb0 show-23">
-                <div id="main2"><a href="javascript:void(0)" class="btn btn-theme filter_open" onClick="openNav()"
-                    id="open2">Show Filter<span class="ml-2"><i class="ti-arrow-right"></i></span></a></div>
+                <div id="main2"><a href="javascript:void(0)" class="btn btn-theme filter_open" onClick="openNav()" id="open2">Show Filter<span class="ml-2"><i class="ti-arrow-right"></i></span></a></div>
               </div>
             </div>
             <div class="portal-filter">
@@ -82,7 +79,7 @@
             <!-- Single University -->
             <div class="dashboard_single_course align-items-center d-block">
 
-              <div class="row">
+              <div class="row align-items-center">
                 <div class="col-lg-1 col-12">
                   <img src="{{ asset($row->logo_path) }}" class="w-100" alt="">
                 </div>
@@ -90,9 +87,9 @@
                 <div class="dashboard_single_course_caption col-lg-11 col-12">
                   <div class="dashboard_single_course_head">
                     <div class="dashboard_single_course_head_flex mt-0">
-                      <h4 class="dashboard_course_title mb-0"><a href="{{ url($row->slug) }}">{{ $row->name }}</a></h4>
+                      <h4 class="dashboard_course_title mb-1" style="font-size:20px"><a href="{{ url($row->slug) }}">{{ $row->name }}</a></h4>
                       <div class="row">
-                        <div class="col-md-12"><i class="ti-location-pin"></i> <strong>Location:</strong> {{ $row->state
+                        <div class="col-md-12"><i class="ti-location-pin"></i> {{ $row->state
                           }}, {{ $row->country }}</div>
                       </div>
                     </div>
@@ -111,11 +108,11 @@
                 </div>
               </div>
 
-              <div class="row mt-1">
-                <div class="col-md-3"><strong>Founded:</strong> {{ $row->founded }}</div>
-                <div class="col-md-3"><strong>Course:</strong> N/A</div>
-                <div class="col-md-3"><strong>Type:</strong> {{ $row->getInstType->type??'N/A' }}</div>
-                <div class="col-md-3"><strong>Scholarship:</strong> Yes</div>
+              <div class="row mt-2 mb-1">
+                <div class="col-md-3 col-6"><strong>Founded:</strong> {{ $row->founded }}</div>
+                <div class="col-md-3 col-6"><strong>Course:</strong> N/A</div>
+                <div class="col-md-3 col-6"><strong>Type:</strong> {{ $row->getInstType->type??'N/A' }}</div>
+                <div class="col-md-3 col-6"><strong>Scholarship:</strong> Yes</div>
               </div>
               <div class="row pl-2 pt-2 pr-2">
                 <div class="col-md-3 col-6 pl-1 pr-1 mb-2"><a href="#" class="btn btn-theme-2 rounded w-100"><i
