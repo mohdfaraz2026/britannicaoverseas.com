@@ -321,7 +321,7 @@
                 </div>
               </div>
 
-              <a href="#" class="btn btn-modern float-left mt-3">Know More<span><i
+              <a href="student-services" class="btn btn-modern float-left mt-3">Know More<span><i
                     class="ti-arrow-right"></i></span></a>
             </div>
           </div>
