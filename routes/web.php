@@ -48,6 +48,7 @@ use App\Http\Controllers\front\ExamFc;
 use App\Http\Controllers\front\HomeFc;
 use App\Http\Controllers\front\InquiryController;
 use App\Http\Controllers\front\ServiceFc;
+use App\Http\Controllers\front\StudentServiceFc;
 use App\Http\Controllers\front\UniversityCourseListFc;
 use App\Http\Controllers\front\UniversityFc;
 use App\Http\Controllers\front\UniversityOtherTabFc;
@@ -523,6 +524,8 @@ Route::get('/cities', [DestinationFc::class, 'destinationList']);
 Route::get('compare', [CompareFc::class, 'index']);
 Route::get('compare/get-category-by-level', [CompareFc::class, 'getCategoryByLevel']);
 Route::get('compare/get-spc-by-level-and-category', [CompareFc::class, 'getSpcByLC']);
+
+Route::get('/student-services', [StudentServiceFc::class, 'index']);
 
 Route::get('/author/{author_slug}', [AuthorFc::class, 'index']);
 

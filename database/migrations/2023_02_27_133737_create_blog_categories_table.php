@@ -15,14 +15,14 @@ return new class extends Migration
   {
     Schema::create('blog_categories', function (Blueprint $table) {
       $table->id();
-      $table->string('category_name',100);
-      $table->string('category_slug',100);
+      $table->string('category_name', 100);
+      $table->string('category_slug', 100);
       $table->text('shortnote')->nullable();
       $table->text('imgae_name')->nullable();
       $table->text('image_path')->nullable();
       $table->text('banner_name')->nullable();
       $table->text('banner_path')->nullable();
-      $table->string('meta_title',200)->nullable();
+      $table->string('meta_title', 200)->nullable();
       $table->longText('meta_keyword')->nullable();
       $table->longText('meta_description')->nullable();
       $table->text('page_content')->nullable();

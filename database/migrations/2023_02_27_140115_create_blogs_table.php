@@ -25,7 +25,7 @@ return new class extends Migration
       $table->unsignedBigInteger('user_id')->nullable();
       $table->bigInteger('views')->nullable();
       $table->string('rating')->nullable();
-      $table->string('meta_title',200)->nullable();
+      $table->string('meta_title', 200)->nullable();
       $table->longText('meta_keyword')->nullable();
       $table->longText('meta_description')->nullable();
       $table->text('page_content')->nullable();

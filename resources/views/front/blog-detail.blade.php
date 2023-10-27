@@ -1,56 +1,60 @@
 @extends('front.layouts.main')
 @push('seo_meta_tag')
-@include('front.layouts.dynamic_page_meta_tag')
+  @include('front.layouts.dynamic_page_meta_tag')
 @endpush
 @section('main-section')
-<!-- Breadcrumb -->
-<div class="image-cover ed_detail_head lg" style="background:url({{ url('/front/') }}/assets/img/ub.jpg);"
-  data-overlay="8">
-  <div class="container">
-    <div class="row align-items-center">
-      <div class="col-lg-12 col-md-12">
-        <div class="ed_detail_wrap light">
-          <ul class="cources_facts_list">
-            <li class="facts-1"><a href="{{ url('/') }}">Home</a></li>
-            <li class="facts-1">{{ $blog->title }}</li>
-          </ul>
-          <div class="ed_header_caption mb-0">
-            <h1 class="ed_title mb-0">{{ $blog->title }}</h1>
+  <!-- Breadcrumb -->
+  <div class="image-cover ed_detail_head lg" style="background:url({{ url('/front/') }}/assets/img/ub.jpg);"
+    data-overlay="8">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-12 col-md-12">
+          <div class="ed_detail_wrap light">
+            <ul class="cources_facts_list">
+              <li class="facts-1"><a href="{{ url('/') }}">Home</a></li>
+              <li class="facts-1">{{ $blog->title }}</li>
+            </ul>
+            <div class="ed_header_caption mb-0">
+              <h1 class="ed_title mb-0">{{ $blog->title }}</h1>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </div>
-</div>
-<!-- Breadcrumb -->
-<!-- Content -->
-<section class="bg-light blog-page">
-  <div class="container">
-    <!-- row Start -->
-    <div class="row">
-      <!-- Blog Detail -->
-      <div class="col-lg-8 col-md-12 col-sm-12 col-12">
-        <div class="article_detail_wrapss single_article_wrap format-standard">
-          <div class="article_body_wrap">
-            <div class="article_featured_image">
-              <img class="img-fluid w-100" src="{{ asset($blog->thumbnail_path) }}" alt="{{ $blog->title }}">
-            </div>
-            <div class="article_top_info">
-              <ul class="article_middle_info">
-                @if ($blog->user_id != null)
-                <li><a href="javascript:void()"><span class="icons"><i class="ti-user"></i></span>by {{
-                    $blog->getUser->name }}</a></li>
-                @endif
-                {{-- <li><a href="#"><span class="icons"><i class="ti-comment-alt"></i></span>45 Comments</a></li> --}}
-              </ul>
-            </div>
-            <h2 class="post-title">{{ $blog->title }}</h2>
+  <!-- Breadcrumb -->
+  <!-- Content -->
+  <section class="bg-light blog-page">
+    <div class="container">
+      <!-- row Start -->
+      <div class="row">
+        <!-- Blog Detail -->
+        <div class="col-lg-8 col-md-12 col-sm-12 col-12">
+          <div class="article_detail_wrapss single_article_wrap format-standard">
+            <div class="article_body_wrap">
+              <div class="article_featured_image">
+                <img class="img-fluid w-100" src="{{ asset($blog->thumbnail_path) }}" alt="{{ $blog->title }}">
+              </div>
+              <div class="article_top_info">
+                <ul class="article_middle_info">
+                  @if ($blog->user_id != null)
+                    <li>
+                      <a href="javascript:void()">
+                        <span class="icons"><i class="ti-user"></i></span>
+                        by {{ $blog->getUser->name }}
+                      </a>
+                    </li>
+                  @endif
+                  {{-- <li><a href="#"><span class="icons"><i class="ti-comment-alt"></i></span>45 Comments</a></li> --}}
+                </ul>
+              </div>
+              <h2 class="post-title">{{ $blog->title }}</h2>
 
-            {!! $blog->description !!}
+              {!! $blog->description !!}
+            </div>
           </div>
-        </div>
-        <!-- Blog Comment -->
-        {{-- <div class="article_detail_wrapss single_article_wrap format-standard">
+          <!-- Blog Comment -->
+          {{-- <div class="article_detail_wrapss single_article_wrap format-standard">
           <div class="comment-area">
             <div class="all-comments">
               <h3 class="comments-title">05 Comments</h3>
@@ -182,50 +186,51 @@
             </div>
           </div>
         </div> --}}
-      </div>
-      <!-- Single blog Grid -->
-      <div class="col-lg-4 col-md-12 col-sm-12 col-12">
-        <!-- Searchbard -->
-        {{-- <div class="single_widgets widget_search">
+        </div>
+        <!-- Single blog Grid -->
+        <div class="col-lg-4 col-md-12 col-sm-12 col-12">
+          <!-- Searchbard -->
+          {{-- <div class="single_widgets widget_search">
           <h4 class="title">Search</h4>
           <form action="#" class="sidebar-search-form">
             <input type="search" name="search" placeholder="Search..">
             <button type="submit"><i class="ti-search"></i></button>
           </form>
         </div> --}}
-        <!-- Categories -->
-        <div class="single_widgets widget_category">
-          <h4 class="title">Categories</h4>
-          <ul>
-            @foreach ($categories as $row)
-            <li><a href="{{ url('articles/'.$row->category_slug) }}">{{ $row->category_name }} </a></li>
-            @endforeach
-          </ul>
+          <!-- Categories -->
+          <div class="single_widgets widget_category">
+            <h4 class="title">Categories</h4>
+            <ul>
+              @foreach ($categories as $row)
+                <li><a href="{{ url('articles/' . $row->category_slug) }}">{{ $row->category_name }} </a></li>
+              @endforeach
+            </ul>
+          </div>
+          <!-- Trending Posts -->
+          <div class="single_widgets widget_thumb_post">
+            <h4 class="title mb-3">Trending Posts</h4>
+            <ul>
+
+              @foreach ($blogs as $row)
+                <li>
+                  <span class="left"><img src="{{ asset($row->thumbnail_path) }}" alt="{{ $row->title }}"
+                      class=""></span>
+                  <span class="right">
+                    <a class="feed-title" href="{{ url($row->slug) }}">{{ $row->title }}</a>
+                    <span class="post-date"><i
+                        class="ti-calendar"></i>{{ getFormattedDate($row->created_at, 'd M, Y') }}</span>
+                  </span>
+                </li>
+              @endforeach
+
+            </ul>
+          </div>
+          <!-- Tags Cloud -->
+
         </div>
-        <!-- Trending Posts -->
-        <div class="single_widgets widget_thumb_post">
-          <h4 class="title mb-3">Trending Posts</h4>
-          <ul>
-
-            @foreach ($blogs as $row)
-            <li>
-              <span class="left"><img src="{{ asset($row->thumbnail_path) }}" alt="{{ $row->title }}" class=""></span>
-              <span class="right">
-                <a class="feed-title" href="{{ url($row->slug) }}">{{ $row->title }}</a>
-                <span class="post-date"><i class="ti-calendar"></i>{{ getFormattedDate($row->created_at,'d M, Y')
-                  }}</span>
-              </span>
-            </li>
-            @endforeach
-
-          </ul>
-        </div>
-        <!-- Tags Cloud -->
-
       </div>
+      <!-- /row -->
     </div>
-    <!-- /row -->
-  </div>
-</section>
-<!-- Content -->
+  </section>
+  <!-- Content -->
 @endsection
