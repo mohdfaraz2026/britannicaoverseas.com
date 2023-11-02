@@ -39,7 +39,7 @@ class StudentLoginFc extends Controller
         'email' => 'required|email|unique:students,email',
         'c_code' => 'required|numeric',
         'mobile' => 'required|numeric',
-        'password' => ['required', 'string', Password::min(8)->mixedCase()->numbers()->symbols()->uncompromised()],
+        'password' => ['required', 'string', Password::min(8)->mixedCase()->numbers()->symbols()],
         'confirm_password' => 'required|same:password',
         'current_qualification_level' => 'required',
         'intrested_course_category' => 'required'
