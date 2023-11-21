@@ -526,6 +526,9 @@ Route::get('compare/get-category-by-level', [CompareFc::class, 'getCategoryByLev
 Route::get('compare/get-spc-by-level-and-category', [CompareFc::class, 'getSpcByLC']);
 
 Route::get('/student-services', [StudentServiceFc::class, 'index']);
+Route::get('/franchise-services', [StudentServiceFc::class, 'franchise']);
+Route::get('/partner-services', [StudentServiceFc::class, 'partner']);
+Route::get('/universities-services', [StudentServiceFc::class, 'university']);
 
 Route::get('/author/{author_slug}', [AuthorFc::class, 'index']);
 

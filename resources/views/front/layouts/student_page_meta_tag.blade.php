@@ -1,25 +1,25 @@
 @php
-use App\Models\Seo;
-$page_url = url()->current();
-$url = Request::segment(2);
-$seo = Seo::where(['url' => $url])->first();
-$site = url('/');
-$tagArray = ['currentmonth' => date('M'), 'currentyear' => date('Y'), 'site' => $site];
+  use App\Models\Seo;
+  $page_url = url()->current();
+  $url = Request::segment(2);
+  $seo = Seo::where(['url' => $url])->first();
+  $site = url('/');
+  $tagArray = ['currentmonth' => date('M'), 'currentyear' => date('Y'), 'site' => $site];
 
-$meta_title = $seo->meta_title??'';
-$meta_title = replaceTag($meta_title, $tagArray);
+  $meta_title = $seo->meta_title ?? '';
+  $meta_title = replaceTag($meta_title, $tagArray);
 
-$meta_keyword = $seo->meta_keyword??'';
-$meta_keyword = replaceTag($meta_keyword, $tagArray);
+  $meta_keyword = $seo->meta_keyword ?? '';
+  $meta_keyword = replaceTag($meta_keyword, $tagArray);
 
-$meta_description = $seo->meta_description??'';
-$meta_description = replaceTag($meta_description, $tagArray);
+  $meta_description = $seo->meta_description ?? '';
+  $meta_description = replaceTag($meta_description, $tagArray);
 
-$page_content = $seo->page_content??'';
-$page_content = replaceTag($page_content, $tagArray);
+  $page_content = $seo->page_content ?? '';
+  $page_content = replaceTag($page_content, $tagArray);
 
-$seo_rating = $seo->seo_rating??'';
-$og_image_path = $seo->og_image_path??'';
+  $seo_rating = $seo->seo_rating ?? '';
+  $og_image_path = $seo->og_image_path ?? '';
 @endphp
 
 <meta name="robots" content="index, follow" />
@@ -66,6 +66,42 @@ $og_image_path = $seo->og_image_path??'';
     display: none;
   }
 </style>
+<style>
+  .sItems {
+    width: 100%;
+    height: 118px;
+    overflow: auto;
+    top: 0px;
+  }
+
+  .sItems ul {}
+
+  .sItems ul li {
+    border-bottom: 1px solid #eee;
+    text-align: left
+  }
+
+  .sItems ul li.active {
+    font-size: 15px;
+    text-align: left;
+    padding: 8px 15px;
+    display: block;
+    background: #ff57221c;
+    color: #da0b4e;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  .sItems ul li a {
+    padding: 8px 15px;
+    display: block
+  }
+
+  .sItems ul li a:hover {
+    background: #da0b4e;
+    color: #fff
+  }
+</style>
 <!-- Google Tag Manager -->
 <script>
   (function(w, d, s, l, i) {
@@ -84,7 +120,6 @@ $og_image_path = $seo->og_image_path??'';
   })(window, document, 'script', 'dataLayer', 'GTM-T4ZDHCD');
 </script>
 <!-- End Google Tag Manager -->
-
 
 <!-- organization schema code -->
 <script type="application/ld+json">
