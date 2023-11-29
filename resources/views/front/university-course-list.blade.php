@@ -210,10 +210,7 @@
                       @foreach ($specializations as $row)
                         <li>
                           <input id="spc{{ $row->getSpecialization->id }}" class="checkbox-custom"
-                            name="institute_type" type="checkbox" onclick="<?php echo session()->get('UCF_specialization') == $row->getSpecialization->id
-                                ? "
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        removeFilter('UCF_specialization')"
-                                : "ApplySpecializationFilter('" . $row->getSpecialization->id . "')";
+                            name="institute_type" type="checkbox" onclick="<?php echo session()->get('UCF_specialization') == $row->getSpecialization->id ? "removeFilter('UCF_specialization')" : "ApplySpecializationFilter('" . $row->getSpecialization->id . "')";
                             ?>"
                             {{ session()->get('UCF_specialization') == $row->getSpecialization->id ? 'checked' : '' }}>
                           <label for="spc{{ $row->getSpecialization->id }}"
@@ -303,10 +300,7 @@
                       @foreach ($study_modes as $row)
                         <li>
                           <input id="sm{{ $row->id }}" class="checkbox-custom" name="institute_type"
-                            type="checkbox" onclick="<?php echo session()->get('UCF_study_mode') == $row->study_mode
-                                ? "
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        removeFilter('UCF_study_mode')"
-                                : "ApplyFilter('UCF_study_mode','" . $row->study_mode . "')"; ?>"
+                            type="checkbox" onclick="<?php echo session()->get('UCF_study_mode') == $row->study_mode ? " removeFilter('UCF_study_mode')" : "ApplyFilter('UCF_study_mode','" . $row->study_mode . "')"; ?>"
                             {{ session()->get('UCF_study_mode') == $row->study_mode ? 'checked' : '' }}>
                           <label for="sm{{ $row->id }}"
                             class="checkbox-custom-label">{{ $row->study_mode }}</label>
@@ -419,18 +413,14 @@
                               Mode:</span><br>{{ $study_modes }}</div>
                           <div class="col-md-3 col-6 mt-1 mb-1"><span
                               class="theme-cl">Duration:</span><br>{{ $row->duration }}</div>
-                          <div class="col-md-3 col-6 mt-1 mb-1"><span class="theme-cl">Deadline:</span><br>21 Month
+                          <div class="col-md-3 col-6 mt-1 mb-1"><span
+                              class="theme-cl">Intakes:</span><br>{{ j2s($row->intake) }}
                           </div>
                           <div class="col-md-3 col-6 mt-1 mb-1"><span class="theme-cl">
                               Exams Accepted:</span><br><strong>{{ $exams }}</strong>
                           </div>
                         </div>
                       </div>
-                    </div>
-
-                    <div class="row">
-                      <div class="col-md-12 mt-1"><span class="theme-cl">Intakes:</span><br> May, June, July, August,
-                        September, October, November, December</div>
                     </div>
 
                     <div class="row mt-3 align-items-center">

@@ -22,7 +22,7 @@ class UniversityC extends Controller
   {
     $rows = University::orderBy('name');
     if ($request->has('search') && $request->search != '') {
-      $rows = $rows->where('name', 'like', '%' . $request->search . '%');
+      $rows = $rows->where('name', 'like', '%' . $request->search . '%')->orWhere('country', 'like', '%' . $request->search . '%')->orWhere('city', 'like', '%' . $request->search . '%')->orWhere('state', 'like', '%' . $request->search . '%');
     }
     $rows = $rows->paginate(10)->withQueryString();
 
@@ -220,7 +220,7 @@ class UniversityC extends Controller
 
     foreach ($importedData as $row) {
       $university = University::where('name', $row['name'])->first();
-
+      $status = isset($row['status']) ? $row['status'] : '0';
       if (!$university) {
         University::create([
           'name' => $row['name'],
@@ -236,6 +236,7 @@ class UniversityC extends Controller
           'us_world_rank' => $row['us_world_rank'],
           'institute_type_id' => $row['institute_type_id'],
           'destination_id' => $row['destination_id'],
+          'status' => $status,
         ]);
         $totalInsertedRows++;
       }
