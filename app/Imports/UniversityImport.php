@@ -14,49 +14,59 @@ class UniversityImport implements ToCollection, WithHeadingRow, WithChunkReading
   /**
    * @param Collection $collection
    */
-  // public function __construct(array $data)
-  // {
-  //   $this->group_id = $data['group_id'];
-  //   $this->question_type = $data['question_type'];
-  // }
+  public function collection(Collection $rows)
+  {
+    return $rows;
+  }
+
   public function startRow(): int
   {
     return 2;
   }
-  public function collection(collection $rows)
+  public function collectionO(collection $data)
   {
     $rowsInserted = 0;
     $totalRows = 0;
-    foreach ($rows as $row) {
+    //$dup = [];
+    foreach ($data as $row) {
+      // Check if 'name' key exists in the row
+      if (!isset($row['name'])) {
+        // Log or handle the case where 'name' key is missing
+        continue; // Skip this row and proceed to the next one
+      }
       $where = [
         'name' => $row['name']
       ];
-      $data = University::where($where)->count();
-      if ($data == 0) {
-        University::create([
-          'name' => $row['name'],
-          'slug' => slugify($row['name']),
-          'address' => $row['address'],
-          'city' => $row['city'],
-          'city_slug' => slugify($row['city']),
-          'state' => $row['state'],
-          'state_slug' => slugify($row['state']),
-          'country' => $row['country'],
-          'founded' => $row['founded'],
-          'university_rank' => $row['university_rank'],
-          'qs_rank' => $row['qs_rank'],
-          'us_world_rank' => $row['us_world_rank'],
-          'institute_type_id' => $row['institute_type_id'],
-          'destination_id' => $row['destination_id'],
-        ]);
+      $isUniversityExist = University::where($where)->exists();
+      if (!$isUniversityExist) {
+        $field = new University();
+        $field->name = $row['name'];
+        $field->address = $row['address'];
+        $field->city = $row['city'];
+        $field->city_slug = slugify($row['city']);
+        $field->state = $row['state'];
+        $field->state_slug = slugify($row['state']);
+        $field->country = $row['country'];
+        $field->founded = $row['founded'];
+        $field->university_rank = $row['university_rank'];
+        $field->qs_rank = $row['qs_rank'];
+        $field->us_world_rank = $row['us_world_rank'];
+        $field->institute_type_id = $row['institute_type_id'];
+        $field->destination_id = $row['destination_id'];
+        $field->save();
         $rowsInserted++;
       }
       $totalRows++;
     }
-    if ($rowsInserted > 0) {
-      session()->flash('smsg', $rowsInserted . ' out of ' . $totalRows . ' rows imported succesfully.');
+    //dd($dup);
+    if ($totalRows > 0) {
+      if ($rowsInserted > 0) {
+        session()->flash('smsg', $rowsInserted . ' out of ' . $totalRows . ' rows imported successfully.');
+      } else {
+        session()->flash('emsg', 'No new data imported. All rows already exist or duplicate rows found.');
+      }
     } else {
-      session()->flash('emsg', 'Data not imported. Duplicate rows found.');
+      session()->flash('emsg', 'No data found for import.');
     }
   }
 

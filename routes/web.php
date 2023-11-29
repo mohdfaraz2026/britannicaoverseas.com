@@ -56,6 +56,7 @@ use App\Http\Controllers\front\UniversityProfileFc;
 use App\Http\Controllers\front\UniversityReviewFc;
 use App\Http\Controllers\front\UniversityScholarshipListFc;
 use App\Http\Controllers\student\ApplyProgramFc;
+use App\Http\Controllers\student\BookDemoC;
 use App\Http\Controllers\student\StudentFc;
 use App\Http\Controllers\student\StudentLoginFc;
 use App\Http\Controllers\TestController;
@@ -508,6 +509,11 @@ Route::prefix('common')->group(function () {
   Route::get('/slugify', [CommonController::class, 'slugify']);
 });
 
+/* BOOK DEMO FORM */
+Route::prefix('book-demo')->group(function () {
+  Route::get('/', [BookDemoC::class, 'index']);
+  Route::post('save-info', [BookDemoC::class, 'saveInfo']);
+});
 
 /* FRONT ROUTES */
 Route::get('add-program', [TestController::class, 'index']);

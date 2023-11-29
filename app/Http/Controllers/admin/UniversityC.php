@@ -187,7 +187,7 @@ class UniversityC extends Controller
     session()->flash('smsg', 'Record has been updated successfully.');
     return redirect('admin/university');
   }
-  public function Import(Request $request)
+  public function ImportO(Request $request)
   {
     // printArray($data->all());
     // die;
@@ -198,13 +198,62 @@ class UniversityC extends Controller
     if ($file) {
       try {
         $result = Excel::import(new UniversityImport, $file);
-        // session()->flash('smsg', 'Data has been imported succesfully.');
+
         return redirect('admin/university');
       } catch (\Exception $ex) {
         dd($ex);
       }
     }
   }
+  public function import(Request $request)
+  {
+    $request->validate([
+      'file' => 'required|mimes:xlsx,csv,xls'
+    ]);
+    $filePath = $request->file;
+
+    $import = new UniversityImport();
+    $importedData = Excel::toCollection($import, $filePath)->first();
+
+    $totalRows = $importedData->count();
+    $totalInsertedRows = 0;
+
+    foreach ($importedData as $row) {
+      $university = University::where('name', $row['name'])->first();
+
+      if (!$university) {
+        University::create([
+          'name' => $row['name'],
+          'address' => $row['address'],
+          'city' => $row['city'],
+          'city_slug' => slugify($row['city']),
+          'state' => $row['state'],
+          'state_slug' => slugify($row['state']),
+          'country' => $row['country'],
+          'founded' => $row['founded'],
+          'university_rank' => $row['university_rank'],
+          'qs_rank' => $row['qs_rank'],
+          'us_world_rank' => $row['us_world_rank'],
+          'institute_type_id' => $row['institute_type_id'],
+          'destination_id' => $row['destination_id'],
+        ]);
+        $totalInsertedRows++;
+      }
+    }
+
+    //return "Total rows: $totalRows, Total inserted rows: $totalInsertedRows";
+    if ($totalRows > 0) {
+      if ($totalInsertedRows > 0) {
+        session()->flash('smsg', $totalInsertedRows . ' out of ' . $totalRows . ' rows imported successfully.');
+      } else {
+        session()->flash('emsg', 'No new data imported. All rows already exist or duplicate rows found.');
+      }
+    } else {
+      session()->flash('emsg', 'No data found for import.');
+    }
+    return redirect('admin/university');
+  }
+
   public function export()
   {
     //echo "faraz";
