@@ -117,7 +117,7 @@ class UniversityC extends Controller
     $field->seo_rating = $request['seo_rating'];
     $field->save();
     session()->flash('smsg', 'New record has been added successfully.');
-    return redirect('admin/university');
+    return redirect('admin/university/add');
   }
   public function delete($id)
   {
@@ -187,24 +187,6 @@ class UniversityC extends Controller
     session()->flash('smsg', 'Record has been updated successfully.');
     return redirect('admin/university');
   }
-  public function ImportO(Request $request)
-  {
-    // printArray($data->all());
-    // die;
-    $request->validate([
-      'file' => 'required|mimes:xlsx,csv,xls'
-    ]);
-    $file = $request->file;
-    if ($file) {
-      try {
-        $result = Excel::import(new UniversityImport, $file);
-
-        return redirect('admin/university');
-      } catch (\Exception $ex) {
-        dd($ex);
-      }
-    }
-  }
   public function import(Request $request)
   {
     $request->validate([
@@ -252,7 +234,7 @@ class UniversityC extends Controller
     } else {
       session()->flash('emsg', 'No data found for import.');
     }
-    return redirect('admin/university');
+    return redirect('admin/university/add');
   }
 
   public function export()
@@ -277,5 +259,33 @@ class UniversityC extends Controller
         dd($ex);
       }
     }
+  }
+
+
+  public function add(Request $request, $id = null)
+  {
+    $instType = InstituteType::all();
+    $destinations = Destination::all();
+    $countries = Country::all();
+    $states = State::all();
+    if ($id != null) {
+      $sd = University::find($id);
+      if (!is_null($sd)) {
+        $ft = 'edit';
+        $url = url('admin/university/update/' . $id);
+        $title = 'Update';
+      } else {
+        return redirect('admin/university');
+      }
+    } else {
+      $ft = 'add';
+      $url = url('admin/university/store');
+      $title = 'Add New';
+      $sd = '';
+    }
+    $page_title = "Add University";
+    $page_route = "university";
+    $data = compact('sd', 'ft', 'url', 'title', 'page_title', 'page_route', 'instType', 'countries', 'states', 'destinations');
+    return view('admin.add-university')->with($data);
   }
 }

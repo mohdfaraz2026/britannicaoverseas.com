@@ -280,7 +280,7 @@ Route::middleware(['adminLoggedIn'])->group(function () {
       Route::get('', [UniversityC::class, 'index']);
       Route::post('/store', [UniversityC::class, 'store']);
       Route::get('/delete/{id}', [UniversityC::class, 'delete']);
-      Route::get('/update/{id}', [UniversityC::class, 'index']);
+      Route::get('/update/{id}', [UniversityC::class, 'add']);
       Route::post('/update/{id}', [UniversityC::class, 'update']);
       Route::post('/import', [UniversityC::class, 'import']);
       Route::post('/bulk-update-import', [UniversityC::class, 'bulkUpdateImport']);

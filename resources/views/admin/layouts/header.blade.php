@@ -27,7 +27,6 @@
   <link href="{{ url('backend/') }}/assets/libs/admin-resources/jquery.vectormap/jquery-jvectormap-1.2.2.css"
     rel="stylesheet" type="text/css" />
 
-
   <!-- Bootstrap Css -->
   <link href="{{ url('backend/') }}/assets/css/bootstrap.min.css" id="bootstrap-style" rel="stylesheet"
     type="text/css" />
@@ -90,20 +89,24 @@
           <div class="navbar-brand-box">
             <a href="{{ url('admin') }}" class="logo logo-dark">
               <span class="logo-sm">
-                <img src="{{ url('backend/') }}/assets/images/logo-sm.svg" alt="{{ Config('app.name') }}" height="24" />
+                <img src="{{ url('backend/') }}/assets/images/logo-sm.svg" alt="{{ Config('app.name') }}"
+                  height="24" />
               </span>
               <span class="logo-lg">
-                <img src="{{ url('backend/') }}/assets/images/logo-sm.svg" alt="{{ Config('app.name') }}" height="24" />
+                <img src="{{ url('backend/') }}/assets/images/logo-sm.svg" alt="{{ Config('app.name') }}"
+                  height="24" />
                 <span class="logo-txt">Study Abroad</span>
               </span>
             </a>
 
             <a href="{{ url('admin') }}" class="logo logo-light">
               <span class="logo-sm">
-                <img src="{{ url('backend/') }}/assets/images/logo-sm.svg" alt="{{ Config('app.name') }}" height="24" />
+                <img src="{{ url('backend/') }}/assets/images/logo-sm.svg" alt="{{ Config('app.name') }}"
+                  height="24" />
               </span>
               <span class="logo-lg">
-                <img src="{{ url('backend/') }}/assets/images/logo-sm.svg" alt="{{ Config('app.name') }}" height="24" />
+                <img src="{{ url('backend/') }}/assets/images/logo-sm.svg" alt="{{ Config('app.name') }}"
+                  height="24" />
                 <span class="logo-txt">Study Abroad</span>
               </span>
             </a>
@@ -172,8 +175,8 @@
                       role="button">
                       <span data-key="t-authentication">Students</span>
                     </a>
-                    <a class="dropdown-item dropdown-toggle arrow-none" href="{{ aurl('leads/add') }}" id="topnav-auth"
-                      role="button">
+                    <a class="dropdown-item dropdown-toggle arrow-none" href="{{ aurl('leads/add') }}"
+                      id="topnav-auth" role="button">
                       <span data-key="t-authentication">Add Student</span>
                     </a>
                   </div>
@@ -214,8 +217,8 @@
                       id="topnav-auth" role="button">
                       <span data-key="t-authentication">Course Specialization</span>
                     </a>
-                    <a class="dropdown-item dropdown-toggle arrow-none" href="{{ aurl('Programs') }}" id="topnav-auth"
-                      role="button">
+                    <a class="dropdown-item dropdown-toggle arrow-none" href="{{ aurl('Programs') }}"
+                      id="topnav-auth" role="button">
                       <span data-key="t-authentication">Programs</span>
                     </a>
                   </div>
@@ -241,15 +244,18 @@
                       id="topnav-auth" role="button">
                       <span data-key="t-authentication">Course Mode</span>
                     </a>
-                    <a class="dropdown-item dropdown-toggle arrow-none" href="{{ aurl('university') }}" id="topnav-auth"
-                      role="button">
+                    <a class="dropdown-item dropdown-toggle arrow-none" href="{{ aurl('university') }}"
+                      id="topnav-auth" role="button">
                       <span data-key="t-authentication">University</span>
+                    </a>
+                    <a class="dropdown-item dropdown-toggle arrow-none" href="{{ aurl('university/add') }}"
+                      id="topnav-auth" role="button">
+                      <span data-key="t-authentication">Add University</span>
                     </a>
                     <a class="dropdown-item dropdown-toggle arrow-none" href="{{ aurl('university-reviews') }}"
                       id="topnav-auth" role="button">
                       <span data-key="t-authentication">University Reviews</span>
                     </a>
-
                   </div>
                 </div>
               </li>
@@ -299,8 +305,8 @@
                 </a>
                 <div class="dropdown-menu" aria-labelledby="topnav-more">
                   <div class="dropdown">
-                    <a class="dropdown-item dropdown-toggle arrow-none" href="{{ aurl('services') }}" id="topnav-auth"
-                      role="button">
+                    <a class="dropdown-item dropdown-toggle arrow-none" href="{{ aurl('services') }}"
+                      id="topnav-auth" role="button">
                       <span data-key="t-authentication">Services</span>
                     </a>
                     <a class="dropdown-item dropdown-toggle arrow-none" href="{{ aurl('exams') }}" id="topnav-auth"
@@ -315,8 +321,8 @@
                 </div>
               </li>
               <li class="nav-item dropdown">
-                <a class="nav-link dropdown-toggle arrow-none" href="{{ aurl('upload-files') }}" id="topnav-dashboard"
-                  role="button" title="Dashboard">
+                <a class="nav-link dropdown-toggle arrow-none" href="{{ aurl('upload-files') }}"
+                  id="topnav-dashboard" role="button" title="Dashboard">
                   Upload Files
                 </a>
               </li>

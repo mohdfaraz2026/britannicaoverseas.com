@@ -9,14 +9,12 @@
         <div class="col-12">
           <div class="page-title-box d-sm-flex align-items-center justify-content-between">
             <h4 class="mb-sm-0 font-size-18">{{ $page_title }}</h4>
-
             <div class="page-title-right">
               <ol class="breadcrumb m-0">
                 <li class="breadcrumb-item"><a href="{{ url('/admin/') }}"><i class="mdi mdi-home-outline"></i></a></li>
                 <li class="breadcrumb-item active" aria-current="page">{{ $page_title }}</li>
               </ol>
             </div>
-
           </div>
         </div>
       </div>
@@ -30,103 +28,6 @@
       <div class="row">
         <div class="col-xl-12">
           <div class="card">
-            <div class="card-header">
-              <h4 class="card-title">
-                {{ $title }} Record
-                <span style="float:right;">
-                  <button class="btn btn-xs btn-info tglBtn hide-this">+</button>
-                  <button class="btn btn-xs btn-info tglBtn">-</button>
-                </span>
-              </h4>
-            </div>
-            <div class="card-body {{ $ft == 'edit' ? '' : 'hide-thi' }}" id="tblCDiv">
-              <!-- IMPORT FORM START -->
-              <x-ImportForm :pageRoute="$page_route" fileName="university"></x-ImportForm>
-              <hr>
-              <!-- IMPORT FORM END -->
-              <form action="{{ $url }}" class="needs-validation" method="post" enctype="multipart/form-data"
-                novalidate>
-                @csrf
-                <div class="row">
-                  <div class="col-md-3 col-sm-12 mb-3">
-                    <x-InputField type="text" label="Name" name="name" id="name" :ft="$ft"
-                      :sd="$sd" required="required">
-                    </x-InputField>
-                  </div>
-                  <div class="col-md-3 col-sm-12 mb-3">
-                    <x-SelectField label="Destination" name="destination_id" id="destination_id" savev="id"
-                      showv="destination_name" :list="$destinations" :ft="$ft" :sd="$sd" required="required">
-                    </x-SelectField>
-                  </div>
-                  <div class="col-md-3 col-sm-12 mb-3 hide-this">
-                    <x-InputField type="text" label="Country" name="country" id="country" :ft="$ft"
-                      :sd="$sd">
-                    </x-InputField>
-                  </div>
-                  <!-- <div class="col-md-3 col-sm-12 mb-3">
-                                                                <x-SelectField label="Country" name="country" id="country" savev="nicename" showv="nicename" :list="$countries" :ft="$ft" :sd="$sd" required="required"></x-SelectField>
-                                                              </div> -->
-                  <div class="col-md-3 col-sm-12 mb-3">
-                    <x-DatalistField type="text" label="State" name="state" id="state" savev="nicename"
-                      showv="state_name" :list="$states" :ft="$ft" :sd="$sd"></x-DatalistField>
-                  </div>
-                  <div class="col-md-3 col-sm-12 mb-3">
-                    <x-InputField type="text" label="City" name="city" id="city" :ft="$ft"
-                      :sd="$sd"></x-InputField>
-                  </div>
-                  <div class="col-md-3 col-sm-12 mb-3">
-                    <x-InputField type="text" label="Address" name="address" id="address" :ft="$ft"
-                      :sd="$sd">
-                    </x-InputField>
-                  </div>
-                  <div class="col-md-3 col-sm-12 mb-3">
-                    <x-SelectField label="Institute Type" name="institute_type_id" id="institute_type_id" savev="id"
-                      showv="type" :list="$instType" :ft="$ft" :sd="$sd"></x-SelectField>
-                  </div>
-                  <div class="col-md-3 col-sm-12 mb-3">
-                    <x-InputField type="text" label="Founded" name="founded" id="founded" :ft="$ft"
-                      :sd="$sd">
-                    </x-InputField>
-                  </div>
-                  <div class="col-md-3 col-sm-12 mb-3">
-                    <x-InputField type="number" label="University Rank" name="university_rank" id="university_rank"
-                      :ft="$ft" :sd="$sd"></x-InputField>
-                  </div>
-                  <div class="col-md-3 col-sm-12 mb-3">
-                    <x-InputField type="number" label="QS Rank" name="qs_rank" id="qs_rank" :ft="$ft"
-                      :sd="$sd">
-                    </x-InputField>
-                  </div>
-                  <div class="col-md-3 col-sm-12 mb-3">
-                    <x-InputField type="number" label="US World Rank" name="us_world_rank" id="us_world_rank"
-                      :ft="$ft" :sd="$sd"></x-InputField>
-                  </div>
-                  <div class="col-md-3 col-sm-12 mb-3">
-                    <x-InputField type="file" label="Logo" name="logo" id="logo" :ft="$ft"
-                      :sd="$sd"></x-InputField>
-                  </div>
-                  <div class="col-md-3 col-sm-12 mb-3">
-                    <x-InputField type="file" label="Banner" name="banner" id="banner" :ft="$ft"
-                      :sd="$sd"></x-InputField>
-                  </div>
-                </div>
-                <hr>
-
-                <!--  SEO INPUT FIELD COMPONENT START -->
-                <x-SeoField :ft="$ft" :sd="$sd"></x-SeoField>
-                <!--  SEO INPUT FIELD COMPONENT END  -->
-
-                @if ($ft == 'add')
-                  <button type="reset" class="btn btn-sm btn-warning  mr-1"><i class="ti-trash"></i> Reset</button>
-                @endif
-                @if ($ft == 'edit')
-                  <a href="{{ aurl($page_route) }}" class="btn btn-sm btn-info "><i class="ti-trash"></i> Cancel</a>
-                @endif
-                <button class="btn btn-sm btn-primary" type="submit">Submit</button>
-              </form>
-            </div>
-          </div>
-          <div class="card">
             <div class="card-body" id="tblCDiv">
               <form class="needs-validation" method="get" enctype="multipart/form-data" novalidate>
 
@@ -135,8 +36,7 @@
                     <div class="form-group">
                       <label>Search University by Name, City, State</label>
                       <input name="search" id="search" type="text" class="form-control"
-                        placeholder="Search University by Name, City, State" value="{{ $_GET['search'] ?? '' }}"
-                        required>
+                        placeholder="Search University by Name, City, State" value="{{ $_GET['search'] ?? '' }}" required>
                       <span class="text-danger" id="search-err">
                         @error('search')
                           {{ $message }}
@@ -153,11 +53,6 @@
               </form>
             </div>
           </div>
-          <!-- end card -->
-        </div>
-      </div>
-      <div class="row">
-        <div class="col-12">
           <div class="card">
             <div class="card-header">
               <h4 class="card-title">
@@ -246,8 +141,7 @@
                       <td>
                         @if ($row->meta_title != null)
                           <button type="button" class="btn btn-xs btn-outline-info waves-effect waves-light"
-                            data-bs-toggle="modal"
-                            data-bs-target="#SeoModalScrollable{{ $row->id }}">View</button>
+                            data-bs-toggle="modal" data-bs-target="#SeoModalScrollable{{ $row->id }}">View</button>
                           <div class="modal fade" id="SeoModalScrollable{{ $row->id }}" tabindex="-1"
                             role="dialog" aria-labelledby="SeoModalScrollableTitle{{ $row->id }}"
                             aria-hidden="true">
@@ -299,33 +193,6 @@
                 </tbody>
               </table>
               {!! $rows->links('pagination::bootstrap-5') !!}
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="row">
-        <div class="col-xl-12">
-          <div class="card">
-            <div class="card-header">
-              <h4 class="card-title">Bulk Update</h4>
-            </div>
-            <div class="card-body" id="tblCDiv">
-              <form method="post" action="{{ url('admin/' . $page_route . '/bulk-update-import') }}" id="import_csv"
-                enctype="multipart/form-data">
-                @csrf
-                <div class="row">
-                  <div class="form-group col-md-4 mb-3">
-                    <label>Select Excel File</label>
-                    <input type="file" name="file" id="file" required class="form-control mb-2 mr-sm-2" />
-                  </div>
-                  <div class="form-group col-md-4 mb-3">
-                    <label>&nbsp;&nbsp;</label>
-                    <button style="margin-top:28px" type="submit" name="import_csv" class="btn btn-sm btn-info"
-                      id="import_csv_btn">Import</button>
-                  </div>
-                </div>
-              </form>
-
             </div>
           </div>
         </div>
