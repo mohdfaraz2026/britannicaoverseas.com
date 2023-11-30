@@ -35,9 +35,10 @@
                 <div class="row">
                   <div class="col-md-6 col-sm-12 mb-3">
                     <div class="form-group">
-                      <label>Search University by Name, City, State</label>
+                      <label>Search University by Name, City, State and Country</label>
                       <input name="search" id="search" type="text" class="form-control"
-                        placeholder="Search University by Name, City, State" value="{{ $_GET['search'] ?? '' }}" required>
+                        placeholder="Search University by Name, City, State and Country"
+                        value="{{ $_GET['search'] ?? '' }}" required>
                       <span class="text-danger" id="search-err">
                         @error('search')
                           {{ $message }}
