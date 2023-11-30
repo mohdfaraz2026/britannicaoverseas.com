@@ -91,11 +91,9 @@
                     </th>
                     <th>Sr. No.</th>
                     <th>Name</th>
-                    <th>Destination</th>
                     <th>Address</th>
-                    <th>Other detail</th>
-                    <th>Logo</th>
-                    <th>Banner</th>
+                    <th>Rank</th>
+                    <th>Logo/Banner</th>
                     <th>Permission</th>
                     <th>SEO</th>
                     <th>Action</th>
@@ -110,33 +108,30 @@
                         <label for="chk{{ $row->id }}">&nbsp;</label>
                       </td>
                       <td>{{ $i }}</td>
-                      <td>{{ $row->name }}</td>
-                      <td>{{ $row->getDestination->destination_name ?? 'N/A' }}</td>
                       <td>
-                        {{ $row->address }} <br>
-                        {{ $row->city }} <br>
-                        {{ $row->state }} <br>
-                        {{ $row->country }} <br>
+                        <b>Name</b> : {{ $row->name }} <br>
+                        <b>Destination</b> : {{ $row->getDestination->destination_name ?? 'N/A' }} <br>
+                        <b>Founded</b> : {{ $row->founded }} <br>
+                        <b>Inst Type</b> : {{ $row->getInstType->type ?? 'N/A' }}
                       </td>
                       <td>
-                        Founded : {{ $row->founded }} <br>
-                        University Rank : {{ $row->university_rank }} <br>
-                        QS Rank : {{ $row->qs_rank }} <br>
-                        US World Rank : {{ $row->us_world_rank }} <br>
-                        Inst Type : {{ $row->getInstType->type ?? 'N/A' }} <br>
+                        <b>Address</b> : {{ $row->address ?? 'N/A' }} <br>
+                        <b>City</b> : {{ $row->city ?? 'N/A' }} <br>
+                        <b>State</b> : {{ $row->state ?? 'N/A' }} <br>
+                        <b>Country</b> : {{ $row->country ?? 'N/A' }}
                       </td>
                       <td>
-                        @if ($row->logo_path != null)
-                          <img src="{{ asset($row->logo_path) }}" alt="" height="20" width="20">
-                        @else
-                          N/A
-                        @endif
+                        <b>University Rank</b> : {{ $row->university_rank ?? 'N/A' }} <br>
+                        <b>QS Rank</b> : {{ $row->qs_rank ?? 'N/A' }} <br>
+                        <b>US World Rank</b> : {{ $row->us_world_rank ?? 'N/A' }}
+                      </td>
                       <td>
-                        @if ($row->banner_path != null)
-                          <img src="{{ asset($row->banner_path) }}" alt="" height="20" width="20">
-                        @else
-                          N/A
-                        @endif
+                        Logo : {!! $row->logo_path != null
+                            ? '<a href="' . asset($row->logo_path) . '" target="_blank"><i class="fa fa-image" aria-hidden="true"></i></a>'
+                            : 'N/A' !!} <br>
+                        Banner : {!! $row->banner_path != null
+                            ? '<a href="' . asset($row->banner_path) . '" target="_blank"><i class="fa fa-image" aria-hidden="true"></i></a>'
+                            : 'N/A' !!}
                       </td>
                       <td id="statustd{{ $row->id }}">
                         <table class="table-sm ">
@@ -225,8 +220,8 @@
             <hr>
             <div class="card-body">
               <div class="hide-this w100 float-left sbmtBtndiv" id="submitBtn">
-                <a onclick="bulkDelete()" href="javascript:void()" data-toggle="tooltip"
-                  class="btn btn-sm btn-outlin btn-primary" value="delete" title="Click to delete">Delete</a>
+                {{-- <a onclick="bulkDelete()" href="javascript:void()" data-toggle="tooltip"
+                  class="btn btn-sm btn-outlin btn-primary" value="delete" title="Click to delete">Delete</a> --}}
 
                 <a onclick="bulkUpdate('status','1')" href="javascript:void()" data-toggle="tooltip"
                   class="btn btn-sm btn-outline btn-success" title="Active">
