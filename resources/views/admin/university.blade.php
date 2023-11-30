@@ -252,6 +252,43 @@
       }
     });
 
+    // ORDER BY, LIMIT PER PAGE
+    $(document).ready(function() {
+      $('#limit_per_page').change(function() {
+        var selectedValue = $(this).val(); // Get the selected value
+        var currentUrl = new URL(window.location.href); // Get the current URL
+        var searchParams = currentUrl.searchParams;
+        // Update or set the 'limit_per_page' query parameter
+        searchParams.set('limit_per_page', selectedValue);
+        // Update the URL by replacing the existing query string
+        currentUrl.search = searchParams.toString();
+        // Reload the page with the updated URL
+        window.location.href = currentUrl.href;
+      });
+      $('#order_by').change(function() {
+        var selectedValue = $(this).val(); // Get the selected value
+        var currentUrl = new URL(window.location.href); // Get the current URL
+        var searchParams = currentUrl.searchParams;
+        // Update or set the 'order_by' query parameter
+        searchParams.set('order_by', selectedValue);
+        // Update the URL by replacing the existing query string
+        currentUrl.search = searchParams.toString();
+        // Reload the page with the updated URL
+        window.location.href = currentUrl.href;
+      });
+      $('#order_in').change(function() {
+        var selectedValue = $(this).val(); // Get the selected value
+        var currentUrl = new URL(window.location.href); // Get the current URL
+        var searchParams = currentUrl.searchParams;
+        // Update or set the 'order_in' query parameter
+        searchParams.set('order_in', selectedValue);
+        // Update the URL by replacing the existing query string
+        currentUrl.search = searchParams.toString();
+        // Reload the page with the updated URL
+        window.location.href = currentUrl.href;
+      });
+    });
+
     // CHECK ALL CHECKBOX
     $(document).ready(function() {
       $('#check_all').on('click', function() {

@@ -20,9 +20,9 @@ class UniversityC extends Controller
 {
   public function index(Request $request, $id = null)
   {
-    $limit_per_page = 10;
-    $order_by = 'name';
-    $order_in = 'ASC';
+    $limit_per_page = $request->limit_per_page ?? 10;
+    $order_by = $request->order_by ?? 'name';
+    $order_in = $request->order_in ?? 'ASC';
     $rows = University::orderBy($order_by, $order_in);
     if ($request->has('search') && $request->search != '') {
       $rows = $rows->where('name', 'like', '%' . $request->search . '%')->orWhere('country', 'like', '%' . $request->search . '%')->orWhere('city', 'like', '%' . $request->search . '%')->orWhere('state', 'like', '%' . $request->search . '%');
@@ -38,7 +38,7 @@ class UniversityC extends Controller
     $countries = Country::all();
     $states = State::all();
 
-    $lpp = ['10', '20', '50', '100'];
+    $lpp = ['10', '20', '50'];
     $orderColumns = ['Name' => 'name', 'Date' => 'created_at', 'City' => 'city', 'State' => 'state', 'Country' => 'country'];
 
     if ($id != null) {
