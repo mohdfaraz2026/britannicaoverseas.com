@@ -20,11 +20,14 @@ class UniversityC extends Controller
 {
   public function index(Request $request, $id = null)
   {
-    $rows = University::orderBy('name');
+    $limit_per_page = 10;
+    $order_by = 'name';
+    $order_in = 'ASC';
+    $rows = University::orderBy($order_by, $order_in);
     if ($request->has('search') && $request->search != '') {
       $rows = $rows->where('name', 'like', '%' . $request->search . '%')->orWhere('country', 'like', '%' . $request->search . '%')->orWhere('city', 'like', '%' . $request->search . '%')->orWhere('state', 'like', '%' . $request->search . '%');
     }
-    $rows = $rows->paginate(10)->withQueryString();
+    $rows = $rows->paginate($limit_per_page)->withQueryString();
 
     $cp = $rows->currentPage();
     $pp = $rows->perPage();
@@ -34,6 +37,10 @@ class UniversityC extends Controller
     $destinations = Destination::all();
     $countries = Country::all();
     $states = State::all();
+
+    $lpp = ['10', '20', '50', '100'];
+    $orderColumns = ['Name' => 'name', 'Date' => 'created_at', 'City' => 'city', 'State' => 'state', 'Country' => 'country'];
+
     if ($id != null) {
       $sd = University::find($id);
       if (!is_null($sd)) {
@@ -51,7 +58,7 @@ class UniversityC extends Controller
     }
     $page_title = "University";
     $page_route = "university";
-    $data = compact('rows', 'sd', 'ft', 'url', 'title', 'page_title', 'page_route', 'instType', 'countries', 'states', 'i', 'destinations');
+    $data = compact('rows', 'sd', 'ft', 'url', 'title', 'page_title', 'page_route', 'instType', 'countries', 'states', 'i', 'destinations', 'limit_per_page', 'order_by', 'order_in', 'lpp', 'orderColumns');
     return view('admin.university')->with($data);
   }
   public function store(Request $request)

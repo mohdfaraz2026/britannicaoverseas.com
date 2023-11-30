@@ -1,6 +1,7 @@
 @extends('admin.layouts.main')
 @push('title')
   <title>{{ $page_title }}</title>
+  <meta name="csrf-token" content="{{ csrf_token() }}">
 @endpush
 @section('main-section')
   <div class="page-content">
@@ -55,17 +56,39 @@
           </div>
           <div class="card">
             <div class="card-header">
-              <h4 class="card-title">
-                {{ $page_title }} List
-                <span style="float:right;" class="hide-thi">
-                  <a href="{{ aurl($page_route . '/export/') }}" class="btn btn-xs btn-success">Export</a>
-                </span>
-              </h4>
+              <div style="float:left;">
+                <label>
+                  Show
+                  <select name="limit_per_page" id="limit_per_page" class="">
+                    @foreach ($lpp as $lpp)
+                      <option value="{{ $lpp }}" {{ $limit_per_page == $lpp ? 'selected' : '' }}>
+                        {{ $lpp }}</option>
+                    @endforeach
+                  </select>
+                  entries
+                </label>
+                <select name="order_by" id="order_by">
+                  @foreach ($orderColumns as $key => $value)
+                    <option value="{{ $value }}" <?php echo $order_by == $value ? 'selected' : ''; ?>>{{ $key }}</option>
+                  @endforeach
+                </select>
+                <select name="order_in" id="order_in">
+                  <option value="ASC" {{ $order_in == 'ASC' ? 'selected' : '' }}>ASC</option>
+                  <option value="DESC" {{ $order_in == 'DESC' ? 'selected' : '' }}>DESC</option>
+                </select>
+              </div>
+              <div style="float:right;">
+                <a href="{{ aurl($page_route . '/export/') }}" class="btn btn-xs btn-success">Export</a>
+              </div>
             </div>
             <div class="card-body">
               <table id="datatabl" class="table table-bordered dt-responsive nowrap w-100">
                 <thead>
                   <tr>
+                    <th>
+                      <input type="checkbox" name="check_all" id="check_all" value=""
+                        class="check-all-chkbox filled-in chk-col-primary" />
+                    </th>
                     <th>Sr. No.</th>
                     <th>Name</th>
                     <th>Destination</th>
@@ -81,6 +104,11 @@
                 <tbody>
                   @foreach ($rows as $row)
                     <tr id="row{{ $row->id }}">
+                      <td>
+                        <input type="checkbox" name="selected_id[]" id="chk{{ $row->id }}"
+                          class="checkbox check-chkbox filled-in chk-col-info" value="{{ $row->id }}" />
+                        <label for="chk{{ $row->id }}">&nbsp;</label>
+                      </td>
                       <td>{{ $i }}</td>
                       <td>{{ $row->name }}</td>
                       <td>{{ $row->getDestination->destination_name ?? 'N/A' }}</td>
@@ -99,13 +127,13 @@
                       </td>
                       <td>
                         @if ($row->logo_path != null)
-                          <img src="{{ asset($row->logo_path) }}" alt="" height="80" width="80">
+                          <img src="{{ asset($row->logo_path) }}" alt="" height="20" width="20">
                         @else
                           N/A
                         @endif
                       <td>
                         @if ($row->banner_path != null)
-                          <img src="{{ asset($row->banner_path) }}" alt="" height="80" width="80">
+                          <img src="{{ asset($row->banner_path) }}" alt="" height="20" width="20">
                         @else
                           N/A
                         @endif
@@ -117,10 +145,10 @@
                               <td>Status</td>
                               <td>
                                 <span id="astatus{{ $row->id }}"
-                                  class="badge bg-success {{ $row->status == 1 ? '' : 'hide-this' }}"
+                                  class="badge bg-success {{ $row->status == 1 ? '' : 'hide-this' }} active_status"
                                   onclick="changeStatus('{{ $row->id }}','status','0')">Active</span>
                                 <span id="istatus{{ $row->id }}"
-                                  class="badge bg-danger {{ $row->status == 0 ? '' : 'hide-this' }}"
+                                  class="badge bg-danger {{ $row->status == 0 ? '' : 'hide-this' }} inactive_status"
                                   onclick="changeStatus('{{ $row->id }}','status','1')">Inactive</span>
                               </td>
                             </tr>
@@ -194,12 +222,145 @@
               </table>
               {!! $rows->links('pagination::bootstrap-5') !!}
             </div>
+            <hr>
+            <div class="card-body">
+              <div class="hide-this w100 float-left sbmtBtndiv" id="submitBtn">
+                <a onclick="bulkDelete()" href="javascript:void()" data-toggle="tooltip"
+                  class="btn btn-sm btn-outlin btn-primary" value="delete" title="Click to delete">Delete</a>
+
+                <a onclick="bulkUpdate('status','1')" href="javascript:void()" data-toggle="tooltip"
+                  class="btn btn-sm btn-outline btn-success" title="Active">
+                  Active
+                </a>
+
+                <a onclick="bulkUpdate('status','0')" href="javascript:void()" data-toggle="tooltip"
+                  class="btn btn-sm btn-outline btn-danger" title="Inactive">
+                  Inactive
+                </a>
+                </span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </div>
   <script>
+    $.ajaxSetup({
+      headers: {
+        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+      }
+    });
+
+    // CHECK ALL CHECKBOX
+    $(document).ready(function() {
+      $('#check_all').on('click', function() {
+        if (this.checked) {
+          $('.checkbox').each(function() {
+            this.checked = true;
+            $(this).closest('tr').addClass('selectedRow');
+          });
+        } else {
+          $('.checkbox').each(function() {
+            this.checked = false;
+            $(this).closest('tr').removeClass('selectedRow');
+          });
+        }
+      });
+      $('.checkbox').on('click', function() {
+        if ($('.checkbox:checked').length == $('.checkbox').length) {
+          $('#check_all').prop('checked', true);
+        } else {
+          $('#check_all').prop('checked', false);
+        }
+      });
+      $('.checkbox').on('click', function() {
+        if ($('.checkbox:checked').length > 0) {
+          $('#submitBtn').show();
+        } else {
+          $('#submitBtn').hide();
+        }
+      });
+      $('#check_all').on('click', function() {
+        if ($('.checkbox:checked').length > 0) {
+          $('#submitBtn').show();
+        } else {
+          $('#submitBtn').hide();
+        }
+      });
+      $('.checkbox').click(function() {
+        if ($(this).is(':checked')) {
+          $(this).closest('tr').addClass('selectedRow');
+        } else {
+          $(this).closest('tr').removeClass('selectedRow');
+        }
+      });
+    });
+
+    // UPDATE BULK FIELD (STATUS)
+    function bulkUpdate(col, val) {
+      var tbl = 'universities';
+      var users_arr = [];
+      $(".checkbox:checked").each(function() {
+        var userid = $(this).val();
+        users_arr.push(userid);
+      });
+      $.ajax({
+        url: "{{ url('common/update-bulk-field') }}",
+        type: 'get',
+        data: {
+          ids: users_arr,
+          val: val,
+          col: col,
+          tbl: tbl
+        },
+        success: function(response) {
+          //alert(response.affected_rows);
+          if (response.affected_rows > '0') {
+            var h = 'Success';
+            var msg = response.affected_rows + ' rows updated successfully';
+            var type = 'success';
+          } else {
+            var h = 'Danger';
+            var msg = 'Not any record updated';
+            var type = 'danger';
+          }
+          showToastr(h, msg, type);
+          if (col == 'status' && val == 1) {
+            $('tr.selectedRow span.active_status').show();
+            $('tr.selectedRow span.inactive_status').hide();
+          } else if (col == 'status' && val == 0) {
+            $('tr.selectedRow span.active_status').hide();
+            $('tr.selectedRow span.inactive_status').show();
+          }
+        }
+      });
+
+    }
+    // DELETE BULK
+    function bulkDelete() {
+      var deleteConfirm = confirm("Are you sure?");
+      if (deleteConfirm == true) {
+        var tbl = 'universities';
+        var users_arr = [];
+        $(".checkbox:checked").each(function() {
+          var userid = $(this).val();
+          users_arr.push(userid);
+        });
+        $.ajax({
+          url: "{{ url('common/bulk-delete') }}",
+          type: 'get',
+          data: {
+            ids: users_arr,
+            tbl: tbl
+          },
+          success: function(response) {
+            location.reload(true);
+          }
+        });
+      }
+    }
+
     function changeStatus(id, col, val) {
       //alert(id);
       var tbl = 'universities';

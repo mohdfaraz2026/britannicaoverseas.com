@@ -31,7 +31,13 @@ class CommonController extends Controller
   }
   public function updateBulkField(Request $request)
   {
-    echo $result = DB::table($request->tbl)->whereIn('id', $request->ids)->update([$request->col => $request->val]);
+    $result = DB::table($request->tbl)->whereIn('id', $request->ids)->update([$request->col => $request->val]);
+    return response()->json(['affected_rows' => $result]);
+  }
+  public function bulkDelete(Request $request)
+  {
+    $result = DB::table($request->tbl)->whereIn('id', $request->ids)->delete();
+    return response()->json(['affected_rows' => $result]);
   }
 
 
