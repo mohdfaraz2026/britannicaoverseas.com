@@ -1,232 +1,955 @@
 @extends('front.layouts.main')
 @push('seo_meta_tag')
-  @include('front.layouts.static_page_meta_tag')
+@include('front.layouts.static_page_meta_tag')
 @endpush
 @section('main-section')
-  <!-- Breadcrumb -->
-  <div class="image-cover ed_detail_head lg" style="background:url({{ asset('front/') }}/assets/img/ub.jpg);"
-    data-overlay="8">
-    <div class="container">
+<style>
+  .sItems {
+    width: 100%;
+    height: 118px;
+    overflow: auto;
+    top: 0px;
+  }
+
+  .sItems ul {}
+
+  .sItems ul li {
+    border-bottom: 1px solid #eee;
+    text-align: left
+  }
+
+  .sItems ul li.active {
+    font-size: 15px;
+    text-align: left;
+    padding: 8px 15px;
+    display: block;
+    background: #ff57221c;
+    color: #da0b4e;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  .sItems ul li a {
+    padding: 8px 15px;
+    display: block
+  }
+
+  .sItems ul li a:hover {
+    background: #da0b4e;
+    color: #fff
+  }
+</style>
+
+<!-- Breadcrumb -->
+<!-- <div class="image-cover ed_detail_head lg" style="background:url({{ asset('front/')}}/assets/img/ub.jpg);" data-overlay="8">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-12 col-md-12">
+        <div class="ed_detail_wrap light">
+          <ul class="cources_facts_list">
+            <li class="facts-1"><a href="{{ url('/') }}">Home</a></li>
+            <li class="facts-1">Services for students</li>
+          </ul>
+          <h1 class="big-header-capt cl_2 mt-4 mb-0">Services for Students</h1>
+          <p class="font-size-16 mb-0">When you choose Britannica Overseas Education, you are not just choosing a consultancy firm; you are choosing a partner that is dedicated to helping you achieve your dreams of studying abroad. Our services are designed to be comprehensive, empowering you to navigate every step of the study abroad journey with confidence and success.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> -->
+<!-- Breadcrumb -->
+
+<div class="image-cover half_banner" style="background:#0b2248 url(https://studyabroad.britannicaoverseas.com/front/assets/img/students-banner.jpg) no-repeat;">
+  <div class="container">
+    <!-- Type -->
+    <div class="row">
+      <div class="col-lg-12 col-md-12 col-sm-12">
+        <div class="banner-search-2 pt-heading">
+          <h1 class="cl_2 mb-0">Services for <b class="theme-cl"> Students </b> </h1>
+          <h4>Your Journey to a Prestigious Global University Starts Here!</h4>
+          <p>Your career goals are our priority, and we're dedicated to connecting you with the finest global universities. Join the countless successful students who are already realizing their academic dreams at renowned international schools. Your journey begins now!</p>
+          <strong>Why Britannica</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<section class=" pb-0 service-section">
+  <div class="container">
+    <div class="cat-10 pl-4 pr-4">
       <div class="row align-items-center">
-        <div class="col-lg-12 col-md-12">
-          <div class="ed_detail_wrap light">
-            <ul class="cources_facts_list">
-              <li class="facts-1"><a href="{{ url('/') }}">Home</a></li>
-              <li class="facts-1">Services for students</li>
-            </ul>
-            <h1 class="big-header-capt cl_2 mt-4 mb-0">Services for Students</h1>
-            <p class="font-size-16 mb-0">When you choose Britannica Overseas Education, you are not just choosing a
-              consultancy firm; you are choosing a partner that is dedicated to helping you achieve your dreams of
-              studying abroad. Our services are designed to be comprehensive, empowering you to navigate every step of the
-              study abroad journey with confidence and success.</p>
+        <div class="col-lg-7">
+          <div id="carouselExampleControls" class="carousel slide service-slide" data-ride="carousel">
+            <div class="carousel-inner">
+              <div class="carousel-item active">
+                <div class="about-short">
+                  <h3> 46 Countries & 1200+ University  <b class="theme-cl">Tie-Ups</b></h3>
+                  <hr>
+                  <p class="mb-4">With countless possibilities, let us help you discover the ideal fit for you</p>
+                  <span class="list_facts">
+                    <span class="list_facts_icons"><i class="ti-star"></i></span>
+                    <span class="list_facts_caption">
+                      <h4>Assisting through the Process</h4>
+                      <p>We stand with you, providing unwavering support from your first inquiry to your arrival at your desired university.</p>
+                    </span>
+                  </span>
+                  <span class="list_facts">
+                    <span class="list_facts_icons"><i class="ti-star"></i></span>
+                    <span class="list_facts_caption">
+                      <h4>Our records demonstrate our excellence</h4>
+                       <p>Our history is marked by the success stories of countless students who have made it to their dream universities.</p>
+                    </span>
+                  </span>
+                </div>
+              </div>
+              <div class="carousel-item">
+                 <div class="about-short">
+                  <h3> How do we aid students in  <b class="theme-cl"> their journey?</b></h3>
+                  <h4>Personalized Counseling </h4>
+                  <hr>
+                  <p class="mb-4">"We assure you that our counseling sessions will significantly aid you in selecting the academic path that best suits your career goals."</p>
+                  <span class="list_facts">
+                    <span class="list_facts_icons"><i class="ti-star"></i></span>
+                    <span class="list_facts_caption">
+                      <h4>Personalized Career-Centric Guidance</h4>
+                    </span>
+                  </span>
+
+                  <span class="list_facts">
+                    <span class="list_facts_icons"><i class="ti-star"></i></span>
+                    <span class="list_facts_caption">
+                      <h4>Shaping Your Future with Trendsetting Courses and Careers</h4>
+                    </span>
+                  </span>
+
+                  <span class="list_facts">
+                    <span class="list_facts_icons"><i class="ti-star"></i></span>
+                    <span class="list_facts_caption">
+                      <h4>Direct Interactions with University Delegates</h4>
+                    </span>
+                  </span>
+                   <span class="list_facts">
+                    <span class="list_facts_icons"><i class="ti-star"></i></span>
+                    <span class="list_facts_caption">
+                      <h4> Career Path Exploration </h4>
+                    </span>
+                  </span>
+                  <span class="list_facts">
+                    <span class="list_facts_icons"><i class="ti-star"></i></span>
+                    <span class="list_facts_caption">
+                      <h4>Education and Career Goal Alignment </h4>
+                    </span>
+                  </span>
+                </div>
+              </div>
+              <div class="carousel-item">
+                 <div class="about-short">
+                  <h3> Test   <b class="theme-cl">Training</b></h3>
+                  <hr>
+                  <p class="mb-4">Achieve your highest potential test scores effortlessly with the guidance of our certified, highly skilled, and dedicated tutors, who will expertly help you prepare for the tests you aim for.</p>
+                  <span class="list_facts">
+                    <span class="list_facts_icons"><i class="ti-star"></i></span>
+                    <span class="list_facts_caption">
+                      <h4>Personalized Study Plans and One-on-One Tutoring </h4>
+                    </span>
+                  </span>
+
+                  <span class="list_facts">
+                    <span class="list_facts_icons"><i class="ti-star"></i></span>
+                    <span class="list_facts_caption">
+                      <h4>Interactive Virtual Classrooms with No-Cost Preview Sessions</h4>
+                    </span>
+                  </span>
+
+                  <span class="list_facts">
+                    <span class="list_facts_icons"><i class="ti-star"></i></span>
+                    <span class="list_facts_caption">
+                      <h4>Simplified yet Exceptionally Effective Study Materials</h4>
+                    </span>
+                  </span>
+                   <span class="list_facts">
+                    <span class="list_facts_icons"><i class="ti-star"></i></span>
+                    <span class="list_facts_caption">
+                      <h4>Tutorials and Practice Exams Geared Toward Achieving High Scores</h4>
+                    </span>
+                  </span>
+                  <span class="list_facts">
+                    <span class="list_facts_icons"><i class="ti-star"></i></span>
+                    <span class="list_facts_caption">
+                      <h4>Progress Tracking and Improvement Strategic sessions </h4>
+                    </span>
+                  </span>
+                </div>
+              </div>
+              <div class="carousel-item">
+                 <div class="about-short">
+                  <h3>Picking the Right Course, Country, and   <b class="theme-cl"> University </b></h3>
+                  <hr>
+                  <p class="mb-4">We assist you in selecting the perfect course, university, and country that align with your career goals, academic aspirations, and financial considerations. </p>
+                  <span class="list_facts">
+                    <span class="list_facts_icons"><i class="ti-star"></i></span>
+                    <span class="list_facts_caption">
+                      <h4>Opt for well-informed academic and career choices.</h4>
+                    </span>
+                  </span>
+
+                  <span class="list_facts">
+                    <span class="list_facts_icons"><i class="ti-star"></i></span>
+                    <span class="list_facts_caption">
+                      <h4>Analyze universities based on their rankings, available courses, and scholarship offerings.</h4>
+                    </span>
+                  </span>
+
+                  <span class="list_facts">
+                    <span class="list_facts_icons"><i class="ti-star"></i></span>
+                    <span class="list_facts_caption">
+                      <h4>Explore course options at over 1200+ universities across 46 different countries</h4>
+                    </span>
+                  </span>
+                   <span class="list_facts">
+                    <span class="list_facts_icons"><i class="ti-star"></i></span>
+                    <span class="list_facts_caption">
+                      <h4>Evaluating Admission Requirements, Location and Environment</h4>
+                    </span>
+                  </span>
+                  <span class="list_facts">
+                    <span class="list_facts_icons"><i class="ti-star"></i></span>
+                    <span class="list_facts_caption">
+                      <h4>Assessing Cost of Living, Tuition and Work plus Study opportunities </h4>
+                    </span>
+                  </span>
+                </div>
+              </div>
+              <div class="carousel-item">
+                 <div class="about-short">
+                  <h3>Enrolment and  <b class="theme-cl">  Acceptance</b></h3>
+                  <hr>
+                  <p class="mb-4">Make the right intake selection, submit your applications in a timely and strategic manner to the courses and universities that best match your aspirations, and watch admission offers come quickly.</p>
+                  <span class="list_facts">
+                    <span class="list_facts_icons"><i class="ti-star"></i></span>
+                    <span class="list_facts_caption">
+                      <h4>Seamless applications for guaranteed admissions</h4>
+                    </span>
+                  </span>
+
+                  <span class="list_facts">
+                    <span class="list_facts_icons"><i class="ti-star"></i></span>
+                    <span class="list_facts_caption">
+                      <h4>Supported by Top-notch SOPs, LORs, and Resumes</h4>
+                    </span>
+                  </span>
+
+                  <span class="list_facts">
+                    <span class="list_facts_icons"><i class="ti-star"></i></span>
+                    <span class="list_facts_caption">
+                      <h4>Live application tracking and ongoing interaction with educational institutions</h4>
+                    </span>
+                  </span>
+                   <span class="list_facts">
+                    <span class="list_facts_icons"><i class="ti-star"></i></span>
+                    <span class="list_facts_caption">
+                      <h4>Interview preparation through Mock sessions</h4>
+                    </span>
+                  </span>
+                  <span class="list_facts">
+                    <span class="list_facts_icons"><i class="ti-star"></i></span>
+                    <span class="list_facts_caption">
+                      <h4>Timeline and Deadlines Management </h4>
+                    </span>
+                  </span>
+                </div>
+              </div>
+              <div class="carousel-item">
+                 <div class="about-short">
+                  <h3>Scholarships and  <b class="theme-cl">Grants</b></h3>
+                  <hr>
+                  <p class="mb-4">Among our worldwide network of universities, numerous scholarships are available and We'll guide you in identifying and applying for the scholarships that align most with your achievements.</p>
+                  <span class="list_facts">
+                    <span class="list_facts_icons"><i class="ti-star"></i></span>
+                    <span class="list_facts_caption">
+                      <h4>Access to Searchable Scholarship Databases </h4>
+                    </span>
+                  </span>
+
+                  <span class="list_facts">
+                    <span class="list_facts_icons"><i class="ti-star"></i></span>
+                    <span class="list_facts_caption">
+                      <h4>Customized Scholarship Matching </h4>
+                    </span>
+                  </span>
+
+                  <span class="list_facts">
+                    <span class="list_facts_icons"><i class="ti-star"></i></span>
+                    <span class="list_facts_caption">
+                      <h4>Profile Creation and Management </h4>
+                    </span>
+                  </span>
+                   <span class="list_facts">
+                    <span class="list_facts_icons"><i class="ti-star"></i></span>
+                    <span class="list_facts_caption">
+                      <h4>Step-by-step instructions on applying for scholarships</h4>
+                    </span>
+                  </span>
+                  <span class="list_facts">
+                    <span class="list_facts_icons"><i class="ti-star"></i></span>
+                    <span class="list_facts_caption">
+                      <h4>Support for enhancing scholarship essays</h4>
+                    </span>
+                  </span>
+                </div>
+              </div>
+               <div class="carousel-item">
+                 <div class="about-short">
+                  <h3>Apprenticeships</h3>
+                  <hr>
+                  <p class="mb-4">Recognizing the importance of apprenticeships in shaping your profile, our course recommendations are brimming with options that offer built-in internship experiences.</p>
+                  <span class="list_facts">
+                    <span class="list_facts_icons"><i class="ti-star"></i></span>
+                    <span class="list_facts_caption">
+                      <h4>Internship/apprenticeship Search. </h4>
+                    </span>
+                  </span>
+
+                  <span class="list_facts">
+                    <span class="list_facts_icons"><i class="ti-star"></i></span>
+                    <span class="list_facts_caption">
+                      <h4>Receive advice on paid and unpaid internship opportunities </h4>
+                    </span>
+                  </span>
+
+                  <span class="list_facts">
+                    <span class="list_facts_icons"><i class="ti-star"></i></span>
+                    <span class="list_facts_caption">
+                      <h4>Familiarize yourself with placement durations and stipend details </h4>
+                    </span>
+                  </span>
+                   <span class="list_facts">
+                    <span class="list_facts_icons"><i class="ti-star"></i></span>
+                    <span class="list_facts_caption">
+                      <h4>Work place etiquette and Soft Skills Training </h4>
+                    </span>
+                  </span>
+                  <span class="list_facts">
+                    <span class="list_facts_icons"><i class="ti-star"></i></span>
+                    <span class="list_facts_caption">
+                      <h4>Post Internship Transition Support </h4>
+                    </span>
+                  </span>
+                </div>
+              </div>
+               <div class="carousel-item">
+                 <div class="about-short">
+                  <h3>Education   <b class="theme-cl">Loan</b> </h3>
+                  <hr>
+                  <p class="mb-4">Securing a student loan to enroll in your dream university has become more accessible than ever!</p>
+                  <span class="list_facts">
+                    <span class="list_facts_icons"><i class="ti-star"></i></span>
+                    <span class="list_facts_caption">
+                      <h4>Loan Counseling and Loan Comparison Tools  </h4>
+                    </span>
+                  </span>
+
+                  <span class="list_facts">
+                    <span class="list_facts_icons"><i class="ti-star"></i></span>
+                    <span class="list_facts_caption">
+                      <h4> Study loans available from all major Banks and NBFCs </h4>
+                    </span>
+                  </span>
+
+                  <span class="list_facts">
+                    <span class="list_facts_icons"><i class="ti-star"></i></span>
+                    <span class="list_facts_caption">
+                      <h4>Tailored financial structuring to match your university requirements.</h4>
+                    </span>
+                  </span>
+                   <span class="list_facts">
+                    <span class="list_facts_icons"><i class="ti-star"></i></span>
+                    <span class="list_facts_caption">
+                      <h4>Smooth and stress-free documentation process </h4>
+                    </span>
+                  </span>
+                  <span class="list_facts">
+                    <span class="list_facts_icons"><i class="ti-star"></i></span>
+                    <span class="list_facts_caption">
+                      <h4>Emergency Assistance and Loan Refinancing guidance  </h4>
+                    </span>
+                  </span>
+                </div>
+              </div>
+              <div class="carousel-item">
+                 <div class="about-short">
+                  <h3>Visa    <b class="theme-cl">Process</b> </h3>
+                  <hr>
+                  <p class="mb-4">Our proficient visa specialists will assist you in organizing and submitting your visa paperwork to Embassies and High Commissions, guaranteeing swift and successful visa approvals.</p>
+                  <span class="list_facts">
+                    <span class="list_facts_icons"><i class="ti-star"></i></span>
+                    <span class="list_facts_caption">
+                      <h4>Exceptional Support for Visa Documentation </h4>
+                    </span>
+                  </span>
+
+                  <span class="list_facts">
+                    <span class="list_facts_icons"><i class="ti-star"></i></span>
+                    <span class="list_facts_caption">
+                      <h4>Consistently High Visa Approval Rates Worldwide</h4>
+                    </span>
+                  </span>
+
+                  <span class="list_facts">
+                    <span class="list_facts_icons"><i class="ti-star"></i></span>
+                    <span class="list_facts_caption">
+                      <h4>Simulated Visa Interviews for Practice</h4>
+                    </span>
+                  </span>
+                   <span class="list_facts">
+                    <span class="list_facts_icons"><i class="ti-star"></i></span>
+                    <span class="list_facts_caption">
+                      <h4> Travel and Accommodation Assistance </h4>
+                    </span>
+                  </span>
+                  <span class="list_facts">
+                    <span class="list_facts_icons"><i class="ti-star"></i></span>
+                    <span class="list_facts_caption">
+                      <h4>Status Tracking and Post Visa Support  </h4>
+                    </span>
+                  </span>
+                </div>
+              </div>
+              <div class="carousel-item">
+                 <div class="about-short">
+                  <h3>Pre Travel   <b class="theme-cl">Services </b> </h3>
+                  <hr>
+                  <p class="mb-4">Pre-travel services equip students with the tools to navigate the path to a foreign land and seamlessly integrate into a new academic and cultural landscape.</p>
+                  <span class="list_facts">
+                    <span class="list_facts_icons"><i class="ti-star"></i></span>
+                    <span class="list_facts_caption">
+                      <h4>Travel and Immigration Assistance </h4>
+                    </span>
+                  </span>
+
+                  <span class="list_facts">
+                    <span class="list_facts_icons"><i class="ti-star"></i></span>
+                    <span class="list_facts_caption">
+                      <h4>Airport Pickup, Housing and Accommodation support</h4>
+                    </span>
+                  </span>
+
+                  <span class="list_facts">
+                    <span class="list_facts_icons"><i class="ti-star"></i></span>
+                    <span class="list_facts_caption">
+                      <h4>Pre-Departure Orientation sessions</h4>
+                    </span>
+                  </span>
+                   <span class="list_facts">
+                    <span class="list_facts_icons"><i class="ti-star"></i></span>
+                    <span class="list_facts_caption">
+                      <h4> Social and Cultural Integration training  </h4>
+                    </span>
+                  </span>
+                  <span class="list_facts">
+                    <span class="list_facts_icons"><i class="ti-star"></i></span>
+                    <span class="list_facts_caption">
+                      <h4>Student Community Building   </h4>
+                    </span>
+                  </span>
+                </div>
+              </div>
+               <div class="carousel-item">
+                 <div class="about-short">
+                  <h3>Supportive   <b class="theme-cl">Services </b> </h3>
+                  <hr>
+                  <p class="mb-4">Complementary services are instrumental in ensuring the success of international students in their overseas studies. We have further streamlined this process by offering amenities like arranging Medical Insurance, Remittance process, Education Loan and Forex to make transactions in foreign currencies.</p>
+                  <span class="list_facts">
+                    <span class="list_facts_icons"><i class="ti-star"></i></span>
+                    <span class="list_facts_caption">
+                      <h4>Leverage exchange rates in your favor </h4>
+                    </span>
+                  </span>
+
+                  <span class="list_facts">
+                    <span class="list_facts_icons"><i class="ti-star"></i></span>
+                    <span class="list_facts_caption">
+                      <h4>Opt for the lowest premium with maximum coverage</h4>
+                    </span>
+                  </span>
+
+                  <span class="list_facts">
+                    <span class="list_facts_icons"><i class="ti-star"></i></span>
+                    <span class="list_facts_caption">
+                      <h4>Counseling and Mental Health Services </h4>
+                    </span>
+                  </span>
+                   <span class="list_facts">
+                    <span class="list_facts_icons"><i class="ti-star"></i></span>
+                    <span class="list_facts_caption">
+                      <h4>Career and Academic advising  </h4>
+                    </span>
+                  </span>
+                  <span class="list_facts">
+                    <span class="list_facts_icons"><i class="ti-star"></i></span>
+                    <span class="list_facts_caption">
+                      <h4>Permanent Residency support   </h4>
+                    </span>
+                  </span>
+                </div>
+              </div>
+            </div>
+             <a class="carousel-control-prev slick-next slick-icon slick-arrow" href="#carouselExampleControls" role="button" data-slide="prev">
+              <span class="sr-only">Previous</span>
+            </a>
+            <a class="carousel-control-next slick-next slick-icon slick-arrow" href="#carouselExampleControls" role="button" data-slide="next">
+              <span class="sr-only">Next</span>
+            </a>
+          
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="list_facts_wrap_img ser image-services"><img src="https://studyabroad.britannicaoverseas.com/front/assets/img/student2.png" class="img-fluid"
+            alt="">
           </div>
         </div>
       </div>
     </div>
   </div>
-  <!-- Breadcrumb -->
-
-  <!-- Content -->
-  <section>
-    <div class="container">
-      <div class="row align-items-center">
-        <div class="col-lg-7">
-          <div class="about-short">
-            <h3>Virtual Coaching <b class="theme-cl">and Counselling:</b></h3>
-            <p class="font-size-16">In today's interconnected world, physical distances should not hinder your aspirations
-              to study abroad. At Britannica Overseas Education, we understand that and are pleased to offer comprehensive
-              virtual coaching and counselling services. Our virtual platform has been designed to provide you with the
-              same level of support, guidance, and expertise as an in-person consultation.</p>
-            <p class="font-size-16">Through virtual coaching, we can schedule one-on-one counselling sessions that suit
-              your time zone and availability. Our experienced consultants are well-versed in virtual communication and
-              will provide you with guidance tailored to your unique aspirations. Whether you're exploring study options,
-              seeking information on universities, or needing assistance with your application, we are just a click away.
-            </p>
-            <p class="font-size-16">Our virtual counselling covers every aspect of the study abroad journey, including
-              program selection, application assistance, visa procedures, and even pre-departure preparations. You'll find
-              that our virtual coaching is both interactive and comprehensive, ensuring you receive the guidance you need
-              to fulfill your dreams of studying abroad.</p>
-            <a href="#" class="btn btn-modern float-left mt-2">Enquire Now<span><i
-                  class="ti-arrow-right"></i></span></a>
-          </div>
-        </div>
-        <div class="col-lg-5">
-          <div class="list_facts_wrap_img"><img src="{{ url('front/') }}/assets/img/virtual-coaching.png"
-              class="img-fluid" alt="">
-          </div>
-        </div>
+</section>
+<section class="strengths core-section  " style="background:url(https://studyabroad.britannicaoverseas.com/front/assets/img/testimonial.png)">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-12 col-sm-12 text-center">
+        <h2>Our Core Strengths</h2>
       </div>
     </div>
-  </section>
 
-  <section class="bg-light">
-    <div class="container">
-      <div class="row align-items-center">
-        <div class="col-lg-5">
-          <div class="list_facts_wrap_img"><img src="{{ url('front/') }}/assets/img/application-visa.png"
-              class="img-fluid" alt="">
-          </div>
-        </div>
-        <div class="col-lg-7">
-          <div class="about-short">
-            <h3>Applications, <b class="theme-cl">Admissions & Visas:</b></h3>
-            <p class="font-size-16">Navigating the complex process of applying to foreign universities and securing
-              admission can be a daunting task. Britannica Overseas Education is here to simplify this journey for you.
-              Our experienced team has a deep understanding of the application procedures and admission requirements of
-              universities worldwide.</p>
-            <p class="font-size-16">From the moment you decide to embark on your international academic journey, we assist
-              you with every aspect of the application process. This includes gathering the necessary documents, filling
-              out application forms, and submitting them to the universities of your choice. We understand the unique
-              requirements of different institutions and ensure your application is tailored to meet them.</p>
-            <p class="font-size-16">Our expertise also extends to visa procedures, where we guide you through the
-              application process, document preparation, and interview readiness. We work tirelessly to ensure that your
-              visa application is a success, leaving you stress-free and ready to embark on your journey.</p>
-            <a href="#" class="btn btn-modern float-left mt-2">Enquire Now<span><i
-                  class="ti-arrow-right"></i></span></a>
-          </div>
-        </div>
+    <div class="row mt-3">
+      <div class="col-lg-4 text-center">
+        <h3 class="orange">700+</h3>
+        <h4>Global University Tie Ups</h4>
+        <p class="text-center">Our students aren’t just pursuing their higher education, but their dreams and ambitions
+        in eminent universities across the globe</p>
+      </div>
+
+      <div class="col-lg-4 text-center">
+        <h3 class="green">65+</h3>
+        <h4>Offices across the Globe</h4>
+        <p class="text-center">We’re growing, we’re expanding and we’re doing that fast! Join the fastest growing
+        EdTech brand in South and South-East Asia.</p>
+      </div>
+
+      <div class="col-lg-4 text-center">
+        <h3 class="blue">25+</h3>
+        <h4>Years of Industry Presence</h4>
+        <p class="text-center">With over two decades of industry expertise, we know what’s best for you and that makes
+        us really good at what we do!</p>
       </div>
     </div>
-  </section>
 
-  <section>
-    <div class="container">
-      <div class="row align-items-center">
-        <div class="col-lg-7">
-          <div class="about-short">
-            <h3>High Value Scholarships <b class="theme-cl">and Study Loans:</b></h3>
-            <p class="font-size-16">We understand that financing your international education is one of the critical
-              aspects of your planning. That's why Britannica Overseas Education is dedicated to helping you explore
-              high-value scholarships and study loans. We have access to a vast database of scholarship opportunities
-              offered by universities and institutions worldwide.</p>
-            <p class="font-size-16">Our team will assist you in identifying scholarships that align with your academic
-              goals and financial needs. Whether you're seeking merit-based scholarships, need-based awards, or grants for
-              specific programs, we'll guide you through the application process.</p>
-            <p class="font-size-16">In addition to scholarships, we can also provide expert guidance on study loans,
-              helping you secure financial assistance that makes studying abroad an affordable reality. We have the
-              knowledge and connections to explore various loan options that are convenient and suitable for your needs.
-            </p>
-            <p class="font-size-16">Contact us today to explore our services, and begin your remarkable journey to a
-              global education that opens doors to a world of opportunities and experiences. Your future awaits – and
-              we're here to help you make it extraordinary.</p>
-            <a href="#" class="btn btn-modern float-left mt-2">Enquire Now<span><i
-                  class="ti-arrow-right"></i></span></a>
-          </div>
-        </div>
-        <div class="col-lg-5">
-          <div class="list_facts_wrap_img"><img src="{{ url('front/') }}/assets/img/scholarship-loan.png"
-              class="img-fluid" alt="">
-          </div>
-        </div>
+  </div>
+</section>
+<section class="bg-light-1 offerings-section">
+  <div class="container">
+
+    <div class="row mb-2">
+      <div class="col-lg-12 col-sm-12 text-center service-heading-pb">
+        <h2>Britannica <span class="theme-cl">Services & </span> Offerings</h2>
       </div>
     </div>
-  </section>
 
-  <section class="bg-light">
-    <div class="container">
-      <div class="row justify-content-center">
-        <div class="col-lg-12 col-md-12 col-sm-12">
-          <div class="sec-heading center">
-            <h2>Let’s <span class="theme-cl"> help you live</span> your dream</h2>
+    <div class="edu_cat_2 cat-4 pl-4 pr-4">
+        <div class="row align-items-center">
+
+          <div class="col-lg-7">
+            <div class="about-short">
+              <h3>Services For <b class="theme-cl">Franchisees</b></h3>
+              <p class="mb-4">At Britannica Overseas Education, we understand the unique needs and challenges faced by our franchisees. We are dedicated to providing comprehensive support and resources to ensure your success as a franchise partner.</p>
+
+              <h5 class="mb-3">Offerings</h5>
+              <span class="list_facts">
+                <span class="list_facts_icons"><i class="ti-star"></i></span>
+                <span class="list_facts_caption">
+                  <h4>Business solutions tailor made for your market</h4>
+                </span>
+              </span>
+
+              <span class="list_facts">
+                <span class="list_facts_icons"><i class="ti-star"></i></span>
+                <span class="list_facts_caption">
+                  <h4>Support for Operations, Events and Marketing</h4>
+                </span>
+              </span>
+
+              <span class="list_facts">
+                <span class="list_facts_icons"><i class="ti-star"></i></span>
+                <span class="list_facts_caption">
+                  <h4>Access to Britannica's rich Knowledge Repository</h4>
+                </span>
+              </span>
+
+              <a href="franchise-services" class="btn btn-modern float-left mt-3">Know More<span><i class="ti-arrow-right"></i></span></a>
+            </div>
           </div>
+
+          <div class="col-lg-5">
+            <div class="list_facts_wrap_img"><img src="https://studyabroad.britannicaoverseas.com/front/assets/img/franchise.png" class="img-fluid" alt="">
+            </div>
+          </div>
+
         </div>
       </div>
-      @if ($destinations->count() > 0)
-        <div class="row mt-3 arrow_slide five_slide arrow_middle _wrk_prc_wrap active bg-white">
-          @foreach ($destinations as $row)
+
+      <div class="edu_cat_2 cat-3 pl-4 pr-4">
+        <div class="row align-items-center">
+
+          <div class="col-lg-5">
+            <div class="list_facts_wrap_img"><img src="https://studyabroad.britannicaoverseas.com/front/assets/img/partners.png" class="img-fluid"
+              alt="">
+            </div>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="about-short">
+              <h3>Services For <b class="theme-cl">Partners</b></h3>
+              <p class="mb-4"><em><b>"Your Success is Our Only Benchmark"</b></em> Partner with our experts and cutting-edge tech solutions to discover their game-changing impact on your business.</p>
+
+              <h5 class="mb-3">Offerings</h5>
+              <span class="list_facts">
+                <span class="list_facts_icons"><i class="ti-star"></i></span>
+                <span class="list_facts_caption">
+                  <h4>Customized business solutions Tailored to your Market</h4>
+                </span>
+              </span>
+
+              <span class="list_facts">
+                <span class="list_facts_icons"><i class="ti-star"></i></span>
+                <span class="list_facts_caption">
+                  <h4>Comprehensive Support for Operations, Events, and Marketing</h4>
+                </span>
+              </span>
+
+              <span class="list_facts">
+                <span class="list_facts_icons"><i class="ti-star"></i></span>
+                <span class="list_facts_caption">
+                  <h4>Access to Britannica's extensive Knowledge Repository</h4>
+                </span>
+              </span>
+
+              <a href="partner-services" class="btn btn-modern float-left mt-3">Know More<span><i
+                class="ti-arrow-right"></i></span></a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+         <div class="edu_cat_2 cat-6 mb-0 pl-4 pr-4">
+        <div class="row align-items-center">
+
+          
+          <div class="col-lg-7">
+            <div class="about-short">
+              <h3>Services For <b class="theme-cl">Universities</b></h3>
+              <p class="mb-4">At Britannica Overseas Education, we take pride in being a bridge between universities and international students. Our dedication to facilitating academic pursuits has made us a reliable partner for universities worldwide.</p>
+
+              <h5 class="mb-3">Assistances</h5>
+              <span class="list_facts">
+                <span class="list_facts_icons"><i class="ti-star"></i></span>
+                <span class="list_facts_caption">
+                  <h4>Enroll students from various nationalities</h4>
+                </span>
+              </span>
+
+              <span class="list_facts">
+                <span class="list_facts_icons"><i class="ti-star"></i></span>
+                <span class="list_facts_caption">
+                  <h4>Leverage Britannica's vast recruitment network</h4>
+                </span>
+              </span>
+
+              <span class="list_facts">
+                <span class="list_facts_icons"><i class="ti-star"></i></span>
+                <span class="list_facts_caption">
+                  <h4>Amplify brand visibility and recognition</h4>
+                </span>
+              </span>
+
+              <a href="universities-services" class="btn btn-modern float-left mt-3">Know More<span><i
+                    class="ti-arrow-right"></i></span></a>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <div class="list_facts_wrap_img"><img src="https://studyabroad.britannicaoverseas.com/front/assets/img/university2.png"
+                class="img-fluid" alt="">
+            </div>
+          </div>
+
+
+        </div>
+      </div>
+        </div>
+      </section>
+      <section class="bg-light lets-helps">
+        <div class="container">
+          <div class="row justify-content-center">
+            <div class="col-lg-12 col-md-12 col-sm-12">
+              <div class="sec-heading center">
+                <h2>Let’s <span class="theme-cl"> help you live</span> your dream</h2>
+              </div>
+            </div>
+          </div>
+          @if ($destinations->count()>0)
+
+          <div class="row mt-3 arrow_slide five_slide arrow_middle _wrk_prc_wrap active bg-white">
+            @foreach ($destinations as $row)
             <div class="singles_items">
               <div class="card shadow-0 mb-0">
                 <img src="{{ asset($row->thumbnail_path) }}" class="img-fluid" alt="{{ $row->destination_name }}">
                 <div class="card-header bg-light border-0 pl-4 pr-4">
-                  <h4 class="text-center" style="font-size:15px; font-weight:600;">Study in {{ $row->destination_name }}
-                  </h4>
-                  <a href="{{ url($row->destination_slug) }}" class="btn btn_apply w-100" style="height:40px">View
-                    Details</a>
+                  <h4 class="text-center" style="font-size:15px; font-weight:600;">Study in {{ $row->destination_name }}</h4>
+                  <a href="{{ url($row->destination_slug) }}" class="btn btn_apply w-100" style="height:40px">View Details</a>
                 </div>
               </div>
             </div>
-          @endforeach
-        </div>
-      @endif
+            @endforeach
+          </div>
+          @endif
 
-      <div class="row justify-content-center mt-4">
-        <a href="universities" class="btn btn-modern float-none">View all Destinations<span><i
-              class="ti-arrow-right"></i></span></a>
-      </div>
-    </div>
-  </section>
-
-  <section style="background:url({{ url('front/') }}/assets/img/testimonial.png)">
-    <div class="container">
-
-      <div class="row justify-content-center">
-        <div class="col-lg-6">
-          <div class="sec-heading">
-            <p class="text-center mb-2">What Students Say About us?</p>
-            <h2><span class="theme-cl">Reviews</span> By Our Success & Top Students</h2>
+          <div class="row justify-content-center mt-4">
+            <a href="universities" class="btn btn-modern float-none">View all Destinations<span><i class="ti-arrow-right"></i></span></a>
           </div>
         </div>
-      </div>
+      </section>
 
-      <div class="row">
-        <div class="col-md-12">
-          <div id="testimonials_style" class="slick-carousel-3 arrow_middle">
-            <div class="testimonial-detail">
-              <div class="client-detail-box">
-                <div class="pic"><img src="{{ url('front/') }}/assets/img/user-1.jpg" alt=""></div>
-                <div class="client-detail">
-                  <h3 class="testimonial-title">Adam Alloriam</h3>
-                  <span class="post">Web Developer</span>
-                </div>
-              </div>
-              <p class="description">"Lorem ipsum dolor sit amet, consectetur adipisicing elit. Autem commodi eligendi
-                facilis itaque minus non odio, quaerat ullam eligendi facilis itaque minus non odio, quaerat ullam unde
-                unde voluptatum Lorem ipsum dolor sit amet, consectetur adipisicing elit. Autem commodi eligendi."</p>
-            </div>
-
-            <div class="testimonial-detail">
-              <div class="client-detail-box">
-                <div class="pic"><img src="{{ url('front/') }}/assets/img/user-2.jpg" alt=""></div>
-                <div class="client-detail">
-                  <h3 class="testimonial-title">Illa Millia</h3>
-                  <span class="post">Project Manager</span>
-                </div>
-              </div>
-              <p class="description">"Lorem ipsum dolor sit amet, consectetur adipisicing elit. Autem commodi eligendi
-                facilis itaque minus non odio, quaerat ullam unde voluptatum eligendi facilis itaque minus non odio,
-                quaerat ullam unde Lorem ipsum dolor sit amet, consectetur adipisicing elit. Autem commodi eligendi."</p>
-            </div>
-
-            <div class="testimonial-detail">
-              <div class="client-detail-box">
-                <div class="pic"><img src="{{ url('front/') }}/assets/img/user-3.jpg" alt=""></div>
-                <div class="client-detail">
-                  <h3 class="testimonial-title">Rout Millance</h3>
-                  <span class="post">Web Designer</span>
-                </div>
-              </div>
-              <p class="description">"Lorem ipsum dolor sit amet, consectetur adipisicing elit. Autem commodi eligendi
-                facilis itaque minus non odio, quaerat ullam unde voluptatum Lorem ipsum dolor sit amet, consectetur
-                adipisicing elit. Autem commodi eligendi."</p>
-            </div>
-
-            <div class="testimonial-detail">
-              <div class="client-detail-box">
-                <div class="pic"><img src="{{ url('front/') }}/assets/img/user-4.jpg" alt=""></div>
-                <div class="client-detail">
-                  <h3 class="testimonial-title">williamson</h3>
-                  <span class="post">Web Developer</span>
-                </div>
-              </div>
-              <p class="description">"Lorem ipsum dolor sit amet, consectetur adipisicing elit. Autem commodi eligendi
-                facilis itaque minus non odio, quaerat ullam unde voluptatum eligendi facilis itaque minus non odio,
-                quaerat ullam unde ?"</p>
+      <section class="new-testi student-saying">
+        <div class="container">
+          <div class="row">
+            <div class="col-lg-12 col-sm-12 text-center">
+              <h2>What our <span class="theme-cl">students</span> are saying</h2>
             </div>
           </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- Content -->
-@endsection
+          <div class="row mt-3 edu_cat_2 cat-3">
+            <div class="col-lg-3 rating-box">
+              <div class="rating _wrk_prc_wrap active">
+                <p>42,150+ reviews</p>
+                <div class="testi-rate">
+                  <i class="fa fa-star filled"></i>
+                  <i class="fa fa-star filled"></i>
+                  <i class="fa fa-star filled"></i>
+                  <i class="fa fa-star filled"></i>
+                  <i class="fa fa-star filled"></i>
+                </div>
+                <h3>4.9/5</h3>
+                <div class="row justify-content-center"><a href="#" class="btn btn-modern float-none">Get free
+                  counselling <span><i class="ti-arrow-right"></i></span></a></div>
+                </div>
+              </div>
+
+              <div class="col-lg-9 text-center">
+                <div class="reviews_third" id="reviews-slide">
+
+                  <div class="testimonial-wraps">
+                    <div class="testimonial-icon">
+                      <div class="testimonial-icon-thumb"><span class="quotes"><i class="fas fa-quote-left"></i></span></div>
+                      <h4>Student Name</h4>
+                    </div>
+                    <div class="facts-detail">
+                      <p>Faucibus tristique felis potenti ultrices ornare rhoncus semper hac facilisi Rutrum tellus lorem sem
+                      velit nisi.</p>
+                      <h5>Student from Delhi</h5>
+                    </div>
+                  </div>
+
+                  <div class="testimonial-wraps">
+                    <div class="testimonial-icon">
+                      <div class="testimonial-icon-thumb"><span class="quotes"><i class="fas fa-quote-left"></i></span></div>
+                      <h4>Student Name</h4>
+                    </div>
+                    <div class="facts-detail">
+                      <p>Faucibus tristique felis potenti ultrices ornare rhoncus semper hac facilisi Rutrum tellus lorem sem
+                      velit nisi.</p>
+                      <h5>Student from Delhi</h5>
+                    </div>
+                  </div>
+
+                  <div class="testimonial-wraps">
+                    <div class="testimonial-icon">
+                      <div class="testimonial-icon-thumb"><span class="quotes"><i class="fas fa-quote-left"></i></span></div>
+                      <h4>Student Name</h4>
+                    </div>
+                    <div class="facts-detail">
+                      <p>Faucibus tristique felis potenti ultrices ornare rhoncus semper hac facilisi Rutrum tellus lorem sem
+                      velit nisi.</p>
+                      <h5>Student from Delhi</h5>
+                    </div>
+                  </div>
+
+                  <div class="testimonial-wraps">
+                    <div class="testimonial-icon">
+                      <div class="testimonial-icon-thumb"><span class="quotes"><i class="fas fa-quote-left"></i></span></div>
+                      <h4>Student Name</h4>
+                    </div>
+                    <div class="facts-detail">
+                      <p>Faucibus tristique felis potenti ultrices ornare rhoncus semper hac facilisi Rutrum tellus lorem sem
+                      velit nisi.</p>
+                      <h5>Student from Delhi</h5>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+        <section class="min-sec bg-light">
+          <div class="container">
+            <div class="row justify-content-center">
+              <div class="col-lg-12 col-md-12">
+                <div class="sec-heading">
+                  <h2>Recent Articles</h2>
+                </div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-lg-12 col-md-12 col-sm-12 p-0">
+                <div class="container">
+                  <div class="custom-tab customize-tab tabs_creative mb-0">
+
+                    <div class="tab-content" id="myTabContent" style="margin:0px -10px">
+                      <div class="tab-pane fade active show pb-0" id="artical1" role="tabpanel"
+                      aria-labelledby="artical1-tab" aria-expanded="true">
+                      <div class="arrow_slide three_slide arrow_middle">
+                        <!-- Single Slide -->
+                        <div class="singles_items">
+                          <div class="education_block_grid style_2">
+                            <div class="education_block_thumb n-shadow">
+                              <a href="https://studyabroad.britannicaoverseas.com/tips-to-get-9-bands-in-ielts"><img src="https://studyabroad.britannicaoverseas.com/uploads/blogs/benefits-of-ielts-test_1692258911.jpg"
+                                class="article-img" alt="Tips To Get 9 Bands In IELTS"></a>
+                                <div class="cources_price">Exam</div>
+                              </div>
+                              <div class="education_block_body">
+                                <h4 class="bl-title"><a href="https://studyabroad.britannicaoverseas.com/tips-to-get-9-bands-in-ielts">Tips To Get 9 Bands In IELTS</a></h4>
+                              </div>
+                              <div class="cources_info_style3">
+                                <ul>
+                                  <li><i class="ti-calendar mr-2"></i>17 Aug, 2023
+                                  </li>
+
+                                </ul>
+                              </div>
+                            </div>
+                          </div>
+                          <!-- Single Slide -->
+                          <div class="singles_items">
+                            <div class="education_block_grid style_2">
+                              <div class="education_block_thumb n-shadow">
+                                <a href="https://studyabroad.britannicaoverseas.com/benefits-of-studying-abroad"><img src="https://studyabroad.britannicaoverseas.com/uploads/blogs/benefits-of-study-in-abroad-1-1_1692260911.jpg"
+                                  class="article-img" alt="Benefits Of Studying Abroad"></a>
+                                  <div class="cources_price">Study Abroad</div>
+                                </div>
+                                <div class="education_block_body">
+                                  <h4 class="bl-title"><a href="https://studyabroad.britannicaoverseas.com/benefits-of-studying-abroad">Benefits Of Studying Abroad</a></h4>
+                                </div>
+                                <div class="cources_info_style3">
+                                  <ul>
+                                    <li><i class="ti-calendar mr-2"></i>17 Aug, 2023
+                                    </li>
+
+                                  </ul>
+                                </div>
+                              </div>
+                            </div>
+                            <!-- Single Slide -->
+                            <div class="singles_items">
+                              <div class="education_block_grid style_2">
+                                <div class="education_block_thumb n-shadow">
+                                  <a href="https://studyabroad.britannicaoverseas.com/mba-in-marketing-in-canada"><img src="https://studyabroad.britannicaoverseas.com/uploads/blogs/mba-in-marketing-in-canada_1692266793.jpg"
+                                    class="article-img" alt="MBA In Marketing In Canada"></a>
+                                    <div class="cources_price">MBA</div>
+                                  </div>
+                                  <div class="education_block_body">
+                                    <h4 class="bl-title"><a href="https://studyabroad.britannicaoverseas.com/mba-in-marketing-in-canada">MBA In Marketing In Canada</a></h4>
+                                  </div>
+                                  <div class="cources_info_style3">
+                                    <ul>
+                                      <li><i class="ti-calendar mr-2"></i>17 Aug, 2023
+                                      </li>
+
+                                    </ul>
+                                  </div>
+                                </div>
+                              </div>
+                              <!-- Single Slide -->
+                              <div class="singles_items">
+                                <div class="education_block_grid style_2">
+                                  <div class="education_block_thumb n-shadow">
+                                    <a href="https://studyabroad.britannicaoverseas.com/scholarships-to-study-in-usa"><img src="https://studyabroad.britannicaoverseas.com/uploads/blogs/scholarships-to-study-in-usa_1692274071.png"
+                                      class="article-img" alt="Scholarships To Study In USA"></a>
+                                      <div class="cources_price">Scholarship</div>
+                                    </div>
+                                    <div class="education_block_body">
+                                      <h4 class="bl-title"><a href="https://studyabroad.britannicaoverseas.com/scholarships-to-study-in-usa">Scholarships To Study In USA</a></h4>
+                                    </div>
+                                    <div class="cources_info_style3">
+                                      <ul>
+                                        <li><i class="ti-calendar mr-2"></i>17 Aug, 2023
+                                        </li>
+
+                                      </ul>
+                                    </div>
+                                  </div>
+                                </div>
+                                <!-- Single Slide -->
+                                <div class="singles_items">
+                                  <div class="education_block_grid style_2">
+                                    <div class="education_block_thumb n-shadow">
+                                      <a href="https://studyabroad.britannicaoverseas.com/reasons-to-study-abroad"><img src="https://studyabroad.britannicaoverseas.com/uploads/blogs/top-reasons-to-study-abroad_1692276553.jpg"
+                                        class="article-img" alt="Reasons To Study Abroad"></a>
+                                        <div class="cources_price">Study Abroad</div>
+                                      </div>
+                                      <div class="education_block_body">
+                                        <h4 class="bl-title"><a href="https://studyabroad.britannicaoverseas.com/reasons-to-study-abroad">Reasons To Study Abroad</a></h4>
+                                      </div>
+                                      <div class="cources_info_style3">
+                                        <ul>
+                                          <li><i class="ti-calendar mr-2"></i>17 Aug, 2023
+                                          </li>
+
+                                        </ul>
+                                      </div>
+                                    </div>
+                                  </div>
+                                  <!-- Single Slide -->
+                                  <div class="singles_items">
+                                    <div class="education_block_grid style_2">
+                                      <div class="education_block_thumb n-shadow">
+                                        <a href="https://studyabroad.britannicaoverseas.com/international-students-study-in-india"><img src="https://studyabroad.britannicaoverseas.com/uploads/blogs/international-students-study-in-india_1692279091.jpg"
+                                          class="article-img" alt="International Students Study In India"></a>
+                                          <div class="cources_price">Study Abroad</div>
+                                        </div>
+                                        <div class="education_block_body">
+                                          <h4 class="bl-title"><a href="https://studyabroad.britannicaoverseas.com/international-students-study-in-india">International Students Study In India</a></h4>
+                                        </div>
+                                        <div class="cources_info_style3">
+                                          <ul>
+                                            <li><i class="ti-calendar mr-2"></i>17 Aug, 2023
+                                            </li>
+
+                                          </ul>
+                                        </div>
+                                      </div>
+                                    </div>
+
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="row justify-content-center">
+                        <a href="https://studyabroad.britannicaoverseas.com/articles" class="btn btn-modern float-none">View all Articals<span><i
+                          class="ti-arrow-right"></i></span></a>
+                        </div>
+                      </div>
+                    </section>
+                    @endsection

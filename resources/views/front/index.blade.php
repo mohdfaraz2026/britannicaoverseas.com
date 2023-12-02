@@ -15,7 +15,6 @@
 
     .sItems ul li {
       border-bottom: 1px solid #eee;
-      text-align: left
     }
 
     .sItems ul li.active {
@@ -371,11 +370,10 @@ study abroad journey with confidence and success.</p>
                 </span>
               </span>
 
-              <a href="#" class="btn btn-modern float-left mt-3">Know More<span><i
+              <a href="partner-services" class="btn btn-modern float-left mt-3">Know More<span><i
                     class="ti-arrow-right"></i></span></a>
             </div>
           </div>
-
         </div>
       </div>
 
@@ -409,7 +407,7 @@ study abroad journey with confidence and success.</p>
                 </span>
               </span>
 
-              <a href="#" class="btn btn-modern float-left mt-3">Know More<span><i
+              <a href="franchise-services" class="btn btn-modern float-left mt-3">Know More<span><i
                     class="ti-arrow-right"></i></span></a>
             </div>
           </div>
@@ -459,7 +457,7 @@ study abroad journey with confidence and success.</p>
                 </span>
               </span>
 
-              <a href="#" class="btn btn-modern float-left mt-3">Know More<span><i
+              <a href="universities-services" class="btn btn-modern float-left mt-3">Know More<span><i
                     class="ti-arrow-right"></i></span></a>
             </div>
           </div>
@@ -765,7 +763,7 @@ study abroad journey with confidence and success.</p>
   </section>
   <!-- ============================== Start Newsletter ================================== -->
   <section class="bg-cover newsletter inverse-theme"
-    style="background:url({{ url('/front/') }}/assets/img/banner-2.jpg);" data-overlay="9">
+    style="background:url({{ url('/front/') }}/assets/img/bg-sv.svg);" data-overlay="9">
     <div class="container">
       <div class="row justify-content-center">
         <div class="col-lg-7 col-md-8 col-sm-12">

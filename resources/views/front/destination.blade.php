@@ -1090,7 +1090,7 @@
                 <td width="60" class="d-none d-sm-block"><img src="{{ universityLogo($row->logo_path) }}"
                     alt="{{ $row->name }}">
                 </td>
-                <td><a href="{{ url($row->slug) }}">{{ $row->name }}</a><br>
+                <td><a href="{{ url($row->slug) }}">{{ $row->name }}</a><br><br>
                   <a href="{{ url($row->slug.'/courses') }}">VIEW ALL COURSES <i class=" ti-arrow-right"></i></a>
                 </td>
                 <td>
