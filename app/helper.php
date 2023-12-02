@@ -143,13 +143,17 @@ if (!function_exists('json_to_string')) {
 if (!function_exists('json_to_list')) {
   function json_to_list($value)
   {
-    if ($value != null) {
+    if ($value !== null) {
       $arr = json_decode($value);
-      $output = '<ul>';
-      foreach ($arr as $item) {
-        $output .= "<li>$item</li>";
+      if ($arr !== null && (is_array($arr) || is_object($arr))) {
+        $output = '<ul>';
+        foreach ($arr as $item) {
+          $output .= "<li>$item</li>";
+        }
+        $output .= '</ul>';
+      } else {
+        $output = 'N/A';
       }
-      $output .= '</ul>';
     } else {
       $output = 'N/A';
     }

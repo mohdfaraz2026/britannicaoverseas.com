@@ -93,7 +93,9 @@ class UniversityCourseListFc extends Controller
 
     $og_image_path = null;
 
-    $data = compact('university', 'rows', 'i', 'levels', 'categories', 'specializations', 'study_modes', 'total', 'filter_level', 'filter_category', 'filter_specialization', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path');
+    $breadcrumbCurrent = '<li class="facts-1">Courses</li>';
+
+    $data = compact('university', 'rows', 'i', 'levels', 'categories', 'specializations', 'study_modes', 'total', 'filter_level', 'filter_category', 'filter_specialization', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path', 'breadcrumbCurrent');
     return view('front.university-course-list')->with($data);
   }
   public function applyLevelFilter(Request $request)
@@ -153,6 +155,7 @@ class UniversityCourseListFc extends Controller
     $wrdseo = ['url' => 'university-course-detail'];
     $dseo = DynamicPageSeo::where($wrdseo)->first();
 
+    $breadcrumbCurrent = '<li class="facts-1">' . $program->program_name . '</li>';
     $title = $program->program_name;
     $site =  'studyabroad.britannicaoverseas.com';
     $tagArray = ['title' => $title, 'university' => $university->name, 'currentmonth' => date('M'), 'currentyear' => date('Y'), 'site' => $site];
@@ -173,7 +176,7 @@ class UniversityCourseListFc extends Controller
 
     $months = Month::orderBy('month_number', 'ASC')->get();
 
-    $data = compact('program', 'university', 'trendingUniversity', 'path', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path', 'months');
+    $data = compact('program', 'university', 'trendingUniversity', 'path', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path', 'months', 'breadcrumbCurrent');
     return view('front.programs-profile')->with($data);
   }
 }

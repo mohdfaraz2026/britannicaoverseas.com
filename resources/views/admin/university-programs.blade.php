@@ -64,10 +64,14 @@
                       required="required">
                     </x-SelectField>
                   </div>
-                  <div class="col-md-3 col-sm-12 mb-3">
+                  {{-- <div class="col-md-3 col-sm-12 mb-3">
                     <x-SelectField label="Programs" name="program_name" id="program_name" :ft="$ft"
                       :sd="$sd" :list="$programs" savev="program_name" showv="program_name"
                       required="required"></x-SelectField>
+                  </div> --}}
+                  <div class="col-md-3 col-sm-12 mb-3 hide-thi">
+                    <x-InputField type="text" label="Program" name="program_name" id="program_name" :ft="$ft"
+                      :sd="$sd"></x-InputField>
                   </div>
                   <div class="col-md-3 col-sm-12 mb-3 hide-this" id="newProgramField">
                     <x-InputField type="text" label="Add New Program" name="new_program" id="new_program"
@@ -88,13 +92,12 @@
                   </div>
                   <div class="col-md-3 col-sm-12 mb-3">
                     <x-MultipleSelectField label="Course Mode" name="course_mode" id="course_mode" :ft="$ft"
-                      :sd="$sd" :list="$coursemodes" savev="course_mode" showv="course_mode" required="required">
+                      :sd="$sd" :list="$coursemodes" savev="course_mode" showv="course_mode">
                     </x-MultipleSelectField>
                   </div>
                   <div class="col-md-3 col-sm-12 mb-3">
                     <x-MultipleSelectField label="Exam Accepted" name="exam_accepted" id="exam_accepted"
-                      :ft="$ft" :sd="$sd" :list="$exams" savev="exam_name" showv="exam_name"
-                      required="required">
+                      :ft="$ft" :sd="$sd" :list="$exams" savev="exam_name" showv="exam_name">
                     </x-MultipleSelectField>
                   </div>
                   <div class="col-md-3 col-sm-12 mb-3">
@@ -435,5 +438,6 @@
     }
 
     CKEDITOR.replace("overview");
+    CKEDITOR.replace("entry_requirement");
   </script>
 @endsection

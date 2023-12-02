@@ -69,8 +69,6 @@ class UniversityProgramC extends Controller
         'level_id' => 'required',
         'duration' => 'required',
         'study_mode' => 'required|array',
-        'course_mode' => 'required|array',
-        'exam_accepted' => 'required|array',
       ]
     );
     if ($request['program_name'] == 'addnew') {
@@ -130,8 +128,6 @@ class UniversityProgramC extends Controller
         'level_id' => 'required',
         'duration' => 'required',
         'study_mode' => 'required|array',
-        'course_mode' => 'required|array',
-        'exam_accepted' => 'required|array',
       ]
     );
     if ($request['program_name'] == 'addnew') {

@@ -153,34 +153,48 @@
                   <th class="bg-primary text-white" style="font-size:18px; width:50%">Exam</th>
                   <th class="bg-primary text-white" style="font-size:18px; width:50%">Band</th>
                 </tr>
-                <tr>
-                  <td><strong>IELTS</strong></td>
-                  <td>{{ $program->ielts ?? 'N/A' }}</td>
-                </tr>
-                <tr>
-                  <td><strong>TOEFL</strong></td>
-                  <td>{{ $program->toefl ?? 'N/A' }}</td>
-                </tr>
-                <tr>
-                  <td><strong>PTE</strong></td>
-                  <td>{{ $program->pte ?? 'N/A' }}</td>
-                </tr>
-                <tr>
-                  <td><strong>DUOLINGO</strong></td>
-                  <td>{{ $program->duolingo ?? 'N/A' }}</td>
-                </tr>
-                <tr>
-                  <td><strong>GRE</strong></td>
-                  <td>{{ $program->gre ?? 'N/A' }}</td>
-                </tr>
-                <tr>
-                  <td><strong>GMAT</strong></td>
-                  <td>{{ $program->gmat ?? 'N/A' }}</td>
-                </tr>
-                <tr>
-                  <td><strong>SAT</strong></td>
-                  <td>{{ $program->sat ?? 'N/A' }}</td>
-                </tr>
+                @if ($program->ielts)
+                  <tr>
+                    <td><strong>IELTS</strong></td>
+                    <td>{{ $program->ielts ?? 'N/A' }}</td>
+                  </tr>
+                @endif
+                @if ($program->toefl)
+                  <tr>
+                    <td><strong>TOEFL</strong></td>
+                    <td>{{ $program->toefl ?? 'N/A' }}</td>
+                  </tr>
+                @endif
+                @if ($program->pte)
+                  <tr>
+                    <td><strong>PTE</strong></td>
+                    <td>{{ $program->pte ?? 'N/A' }}</td>
+                  </tr>
+                @endif
+                @if ($program->duolingo)
+                  <tr>
+                    <td><strong>DUOLINGO</strong></td>
+                    <td>{{ $program->duolingo ?? 'N/A' }}</td>
+                  </tr>
+                @endif
+                @if ($program->gre)
+                  <tr>
+                    <td><strong>GRE</strong></td>
+                    <td>{{ $program->gre ?? 'N/A' }}</td>
+                  </tr>
+                @endif
+                @if ($program->gmat)
+                  <tr>
+                    <td><strong>GMAT</strong></td>
+                    <td>{{ $program->gmat ?? 'N/A' }}</td>
+                  </tr>
+                @endif
+                @if ($program->sat)
+                  <tr>
+                    <td><strong>SAT</strong></td>
+                    <td>{{ $program->sat ?? 'N/A' }}</td>
+                  </tr>
+                @endif
               </tbody>
             </table>
           </div>
