@@ -15,9 +15,9 @@
             {!! $breadcrumbCurrent ?? '' !!}
           </ul>
           <div class="ed_header_caption">
-            <h1 class="ed_title">{{ $university->name }} Rankings, Courses, Fees, Admission {{ date('Y') }} &
-              Scholarships</h1>
-
+            <h1 class="ed_title">
+              {{ $university->name }} Rankings, Courses, Fees, Admission {{ date('Y') }} & Scholarships
+            </h1>
             <ul>
               <li><i class="ti-location-pin"></i><span>Location:</span> {{ $university->city }},
                 {{ $university->state }}</li>
@@ -32,8 +32,8 @@
           <div class="head-btns">
             <a href="{{ url('/sign-up/?return_to=') }}" class="btn btn-white-t-theme btn-50L"><i
                 class="ti-download mr-1"></i> Download Brochure</a>
-            <a href="{{ url('/sign-up/?return_to=') }}" class="btn btn-white-t-theme btn-50R"><i
-                class="ti-user mr-1"></i> Get Counselling</a>
+            <a href="{{ url('book-demo') }}" class="btn btn-white-t-theme btn-50R"><i class="ti-user mr-1"></i> Get
+              Counselling</a>
             <a href="{{ url($university->slug . '/write-a-review') }}" class="btn btn-white-t-theme"><i
                 class="ti-pencil-alt mr-1"></i> Write a review</a>
           </div>

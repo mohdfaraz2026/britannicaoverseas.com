@@ -1,5 +1,0 @@
-[23-Oct-2023 03:59:07 UTC] PHP Warning:  Undefined variable $faqs in /home/britannicaoverse/public_html/studyabroad_code/resources/views/front/destination.blade.php on line 166
-[23-Oct-2023 03:59:07 UTC] PHP Fatal error:  Uncaught TypeError: count(): Argument #1 ($value) must be of type Countable|array, null given in /home/britannicaoverse/public_html/studyabroad_code/resources/views/front/destination.blade.php:166
-Stack trace:
-#0 {main}
-  thrown in /home/britannicaoverse/public_html/studyabroad_code/resources/views/front/destination.blade.php on line 166

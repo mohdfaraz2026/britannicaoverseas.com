@@ -98,8 +98,6 @@ class BookDemoC extends Controller
     } else {
       session()->flash('smsg', 'An OTP has been send to your registered email address.');
     }
-
-    session()->flash('smsg', 'New record has been added successfully.');
     return redirect('book-demo/verify-email');
   }
 
@@ -146,6 +144,7 @@ class BookDemoC extends Controller
         session()->flash('smsg', 'Email verified.');
         //$request->session()->put('studentLoggedIn', true);
         //$request->session()->put('student_id', $request->session()->get('last_id'));
+        $this->sentEnquiryToTeam();
         return redirect('book-demo/thank-you');
       }
     } else {
@@ -159,5 +158,31 @@ class BookDemoC extends Controller
     $student = Student::find(session()->get('last_id'));
     $data = compact('student');
     return view('front.book-demo-thank-you')->with($data);
+  }
+  public function sentEnquiryToTeam()
+  {
+    $student = Student::find(session()->get('last_id'));
+
+    $emaildata2 = [
+      'name' => $student->name,
+      'email' => $student->email,
+      'c_code' => $student->c_code,
+      'mobile' => $student->mobile,
+      'preferred_counselling_date' => $student->preferred_counselling_date,
+      'preferred_counselling_time' => $student->preferred_counselling_time,
+    ];
+
+    $dd2 = ['to' => TO_EMAIL, 'cc' => CC_EMAIL, 'to_name' => TO_NAME, 'cc_name' => CC_NAME, 'subject' => 'New Inquiry'];
+
+    Mail::send(
+      'mails.book-demo-to-team',
+      $emaildata2,
+      function ($message) use ($dd2) {
+        $message->to($dd2['to'], $dd2['to_name']);
+        $message->cc($dd2['cc'], $dd2['cc_name']);
+        $message->subject($dd2['subject']);
+        $message->priority(1);
+      }
+    );
   }
 }
