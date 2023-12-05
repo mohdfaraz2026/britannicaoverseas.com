@@ -35,33 +35,48 @@
           </div>
 
           <div class="col-lg-6 col-md-7 position-static p-2">
-            <div class="log_wraps booking">
-              <div class="row  align-items-center">
-
-                <div class="col-lg-12">
-                  <a href="#" class="bck-arrow"><span class="ti-arrow-left"></span></a>
-                  <h4 class="mt-3 mb-1">Mobile Verification</h4>
-                  <div class="mcod">We've sent a code to +91-9634575238 <a href="#"><i class="ti-pencil"></i>
-                      Edit</a></div>
-                </div>
-
-                <div class="col-lg-12">
-                  <div class="form-group">
-                    <div class="enter-resend mt-4 mb-2">Enter Code</div>
-                    <div class="input-group">
-                      <input name="code" type="text" class="form-control b-0" placeholder="Enter OTP" value=""
-                        required="">
-                    </div>
-                    <div class="enter-resend mt-2 mb-4"><span class="font-weight-normal">Resend OTP in 35 sec</span>
-                      / <a href="#">Resend Code</a></div>
-                  </div>
-                </div>
-
-                <div class="col-lg-12">
-                  <div class="form-group"><button class="slot-btn">Verify and Proceed</button></div>
-                </div>
-
+            @if (session()->has('smsg'))
+              <div class="alert alert-success alert-dismissable">
+                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                {{ session()->get('smsg') }}
               </div>
+            @endif
+            @if (session()->has('emsg'))
+              <div class="alert alert-danger alert-dismissable">
+                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                {{ session()->get('emsg') }}
+              </div>
+            @endif
+            <div class="log_wraps booking">
+              <form action="{{ url('book-demo/verify-email') }}" method="post">
+                @csrf
+                <div class="row  align-items-center">
+
+                  <div class="col-lg-12">
+                    <a href="#" class="bck-arrow"><span class="ti-arrow-left"></span></a>
+                    <h4 class="mt-3 mb-1">Email Verification</h4>
+                    <div class="mcod">We've sent a code to {{ $student->email }}</div>
+                    <div class="mcod">Please check your email for OTP. Please check your spam folder also.</div>
+                  </div>
+
+                  <div class="col-lg-12">
+                    <div class="form-group">
+                      <div class="enter-resend mt-4 mb-2">Enter Code</div>
+                      <div class="input-group">
+                        <input name="otp" type="text" class="form-control b-0" placeholder="Enter OTP"
+                          value="" required="">
+                      </div>
+                      {{-- <div class="enter-resend mt-2 mb-4"><span class="font-weight-normal">Resend OTP in 35 sec</span>
+                        / <a href="#">Resend Code</a></div> --}}
+                    </div>
+                  </div>
+
+                  <div class="col-lg-12">
+                    <div class="form-group"><button class="slot-btn" type="submit">Verify and Proceed</button></div>
+                  </div>
+
+                </div>
+              </form>
             </div>
           </div>
         </div>

@@ -33,8 +33,16 @@
               </div>
             </div>
           </div>
-
           <div class="col-lg-6 col-md-7 position-static p-2">
+            @if ($errors->any())
+              <div class="alert alert-danger">
+                <ul>
+                  @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                  @endforeach
+                </ul>
+              </div>
+            @endif
             <div class="log_wraps booking">
               <form action="{{ url('book-demo/save-info') }}" method="post">
                 @csrf
@@ -89,9 +97,14 @@
                         <div class="input-icon"><span class="ti-user"></span></div>
                         <select name="intrested_in_paid_counselling" class="form-control b-0 pl-0 bg-white">
                           <option value="">Select type of counselling</option>
-                          <option value="Yes">Yes</option>
-                          <option value="No">No</option>
-                          <option value="Not Sure">Not Sure</option>
+                          <option value="Yes" {{ old('intrested_in_paid_counselling') == 'Yes' ? 'selected' : '' }}>
+                            Yes
+                          </option>
+                          <option value="No" {{ old('intrested_in_paid_counselling') == 'No' ? 'selected' : '' }}>No
+                          </option>
+                          <option value="Not Sure"
+                            {{ old('intrested_in_paid_counselling') == 'Not Sure' ? 'selected' : '' }}>Not
+                            Sure</option>
                         </select>
                         @error('intrested_in_paid_counselling')
                           <span class="text-danger">{{ $message }}</span>

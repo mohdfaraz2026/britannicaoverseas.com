@@ -4,8 +4,11 @@ namespace App\Http\Controllers\student;
 
 use App\Http\Controllers\Controller;
 use App\Models\Country;
+use App\Models\CourseCategory;
 use App\Models\Level;
+use App\Models\Student;
 use Illuminate\Http\Request;
+use Mail;
 
 class BookDemoC extends Controller
 {
@@ -18,6 +21,143 @@ class BookDemoC extends Controller
   }
   public function saveInfo(Request $request)
   {
-    printArray($request->toArray());
+    // printArray($request->toArray());
+    // die;
+    $request->validate(
+      [
+        'degree_planning_to_study' => 'required',
+        'year_planning_to_study' => 'required',
+        'intrested_in_paid_counselling' => 'required',
+        'name' => 'required|string|max:255',
+        'email' => 'required',
+        'c_code' => 'required|string|max:10',
+        'mobile' => 'required|string|regex:/^\d{6,15}$/'
+      ]
+    );
+    $field = new Student();
+    $field->degree_planning_to_study = $request['degree_planning_to_study'];
+    $field->year_planning_to_study = $request['year_planning_to_study'];
+    $field->intrested_in_paid_counselling = $request['intrested_in_paid_counselling'];
+    $field->name = $request['name'];
+    $field->email = $request['email'];
+    $field->c_code = $request['c_code'];
+    $field->mobile = $request['mobile'];
+    $field->status = 0;
+    $field->save();
+    $last_id = $field->id;
+    session()->put('last_id', $last_id);
+    session()->flash('smsg', 'New record has been added successfully.');
+    return redirect('book-slot');
+  }
+  public function bookSlot(Request $request)
+  {
+    $courseCategories = CourseCategory::all();
+    $countries = Country::where('phonecode', '!=', '0')->orderBy('phonecode')->get();
+    $sajs = ['Just starting, research phase', 'Shortlisting colleges, planning tests', 'Tests done, finalising shortlist', 'Applied to a few colleges', 'Applications done, awaiting admit', 'Admits Received'];
+    $data = compact('courseCategories', 'countries', 'sajs');
+    return view('front.book-demo-slot')->with($data);
+  }
+  public function saveSlot(Request $request)
+  {
+    // printArray($request->toArray());
+    // die;
+    $otp = rand(1000, 9999);
+    $otp_expire_at = date("YmdHis", strtotime("+5 minutes"));
+    $request->validate(
+      [
+        'preferred_counselling_date' => 'required|date',
+        'preferred_counselling_time' => 'required|date_format:H:i',
+        'intrested_course_category' => 'required',
+        'study_abroad_journey_status' => 'required'
+      ]
+    );
+    $field = Student::find(session()->get('last_id'));
+    $field->preferred_counselling_date = $request['preferred_counselling_date'];
+    $field->preferred_counselling_time = $request['preferred_counselling_time'];
+    $field->intrested_course_category = $request['intrested_course_category'];
+    $field->study_abroad_journey_status = $request['study_abroad_journey_status'];
+    $field->otp = $otp;
+    $field->otp_expire_at = $otp_expire_at;
+    $field->save();
+
+    $emaildata = ['name' => $field->name, 'otp' => $field->otp];
+    $dd = ['to' => $field->email, 'to_name' => $field->name, 'subject' => 'OTP'];
+
+    $chk = Mail::send(
+      'mails.send-otp',
+      $emaildata,
+      function ($message) use ($dd) {
+        $message->to($dd['to'], $dd['to_name']);
+        $message->subject('OTP');
+        $message->priority(1);
+      }
+    );
+    if ($chk == false) {
+      $emsg = response()->Fail('Sorry! Please try again latter');
+      session()->flash('emsg', $emsg);
+    } else {
+      session()->flash('smsg', 'An OTP has been send to your registered email address.');
+    }
+
+    session()->flash('smsg', 'New record has been added successfully.');
+    return redirect('book-demo/verify-email');
+  }
+
+  public function verifyEmail(Request $request)
+  {
+    $student = Student::find(session()->get('last_id'));
+    $data = compact('student');
+    return view('front.book-demo-verify-email')->with($data);
+  }
+  public function submitOTP(Request $request)
+  {
+    $result = Student::find(session()->get('last_id'));
+    $current_time = date("YmdHis");
+    if ($result->otp == $request['otp']) {
+      if ($current_time > $result->otp_expire_at) {
+        $otp_expire_at = date("YmdHis", strtotime("+5 minute"));
+        $new_otp = rand(1000, 9999);
+        $result->otp = $new_otp;
+        $result->otp_expire_at = $otp_expire_at;
+        $result->save();
+        $emaildata = ['name' => $result->name, 'otp' => $result->otp];
+        $dd = ['to' => $result->email, 'to_name' => $result->name, 'subject' => 'OTP'];
+
+        $chk = Mail::send(
+          'mails.send-otp',
+          $emaildata,
+          function ($message) use ($dd) {
+            $message->to($dd['to'], $dd['to_name']);
+            $message->subject('OTP');
+            $message->priority(1);
+          }
+        );
+        session()->flash('emsg', 'OTP expired. New OTP has been send to your email id.');
+        return redirect('book-demo/verify-email');
+      } else {
+        $result->otp = null;
+        $result->otp_expire_at = null;
+        $result->email_verified_at = date("Y-m-d H:i:s");
+        $result->email_verified = 1;
+        $result->status = 1;
+        $result->lead_type = 'new';
+        $result->source = 'book demo';
+        $result->save();
+        session()->flash('smsg', 'Email verified.');
+        //$request->session()->put('studentLoggedIn', true);
+        //$request->session()->put('student_id', $request->session()->get('last_id'));
+        return redirect('book-demo/thank-you');
+      }
+    } else {
+      session()->flash('emsg', 'Enter incorrect OTP');
+      return redirect('book-demo/verify-email');
+    }
+  }
+
+  public function thankYou(Request $request)
+  {
+    $student = Student::find(session()->get('last_id'));
+    $data = compact('student');
+    return view('front.book-demo-thank-you')->with($data);
   }
 }

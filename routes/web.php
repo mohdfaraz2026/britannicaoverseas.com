@@ -515,6 +515,15 @@ Route::prefix('book-demo')->group(function () {
   Route::get('/', [BookDemoC::class, 'index']);
   Route::post('save-info', [BookDemoC::class, 'saveInfo']);
 });
+Route::prefix('book-slot')->group(function () {
+  Route::get('/', [BookDemoC::class, 'bookSlot']);
+  Route::post('save-slot', [BookDemoC::class, 'saveSlot']);
+});
+Route::prefix('book-demo')->group(function () {
+  Route::get('verify-email', [BookDemoC::class, 'verifyEmail']);
+  Route::post('verify-email', [BookDemoC::class, 'submitOTP']);
+  Route::get('thank-you', [BookDemoC::class, 'thankYou']);
+});
 
 /* FRONT ROUTES */
 Route::get('add-program', [TestController::class, 'index']);
