@@ -213,6 +213,7 @@ class UniversityC extends Controller
       if (!$university) {
         University::create([
           'name' => $row['name'],
+          'slug' => slugify($row['name']),
           'address' => $row['address'],
           'city' => $row['city'],
           'city_slug' => slugify($row['city']),
