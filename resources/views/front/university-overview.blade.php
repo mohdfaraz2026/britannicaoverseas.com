@@ -67,7 +67,7 @@
             <!-- Call to action -->
             <div class="justify-content-center align-content-center text-center mb-4 font-weight-bold">
               GET DETAILS ON FEE, ADMISSION, INTAKE <a href="{{ url('/sign-up/?return_to=') }}"
-                class="btn btn-theme-2 ml-2 rounded rounded-circle">Call to action</a>
+                class="btn btn-theme-2 ml-2 rounded rounded-circle">Apply Now</a>
             </div>
             <!-- Popular Courses -->
             <div class="card">
@@ -805,7 +805,7 @@
               <!-- Call to action -->
               <div class="justify-content-center align-content-center text-center mb-4 font-weight-bold">
                 GET DETAILS ON FEE, ADMISSION, INTAKE <a href="{{ url('/sign-up/?return_to=') }}"
-                  class="btn btn-theme-2 ml-2 rounded rounded-circle">Call to action</a>
+                  class="btn btn-theme-2 ml-2 rounded rounded-circle">Apply Now</a>
               </div>
             @endif
 

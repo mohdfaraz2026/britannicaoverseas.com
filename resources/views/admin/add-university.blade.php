@@ -61,9 +61,10 @@
                       :sd="$sd">
                     </x-InputField>
                   </div>
-                  <!-- <div class="col-md-3 col-sm-12 mb-3">
-                                                                          <x-SelectField label="Country" name="country" id="country" savev="nicename" showv="nicename" :list="$countries" :ft="$ft" :sd="$sd" required="required"></x-SelectField>
-                                                                        </div> -->
+                  {{-- <div class="col-md-3 col-sm-12 mb-3">
+                    <x-SelectField label="Country" name="country" id="country" savev="nicename" showv="nicename"
+                      :list="$countries" :ft="$ft" :sd="$sd" required="required"></x-SelectField>
+                  </div> --}}
                   <div class="col-md-3 col-sm-12 mb-3">
                     <x-DatalistField type="text" label="State" name="state" id="state" savev="nicename"
                       showv="state_name" :list="$states" :ft="$ft" :sd="$sd"></x-DatalistField>

@@ -530,6 +530,7 @@ Route::get('add-program', [TestController::class, 'index']);
 
 Route::get('/', [HomeFc::class, 'index']);
 Route::get('/home', [HomeFc::class, 'index']);
+Route::get('/new-page', [HomeFc::class, 'newPage']);
 Route::get('/about', [AboutFc::class, 'index']);
 Route::get('/contact', [ContactFc::class, 'index']);
 Route::post('/contact', [ContactFc::class, 'submitInquiry']);

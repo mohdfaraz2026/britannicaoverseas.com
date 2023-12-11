@@ -31,7 +31,6 @@
           <div class="card">
             <div class="card-body" id="tblCDiv">
               <form class="needs-validation" method="get" enctype="multipart/form-data" novalidate>
-
                 <div class="row">
                   <div class="col-md-6 col-sm-12 mb-3">
                     <div class="form-group">

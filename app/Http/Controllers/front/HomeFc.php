@@ -44,4 +44,8 @@ class HomeFc extends Controller
     }
     echo $output;
   }
+  public function newPage(Request $request)
+  {
+    return view('front.new-page');
+  }
 }
