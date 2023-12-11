@@ -313,6 +313,10 @@
                       role="button">
                       <span data-key="t-authentication">Exams</span>
                     </a>
+                    <a class="dropdown-item dropdown-toggle arrow-none" href="{{ aurl('job-pages') }}"
+                      id="topnav-auth" role="button">
+                      <span data-key="t-authentication">Job Pages</span>
+                    </a>
                     <a class="dropdown-item dropdown-toggle arrow-none" href="{{ aurl('users') }}" id="topnav-auth"
                       role="button">
                       <span data-key="t-authentication">Users</span>

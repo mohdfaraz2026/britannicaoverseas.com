@@ -19,6 +19,9 @@ use App\Http\Controllers\admin\ExamPageTabContentC;
 use App\Http\Controllers\admin\ExamTabFaqC;
 use App\Http\Controllers\admin\FeesAndDeadlineC;
 use App\Http\Controllers\admin\InstituteTypeC;
+use App\Http\Controllers\admin\JobPageC;
+use App\Http\Controllers\admin\JobPageTabC;
+use App\Http\Controllers\admin\JobPageTabContentC;
 use App\Http\Controllers\admin\LevelC;
 use App\Http\Controllers\admin\ProgramC;
 use App\Http\Controllers\admin\SeoC;
@@ -332,7 +335,6 @@ Route::middleware(['adminLoggedIn'])->group(function () {
       Route::get('/{university_id}/update/{id}', [UniversityOtherContentC::class, 'index']);
       Route::post('/{university_id}/update/{id}', [UniversityOtherContentC::class, 'update']);
     });
-
     Route::prefix('/services')->group(function () {
       Route::get('', [ServiceC::class, 'index']);
       Route::post('/store', [ServiceC::class, 'store']);
@@ -371,6 +373,29 @@ Route::middleware(['adminLoggedIn'])->group(function () {
       Route::get('/{tab_id}/', [ExamPageTabContentC::class, 'index']);
       Route::get('/{tab_id}/update/{id}', [ExamPageTabContentC::class, 'index']);
       Route::post('/{tab_id}/update/{id}', [ExamPageTabContentC::class, 'update']);
+    });
+    Route::prefix('/job-pages')->group(function () {
+      Route::get('', [JobPageC::class, 'index']);
+      Route::post('/store', [JobPageC::class, 'store']);
+      Route::get('/delete/{id}', [JobPageC::class, 'delete']);
+      Route::get('/update/{id}', [JobPageC::class, 'index']);
+      Route::post('/update/{id}', [JobPageC::class, 'update']);
+    });
+    Route::prefix('/job-page-tabs')->group(function () {
+      Route::get('/get-data', [JobPageTabC::class, 'getData']);
+      Route::get('/delete/{id}', [JobPageTabC::class, 'delete']);
+      Route::post('/store-ajax', [JobPageTabC::class, 'storeAjax']);
+      Route::get('/{page_id}/', [JobPageTabC::class, 'index']);
+      Route::get('/{page_id}/update/{id}', [JobPageTabC::class, 'index']);
+      Route::post('/{page_id}/update/{id}', [JobPageTabC::class, 'update']);
+    });
+    Route::prefix('/job-page-tab-contents')->group(function () {
+      Route::get('/get-data', [JobPageTabContentC::class, 'getData']);
+      Route::get('/delete/{id}', [JobPageTabContentC::class, 'delete']);
+      Route::post('/store-ajax', [JobPageTabContentC::class, 'storeAjax']);
+      Route::get('/{tab_id}/', [JobPageTabContentC::class, 'index']);
+      Route::get('/{tab_id}/update/{id}', [JobPageTabContentC::class, 'index']);
+      Route::post('/{tab_id}/update/{id}', [JobPageTabContentC::class, 'update']);
     });
     Route::prefix('/exam-tab-faqs')->group(function () {
       Route::get('/get-data', [ExamTabFaqC::class, 'getData']);
