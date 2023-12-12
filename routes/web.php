@@ -29,6 +29,7 @@ use App\Http\Controllers\admin\ServiceC;
 use App\Http\Controllers\admin\ServiceContentC;
 use App\Http\Controllers\admin\StudentC;
 use App\Http\Controllers\admin\StudyModeC;
+use App\Http\Controllers\admin\TestimonialC;
 use App\Http\Controllers\admin\UniversityC;
 use App\Http\Controllers\admin\UniversityGalleryC;
 use App\Http\Controllers\admin\UniversityOtherContentC;
@@ -478,7 +479,6 @@ Route::middleware(['adminLoggedIn'])->group(function () {
       Route::get('{scholarship_id}/update/{id}', [UniversityScholarshipContentC::class, 'index']);
       Route::post('{scholarship_id}/update/{id}', [UniversityScholarshipContentC::class, 'update']);
     });
-
     Route::prefix('leads')->group(function () {
       Route::get('', [StudentC::class, 'index']);
       Route::get('/add', [StudentC::class, 'add']);
@@ -491,7 +491,6 @@ Route::middleware(['adminLoggedIn'])->group(function () {
       Route::get('/add2', [StudentC::class, 'add2']);
       Route::post('/store-ajax', [StudentC::class, 'storeAjax']);
     });
-
     Route::prefix('/university-reviews')->group(function () {
       Route::get('/', [UniversityReviewC::class, 'index']);
       Route::get('/get-data', [UniversityReviewC::class, 'getData']);
@@ -523,6 +522,14 @@ Route::middleware(['adminLoggedIn'])->group(function () {
       Route::post('/store-ajax', [UserC::class, 'storeAjax']);
       Route::get('/update/{id}', [UserC::class, 'index']);
       Route::post('/update/{id}', [UserC::class, 'update']);
+    });
+    Route::prefix('/testimonials')->group(function () {
+      Route::get('/', [TestimonialC::class, 'index']);
+      Route::get('/get-data', [TestimonialC::class, 'getData']);
+      Route::get('/delete/{id}', [TestimonialC::class, 'delete']);
+      Route::post('/store-ajax', [TestimonialC::class, 'storeAjax']);
+      Route::get('/update/{id}', [TestimonialC::class, 'index']);
+      Route::post('/update/{id}', [TestimonialC::class, 'update']);
     });
   });
 });
@@ -557,7 +564,7 @@ Route::get('add-program', [TestController::class, 'index']);
 
 Route::get('/', [HomeFc::class, 'index']);
 Route::get('/home', [HomeFc::class, 'index']);
-Route::get('/new-page', [HomeFc::class, 'newPage']);
+//Route::get('/new-page', [HomeFc::class, 'newPage']);
 Route::get('/about', [AboutFc::class, 'index']);
 Route::get('/contact', [ContactFc::class, 'index']);
 Route::post('/contact', [ContactFc::class, 'submitInquiry']);
