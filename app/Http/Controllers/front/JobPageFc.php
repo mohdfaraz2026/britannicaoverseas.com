@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\DynamicPageSeo;
 use App\Models\Exam;
 use App\Models\JobPage;
+use App\Models\Testimonial;
 use Illuminate\Http\Request;
 
 class JobPageFc extends Controller
@@ -19,6 +20,7 @@ class JobPageFc extends Controller
   }
   public function detailPage(Request $request)
   {
+    $testimonials = Testimonial::limit(10)->where('page', 'jobs')->get();
     $slug = $request->segment(1);
     $row = JobPage::where('page_slug', $slug)->first();
     $exams = Exam::where(['status' => 1])->limit(6)->get();
@@ -47,7 +49,7 @@ class JobPageFc extends Controller
 
     $og_image_path = asset($row->thumbnail_path);
 
-    $data = compact('jobs', 'row', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path', 'exams');
+    $data = compact('jobs', 'row', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path', 'exams', 'testimonials');
     return view('front.job-detail')->with($data);
   }
 }
