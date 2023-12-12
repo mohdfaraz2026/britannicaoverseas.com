@@ -50,6 +50,7 @@ use App\Http\Controllers\front\DestinationFc;
 use App\Http\Controllers\front\ExamFc;
 use App\Http\Controllers\front\HomeFc;
 use App\Http\Controllers\front\InquiryController;
+use App\Http\Controllers\front\JobPageFc;
 use App\Http\Controllers\front\ServiceFc;
 use App\Http\Controllers\front\StudentServiceFc;
 use App\Http\Controllers\front\UniversityCourseListFc;
@@ -67,6 +68,7 @@ use App\Models\Blog;
 use App\Models\BlogCategory;
 use App\Models\Destination;
 use App\Models\Exam;
+use App\Models\JobPage;
 use App\Models\Service;
 use App\Models\University;
 use App\Models\UniversityProgram;
@@ -602,6 +604,12 @@ Route::get('services', [ServiceFc::class, 'index']);
 $services = Service::where(['status' => 1])->get();
 foreach ($services as $row) {
   Route::get('/' . $row->slug, [ServiceFc::class, 'serviceDetail']);
+}
+
+Route::get('jobs', [JobPageFc::class, 'index']);
+$jobpages = JobPage::where(['status' => 1])->get();
+foreach ($jobpages as $row) {
+  Route::get('/' . $row->page_slug, [JobPageFc::class, 'detailPage']);
 }
 
 Route::get('exams', [ExamFc::class, 'index']);
