@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Student;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Config;
+use Illuminate\Support\Facades\Validator;
 use Mail;
 
 class InquiryController extends Controller
@@ -82,5 +83,70 @@ class InquiryController extends Controller
     // curl_close($client);
 
     return redirect($request->retpath);
+  }
+  public function jobPage(Request $request)
+  {
+    // printArray($request->toArray());
+    // die;
+    $request->validate(
+      [
+        'name' => 'required',
+        'mobile' => 'required',
+        'email' => 'required|email',
+        'intrested_program' => 'required',
+        'state' => 'required',
+      ]
+    );
+
+    $field = new Student();
+    $field->name = $request['name'];
+    $field->email = $request['email'];
+    $field->mobile = $request['mobile'];
+    $field->state = $request['state'];
+    $field->intrested_program = $request['intrested_program'];
+    $field->source = 'Job Page Inquiry';
+    $field->save();
+
+    session()->flash('smsg', 'Your inquiry has been submitted succesfully. We will contact you soon.');
+
+    $emaildata = [
+      'name' => $request['name'],
+      'email' => $request['email'],
+      'mobile' => $request['mobile'],
+      'intrest' => $request['intrested_program'],
+    ];
+    $dd = ['to' => $request['email'], 'to_name' => $request['name'], 'subject' => 'Inquiry'];
+
+    Mail::send(
+      'mails.inquiry-reply',
+      $emaildata,
+      function ($message) use ($dd) {
+        $message->to($dd['to'], $dd['to_name']);
+        $message->subject($dd['subject']);
+        $message->priority(1);
+      }
+    );
+
+    $emaildata2 = [
+      'name' => $request['name'],
+      'email' => $request['email'],
+      'mobile' => $request['mobile'],
+      'intrest' => $request['intrest'],
+    ];
+
+    $dd2 = ['to' => TO_EMAIL, 'cc' => CC_EMAIL, 'to_name' => TO_NAME, 'cc_name' => CC_NAME, 'subject' => 'New Inquiry'];
+
+    Mail::send(
+      'mails.inquiry-mail-to-team',
+      $emaildata2,
+      function ($message) use ($dd2) {
+        $message->to($dd2['to'], $dd2['to_name']);
+        $message->cc($dd2['cc'], $dd2['cc_name']);
+        $message->subject($dd2['subject']);
+        $message->priority(1);
+      }
+    );
+
+    return back();
   }
 }

@@ -4,6 +4,7 @@
 <title>
   <?php echo ucwords($meta_title); ?>
 </title>
+<meta name="csrf-token" content="{{ csrf_token() }}">
 <meta name="description" content="<?php echo $meta_description; ?>">
 <meta name="keywords" content="<?php echo $meta_keyword; ?>">
 <link rel="canonical" href="<?php echo $page_url; ?>" />
@@ -39,7 +40,7 @@
 
 <!-- Google Tag Manager -->
 <script>
-  (function (w, d, s, l, i) {
+  (function(w, d, s, l, i) {
     w[l] = w[l] || [];
     w[l].push({
       'gtm.start': new Date().getTime(),

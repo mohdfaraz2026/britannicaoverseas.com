@@ -682,4 +682,5 @@ Route::get('/{university_slug}/{tab_slug}', [UniversityOtherTabFc::class, 'index
 
 Route::prefix('/inquiry')->group(function () {
   Route::post('/exam-page', [InquiryController::class, 'examPage']);
+  Route::post('/job-page', [InquiryController::class, 'jobPage']);
 });

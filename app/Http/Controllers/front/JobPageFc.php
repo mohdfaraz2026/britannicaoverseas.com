@@ -23,8 +23,10 @@ class JobPageFc extends Controller
     $testimonials = Testimonial::limit(10)->where('page', 'jobs')->get();
     $slug = $request->segment(1);
     $row = JobPage::where('page_slug', $slug)->first();
+    $curJob = $row->page_name;
     $exams = Exam::where(['status' => 1])->limit(6)->get();
     $jobs = JobPage::where(['status' => 1])->where('page_slug', '!=', $slug)->get();
+    $alljobs = JobPage::all();
 
     $page_url = url()->current();
 
@@ -49,7 +51,7 @@ class JobPageFc extends Controller
 
     $og_image_path = asset($row->thumbnail_path);
 
-    $data = compact('jobs', 'row', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path', 'exams', 'testimonials');
+    $data = compact('jobs', 'row', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path', 'exams', 'testimonials', 'alljobs', 'curJob');
     return view('front.job-detail')->with($data);
   }
 }

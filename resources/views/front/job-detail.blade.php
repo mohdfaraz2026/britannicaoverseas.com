@@ -1,6 +1,6 @@
 @extends('front.layouts.main')
 @push('seo_meta_tag')
-  @include('front.layouts.static_page_meta_tag')
+  @include('front.layouts.dynamic_page_meta_tag')
 @endpush
 @section('main-section')
   <!-- Breadcrumb -->
@@ -81,83 +81,7 @@
               Now<span><i class="ti-arrow-right"></i></span></a>
           </div>
 
-          <!-- The form -->
-          <div class="form-popup" id="myForm">
-            <form action="/action_page.php" class="form-container form-heading">
-              <h5 class="title mb-3 text-center"><span>Get Free </span> Demo</h5>
-              <div class="col-lg-12">
-                <div class="form-group">
-                  <div class="input-group form-input">
-                    <input name="name" type="text" class="form-control b-0" placeholder="Full Name*" value=""
-                      required="">
-                  </div>
-                  <div class="input-group form-input mt-3">
-                    <input class="form-control b-0 " type="text" placeholder="+91 (702) 123-4567" value="+91">
-                  </div>
-                </div>
-              </div>
-
-              <div class="col-lg-12">
-                <div class="form-group">
-                  <div class="input-group form-input">
-                    <input name="email" type="email" class="form-control b-0" placeholder="Email ID" value=""
-                      required="">
-                  </div>
-                </div>
-                <div class="form-group form-input">
-                  <select name="current_qualification_level" id="current_qualification_level"
-                    class="form-control bg-white">
-                    <option value="">Select Option</option>
-                    <option value="Nursing Jobs in UK">Nursing Jobs in UK</option>
-                    <option value="Nursing Jobs In Malaysia">Nursing Jobs In Malaysia</option>
-                    <option value="OET Coaching">OET Coaching</option>
-                    <option value="Nursing Counselling">Nursing Counselling</option>
-                    <option value="Radiotherapist Job">Radiotherapist Job</option>
-                    <option value="I am ready for the Job">I am ready for the Job</option>
-                  </select>
-                  <span class="text-danger">
-                  </span>
-                </div>
-                <div class="form-group form-input">
-                  <select name="current_qualification_level" id="current_qualification_level"
-                    class="form-control bg-white">
-                    <option value="">Select State</option>
-                    <option value="Andhra Pradesh">Andhra Pradesh</option>
-                    <option value="Arunachal Pradesh">Arunachal Pradesh</option>
-                    <option value="Assam">Assam</option>
-                    <option value="Bihar">Bihar</option>
-                    <option value="Chhattisgarh">Chhattisgarh</option>
-                    <option value="Goa">Goa</option>
-                    <option value="Gujarat">Gujarat</option>
-                    <option value="Haryana">Haryana</option>
-                    <option value="Himachal Pradesh">Himachal Pradesh</option>
-                    <option value="Jharkhand">Jharkhand</option>
-                    <option value="Karnataka">Karnataka</option>
-                    <option value="Kerala">Kerala</option>
-                    <option value="Madhya Pradesh">Madhya Pradesh</option>
-                    <option value="Maharashtra">Maharashtra</option>
-                    <option value="Manipur">Manipur</option>
-                    <option value="Meghalaya">Meghalaya</option>
-                    <option value="Mizoram">Mizoram</option>
-                    <option value="Nagaland">Nagaland</option>
-                    <option value="Odisha">Odisha</option>
-                    <option value="Punjab">Punjab</option>
-                    <option value="Rajasthan">Rajasthan</option>
-                    <option value="Sikkim">Sikkim</option>
-                    <option value="Tamil Nadu">Tamil Nadu</option>
-                    <option value="Telangana">Telangana</option>
-                    <option value="Tripura">Tripura</option>
-                    <option value="Uttar Pradesh">Uttar Pradesh</option>
-                    <option value="Uttarakhand">Uttarakhand</option>
-                    <option value="West Bengal">West Bengal</option>
-                  </select>
-                  <button type="submit" class="btn">Submit</button>
-                  <button type="button" class="btn cancel" onclick="closeForm()">Close</button>
-                </div>
-              </div>
-
-            </form>
-          </div>
+          {{-- Form Pop up --}}
 
           <div class="edu_wraper box-style mt-5">
             {!! $row->description !!}
@@ -252,85 +176,88 @@
               </ul>
             </div>
           @endif
+          @if (session()->has('smsg'))
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+              <span id="smsg">{{ session()->get('smsg') }}</span>
+            </div>
+          @endif
+          @if (session()->has('emsg'))
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+              <span id="emsg">{{ session()->get('emsg') }}</span>
+            </div>
+          @endif
           <div class=" booking-form  single_widgets form-heading widget_category">
             <h5 class="title mb-3 text-center"><span>Get Free </span> Demo</h5>
             <div class="row align-items-center booking p-0">
-              <form action="" method="post" class="tab-width">
+              <form id="dataForm" method="post" action="{{ url('inquiry/job-page') }}">
+                @csrf
+
                 <div class="col-lg-12">
                   <div class="form-group">
                     <div class="input-group form-input">
                       <input name="name" type="text" class="form-control b-0" placeholder="Full Name*"
-                        value="" required="">
+                        value="{{ old('name') }}">
                     </div>
+                    <span class="text-danger" id="name-err">
+                      @error('name')
+                        {{ $message }}
+                      @enderror
+                    </span>
                     <div class="input-group form-input mt-3">
-                      <input class="form-control b-0 " type="text" placeholder="+91 (702) 123-4567" value="+91">
+                      <input name="mobile" class="form-control b-0 " type="text" placeholder="91 (702) 123-4567"
+                        value="{{ old('mobile') }}">
                     </div>
+                    <span class="text-danger" id="mobile-err">
+                      @error('mobile')
+                        {{ $message }}
+                      @enderror
+                    </span>
                   </div>
                 </div>
-
                 <div class="col-lg-12">
                   <div class="form-group">
                     <div class="input-group form-input">
                       <input name="email" type="email" class="form-control b-0" placeholder="Email ID"
-                        value="" required="">
+                        value="{{ old('email') }}">
                     </div>
-                  </div>
-                  <div class="form-group form-input">
-                    <select name="current_qualification_level" id="current_qualification_level"
-                      class="form-control bg-white">
-                      <option value="">Select Option</option>
-                      <option value="">Nursing Jobs in UK</option>
-                      <option value="">Nursing Jobs In Malaysia</option>
-                      <option value="">OET Coaching</option>
-                      <option value="">Nursing Counselling</option>
-                      <option value="">Radiotherapist Job</option>
-                      <option value="">I am ready for the Job</option>
-
-                    </select>
-                    <span class="text-danger">
+                    <span class="text-danger" id="email-err">
+                      @error('email')
+                        {{ $message }}
+                      @enderror
                     </span>
                   </div>
                   <div class="form-group form-input">
-                    <select name="current_qualification_level" id="current_qualification_level"
-                      class="form-control bg-white">
-                      <option value="">Select State</option>
-                      <option value="">Andhra Pradesh</option>
-                      <option value="">Arunachal Pradesh</option>
-                      <option value="">Assam</option>
-                      <option value="">Bihar</option>
-                      <option value="">Chhattisgarh</option>
-                      <option value="">Goa</option>
-                      <option value="">Gujarat</option>
-                      <option value="">Haryana</option>
-                      <option value="">Himachal Pradesh</option>
-                      <option value="">Jharkhand</option>
-                      <option value="">Karnataka</option>
-                      <option value="">Kerala</option>
-                      <option value="">Madhya Pradesh</option>
-                      <option value="">Maharashtra</option>
-                      <option value="">Manipur</option>
-                      <option value="">Meghalaya</option>
-                      <option value="">Mizoram</option>
-                      <option value="">Nagaland</option>
-                      <option value="">Odisha</option>
-                      <option value="">Punjab</option>
-                      <option value="">Rajasthan</option>
-                      <option value="">Sikkim</option>
-                      <option value="">Tamil Nadu</option>
-                      <option value="">Telangana</option>
-                      <option value="">Tripura</option>
-                      <option value="">Uttar Pradesh</option>
-                      <option value="">Uttarakhand</option>
-                      <option value="">West Bengal</option>
+                    <select name="intrested_program" id="intrested_program" class="form-control bg-white">
+                      <option value="">Select Option</option>
+                      @foreach ($alljobs as $aj)
+                        <option value="{{ $aj->page_name }}" {{ $aj->page_name == $curJob ? 'selected' : '' }}>
+                          {{ $aj->page_name }}</option>
+                      @endforeach
                     </select>
-                    <span class="text-danger">
+                    <span class="text-danger" id="intrested_program-err">
+                      @error('intrested_program')
+                        {{ $message }}
+                      @enderror
+                    </span>
+                  </div>
+                </div>
+                <div class="col-lg-12">
+                  <div class="form-group">
+                    <div class="input-group form-input">
+                      <input name="state" type="text" class="form-control b-0" placeholder="Your State"
+                        value="{{ old('state') }}">
+                    </div>
+                    <span class="text-danger" id="state-err">
+                      @error('state')
+                        {{ $message }}
+                      @enderror
                     </span>
                   </div>
                 </div>
 
                 <div class="col-lg-12">
-                  <div class="inline_edu_last demo-btn">
-                    <a href="#" class="btn btn-theme enroll-btn">Submit Now<i class="ti-angle-right"></i></a>
+                  <div class="inline_edu_las demo-bt">
+                    <button class="btn btn-theme" type="submit">Submit Now</button>
                   </div>
                 </div>
               </form>
