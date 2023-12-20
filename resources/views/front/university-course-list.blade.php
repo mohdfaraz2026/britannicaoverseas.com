@@ -380,8 +380,7 @@
 
                     <div class="dashboard_single_course_head">
                       <div class="dashboard_single_course_head_flex">
-                        <h4 class="dashboard_course_title"><a
-                            href="{{ url($university->slug . '/course/' . $row->program_slug) }}">{{ $row->program_name }}</a>
+                        <h4 class="dashboard_course_title">{{ $row->program_name }}
 
                           @if (session()->has('studentLoggedIn'))
                             <div id="shortlisted_mark{{ $row->id }}"
@@ -426,8 +425,7 @@
                     <div class="row mt-3 align-items-center">
                       <div class="col-md-12">
                         <a href="{{ url($university->slug . '/course/' . $row->program_slug) }}"
-                          class="card-btn2">Apply
-                          Now</a>
+                          class="card-btn2">View Details</a>
                         <a href="{{ url($university->slug . '/course/' . $row->program_slug) }}"
                           class="btn btn-modern2">Compare<span><i class="ti-reload"></i></span></a>
                       </div>

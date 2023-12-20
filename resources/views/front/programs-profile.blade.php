@@ -1,4 +1,4 @@
-@php
+,@php
   use App\Models\AppliedProgram;
   if (session()->has('studentLoggedIn')) {
       $where = ['program_id' => $program->id, 'student_id' => session()->get('student_id')];
@@ -121,7 +121,7 @@
             <div class="edu_wraper">
               <h2 class="course-new-title mb-2">Course Intake</h2>
               <div class="row">
-                <div class="col-md-9 col-12">
+                <div class="col-md-12 col-12">
                   <div class="course-intake">
                     @foreach ($months as $row)
                       <span

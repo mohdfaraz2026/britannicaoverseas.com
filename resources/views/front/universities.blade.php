@@ -5,22 +5,22 @@
 @section('main-section')
 <!-- Breadcrumb -->
 <div class="image-cover ed_detail_head lg" style="background:url({{ url('/front/') }}/assets/img/ub.jpg);"
-  data-overlay="8">
-  <div class="container">
-    <div class="row align-items-center">
-      <div class="col-lg-12 col-md-12">
-        <div class="ed_detail_wrap light">
-          <ul class="cources_facts_list">
-            <li class="facts-1"><a href="{{ url('/') }}">Home</a></li>
-            <li class="facts-1">Universities in {{ $destination->destination_name }}</li>
-          </ul>
-          <div class="ed_header_caption mb-0">
-            <h1 class="ed_title mb-0">Top Universities & Colleges in {{ $destination->destination_name }} - Universities, Rankings, Subjects & Top Programs</h1>
-          </div>
+data-overlay="8">
+<div class="container">
+  <div class="row align-items-center">
+    <div class="col-lg-12 col-md-12">
+      <div class="ed_detail_wrap light">
+        <ul class="cources_facts_list">
+          <li class="facts-1"><a href="{{ url('/') }}">Home</a></li>
+          <li class="facts-1">Universities in {{ $destination->destination_name }}</li>
+        </ul>
+        <div class="ed_header_caption mb-0">
+          <h1 class="ed_title mb-0">Top Universities & Colleges in {{ $destination->destination_name }} - Universities, Rankings, Subjects & Top Programs</h1>
         </div>
       </div>
     </div>
   </div>
+</div>
 </div>
 <!-- Breadcrumb -->
 
@@ -31,8 +31,20 @@
     <div class="row">
       <div class="col-lg-3 col-md-3 col-sm-12">
         <form class="form-inline addons hide-23 mb-2">
-          <input class="form-control img-fluid" type="search" placeholder="Search Courses" aria-label="Search">
-          <button class="btn my-2 my-sm-0" type="submit"><i class="ti-search"></i></button>
+          <select class="left-dropdown-filter ">
+            <option class="option">ALL COUNTRIES</option>
+            <option class="option">CANADA</option>
+            <option class="option">AUSTRALIA</option>
+            <option class="option">GERMANY</option>
+            <option class="option">HONG KONG</option>
+            <option class="option">IRELAND</option>
+            <option class="option">MALAYSIA</option>
+            <option class="option">NETHERLANDS</option>
+            <option class="option">NEW ZEALAND</option>
+            <option class="option">SINGAPORE</option>
+            <option class="option">SWEDEN</option></select>
+
+         
         </form>
         <div id="accordionExample" class="accordion shadow circullum hide-23 full-width">
           @include('front.filter-universities')
@@ -52,90 +64,104 @@
               <ul>
                 @if (session()->has('FilterInstituteType'))
                 <li><a onclick="removeFilter('FilterInstituteType')" href="javascript:void(0)">{{ $currentInstType
-                    }}<span class="cross">×</span></a></li>
+                }}<span class="cross">×</span></a></li>
                 @endif
                 @if (session()->has('FilterState'))
                 <li><a onclick="removeFilter('FilterState')" href="javascript:void(0)">{{
-                    session()->get('FilterState') }}<span class="cross">×</span></a></li>
-                @endif
-                @if (session()->has('FilterCity'))
-                <li><a onclick="removeFilter('FilterCity')" href="javascript:void(0)">{{
+                  session()->get('FilterState') }}<span class="cross">×</span></a></li>
+                  @endif
+                  @if (session()->has('FilterCity'))
+                  <li><a onclick="removeFilter('FilterCity')" href="javascript:void(0)">{{
                     session()->get('FilterCity') }}<span class="cross">×</span></a></li>
-                @endif
-              </ul>
-              @if (session()->has('FilterInstituteType') || session()->has('FilterState')
-              ||session()->has('FilterCity'))
-              <a onclick="removeAllFilter()" href="javascript:void(0)" class="clearAll">Clear All</a>
-              @endif
-            </div>
-          </div>
-        </div>
-        <!-- all universities -->
-        <div class="dashboard_container">
-          <div class="dashboard_container_body">
-
-            @foreach($rows as $row)
-
-            <!-- Single University -->
-            <div class="dashboard_single_course align-items-center d-block">
-
-              <div class="row align-items-center">
-                <div class="col-lg-1 col-12">
-                  <img src="{{ asset($row->logo_path) }}" class="w-100" alt="">
+                    @endif
+                  </ul>
+                  @if (session()->has('FilterInstituteType') || session()->has('FilterState')
+                  ||session()->has('FilterCity'))
+                  <a onclick="removeAllFilter()" href="javascript:void(0)" class="clearAll">Clear All</a>
+                  @endif
                 </div>
+              </div>
+            </div>
+            <!-- all universities -->
+            <div class="dashboard_container">
+              <div class="dashboard_container_body">
 
-                <div class="dashboard_single_course_caption col-lg-11 col-12">
-                  <div class="dashboard_single_course_head">
-                    <div class="dashboard_single_course_head_flex mt-0">
-                      <h4 class="dashboard_course_title mb-1" style="font-size:20px"><a href="{{ url($row->slug) }}">{{ $row->name }}</a></h4>
-                      <div class="row">
-                        <div class="col-md-12"><i class="ti-location-pin"></i> {{ $row->state
-                          }}, {{ $row->country }}</div>
-                      </div>
+                @foreach($rows as $row)
+
+                <!-- Single University -->
+                <div class="dashboard_single_course align-items-center d-block">
+
+                  <div class="row align-items-center">
+                    <div class="col-lg-1 col-12">
+                      <img src="{{ asset($row->logo_path) }}" class="w-100" alt="">
                     </div>
-                    <div class="dc_head_right">
-                      <div class="dropdown">
-                        <a class="btn btn-theme text-white rounded dropdown-toggle" href="#" role="button"
-                          data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" title="Download"><span
-                            class="d-none d-sm-inline">Downlaod</span></a>
-                        <div class="dropdown-menu" aria-labelledby="dropdownMenuLink" x-placement="bottom-start">
+
+                    <div class="dashboard_single_course_caption col-lg-11 col-12">
+                      <div class="dashboard_single_course_head">
+                        <div class="dashboard_single_course_head_flex mt-0">
+                          <h4 class="dashboard_course_title mb-1" style="font-size:20px"><a href="{{ url($row->slug) }}">{{ $row->name }}</a></h4>
+                          <div class="row">
+                            <div class="col-md-12"><i class="ti-location-pin"></i> {{ $row->state
+                            }}, {{ $row->country }}</div>
+                          </div>
+                        </div>
+                        <div class="dc_head_right">
+                          <div class="dropdown">
+                            <a href="https://studyabroad.britannicaoverseas.com/book-demo" class="btn btn-modern2 univ-btn reviews-btn"><span><i class="fa fa-arrow-right"></i></span>Apply Now</a>
+                        <!-- <div class="dropdown-menu" aria-labelledby="dropdownMenuLink" x-placement="bottom-start">
                           <a class="dropdown-item" href="#">Brochure</a>
                           <a class="dropdown-item" href="#">Fee Structure</a>
-                        </div>
+                        </div> -->
                       </div>
                     </div>
                   </div>
                 </div>
               </div>
-
               <div class="row mt-2 mb-1">
                 <div class="col-md-3 col-6"><strong>Founded:</strong> {{ $row->founded }}</div>
                 <div class="col-md-3 col-6"><strong>Course:</strong> N/A</div>
                 <div class="col-md-3 col-6"><strong>Type:</strong> {{ $row->getInstType->type??'N/A' }}</div>
                 <div class="col-md-3 col-6"><strong>Scholarship:</strong> Yes</div>
-              </div>
-              <div class="row pl-2 pt-2 pr-2">
-                <div class="col-md-3 col-6 pl-1 pr-1 mb-2"><a href="#" class="btn btn-theme-2 rounded w-100"><i
-                      class="fa fa-graduation-cap mr-1"></i> Compare</a></div>
+              </div><hr>
+              <div class="row mt-1 p-2">
+                <div class="col-md-12 mb-2">
+                  <h6><a href="#" contenteditable="false" style="cursor: pointer;"><i class="fa fa-hand-point-right mr-1"></i> Master of Business Administration [M.B.A]</a></h6>
+                  <div class="row align-items-center">
+                    <div class="col-md-6">
+                      <div class="row">
+                        <div class="col-md-3 col-4 mt-1 mb-1"><span class="theme-cl">
+                        Mode:</span><br>Full Time</div>
+                        <div class="col-md-3 col-4 mt-1 mb-1"><span
+                          class="theme-cl">Duration:</span><br>5 year</div>
+                          <div class="col-md-4 col-4 mt-1 mb-1"><span
+                            class="theme-cl">Intakes:</span><br>Jul, Sep, Oct
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-md-6 mt-1">
+                       <a href="#" class="new-rbtn"><i class="fa fa-graduation-cap"></i> All Programs</a>
+                       <a href="#" class="new-rbtn"><i class="fa fa-star"></i> Reviews</a>
+                       <!-- <a href="#" class="new-rbtn"><i class="fa fa-image"></i> Photos</a> -->
+                     </div>
+                   </div>
+                 </div>
 
-                <div class="col-md-3 col-6 pl-1 pr-1 mb-2"><a href="{{ url($row->slug.'/courses/') }}"
-                    class="btn btn-theme-2 rounded w-100"><i class="fa fa-graduation-cap mr-1"></i> Programs</a></div>
-              </div>
+               </div>
 
-            </div>
-            @endforeach
+             </div>
+             @endforeach
 
-          </div>
+           </div>
 
-        </div>
-        {!! $rows->links('pagination::bootstrap-4') !!}
-      </div>
-    </div>
-  </div>
-</section>
-<!-- Content -->
-<!-- Mobile Filter -->
-<div id="filter-sidebar" class="filter-sidebar">
+         </div>
+         {!! $rows->links('pagination::bootstrap-4') !!}
+       </div>
+     </div>
+   </div>
+ </section>
+ <!-- Content -->
+ <!-- Mobile Filter -->
+ <div id="filter-sidebar" class="filter-sidebar">
   <div class="filt-head">
     <h4 class="filt-first">Filter</h4>
     <a href="javascript:void(0)" class="closebtn" onClick="closeNav()">Close <i class="ti-close ml-1"></i></a>
@@ -144,9 +170,20 @@
     <div class="sidebar-widgets">
       <!-- Search Form -->
       <form class="form-inline addons mb-3">
-        <input class="form-control" type="search" placeholder="Search Courses" aria-label="Search">
-        <button class="btn my-2 my-sm-0" type="submit"><i class="ti-search"></i></button>
-        <div id="accordionExample" class="accordion shadow circullum full-width">
+        <select class="left-dropdown-filter mb-2 ">
+            <option class="option">ALL COUNTRIES</option>
+            <option class="option">CANADA</option>
+            <option class="option">AUSTRALIA</option>
+            <option class="option">GERMANY</option>
+            <option class="option">HONG KONG</option>
+            <option class="option">IRELAND</option>
+            <option class="option">MALAYSIA</option>
+            <option class="option">NETHERLANDS</option>
+            <option class="option">NEW ZEALAND</option>
+            <option class="option">SINGAPORE</option>
+            <option class="option">SWEDEN</option>
+          </select>
+         <div id="accordionExample" class="accordion shadow circullum full-width">
           @include('front.filter-universities')
         </div>
         <a class="btn btn-theme-2 full-width mb-2 text-white">Filter Result</a>
@@ -157,12 +194,12 @@
 <!-- Show more -->
 <script>
   $(".show-more").click(function() {
-  if ($(".text").hasClass("show-more-height")) {
-  $(this).text("(Show Less)");
-  } else {
-  $(this).text("(Show More)");
-  }
-  $(".text").toggleClass("show-more-height");
+    if ($(".text").hasClass("show-more-height")) {
+      $(this).text("(Show Less)");
+    } else {
+      $(this).text("(Show More)");
+    }
+    $(".text").toggleClass("show-more-height");
   });
 </script>
 
@@ -228,4 +265,5 @@
     }
   }
 </script>
+
 @endsection
