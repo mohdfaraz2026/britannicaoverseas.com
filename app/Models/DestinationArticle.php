@@ -12,8 +12,16 @@ class DestinationArticle extends Model
   {
     return $this->hasOne(User::class, 'id', 'author_id');
   }
+  public function getDestination()
+  {
+    return $this->hasOne(Destination::class, 'id', 'destination_id');
+  }
   public function getAllContent()
   {
     return $this->hasMany(DestinationArticleContents::class, 'article_id', 'id');
+  }
+  public function getAllMasterContent()
+  {
+    return $this->hasMany(DestinationArticleContents::class, 'article_id', 'id')->where('parent_id', null);
   }
 }

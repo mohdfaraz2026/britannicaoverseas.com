@@ -16,7 +16,7 @@ return new class extends Migration
     Schema::create('destination_articles', function (Blueprint $table) {
       $table->id();
       $table->text('title');
-      $table->text('page_url')->unique();
+      $table->text('page_url');
       $table->unsignedBigInteger('destination_id')->nullable();
       $table->foreign('destination_id')->references('id')->on('destinations')->nullOnDelete();
       $table->unsignedBigInteger('author_id')->nullable();

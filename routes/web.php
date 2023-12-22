@@ -50,6 +50,7 @@ use App\Http\Controllers\front\BlogFc;
 use App\Http\Controllers\front\CompareFc;
 use App\Http\Controllers\front\ContactFc;
 use App\Http\Controllers\front\DestinationFc;
+use App\Http\Controllers\front\DestinationArticleFc;
 use App\Http\Controllers\front\ExamFc;
 use App\Http\Controllers\front\HomeFc;
 use App\Http\Controllers\front\InquiryController;
@@ -602,6 +603,11 @@ Route::get('/universities-services', [StudentServiceFc::class, 'university']);
 
 Route::get('/author/{author_slug}', [AuthorFc::class, 'index']);
 
+Route::prefix('/inquiry')->group(function () {
+  Route::post('/exam-page', [InquiryController::class, 'examPage']);
+  Route::post('/job-page', [InquiryController::class, 'jobPage']);
+});
+
 $destinations = Destination::where(['status' => 1])->get();
 foreach ($destinations as $row) {
   Route::get('/' . $row->destination_slug, [DestinationFc::class, 'index']);
@@ -656,6 +662,8 @@ foreach ($blogs as $row) {
 // OLD CODE PLACE HERE
 
 
+
+
 Route::prefix('/university-course-list')->group(function () {
   Route::get('/level', [UniversityCourseListFc::class, 'applyLevelFilter']);
   Route::get('/category', [UniversityCourseListFc::class, 'applyCategoryFilter']);
@@ -672,6 +680,8 @@ Route::prefix('/university-scholarship-list')->group(function () {
   Route::get('/remove-filter', [UniversityScholarshipListFc::class, 'removeFilter']);
   Route::get('/remove-all-filter', [UniversityScholarshipListFc::class, 'removeAllFilter']);
 });
+
+Route::get('/{destination_slug}/articles/{page_url}', [DestinationArticleFc::class, 'detailPage']);
 
 Route::get('/{university_slug}/', [UniversityProfileFc::class, 'index']);
 Route::get('/{university_slug}/courses', [UniversityCourseListFc::class, 'index']);
@@ -699,7 +709,4 @@ Route::post('/university/write-review', [UniversityReviewFc::class, 'addReview']
 
 Route::get('/{university_slug}/{tab_slug}', [UniversityOtherTabFc::class, 'index']);
 
-Route::prefix('/inquiry')->group(function () {
-  Route::post('/exam-page', [InquiryController::class, 'examPage']);
-  Route::post('/job-page', [InquiryController::class, 'jobPage']);
-});
+//Route::get('/{destination_slug}/articles/', [UniversityOtherTabFc::class, 'index']);
