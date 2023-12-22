@@ -194,6 +194,10 @@
                       id="topnav-auth" role="button">
                       <span data-key="t-authentication">Destination</span>
                     </a>
+                    <a class="dropdown-item dropdown-toggle arrow-none" href="{{ aurl('destination-articles') }}"
+                      id="topnav-auth" role="button">
+                      <span data-key="t-authentication">Articles</span>
+                    </a>
                   </div>
                 </div>
               </li>
@@ -298,6 +302,12 @@
                 </div>
               </li>
               <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle arrow-none" href="{{ aurl('upload-files') }}"
+                  id="topnav-dashboard" role="button" title="Dashboard">
+                  Upload Files
+                </a>
+              </li>
+              <li class="nav-item dropdown">
                 <a class="nav-link dropdown-toggle arrow-none" href="#" id="topnav-more" role="button">
                   <i data-feather="file-text"></i>
                   <span data-key="t-extra-pages">More</span>
@@ -327,12 +337,6 @@
                     </a>
                   </div>
                 </div>
-              </li>
-              <li class="nav-item dropdown">
-                <a class="nav-link dropdown-toggle arrow-none" href="{{ aurl('upload-files') }}"
-                  id="topnav-dashboard" role="button" title="Dashboard">
-                  Upload Files
-                </a>
               </li>
             </ul>
           </div>

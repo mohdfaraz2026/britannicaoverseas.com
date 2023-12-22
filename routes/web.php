@@ -8,6 +8,8 @@ use App\Http\Controllers\admin\BlogCategoryC;
 use App\Http\Controllers\admin\CourseCategoryC;
 use App\Http\Controllers\admin\CourseModeC;
 use App\Http\Controllers\admin\CourseSpecializationC;
+use App\Http\Controllers\admin\DestinationArticleC;
+use App\Http\Controllers\admin\DestinationArticleContentC;
 use App\Http\Controllers\admin\DestinationC;
 use App\Http\Controllers\admin\DestinationFaqC;
 use App\Http\Controllers\admin\DynamicPageSeoC;
@@ -530,6 +532,23 @@ Route::middleware(['adminLoggedIn'])->group(function () {
       Route::post('/store-ajax', [TestimonialC::class, 'storeAjax']);
       Route::get('/update/{id}', [TestimonialC::class, 'index']);
       Route::post('/update/{id}', [TestimonialC::class, 'update']);
+    });
+    Route::prefix('/destination-articles')->group(function () {
+      Route::get('/', [DestinationArticleC::class, 'index']);
+      Route::get('/get-data', [DestinationArticleC::class, 'getData']);
+      Route::post('/store-ajax', [DestinationArticleC::class, 'storeAjax']);
+      Route::get('/update/{id}', [DestinationArticleC::class, 'index']);
+      Route::post('/update/{id}', [DestinationArticleC::class, 'update']);
+      Route::get('/delete/{id}', [DestinationArticleC::class, 'delete']);
+    });
+    Route::prefix('/destination-article-contents')->group(function () {
+      Route::get('/get-headings', [DestinationArticleContentC::class, 'getHeadings']);
+      Route::get('/get-data', [DestinationArticleContentC::class, 'getData']);
+      Route::get('/delete/{id}', [DestinationArticleContentC::class, 'delete']);
+      Route::post('/store-ajax', [DestinationArticleContentC::class, 'storeAjax']);
+      Route::get('/{article_id}/', [DestinationArticleContentC::class, 'index']);
+      Route::get('/{article_id}/update/{id}', [DestinationArticleContentC::class, 'index']);
+      Route::post('/{article_id}/update/{id}', [DestinationArticleContentC::class, 'update']);
     });
   });
 });
