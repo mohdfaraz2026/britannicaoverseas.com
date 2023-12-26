@@ -661,9 +661,6 @@ foreach ($blogs as $row) {
 
 // OLD CODE PLACE HERE
 
-
-
-
 Route::prefix('/university-course-list')->group(function () {
   Route::get('/level', [UniversityCourseListFc::class, 'applyLevelFilter']);
   Route::get('/category', [UniversityCourseListFc::class, 'applyCategoryFilter']);

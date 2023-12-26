@@ -12,20 +12,18 @@
 <meta name="page-topic" content="<?php echo $page_content; ?>" />
 <meta property="og:title" content="<?php echo $meta_title; ?>" />
 <meta property="og:description" content="<?php echo $meta_description; ?>" />
-<link rel="shortcut icon" href="{{ asset('/front/') }}/img/icon.png" type="image/x-icon">
-<meta property="og:locale" content="en_US" />
-<meta property="og:type" content="article" />
-<meta property="og:site_name" content="Tutelage Study Education Consultants : India" />
+<link rel="shortcut icon" href="{{ asset('/front/') }}/img/favicon.png" type="image/x-icon">
+<meta property="og:site_name" content="Britannica Overseas Education" />
 <meta property="og:url" content="<?php echo $page_url; ?>/" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:site" content="Tutelage Study MBBS Abroad Consultant" />
+<meta name="twitter:site" content="Britannica Overseas Education" />
 <meta name="twitter:creator" content="@tutelagestudy" />
 <meta name="twitter:url" content="<?php echo $page_url; ?>/" />
 <meta name="twitter:title" content="<?php echo $meta_title; ?>" />
 <meta name="twitter:description" content="<?php echo $meta_description; ?>" />
 <meta name="twitter:image" content="<?php echo asset($og_image_path); ?>" />
 <meta property="twitter:image:type" content="image/jpg" />
-<link rel="apple-touch-icon" href="{{ asset('/front/') }}/img/icon.png" />
+<link rel="apple-touch-icon" href="{{ asset('/front/') }}/img/favicon.png" />
 <meta property="og:image" content="<?php echo asset($og_image_path); ?>" />
 
 <link rel="shortcut icon" href="{{ url('front/') }}/assets/img/favicon.png" type="image/x-icon">

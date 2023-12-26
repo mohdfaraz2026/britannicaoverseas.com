@@ -23,6 +23,7 @@ class UniversityProfileFc extends Controller
     $feesandapp = FeesAndDeadline::where(['university_id' => $university->id])->get();
     $trendingUniversity = University::where(['destination_id' => $university->destination_id])->limit(10)->get();
 
+
     $page_url = url()->current();
     $wrdseo = ['url' => 'university-overview'];
     $dseo = DynamicPageSeo::where($wrdseo)->first();

@@ -132,15 +132,28 @@
                   <hr>
                   <div class="row mt-1 p-2">
                     <div class="col-md-12 mb-2">
+                      <div class="row">
+                      <div class="col-lg-8 col-md-8 col-sm-6">
                       <h6 style="display: inline-block">
                         <a href="#" contenteditable="false" style="cursor: pointer;"><i
                             class="fa fa-hand-point-right mr-1 theme-cl"></i> Master of Business Administration
                           [M.B.A]</a>
                       </h6>
-                      <button class="btn btn-modern2 univ-btn reviews-btn" style="float: right"><input type="checkbox"
-                          name="" id=""> Add To Compare</button>
+                     
+                     </div>
+                      <div class="col-lg-4 col-md-4 col-sm-6">
+                       <div class="checkbox-col"> 
+                        <label class="check-box"> Add To Compare 
+                          <input type="checkbox">
+                          <span class="checkmark"></span>
+                        </label>
+                      </div>
+                     </div>
+                   </div>
+
+                       
                       <div class="row align-items-center">
-                        <div class="col-md-6">
+                        <div class="col-lg-7 col-md-7">
                           <div class="row">
                             <div class="col-md-3 col-4 mt-1 mb-1"><span class="theme-cl">
                                 Mode:</span><br>Full Time</div>
@@ -151,11 +164,12 @@
                             </div>
                           </div>
                         </div>
-                        <div class="col-md-6 mt-1">
+                        <div class="col-lg-5 col-md-5  mt-1">
                           <a href="#" class="new-rbtn"><i class="fa fa-graduation-cap"></i> All Programs</a>
-                          <a href="#" class="new-rbtn"><i class="fa fa-star"></i> Reviews</a>
+                           <a href="#" class="new-rbtn"><i class="fa fa-star"></i> Reviews</a>
                           <!-- <a href="#" class="new-rbtn"><i class="fa fa-image"></i> Photos</a> -->
                         </div>
+                        
                       </div>
                     </div>
 

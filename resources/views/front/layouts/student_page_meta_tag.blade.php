@@ -26,30 +26,23 @@
 <title>{{ ucwords($meta_title) }}</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
-
 <meta name="description" content="{{ $meta_description }}">
 <meta name="keywords" content="{{ $meta_keyword }}">
 <link rel="canonical" href="{{ $page_url }}" />
-<meta name="copyright" content="TutelageStudy.com" />
-<meta name="author" content="Tutelage Study" />
-<meta name="email" content="info@studyabroad.britannicaoverseas.com" />
-<meta name="Distribution" content="Global" />
 <meta name="page-topic" content="{{ $page_content }}" />
 <meta name="language" content="EN" />
 <meta property="og:title" content="{{ $meta_title }}" />
 <meta property="og:description" content="{{ $meta_description }}" />
-<link rel="shortcut icon" href="{{ asset('/front/') }}/img/icon.png" type="image/x-icon">
-<link rel="apple-touch-icon" href="{{ asset('/front/') }}/img/icon.png" />
-<meta property="og:locale" content="en_US" />
-<meta property="og:type" content="article" />
-<meta property="og:site_name" content="Tutelage Study Education Consultants : India" />
+<link rel="shortcut icon" href="{{ asset('/front/') }}/img/favicon.png" type="image/x-icon">
+<link rel="apple-touch-icon" href="{{ asset('/front/') }}/img/favicon.png" />
+<meta property="og:site_name" content="Britannica Overseas Education" />
 <meta property="og:image" content="{{ url('front/img/slider/home-1/germany-banner-2.jpg') }}" />
 <meta property="og:locale" content="en_US" />
 <meta property="og:url" content="{{ $page_url }}" />
 <meta property="og:image:alt" content="{{ $page_content }}" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:site" content="Tutelage Study" />
-<meta name="twitter:creator" content="@tutelagestudy" />
+<meta name="twitter:site" content="Britannica Overseas Education" />
+<meta name="twitter:creator" content="@BritannicaOEdu" />
 <meta name="twitter:url" content="{{ $page_url }}/" />
 <meta name="twitter:title" content="{{ $meta_title }}" />
 <meta name="twitter:description" content="{{ $meta_description }}" />

@@ -135,7 +135,6 @@ India</a></li>
 </li>
 
 <li><a href="{{ url('/') }}/cities">Universities</a></li>
-<li><a href="{{ url('/') }}/scholarships">Scholarships</a></li>
 <li><a href="{{ url('/') }}/#">Study guide</a></li>
 <li><a href="{{ url('/') }}/exams">Exams</a></li>
 <li><a href="{{ url('/') }}/services">Services</a></li>

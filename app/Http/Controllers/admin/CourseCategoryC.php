@@ -40,9 +40,23 @@ class CourseCategoryC extends Controller
     $request->validate(
       [
         'category_name' => 'required|unique:course_categories,category_name',
+        'svg_icon' => 'nullable|max:1000|mimes:jpg,jpeg,png,gif,webp,svg',
       ]
     );
     $field = new CourseCategory;
+    if ($request->hasFile('svg_icon')) {
+      $fileOriginalName = $request->file('svg_icon')->getClientOriginalName();
+      $fileNameWithoutExtention = pathinfo($fileOriginalName, PATHINFO_FILENAME);
+      $file_name_slug = slugify($fileNameWithoutExtention);
+      $fileExtention = $request->file('svg_icon')->getClientOriginalExtension();
+      $file_name = $file_name_slug . '_' . time() . '.' . $fileExtention;
+      $move = $request->file('svg_icon')->move('uploads/category/', $file_name);
+      if ($move) {
+        $field->icon_path = 'uploads/category/' . $file_name;
+      } else {
+        session()->flash('emsg', 'Some problem occured. File not uploaded.');
+      }
+    }
     $field->category_name = $request['category_name'];
     $field->category_slug = slugify($request['category_name']);
     $field->meta_title = $request['meta_title'];
@@ -64,9 +78,23 @@ class CourseCategoryC extends Controller
     $request->validate(
       [
         'category_name' => 'required|unique:course_categories,category_name,' . $id,
+        'svg_icon' => 'nullable|max:1000|mimes:jpg,jpeg,png,gif,webp,svg',
       ]
     );
     $field = CourseCategory::find($id);
+    if ($request->hasFile('svg_icon')) {
+      $fileOriginalName = $request->file('svg_icon')->getClientOriginalName();
+      $fileNameWithoutExtention = pathinfo($fileOriginalName, PATHINFO_FILENAME);
+      $file_name_slug = slugify($fileNameWithoutExtention);
+      $fileExtention = $request->file('svg_icon')->getClientOriginalExtension();
+      $file_name = $file_name_slug . '_' . time() . '.' . $fileExtention;
+      $move = $request->file('svg_icon')->move('uploads/category/', $file_name);
+      if ($move) {
+        $field->icon_path = 'uploads/category/' . $file_name;
+      } else {
+        session()->flash('emsg', 'Some problem occured. File not uploaded.');
+      }
+    }
     $field->category_name = $request['category_name'];
     $field->category_slug = slugify($request['category_name']);
     $field->meta_title = $request['meta_title'];
