@@ -58,6 +58,7 @@ use App\Http\Controllers\front\JobPageFc;
 use App\Http\Controllers\front\ServiceFc;
 use App\Http\Controllers\front\StudentServiceFc;
 use App\Http\Controllers\front\UniversityCourseListFc;
+use App\Http\Controllers\front\UniversityProgramListFc;
 use App\Http\Controllers\front\UniversityFc;
 use App\Http\Controllers\front\UniversityOtherTabFc;
 use App\Http\Controllers\front\UniversityProfileFc;
@@ -611,26 +612,30 @@ Route::prefix('/inquiry')->group(function () {
 $destinations = Destination::where(['status' => 1])->get();
 foreach ($destinations as $row) {
   Route::get('/' . $row->destination_slug, [DestinationFc::class, 'index']);
-  Route::get('/' . $row->destination_slug . '/universities/', [UniversityFc::class, 'index']);
+  Route::get('/' . $row->destination_slug . '/universities/', [UniversityProgramListFc::class, 'index']);
+  Route::get('/' . $row->destination_slug . '/' . $row->destination_slug . '-universities/', [UniversityProgramListFc::class, 'index']);
+
+  Route::get('/' . $row->destination_slug . '/{filter}-universities/', [UniversityProgramListFc::class, 'filterUniversity']);
 
   $instTYpe = University::select('institute_type_id')->where(['destination_id' => $row->id, 'status' => 1])->groupBy('institute_type_id')->get();
   foreach ($instTYpe as $inst) {
     if ($inst->institute_type_id != null) {
-      Route::get('/' . $row->destination_slug . '/' . $inst->getInstType->slug, [UniversityFc::class, 'universitybyInstType']);
+      Route::get('/' . $row->destination_slug . '/' . $inst->getInstType->slug, [UniversityProgramListFc::class, 'universitybyInstType']);
     }
   }
+
   $states = University::select('state_slug', 'state')->where(['destination_id' => $row->id, 'status' => 1])->distinct()->get();
   foreach ($states as $state) {
-    Route::get('/' . $row->destination_slug . '/' . $state->state_slug . '-universities', [UniversityFc::class, 'universitybyState']);
+    Route::get('/' . $row->destination_slug . '/' . $state->state_slug . '-universities', [UniversityProgramListFc::class, 'universitybyState']);
   }
   $cities = University::select('city', 'city_slug')->where(['destination_id' => $row->id, 'status' => 1])->distinct()->get();
   foreach ($cities as $city) {
-    Route::get('/' . $row->destination_slug . '/' . $city->city_slug . '-universities', [UniversityFc::class, 'universitybyCity']);
+    Route::get('/' . $row->destination_slug . '/' . $city->city_slug . '-universities', [UniversityProgramListFc::class, 'universitybyCity']);
   }
 }
 
-Route::get('/remove-filter', [UniversityFc::class, 'removeFilter']);
-Route::get('/remove-all-filter', [UniversityFc::class, 'removeAllFilter']);
+Route::get('/remove-filter', [UniversityProgramListFc::class, 'removeFilter']);
+Route::get('/remove-all-filter', [UniversityProgramListFc::class, 'removeAllFilter']);
 
 Route::get('services', [ServiceFc::class, 'index']);
 $services = Service::where(['status' => 1])->get();

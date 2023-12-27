@@ -16,6 +16,10 @@ class UniversityFc extends Controller
     $destination_slug = $request->segment(1);
     $destination = Destination::where(['destination_slug' => $destination_slug])->first();
 
+    $destinations = University::select('destination_id')->groupBy('destination_id')->where('destination_id', '!=', null)->where('status', 1)->get();
+    // printArray($destinations->toArray());
+    // die;
+
     $seg2 = $request->segment(2);
     $rows = University::where(['destination_id' => $destination->id, 'status' => 1]);
     if (session()->has('FilterState')) {
@@ -54,7 +58,7 @@ class UniversityFc extends Controller
     $meta_description = replaceTag($dseo->meta_description, $tagArray);
     $og_image_path = null;
 
-    $data = compact('destination', 'rows', 'i', 'instTYpe', 'seg2', 'states', 'total', 'cities', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path');
+    $data = compact('destination', 'rows', 'i', 'instTYpe', 'seg2', 'states', 'total', 'cities', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path', 'destinations');
     return view('front.universities')->with($data);
   }
   public function universitybyInstType(Request $request)
@@ -220,6 +224,61 @@ class UniversityFc extends Controller
     $og_image_path = null;
 
     $data = compact('destination', 'rows', 'i', 'instTYpe', 'states', 'total', 'cities', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path', 'currentInstType');
+    return view('front.universities')->with($data);
+  }
+
+  public function filterUniversity($filter, Request $request)
+  {
+    $destination_slug = $request->segment(1);
+    $destination = Destination::where(['destination_slug' => $destination_slug])->first();
+
+    $filter = $filter;
+    $institute_type = InstituteType::where(['slug' => $filter])->first();
+
+    $request->session()->put('FilterInstituteType', $institute_type->id);
+
+    $rows = University::where(['destination_id' => $destination->id, 'institute_type_id' => $institute_type->id, 'status' => 1]);
+
+    if (session()->has('FilterState')) {
+      $rows = $rows->where(['state_slug' => session()->get('FilterState')]);
+    }
+    if (session()->has('FilterCity')) {
+      $rows = $rows->where(['city_slug' => session()->get('FilterCity')]);
+    }
+
+    $rows = $rows->paginate(10)->withQueryString();
+
+    $currentInstType = $institute_type->type;
+
+    $total = $rows->total();
+    $cp = $rows->currentPage();
+    $pp = $rows->perPage();
+    $i = ($cp - 1) * $pp + 1;
+
+    $instTYpe = University::select('institute_type_id')->where(['destination_id' => $destination->id, 'status' => 1])->where('institute_type_id', '!=', null)->groupBy('institute_type_id')->get();
+
+    $states = University::select('state', 'state_slug')->where(['destination_id' => $destination->id, 'status' => 1])->where('state', '!=', null)->distinct()->get();
+
+    $cities = University::select('city', 'city_slug')->where(['destination_id' => $destination->id, 'status' => 1])->where('city', '!=', null)->distinct();
+    if (session()->has('FilterState')) {
+      $cities = $cities->where(['state_slug' => session()->get('FilterState')]);
+    }
+    $cities = $cities->get();
+
+    $page_url = url()->current();
+    $wrdseo = ['url' => 'university-list'];
+    $dseo = DynamicPageSeo::where($wrdseo)->first();
+    $title = 'universities';
+    $d_name = $destination->destination_name;
+    $site =  'studyabroad.britannicaoverseas.com';
+    $tagArray = ['title' => $title, 'destination' => $d_name, 'currentmonth' => date('M'), 'currentyear' => date('Y'), 'site' => $site];
+    $meta_title = replaceTag($dseo->meta_title, $tagArray);
+    $meta_keyword = replaceTag($dseo->meta_keyword, $tagArray);
+    $page_content = replaceTag($dseo->page_content, $tagArray);
+    $meta_description = replaceTag($dseo->meta_description, $tagArray);
+    $og_image_path = null;
+
+    $data = compact('destination', 'rows', 'i', 'instTYpe', 'institute_type', 'states', 'seg2', 'total', 'cities', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path', 'currentInstType');
     return view('front.universities')->with($data);
   }
 

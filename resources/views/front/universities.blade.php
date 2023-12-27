@@ -31,18 +31,13 @@
       <div class="row">
         <div class="col-lg-3 col-md-3 col-sm-12">
           <form class="form-inline addons hide-23 mb-2">
-            <select class="left-dropdown-filter ">
-              <option class="option">ALL COUNTRIES</option>
-              <option class="option">CANADA</option>
-              <option class="option">AUSTRALIA</option>
-              <option class="option">GERMANY</option>
-              <option class="option">HONG KONG</option>
-              <option class="option">IRELAND</option>
-              <option class="option">MALAYSIA</option>
-              <option class="option">NETHERLANDS</option>
-              <option class="option">NEW ZEALAND</option>
-              <option class="option">SINGAPORE</option>
-              <option class="option">SWEDEN</option>
+            <select class="left-dropdown-filter" id="filter_country">
+              @foreach ($destinations as $row)
+                <option value="{{ $row->getDestination->destination_slug }}"
+                  {{ $row->destination_id == $destination->id ? 'selected' : '' }}>
+                  {{ $row->getDestination->destination_name }}
+                </option>
+              @endforeach
             </select>
 
           </form>
@@ -52,36 +47,41 @@
         </div>
         <div class="col-lg-9 col-md-12 col-12">
           <div class="row align-items-center mb-3">
-            <div class="col-lg-6 col-md-6 col-sm-12">We found <strong>{{ $total }}</strong> Universities for you
+            <div class="col-lg-12 col-md-12 col-sm-12">
+              We found <strong>{{ $total }}</strong> programs from <strong>{{ $totalUniqueUniversityIds }}</strong>
+              Universities in <strong>{{ $destination->destination_name }}</strong> for you
             </div>
 
-            <div class="col-lg-6 col-md-6 col-sm-12 ordering">
+            <div class="col-lg-12 col-md-12 col-sm-12 ordering">
               <div class="filter_wraps">
                 <div class="dn db-991 mt30 mb0 show-23">
                   <div id="main2"><a href="javascript:void(0)" class="btn btn-theme filter_open" onClick="openNav()"
                       id="open2">Show Filter<span class="ml-2"><i class="ti-arrow-right"></i></span></a></div>
                 </div>
               </div>
-              <div class="portal-filter">
-                <ul>
-                  @if (session()->has('FilterInstituteType'))
-                    <li><a onclick="removeFilter('FilterInstituteType')"
-                        href="javascript:void(0)">{{ $currentInstType }}<span class="cross">×</span></a></li>
+              @if (session()->has('FilterInstituteType') || session()->has('FilterState') || session()->has('FilterCity'))
+                <div class="portal-filter">
+                  <ul>
+                    @if (session()->has('FilterInstituteType'))
+                      <li><a onclick="removeFilter('FilterInstituteType')"
+                          href="javascript:void(0)">{{ $currentInstType }}<span class="cross">×</span></a></li>
+                    @endif
+                    @if (session()->has('FilterState'))
+                      <li><a onclick="removeFilter('FilterState')"
+                          href="javascript:void(0)">{{ session()->get('FilterState') }}<span class="cross">×</span></a>
+                      </li>
+                    @endif
+                    @if (session()->has('FilterCity'))
+                      <li><a onclick="removeFilter('FilterCity')"
+                          href="javascript:void(0)">{{ session()->get('FilterCity') }}<span class="cross">×</span></a>
+                      </li>
+                    @endif
+                  </ul>
+                  @if (session()->has('FilterInstituteType') || session()->has('FilterState') || session()->has('FilterCity'))
+                    <a onclick="removeAllFilter()" href="javascript:void(0)" class="clearAll">Clear All</a>
                   @endif
-                  @if (session()->has('FilterState'))
-                    <li><a onclick="removeFilter('FilterState')"
-                        href="javascript:void(0)">{{ session()->get('FilterState') }}<span class="cross">×</span></a>
-                    </li>
-                  @endif
-                  @if (session()->has('FilterCity'))
-                    <li><a onclick="removeFilter('FilterCity')"
-                        href="javascript:void(0)">{{ session()->get('FilterCity') }}<span class="cross">×</span></a></li>
-                  @endif
-                </ul>
-                @if (session()->has('FilterInstituteType') || session()->has('FilterState') || session()->has('FilterCity'))
-                  <a onclick="removeAllFilter()" href="javascript:void(0)" class="clearAll">Clear All</a>
-                @endif
-              </div>
+                </div>
+              @endif
             </div>
           </div>
           <!-- all universities -->
@@ -94,17 +94,17 @@
 
                   <div class="row align-items-center">
                     <div class="col-lg-1 col-12">
-                      <img src="{{ asset($row->logo_path) }}" class="w-100" alt="">
+                      <img src="{{ asset($row->getUniversity->logo_path) }}" class="w-100" alt="">
                     </div>
 
                     <div class="dashboard_single_course_caption col-lg-11 col-12">
                       <div class="dashboard_single_course_head">
                         <div class="dashboard_single_course_head_flex mt-0">
                           <h4 class="dashboard_course_title mb-1" style="font-size:20px"><a
-                              href="{{ url($row->slug) }}">{{ $row->name }}</a></h4>
+                              href="{{ url($row->getUniversity->slug) }}">{{ $row->getUniversity->name }}</a></h4>
                           <div class="row">
-                            <div class="col-md-12"><i class="ti-location-pin"></i> {{ $row->state }},
-                              {{ $row->country }}</div>
+                            <div class="col-md-12"><i class="ti-location-pin"></i> {{ $row->getUniversity->state }},
+                              {{ $row->getUniversity->country }}</div>
                           </div>
                         </div>
                         <div class="dc_head_right">
@@ -112,20 +112,18 @@
                             <a href="https://studyabroad.britannicaoverseas.com/book-demo"
                               class="btn btn-modern2 univ-btn reviews-btn"><span><i
                                   class="fa fa-arrow-right"></i></span>Apply Now</a>
-                            <!-- <div class="dropdown-menu" aria-labelledby="dropdownMenuLink" x-placement="bottom-start">
-                                            <a class="dropdown-item" href="#">Brochure</a>
-                                            <a class="dropdown-item" href="#">Fee Structure</a>
-                                          </div> -->
                           </div>
                         </div>
                       </div>
                     </div>
                   </div>
                   <div class="row mt-2 mb-1">
-                    <div class="col-md-3 col-6"><span class="theme-cl">Founded:</span> {{ $row->founded }}</div>
-                    <div class="col-md-3 col-6"><span class="theme-cl">Course:</span> N/A</div>
+                    <div class="col-md-3 col-6"><span class="theme-cl">Founded:</span> {{ $row->getUniversity->founded }}
+                    </div>
+                    <div class="col-md-3 col-6"><span class="theme-cl">Course:</span>
+                      {{ $row->getUniversity->getPrograms->count() ?? 'N/A' }}</div>
                     <div class="col-md-3 col-6"><span class="theme-cl">Type:</span>
-                      {{ $row->getInstType->type ?? 'N/A' }}
+                      {{ $row->getUniversity->getInstType->type ?? 'N/A' }}
                     </div>
                     <div class="col-md-3 col-6"><span class="theme-cl">Scholarship:</span> Yes</div>
                   </div>
@@ -133,43 +131,43 @@
                   <div class="row mt-1 p-2">
                     <div class="col-md-12 mb-2">
                       <div class="row">
-                      <div class="col-lg-8 col-md-8 col-sm-6">
-                      <h6 style="display: inline-block">
-                        <a href="#" contenteditable="false" style="cursor: pointer;"><i
-                            class="fa fa-hand-point-right mr-1 theme-cl"></i> Master of Business Administration
-                          [M.B.A]</a>
-                      </h6>
-                     
-                     </div>
-                      <div class="col-lg-4 col-md-4 col-sm-6">
-                       <div class="checkbox-col"> 
-                        <label class="check-box"> Add To Compare 
-                          <input type="checkbox">
-                          <span class="checkmark"></span>
-                        </label>
-                      </div>
-                     </div>
-                   </div>
+                        <div class="col-lg-8 col-md-8 col-sm-6">
+                          <h6 style="display: inline-block">
+                            <a href="#" contenteditable="false" style="cursor: pointer;"><i
+                                class="fa fa-hand-point-right mr-1 theme-cl"></i> {{ $row->program_name }}</a>
+                          </h6>
 
-                       
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-6">
+                          <div class="checkbox-col">
+                            <label class="check-box"> Add To Compare
+                              <input type="checkbox">
+                              <span class="checkmark"></span>
+                            </label>
+                          </div>
+                        </div>
+                      </div>
+
                       <div class="row align-items-center">
                         <div class="col-lg-7 col-md-7">
                           <div class="row">
                             <div class="col-md-3 col-4 mt-1 mb-1"><span class="theme-cl">
-                                Mode:</span><br>Full Time</div>
-                            <div class="col-md-3 col-4 mt-1 mb-1"><span class="theme-cl">Duration:</span><br>5 year
+                                Mode:</span><br>{{ j2s($row->study_mode) }}</div>
+                            <div class="col-md-3 col-4 mt-1 mb-1"><span
+                                class="theme-cl">Duration:</span><br>{{ $row->duration }}
                             </div>
-                            <div class="col-md-4 col-4 mt-1 mb-1"><span class="theme-cl">Intakes:</span><br>Jul, Sep,
-                              Oct
-                            </div>
+                            <div class="col-md-4 col-4 mt-1 mb-1"><span class="theme-cl">Intakes:</span><br>
+                              {{ j2s($row->intake) }}</div>
                           </div>
                         </div>
                         <div class="col-lg-5 col-md-5  mt-1">
-                          <a href="#" class="new-rbtn"><i class="fa fa-graduation-cap"></i> All Programs</a>
-                           <a href="#" class="new-rbtn"><i class="fa fa-star"></i> Reviews</a>
-                          <!-- <a href="#" class="new-rbtn"><i class="fa fa-image"></i> Photos</a> -->
+                          <a href="{{ url($row->getUniversity->slug . '/courses') }}" class="new-rbtn">
+                            <i class="fa fa-graduation-cap"></i> All Programs
+                          </a>
+                          <a href="{{ url($row->getUniversity->slug . '/reviews') }}" class="new-rbtn"><i
+                              class="fa fa-star"></i> Reviews</a>
                         </div>
-                        
+
                       </div>
                     </div>
 
@@ -197,18 +195,13 @@
       <div class="sidebar-widgets">
         <!-- Search Form -->
         <form class="form-inline addons mb-3">
-          <select class="left-dropdown-filter mb-2 ">
-            <option class="option">ALL COUNTRIES</option>
-            <option class="option">CANADA</option>
-            <option class="option">AUSTRALIA</option>
-            <option class="option">GERMANY</option>
-            <option class="option">HONG KONG</option>
-            <option class="option">IRELAND</option>
-            <option class="option">MALAYSIA</option>
-            <option class="option">NETHERLANDS</option>
-            <option class="option">NEW ZEALAND</option>
-            <option class="option">SINGAPORE</option>
-            <option class="option">SWEDEN</option>
+          <select class="left-dropdown-filter mb-2" id="mbl_filter_country">
+            @foreach ($destinations as $row)
+              <option value="{{ $row->getDestination->destination_slug }}"
+                {{ $row->destination_id == $destination->id ? 'selected' : '' }}>
+                {{ $row->getDestination->destination_name }}
+              </option>
+            @endforeach
           </select>
           <div id="accordionExample" class="accordion shadow circullum full-width">
             @include('front.filter-universities')
@@ -239,7 +232,35 @@
       document.getElementById("filter-sidebar").style.width = "0";
     }
   </script>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
   <script>
+    $(document).ready(function() {
+      $('#filter_country').change(function() {
+        //alert('hello');
+        var selectedCountry = $(this).val();
+
+        var baseUrl = "{{ url('/') }}";
+
+        if (selectedCountry) {
+          var redirectUrl = baseUrl + '/' + selectedCountry + '/' + selectedCountry + '-universities';
+
+          window.location.href = redirectUrl;
+        }
+      });
+      $('#mbl_filter_country').change(function() {
+        //alert('hello');
+        var selectedCountry = $(this).val();
+
+        var baseUrl = "{{ url('/') }}";
+
+        if (selectedCountry) {
+          var redirectUrl = baseUrl + '/' + selectedCountry + '/' + selectedCountry + '-universities';
+
+          window.location.href = redirectUrl;
+        }
+      });
+    });
+
     function ApplyInstTypeFilter(val) {
       //alert(col+' '+val);
       window.open("{{ url($destination->destination_slug . '/') }}" + "/" + val, '_SELF');
