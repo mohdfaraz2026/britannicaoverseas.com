@@ -17,7 +17,7 @@
 <meta property="og:url" content="<?php echo $page_url; ?>/" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:site" content="Britannica Overseas Education" />
-<meta name="twitter:creator" content="@tutelagestudy" />
+<meta name="twitter:creator" content="@BritannicaOEdu" />
 <meta name="twitter:url" content="<?php echo $page_url; ?>/" />
 <meta name="twitter:title" content="<?php echo $meta_title; ?>" />
 <meta name="twitter:description" content="<?php echo $meta_description; ?>" />
@@ -35,25 +35,6 @@
     display: none;
   }
 </style>
-
-<!-- Google Tag Manager -->
-<script>
-  (function(w, d, s, l, i) {
-    w[l] = w[l] || [];
-    w[l].push({
-      'gtm.start': new Date().getTime(),
-      event: 'gtm.js'
-    });
-    var f = d.getElementsByTagName(s)[0],
-      j = d.createElement(s),
-      dl = l != 'dataLayer' ? '&l=' + l : '';
-    j.async = true;
-    j.src =
-      'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
-    f.parentNode.insertBefore(j, f);
-  })(window, document, 'script', 'dataLayer', 'GTM-T4ZDHCD');
-</script>
-<!-- End Google Tag Manager -->
 <!-- organization schema code -->
 <script type="application/ld+json">
   {
@@ -78,13 +59,13 @@
       "email": "info@studyabroad.britannicaoverseas.com"
     },
     "sameAs": [
-      "https://www.facebook.com/tutelagestudyabroad/",
-      "https://twitter.com/tutelagestudy",
+      "https://www.facebook.com/britannicaoverseasedu",
+      "https://twitter.com/BritannicaOEdu",
       "https://www.youtube.com/channel/UCK2eeC1CkS3YkYrGnnzBUEQ",
-      "https://in.pinterest.com/tutelagestudy/",
-      "https://in.linkedin.com/in/tutelage-study-4085a51ab",
-      "https://www.instagram.com/tutelagestudy/",
-      "https://www.tumblr.com/tutelagestudyabroad/"
+      "https://in.pinterest.com/Britannicaoverseas/",
+      "https://www.linkedin.com/company/britannicaoverseas/",
+      "https://www.instagram.com/britannicaoverseas/",
+      "https://www.tumblr.com/britannicaoverseas/"
     ]
   }
 </script>

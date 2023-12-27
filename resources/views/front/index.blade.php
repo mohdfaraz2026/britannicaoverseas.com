@@ -162,7 +162,7 @@
   <section class="we-offer-area text-center bg-gray">
     <div class="container">
       <div class="sec-heading center">
-        <h2>How <span class="theme-cl">Do We</span> Work</h2>
+        <h2>How <span class="theme-cl1">Do We</span> Work</h2>
       </div>
       <div class="row three_slide-dots arrow_middle">
         <div class="item singles_item" style="height:400px;">
@@ -225,14 +225,14 @@
         <div class="col-lg-6 col-md-6 col-sm-12">
           <div class="about-short">
             <div class="sec-heading">
-              <h2>Few <span class="theme-cl">Facts</span> About Us</h2>
+              <h2>Few <span class="theme-cl1">Facts</span> About Us</h2>
             </div>
             <p>Britannica Overseas Education is your gateway to international education on a global stage. With over 8 years of expertise, we have established ourselves as a reliable and all-encompassing provider of educational services. We are dedicated to assisting students from every corner of the globe in realizing and accomplishing their academic aspirations. Our team of experienced consultants deeply comprehends the profound impact of education as a transformative experience. We provide customized guidance to aid you in selecting the perfect program and institution, streamlining the application procedure, and guaranteeing a smooth transition to your overseas studies.</p>
             <div class="cource_facts">
               <ul>
-                <li><span class="theme-cl">500+</span>Universities</li>
-                <li><span class="theme-cl">150K+</span>Courses</li>
-                <li><span class="theme-cl">800+</span>Applications Made</li>
+                <li><span class="theme-cl1">500+</span>Universities</li>
+                <li><span class="theme-cl1">150K+</span>Courses</li>
+                <li><span class="theme-cl1">800+</span>Applications Made</li>
               </ul>
             </div>
             <a href="about" class="btn btn-modern float-left">Know More<span><i
@@ -287,7 +287,7 @@
 
       <div class="row mb-2">
         <div class="col-lg-12 col-sm-12 text-center">
-          <h2>Britannica <span class="theme-cl">Services & </span> Offerings</h2>
+          <h2>Britannica <span class="theme-cl1">Services & </span> Offerings</h2>
         </div>
       </div>
 
@@ -295,7 +295,7 @@
         <div class="row align-items-center">
           <div class="col-lg-7">
             <div class="about-short">
-              <h3> Services For <b class="theme-cl">Students</b></h3>
+              <h3> Services For <b class="theme-cl1">Students</b></h3>
               <p class="mb-4">Our services are designed to be comprehensive, empowering you to navigate every step of the
 study abroad journey with confidence and success.</p>
 
@@ -345,7 +345,7 @@ study abroad journey with confidence and success.</p>
 
           <div class="col-lg-7">
             <div class="about-short">
-              <h3>Services For <b class="theme-cl">Partners</b></h3>
+              <h3>Services For <b class="theme-cl1">Partners</b></h3>
               <p class="mb-4"><em><b>"Your Success is Our Only Benchmark"</b></em> Partner with our experts and cutting-edge tech solutions to discover their game-changing impact on your business.</p>
 
               <h5 class="mb-3">Offerings</h5>
@@ -382,7 +382,7 @@ study abroad journey with confidence and success.</p>
 
           <div class="col-lg-7">
             <div class="about-short">
-              <h3>Services For <b class="theme-cl">Franchisees</b></h3>
+              <h3>Services For <b class="theme-cl1">Franchisees</b></h3>
               <p class="mb-4">At Britannica Overseas Education, we understand the unique needs and challenges faced by our franchisees. We are dedicated to providing comprehensive support and resources to ensure your success as a franchise partner.</p>
 
               <h5 class="mb-3">Offerings</h5>
@@ -432,7 +432,7 @@ study abroad journey with confidence and success.</p>
 
           <div class="col-lg-7">
             <div class="about-short">
-              <h3>Services For <b class="theme-cl">Universities</b></h3>
+              <h3>Services For <b class="theme-cl1">Universities</b></h3>
               <p class="mb-4">At Britannica Overseas Education, we take pride in being a bridge between universities and international students. Our dedication to facilitating academic pursuits has made us a reliable partner for universities worldwide.</p>
 
               <h5 class="mb-3">Assistances</h5>
@@ -473,7 +473,7 @@ study abroad journey with confidence and success.</p>
       <div class="row justify-content-center">
         <div class="col-lg-12 col-md-12 col-sm-12">
           <div class="sec-heading center">
-            <h2>Let’s <span class="theme-cl"> help you live</span> your dream</h2>
+            <h2>Let’s <span class="theme-cl1"> help you live</span> your dream</h2>
           </div>
         </div>
       </div>
@@ -507,7 +507,7 @@ study abroad journey with confidence and success.</p>
       <div class="row justify-content-center">
         <div class="col-lg-12 col-md-12 mb-3">
           <div class="sec-heading center">
-            <h2>Study <span class="theme-cl">Abroad Exams</span> with Britannica</h2>
+            <h2>Study <span class="theme-cl1">Abroad Exams</span> with Britannica</h2>
           </div>
         </div>
       </div>
@@ -518,14 +518,14 @@ study abroad journey with confidence and success.</p>
           <div class="education_block_grid style_2 mb-4">
             <div class="education_block_body">
               <div class="course-short">IELTS</div>
-              <h4 class="bl-title"><a href="exam-detail">International English Language Testing System</a></h4>
+              <h4 class="bl-title">International English Language Testing System</h4>
             </div>
             <div class="cources_info_style3">
               <p class="mb-0">International English Language Testing System (IELTS) is an international standardized
                 test that measures the level...</p>
             </div>
             <div class="education_block_footer align-items-center p-3">
-              <div class="education_block_author"><a href="#" class="card-btn">Click more info <i
+              <div class="education_block_author"><a href="exam/ielts/overview" class="card-btn">Click more info <i
                     class="fa fa-arrow-right ml-1"></i></a></div>
             </div>
           </div>
@@ -535,14 +535,14 @@ study abroad journey with confidence and success.</p>
           <div class="education_block_grid style_2 mb-4">
             <div class="education_block_body">
               <div class="course-short">TOEFL</div>
-              <h4 class="bl-title"><a href="exam-detail">Test of English as a Foreign Language</a></h4>
+              <h4 class="bl-title">Test of English as a Foreign Language</h4>
             </div>
             <div class="cources_info_style3">
               <p class="mb-0">Test of English as a Foreign Language (TOEFL) is an international standardised test
                 conducted to assess the level of English fluency of non-native speakers...</p>
             </div>
             <div class="education_block_footer align-items-center p-3">
-              <div class="education_block_author"><a href="#" class="card-btn">Click more info <i
+              <div class="education_block_author"><a href="exam/toefl/overview" class="card-btn">Click more info <i
                     class="fa fa-arrow-right ml-1"></i></a></div>
             </div>
           </div>
@@ -552,14 +552,14 @@ study abroad journey with confidence and success.</p>
           <div class="education_block_grid style_2 mb-4">
             <div class="education_block_body">
               <div class="course-short">PTE</div>
-              <h4 class="bl-title"><a href="exam-detail">Pearson Test of English [PTE]</a></h4>
+              <h4 class="bl-title">Pearson Test of English [PTE]</h4>
             </div>
             <div class="cources_info_style3">
               <p class="mb-0">PTE (Pearson Test of English) is an English language proficiency test conducted by
                 Pearson PCL group in association with Edexcel. Any person whose na...</p>
             </div>
             <div class="education_block_footer align-items-center p-3">
-              <div class="education_block_author"><a href="#" class="card-btn">Click more info <i
+              <div class="education_block_author"><a href="exam/pte/overview" class="card-btn">Click more info <i
                     class="fa fa-arrow-right ml-1"></i></a></div>
             </div>
           </div>
@@ -568,15 +568,14 @@ study abroad journey with confidence and success.</p>
         <div class="col-lg-4 col-md-4 col-sm-6">
           <div class="education_block_grid style_2 mb-4">
             <div class="education_block_body">
-              <div class="course-short">GRE</div>
-              <h4 class="bl-title"><a href="exam-detail">Graduate Record Examination</a></h4>
+              <div class="course-short">NHS</div>
+              <h4 class="bl-title">National Health Service (NHS) In UK</h4>
             </div>
             <div class="cources_info_style3">
-              <p class="mb-0">Graduate Record Examination (GRE) is an international standardized test required for
-                admission into Graduate schools in the US...</p>
+              <p class="mb-0">NHS—The National Health Service is the United Kingdom’s publicly funded healthcare system. NHS UK stands for the National Health Service of the United Kingdom...</p>
             </div>
             <div class="education_block_footer align-items-center p-3">
-              <div class="education_block_author"><a href="#" class="card-btn">Click more info <i
+              <div class="education_block_author"><a href="exam/nhs/overview" class="card-btn">Click more info <i
                     class="fa fa-arrow-right ml-1"></i></a></div>
             </div>
           </div>
@@ -586,14 +585,14 @@ study abroad journey with confidence and success.</p>
           <div class="education_block_grid style_2 mb-4">
             <div class="education_block_body">
               <div class="course-short">GMAT</div>
-              <h4 class="bl-title"><a href="exam-detail">Graduate Management Admission Test</a></h4>
+              <h4 class="bl-title">GMAT Exam Test</h4>
             </div>
             <div class="cources_info_style3">
               <p class="mb-0">Graduate Management Admission Test (GMAT) is conducted by GMAC for admission to nearly
                 5400 management courses in various Business...</p>
             </div>
             <div class="education_block_footer align-items-center p-3">
-              <div class="education_block_author"><a href="#" class="card-btn">Click more info <i
+              <div class="education_block_author"><a href="exam/gmat/overview" class="card-btn">Click more info <i
                     class="fa fa-arrow-right ml-1"></i></a></div>
             </div>
           </div>
@@ -602,22 +601,21 @@ study abroad journey with confidence and success.</p>
         <div class="col-lg-4 col-md-4 col-sm-6">
           <div class="education_block_grid style_2 mb-4">
             <div class="education_block_body">
-              <div class="course-short">SAT</div>
-              <h4 class="bl-title"><a href="exam-detail">Scholastic Aptitude Test</a></h4>
+              <div class="course-short">OET</div>
+              <h4 class="bl-title">Occupational English Test</h4>
             </div>
             <div class="cources_info_style3">
-              <p class="mb-0">SAT is an international standardized test required for admission into most of the
-                colleges in the United States. It is also accepted...</p>
+              <p class="mb-0">OET Test is considered as a verification of the candidate’s ability to communicate effectively in different organizations including Hospitals & Universities.</p>
             </div>
             <div class="education_block_footer align-items-center p-3">
-              <div class="education_block_author"><a href="#" class="card-btn">Click more info <i
+              <div class="education_block_author"><a href="exam/oet/overview" class="card-btn">Click more info <i
                     class="fa fa-arrow-right ml-1"></i></a></div>
             </div>
           </div>
         </div>
       </div>
       <div class="row justify-content-center">
-        <a href="#" class="btn btn-modern float-none">View all Exams<span><i
+        <a href="exams" class="btn btn-modern float-none">View all Exams<span><i
               class="ti-arrow-right"></i></span></a>
       </div>
     </div>
@@ -627,7 +625,7 @@ study abroad journey with confidence and success.</p>
     <div class="container">
       <div class="row">
         <div class="col-lg-12 col-sm-12 text-center">
-          <h2>What our <span class="theme-cl">students</span> are saying</h2>
+          <h2>What our <span class="theme-cl1">students</span> are saying</h2>
         </div>
       </div>
 

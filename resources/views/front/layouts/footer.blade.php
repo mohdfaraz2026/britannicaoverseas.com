@@ -120,7 +120,7 @@
 </footer>
 <div class="jsx-66a23b37ae4ff4a1 bottomLeadTickerContainer  bottom-btn">
   <button class="jsx-66a23b37ae4ff4a1 bottomLeadTickerBtn">
-    <span class="jsx-66a23b37ae4ff4a1"><a href="https://studyabroad.britannicaoverseas.com/book-demo">Get a Free Expert Advice</a></span>
+    <span class="jsx-66a23b37ae4ff4a1"><a href="https://studyabroad.britannicaoverseas.com/book-demo" target="blank">Get a Free Expert Advice</a></span>
     <div id="mouse-scroll" class="jsx-66a23b37ae4ff4a1">
       <span class="jsx-66a23b37ae4ff4a1 down-arrow-1"></span>
       <span class="jsx-66a23b37ae4ff4a1 down-arrow-2"></span>
