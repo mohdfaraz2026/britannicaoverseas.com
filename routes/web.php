@@ -615,27 +615,18 @@ foreach ($destinations as $row) {
   Route::get('/' . $row->destination_slug . '/universities/', [UniversityProgramListFc::class, 'index']);
   Route::get('/' . $row->destination_slug . '/' . $row->destination_slug . '-universities/', [UniversityProgramListFc::class, 'index']);
 
-  Route::get('/' . $row->destination_slug . '/{filter}-universities/', [UniversityProgramListFc::class, 'filterUniversity']);
-
   $instTYpe = University::select('institute_type_id')->where(['destination_id' => $row->id, 'status' => 1])->groupBy('institute_type_id')->get();
   foreach ($instTYpe as $inst) {
     if ($inst->institute_type_id != null) {
       Route::get('/' . $row->destination_slug . '/' . $inst->getInstType->slug, [UniversityProgramListFc::class, 'universitybyInstType']);
     }
   }
-
-  $states = University::select('state_slug', 'state')->where(['destination_id' => $row->id, 'status' => 1])->distinct()->get();
-  foreach ($states as $state) {
-    Route::get('/' . $row->destination_slug . '/' . $state->state_slug . '-universities', [UniversityProgramListFc::class, 'universitybyState']);
-  }
-  $cities = University::select('city', 'city_slug')->where(['destination_id' => $row->id, 'status' => 1])->distinct()->get();
-  foreach ($cities as $city) {
-    Route::get('/' . $row->destination_slug . '/' . $city->city_slug . '-universities', [UniversityProgramListFc::class, 'universitybyCity']);
-  }
+  Route::get('/' . $row->destination_slug . '/{filter}', [UniversityProgramListFc::class, 'filterUniversity']);
 }
-
-Route::get('/remove-filter', [UniversityProgramListFc::class, 'removeFilter']);
-Route::get('/remove-all-filter', [UniversityProgramListFc::class, 'removeAllFilter']);
+Route::prefix('/course-list')->group(function () {
+  Route::get('/remove-filter', [UniversityProgramListFc::class, 'removeFilter']);
+  Route::get('/remove-all-filter', [UniversityProgramListFc::class, 'removeAllFilter']);
+});
 
 Route::get('services', [ServiceFc::class, 'index']);
 $services = Service::where(['status' => 1])->get();

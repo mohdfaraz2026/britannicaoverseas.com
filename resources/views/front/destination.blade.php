@@ -111,7 +111,7 @@
 
             <div class="text show-more-height">
               <div class="sec-heading mb-2">
-                <h2><span class="theme-cl">Study in {{ $destination->country }}:</span> {{ $destination->title }}</h2>
+                <h2><span class="theme-cl1">Study in {{ $destination->country }}:</span> {{ $destination->title }}</h2>
               </div>
               <div class="author">
                 <div class="img-div">
@@ -195,7 +195,7 @@
       <div class="fuc">
         <div class="container">
           <div class="sec-heading mb-4">
-            <h2>Top Places To <span class="theme-cl">Study In {{ $destination->country }}</span></h2>
+            <h2>Top Places To <span class="theme-cl1">Study In {{ $destination->country }}</span></h2>
           </div>
           <div class="row five_slide arrow_middle">
 
@@ -222,7 +222,7 @@
         <div class="row justify-content-center">
           <div class="col-lg-12 col-md-12 col-sm-12">
             <div class="sec-heading">
-              <h2>Choose <span class="theme-cl">Your Favourite</span> Programme</h2>
+              <h2>Choose <span class="theme-cl1">Your Favourite</span> Programme</h2>
             </div>
           </div>
         </div>
@@ -915,7 +915,7 @@
         <div class="col-lg-8 col-md-8 col-sm-12">
           <div class="about-short">
             <div class="sec-heading">
-              <h2>How Our <span class="theme-cl">Academic Counsellor</span> Can Help You Get Admission</h2>
+              <h2>How Our <span class="theme-cl1">Academic Counsellor</span> Can Help You Get Admission</h2>
             </div>
             <div class="row card-items">
               <div class="col-lg-4 col-md-4 col-sm-6">
@@ -1011,7 +1011,7 @@
           <div class="col-lg-12 col-md-12 col-sm-12">
             <div class="sec-heading">
               <div class="sec-heading">
-                <h2>Top <span class="theme-cl">Universities</span> In {{ $destination->country }}</h2>
+                <h2>Top <span class="theme-cl1">Universities</span> In {{ $destination->country }}</h2>
               </div>
             </div>
           </div>
@@ -1056,14 +1056,121 @@
       </div>
     </section>
   @endif
+<section class="edu_cat_2 cat-3">
+<div class="container">
 
+<div class="row justify-content-center">
+<div class="col-lg-12 col-md-12 col-sm-12">
+<div class="sec-heading">
+<h2><span class="theme-cl1">Top Counsellors</span> Start Virtual Meeting</h2>
+</div>
+</div>
+</div>
+
+<div class="row">
+<div class="col-lg-12 col-md-12 col-sm-12">
+
+<div class="four_slide-dots arrow_middle">
+
+<!-- Single Slide -->
+<div class="singles_items">
+<div class="instructor_wrap">
+<div class="instructor_thumb">
+<img src="{{ url('front/') }}/assets/img/user-1.jpg" class="img-fluid" alt="gaurav yadav education counsellor"></a>
+</div>
+<div class="instructor_caption">
+<h4>Gaurav Yadav</h4>
+<ul class="instructor_info">
+<li><i class="ti-tag"></i> Senior Counsellor</li>
+<li> <i class="ti-tag"></i>3+ Years Of Experience</li>
+</ul>
+<a href="#" class="btn btn-outline-theme">Book Appointment <i class="ti-arrow-right"></i></a>
+</div>
+</div>
+</div>
+
+<!-- Single Slide -->
+<div class="singles_items">
+<div class="instructor_wrap">
+<div class="instructor_thumb">
+<img src="{{ url('front/') }}/assets/img/user-2.jpg" class="img-fluid" alt="gaurav yadav education counsellor"></a>
+</div>
+<div class="instructor_caption">
+<h4>Gaurav Yadav</h4>
+<ul class="instructor_info">
+<li><i class="ti-tag"></i> Senior Counsellor</li>
+<li><i class="ti-user"></i> 5+ Years Of Experience</li>
+</ul>
+<a href="#" class="btn btn-outline-theme">Book Appointment <i class="ti-arrow-right"></i></a>
+</div>
+</div>
+</div>
+
+<!-- Single Slide -->
+<div class="singles_items">
+<div class="instructor_wrap">
+<div class="instructor_thumb">
+<img src="{{ url('front/') }}/assets/img/user-3.jpg" class="img-fluid" alt="gaurav yadav education counsellor"></a>
+</div>
+<div class="instructor_caption">
+<h4>Tanu Makan</h4>
+<ul class="instructor_info">
+<li><i class="ti-tag"></i> Junior Counsellor</li>
+<li><i class="ti-user"></i> 2+ Years Of Experience</li>
+</ul>
+<a href="#" class="btn btn-outline-theme">Book Appointment <i class="ti-arrow-right"></i></a>
+</div>
+</div>
+</div>
+
+<!-- Single Slide -->
+<div class="singles_items">
+<div class="instructor_wrap">
+<div class="instructor_thumb">
+<img src="{{ url('front/') }}/assets/img/user-4.jpg" class="img-fluid" alt="gaurav yadav education counsellor"></a>
+</div>
+<div class="instructor_caption">
+<h4>Ankit Rajpal</h4>
+<ul class="instructor_info">
+<li><i class="ti-tag"></i> Senior Counsellor</li>
+<li><i class="ti-user"></i>8+ Years Of Experience</li>
+</ul>
+<a href="#" class="btn btn-outline-theme">Book Appointment <i class="ti-arrow-right"></i></a>
+</div>
+</div>
+</div>
+
+<!-- Single Slide -->
+<div class="singles_items">
+<div class="instructor_wrap">
+<div class="instructor_thumb">
+<img src="{{ url('front/') }}/assets/img/user-5.jpg" class="img-fluid" alt="gaurav yadav education counsellor"></a>
+</div>
+<div class="instructor_caption">
+<h4>Gaurav Yadav</h4>
+<ul class="instructor_info">
+<li><i class="ti-tag"></i>Senior Counsellor</li>
+<li><i class="ti-user"></i> 3+ Years Of Experience</li>
+</ul>
+<a href="#" class="btn btn-outline-theme">Book Appointment <i class="ti-arrow-right"></i></a>
+</div>
+</div>
+</div>
+
+</div>
+
+</div>
+</div>
+
+</div>
+</section>
   @if ($universities->count() > 0)
     <section>
       <div class="container">
         <div class="row">
           <div class="col-lg-12 col-md-12 col-sm-12">
             <div class="sec-heading">
-              <h2>Colleges <span class="theme-cl">Ranking</span> 2023</h2>
+              <h2>Colleges <span class="theme-cl1">Ranking</span> 2024</h2>
             </div>
           </div>
         </div>

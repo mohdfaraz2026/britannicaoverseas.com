@@ -59,12 +59,45 @@
                       id="open2">Show Filter<span class="ml-2"><i class="ti-arrow-right"></i></span></a></div>
                 </div>
               </div>
-              @if (session()->has('FilterInstituteType') || session()->has('FilterState') || session()->has('FilterCity'))
+              @if (session()->has('FilterLevel') ||
+                      session()->has('FilterCategory') ||
+                      session()->has('FilterSpecialization') ||
+                      session()->has('FilterInstituteType') ||
+                      session()->has('FilterState') ||
+                      session()->has('FilterCity') ||
+                      isset($_GET['study_mode']) ||
+                      isset($_GET['intake']))
                 <div class="portal-filter">
                   <ul>
+                    @if (session()->has('FilterLevel'))
+                      <li><a onclick="removeFilter('FilterLevel')" href="javascript:void(0)">{{ $curLevel->level }}<span
+                            class="cross">×</span></a>
+                      </li>
+                    @endif
+                    @if (session()->has('FilterCategory'))
+                      <li><a onclick="removeFilter('FilterCategory')"
+                          href="javascript:void(0)">{{ $curCat->category_name }}<span class="cross">×</span></a>
+                      </li>
+                    @endif
+                    @if (session()->has('FilterSpecialization'))
+                      <li><a onclick="removeFilter('FilterSpecialization')"
+                          href="javascript:void(0)">{{ $curSpc->specialization_name }}<span class="cross">×</span></a>
+                      </li>
+                    @endif
+                    @if (isset($_GET['study_mode']))
+                      <li><a onclick="removeStaticFilter('study_mode')"
+                          href="javascript:void(0)">{{ $_GET['study_mode'] }}<span class="cross">×</span></a>
+                      </li>
+                    @endif
+                    @if (isset($_GET['intake']))
+                      <li><a onclick="removeStaticFilter('intake')" href="javascript:void(0)">{{ $_GET['intake'] }}<span
+                            class="cross">×</span></a>
+                      </li>
+                    @endif
                     @if (session()->has('FilterInstituteType'))
                       <li><a onclick="removeFilter('FilterInstituteType')"
-                          href="javascript:void(0)">{{ $currentInstType }}<span class="cross">×</span></a></li>
+                          href="javascript:void(0)">{{ $curInstType->type }}<span class="cross">×</span></a>
+                      </li>
                     @endif
                     @if (session()->has('FilterState'))
                       <li><a onclick="removeFilter('FilterState')"
@@ -77,7 +110,14 @@
                       </li>
                     @endif
                   </ul>
-                  @if (session()->has('FilterInstituteType') || session()->has('FilterState') || session()->has('FilterCity'))
+                  @if (session()->has('FilterLevel') ||
+                          session()->has('FilterCategory') ||
+                          session()->has('FilterSpecialization') ||
+                          session()->has('FilterInstituteType') ||
+                          session()->has('FilterState') ||
+                          session()->has('FilterCity') ||
+                          isset($_GET['study_mode']) ||
+                          isset($_GET['intake']))
                     <a onclick="removeAllFilter()" href="javascript:void(0)" class="clearAll">Clear All</a>
                   @endif
                 </div>
@@ -88,93 +128,98 @@
           <div class="dashboard_container">
             <div class="dashboard_container_body">
 
-              @foreach ($rows as $row)
-                <!-- Single University -->
-                <div class="dashboard_single_course align-items-center d-block">
+              @if ($rows->count() > 0)
+                @foreach ($rows as $row)
+                  <!-- Single University -->
+                  <div class="dashboard_single_course align-items-center d-block">
 
-                  <div class="row align-items-center">
-                    <div class="col-lg-1 col-12">
-                      <img src="{{ asset($row->getUniversity->logo_path) }}" class="w-100" alt="">
-                    </div>
-
-                    <div class="dashboard_single_course_caption col-lg-11 col-12">
-                      <div class="dashboard_single_course_head">
-                        <div class="dashboard_single_course_head_flex mt-0">
-                          <h4 class="dashboard_course_title mb-1" style="font-size:20px"><a
-                              href="{{ url($row->getUniversity->slug) }}">{{ $row->getUniversity->name }}</a></h4>
-                          <div class="row">
-                            <div class="col-md-12"><i class="ti-location-pin"></i> {{ $row->getUniversity->state }},
-                              {{ $row->getUniversity->country }}</div>
-                          </div>
-                        </div>
-                        <div class="dc_head_right">
-                          <div class="dropdown">
-                            <a href="https://studyabroad.britannicaoverseas.com/book-demo"
-                              class="btn btn-modern2 univ-btn reviews-btn"><span><i
-                                  class="fa fa-arrow-right"></i></span>Apply Now</a>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="row mt-2 mb-1">
-                    <div class="col-md-3 col-6"><span class="theme-cl">Founded:</span> {{ $row->getUniversity->founded }}
-                    </div>
-                    <div class="col-md-3 col-6"><span class="theme-cl">Course:</span>
-                      {{ $row->getUniversity->getPrograms->count() ?? 'N/A' }}</div>
-                    <div class="col-md-3 col-6"><span class="theme-cl">Type:</span>
-                      {{ $row->getUniversity->getInstType->type ?? 'N/A' }}
-                    </div>
-                    <div class="col-md-3 col-6"><span class="theme-cl">Scholarship:</span> Yes</div>
-                  </div>
-                  <hr>
-                  <div class="row mt-1 p-2">
-                    <div class="col-md-12 mb-2">
-                      <div class="row">
-                        <div class="col-lg-8 col-md-8 col-sm-6">
-                          <h6 style="display: inline-block">
-                            <a href="#" contenteditable="false" style="cursor: pointer;"><i
-                                class="fa fa-hand-point-right mr-1 theme-cl"></i> {{ $row->program_name }}</a>
-                          </h6>
-
-                        </div>
-                        <div class="col-lg-4 col-md-4 col-sm-6">
-                          <div class="checkbox-col">
-                            <label class="check-box"> Add To Compare
-                              <input type="checkbox">
-                              <span class="checkmark"></span>
-                            </label>
-                          </div>
-                        </div>
+                    <div class="row align-items-center">
+                      <div class="col-lg-1 col-12">
+                        <img src="{{ asset($row->getUniversity->logo_path) }}" class="w-100" alt="">
                       </div>
 
-                      <div class="row align-items-center">
-                        <div class="col-lg-7 col-md-7">
-                          <div class="row">
-                            <div class="col-md-3 col-4 mt-1 mb-1"><span class="theme-cl">
-                                Mode:</span><br>{{ j2s($row->study_mode) }}</div>
-                            <div class="col-md-3 col-4 mt-1 mb-1"><span
-                                class="theme-cl">Duration:</span><br>{{ $row->duration }}
+                      <div class="dashboard_single_course_caption col-lg-11 col-12">
+                        <div class="dashboard_single_course_head">
+                          <div class="dashboard_single_course_head_flex mt-0">
+                            <h4 class="dashboard_course_title mb-1" style="font-size:20px"><a
+                                href="{{ url($row->getUniversity->slug) }}">{{ $row->getUniversity->name }}</a></h4>
+                            <div class="row">
+                              <div class="col-md-12"><i class="ti-location-pin"></i> {{ $row->getUniversity->state }},
+                                {{ $row->getUniversity->country }}</div>
                             </div>
-                            <div class="col-md-4 col-4 mt-1 mb-1"><span class="theme-cl">Intakes:</span><br>
-                              {{ j2s($row->intake) }}</div>
+                          </div>
+                          <div class="dc_head_right">
+                            <div class="dropdown">
+                              <a href="https://studyabroad.britannicaoverseas.com/book-demo"
+                                class="btn btn-modern2 univ-btn reviews-btn"><span><i
+                                    class="fa fa-arrow-right"></i></span>Apply Now</a>
+                            </div>
                           </div>
                         </div>
-                        <div class="col-lg-5 col-md-5  mt-1">
-                          <a href="{{ url($row->getUniversity->slug . '/courses') }}" class="new-rbtn">
-                            <i class="fa fa-graduation-cap"></i> All Programs
-                          </a>
-                          <a href="{{ url($row->getUniversity->slug . '/reviews') }}" class="new-rbtn"><i
-                              class="fa fa-star"></i> Reviews</a>
+                      </div>
+                    </div>
+                    <div class="row mt-2 mb-1">
+                      <div class="col-md-3 col-6"><span class="theme-cl">Founded:</span>
+                        {{ $row->getUniversity->founded }}
+                      </div>
+                      <div class="col-md-3 col-6"><span class="theme-cl">Course:</span>
+                        {{ $row->getUniversity->getPrograms->count() ?? 'N/A' }}</div>
+                      <div class="col-md-3 col-6"><span class="theme-cl">Type:</span>
+                        {{ $row->getUniversity->getInstType->type ?? 'N/A' }}
+                      </div>
+                      <div class="col-md-3 col-6"><span class="theme-cl">Scholarship:</span> Yes</div>
+                    </div>
+                    <hr>
+                    <div class="row mt-1 p-2">
+                      <div class="col-md-12 mb-2">
+                        <div class="row">
+                          <div class="col-lg-8 col-md-8 col-sm-6">
+                            <h6 style="display: inline-block">
+                              <a href="#" contenteditable="false" style="cursor: pointer;"><i
+                                  class="fa fa-hand-point-right mr-1 theme-cl"></i> {{ $row->program_name }}</a>
+                            </h6>
+
+                          </div>
+                          <div class="col-lg-4 col-md-4 col-sm-6">
+                            <div class="checkbox-col">
+                              <label class="check-box"> Add To Compare
+                                <input type="checkbox">
+                                <span class="checkmark"></span>
+                              </label>
+                            </div>
+                          </div>
                         </div>
 
+                        <div class="row align-items-center">
+                          <div class="col-lg-7 col-md-7">
+                            <div class="row">
+                              <div class="col-md-3 col-4 mt-1 mb-1"><span class="theme-cl">
+                                  Mode:</span><br>{{ j2s($row->study_mode) }}</div>
+                              <div class="col-md-3 col-4 mt-1 mb-1"><span
+                                  class="theme-cl">Duration:</span><br>{{ $row->duration }}
+                              </div>
+                              <div class="col-md-4 col-4 mt-1 mb-1"><span class="theme-cl">Intakes:</span><br>
+                                {{ j2s($row->intake) }}</div>
+                            </div>
+                          </div>
+                          <div class="col-lg-5 col-md-5  mt-1">
+                            <a href="{{ url($row->getUniversity->slug . '/courses') }}" class="new-rbtn">
+                              <i class="fa fa-graduation-cap"></i> All Programs
+                            </a>
+                            <a href="{{ url($row->getUniversity->slug . '/reviews') }}" class="new-rbtn"><i
+                                class="fa fa-star"></i> Reviews</a>
+                          </div>
+
+                        </div>
                       </div>
+
                     </div>
 
                   </div>
-
-                </div>
-              @endforeach
+                @endforeach
+              @else
+                <center>No Data Found with your match</center>
+              @endif
 
             </div>
 
@@ -261,58 +306,63 @@
       });
     });
 
-    function ApplyInstTypeFilter(val) {
-      //alert(col+' '+val);
-      window.open("{{ url($destination->destination_slug . '/') }}" + "/" + val, '_SELF');
+    function ApplyFilter(slug) {
+      //alert(`${col} , ${val}`);
+      var baseUrl = "{{ url('/') }}";
+      if (slug) {
+        var redirectUrl = baseUrl + '/{{ $destination->destination_slug }}/' + slug + '-universities';
+        window.location.href = redirectUrl;
+      }
     }
 
-    function ApplyStateFilter(val) {
-      //alert(val);
-      var value = 'FilterCity';
-      $.ajax({
-        url: "{{ url('remove-filter') }}",
-        method: "GET",
-        data: {
-          value: value
-        },
-        success: function(b) {
-          window.open("{{ url($destination->destination_slug . '/') }}" + "/" + val + "-universities", '_SELF');
-        }
-      })
+    function ApplyStaticFilter(key, value) {
+      let currentUrl = window.location.href;
+      let url = new URL(currentUrl);
+
+      // Replace spaces with '+' symbol manually
+      value = value.replace(/ /g, '+');
+
+      url.searchParams.set(key, value);
+      window.location.href = decodeURIComponent(url);
     }
 
-    function ApplyCityFilter(val) {
-      //alert(val);
-      window.open("{{ url($destination->destination_slug . '/') }}" + "/" + val + "-universities", '_SELF');
+    function removeStaticFilter(key) {
+      let currentUrl = window.location.href;
+      let url = new URL(currentUrl);
+
+      // Remove the specified query parameter
+      url.searchParams.delete(key);
+      window.location.href = decodeURIComponent(url); // Redirect to the modified URL
     }
 
     function removeFilter(a) {
       //alert(a);
       if (a != "") {
         $.ajax({
-          url: "{{ url('remove-filter') }}",
+          url: "{{ url('course-list/remove-filter') }}",
           method: "GET",
           data: {
             value: a
           },
           success: function(b) {
-            window.open("{{ url($destination->destination_slug . '/universities/') }}", '_SELF');
+            window.open(
+              "{{ url($destination->destination_slug . '/' . $destination->destination_slug . '-universities/') }}",
+              '_SELF');
           }
         })
       }
     }
 
-    function removeAllFilter(a) {
-      //alert(a);
-      if (a != "") {
-        $.ajax({
-          url: "{{ url('remove-all-filter') }}",
-          method: "GET",
-          success: function(b) {
-            window.open("{{ url($destination->destination_slug . '/universities/') }}", '_SELF');
-          }
-        })
-      }
+    function removeAllFilter() {
+      $.ajax({
+        url: "{{ url('course-list/remove-all-filter') }}",
+        method: "GET",
+        success: function(b) {
+          window.open(
+            "{{ url($destination->destination_slug . '/' . $destination->destination_slug . '-universities/') }}",
+            '_SELF');
+        }
+      })
     }
   </script>
 @endsection

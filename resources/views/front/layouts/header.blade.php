@@ -26,7 +26,7 @@ display: none;
 <nav id="navigation" class="navigation navigation-landscape">
 <div class="nav-header">
 <a class="nav-brand" href="{{ url('/') }}"><img src="{{ url('front/') }}/assets/img/logo.png"
-class="logo" alt="" /></a>
+class="logo" alt="Britannica Overseas Education Logo" /></a>
 <div class="nav-toggle"></div>
 </div>
 <div class="nav-menus-wrapper" style="transition-property: none;">
