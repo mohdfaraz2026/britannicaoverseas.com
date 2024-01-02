@@ -2,6 +2,7 @@
 
 namespace App\Imports;
 
+use App\Models\CourseSpecialization;
 use App\Models\UniversityProgram;
 use Illuminate\Support\Collection;
 use Maatwebsite\Excel\Concerns\ToCollection;
@@ -34,13 +35,13 @@ class UniversityProgramImport implements ToCollection, WithHeadingRow, WithChunk
     foreach ($rows as $row) {
       $where = [
         'university_id' => $this->university_id,
-        'course_category_id' => $row['course_category_id'],
         'specialization_id' => $row['specialization_id'],
         'level_id' => $row['level_id'],
         'program_name' => $row['program_name'],
       ];
       $data = UniversityProgram::where($where)->count();
       if ($data == 0) {
+        $spc = CourseSpecialization::find($row['specialization_id']);
         $study_mode = explode(',', $row['study_mode']);
         $study_mode = json_encode($study_mode);
         $course_mode = explode(',', $row['course_mode']);
@@ -51,7 +52,7 @@ class UniversityProgramImport implements ToCollection, WithHeadingRow, WithChunk
         $intake = json_encode($intake);
         UniversityProgram::create([
           'university_id' => $this->university_id,
-          'course_category_id' => $row['course_category_id'],
+          'course_category_id' => $spc->course_category_id,
           'specialization_id' => $row['specialization_id'],
           'level_id' => $row['level_id'],
           'program_name' => $row['program_name'],

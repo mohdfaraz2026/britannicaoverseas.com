@@ -80,9 +80,10 @@
                 <div class="row">
                   <div class="col-md-5 col-sm-12 mb-3">
                     <div class="form-group">
-                      <label for="">Search By Name</label>
+                      <label for="">Search By Specialization Name, Specialization Id or Course Category Id</label>
                       <input type="text" name="keyword" class="form-control"
-                        value="{{ isset($_GET['keyword']) ? $_GET['keyword'] : '' }}">
+                        value="{{ isset($_GET['keyword']) ? $_GET['keyword'] : '' }}"
+                        placeholder="Search By Specialization Name, Specialization Id or Course Category Id">
                     </div>
                   </div>
                   <div class="col-md-6 col-sm-12 mb-3">

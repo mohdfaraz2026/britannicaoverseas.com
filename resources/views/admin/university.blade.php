@@ -96,6 +96,7 @@
                     <th>Logo/Banner</th>
                     <th>Permission</th>
                     <th>SEO</th>
+                    <th>Programs</th>
                     <th>Action</th>
                   </tr>
                 </thead>
@@ -192,6 +193,14 @@
                           </div>
                         @else
                           Null
+                        @endif
+                      </td>
+                      <td>
+                        @if ($row->getPrograms->count() > 0)
+                          <a href="{{ url('admin/university-programs/' . $row->id) }}"
+                            class="badge bg-success">{{ $row->getPrograms->count() }} Programs</a>
+                        @else
+                          <a href="{{ url('admin/university-programs/' . $row->id) }}" class="badge bg-danger">Null</a>
                         @endif
                       </td>
                       <td>

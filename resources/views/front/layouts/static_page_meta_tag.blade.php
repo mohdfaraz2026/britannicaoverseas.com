@@ -31,14 +31,12 @@ $og_image_path = $seo->og_image_path??'';
 <meta name="description" content="<?php echo $meta_description; ?>">
 <meta name="keywords" content="<?php echo $meta_keyword; ?>">
 <link rel="canonical" href="<?php echo $page_url; ?>" />
-<meta name="page-topic" content="<?php echo $page_content; ?>" />
 <meta property="og:title" content="<?php echo $meta_title; ?>" />
 <meta property="og:description" content="<?php echo $meta_description; ?>" />
 <link rel="shortcut icon" href="{{ asset('/front/') }}/img/favicon.png" type="image/x-icon">
 <link rel="apple-touch-icon" href="{{ asset('/front/') }}/img/favicon.png" />
 <meta property="og:site_name" content="Britannica Overseas Education" />
 <meta property="og:image" content="{{ url('front/img/slider/home-1/germany-banner-2.jpg') }}" />
-<meta property="og:locale" content="en_US" />
 <meta property="og:url" content="<?php echo $page_url; ?>" />
 <meta property="og:image:alt" content="<?php echo $page_content; ?>" />
 <meta name="twitter:card" content="summary_large_image" />
@@ -65,10 +63,10 @@ $og_image_path = $seo->og_image_path??'';
   {
     "@context": "https://schema.org",
     "@type": "Organization",
-    "@id": "https://www.studyabroad.britannicaoverseas.com/#organization",
+    "@id":"https://www.britannicaoverseas.com/#organization",
     "name": "Britannica Overseas Education",
-    "url": "https://www.studyabroad.britannicaoverseas.com/",
-    "logo": "{{ asset('/front/') }}/img/logo.png",
+    "url": "https://www.britannicaoverseas.com/",
+    "logo": "{{ url('front/') }}/assets/img/logo.png",
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "B-16 Ground Floor, Mayfield Garden, Sector 50",
@@ -80,14 +78,15 @@ $og_image_path = $seo->og_image_path??'';
     "contactPoint": {
       "@type": "ContactPoint",
       "contactType": "contact",
-      "telephone": "+91-9870406867",
-      "email": "info@studyabroad.britannicaoverseas.com"
+      "telephone": "+919818560331",
+      "email": "info.britannicaoverseas.com"
     },
     "sameAs": [
-      "https://www.facebook.com/britannicaoverseasedu/",
+      "https://www.facebook.com/britannicaoverseasedu",
       "https://twitter.com/BritannicaOEdu",
-      "https://in.pinterest.com/britannicaoverseas/",
-      "https://www.linkedin.com/company/britannicaoverseas/mycompany/",
+      "https://www.youtube.com/channel/UCK2eeC1CkS3YkYrGnnzBUEQ",
+      "https://in.pinterest.com/Britannicaoverseas/",
+      "https://www.linkedin.com/company/britannicaoverseas/",
       "https://www.instagram.com/britannicaoverseas/",
       "https://www.tumblr.com/britannicaoverseas/"
     ]

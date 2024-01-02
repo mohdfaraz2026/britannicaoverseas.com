@@ -2,6 +2,7 @@
 
 namespace App\Imports;
 
+use App\Models\CourseSpecialization;
 use App\Models\UniversityProgram;
 use Illuminate\Support\Collection;
 use Maatwebsite\Excel\Concerns\ToCollection;
@@ -32,12 +33,13 @@ class UniversityProgramBulkUpdateImport implements ToCollection, WithHeadingRow,
     $rowsInserted = 0;
     $totalRows = 0;
     foreach ($rows as $row) {
-      $study_mode = explode(',',$row['study_mode']);
+      $spc = CourseSpecialization::find($row['specialization_id']);
+      $study_mode = explode(',', $row['study_mode']);
       $study_mode = json_encode($study_mode);
-      $course_mode = explode(',',$row['course_mode']);
+      $course_mode = explode(',', $row['course_mode']);
       $course_mode = json_encode($course_mode);
       $field = UniversityProgram::find($row['id']);
-      $field->course_category_id = $row['course_category_id'];
+      $field->course_category_id = $spc->course_category_id;
       $field->specialization_id = $row['specialization_id'];
       $field->program_name = $row['program_name'];
       $field->program_slug = slugify($row['program_name']);

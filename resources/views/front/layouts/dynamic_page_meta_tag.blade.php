@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<meta name="robots" content="index, follow" />
+<meta name="robots" content="index, follow"/>
 <title>
   <?php echo ucwords($meta_title); ?>
 </title>
@@ -8,8 +8,6 @@
 <meta name="description" content="<?php echo $meta_description; ?>">
 <meta name="keywords" content="<?php echo $meta_keyword; ?>">
 <link rel="canonical" href="<?php echo $page_url; ?>" />
-<meta name="copyright" content="TutelageStudy.com" />
-<meta name="page-topic" content="<?php echo $page_content; ?>" />
 <meta property="og:title" content="<?php echo $meta_title; ?>" />
 <meta property="og:description" content="<?php echo $meta_description; ?>" />
 <link rel="shortcut icon" href="{{ asset('/front/') }}/img/favicon.png" type="image/x-icon">
@@ -40,10 +38,10 @@
   {
     "@context": "https://schema.org",
     "@type": "Organization",
-    "@id":"https://www.studyabroad.britannicaoverseas.com/#organization",
-    "name": "Tutelage Study",
-    "url": "https://www.studyabroad.britannicaoverseas.com/",
-    "logo": "{{ asset('/front/') }}/img/logo_light.png",
+    "@id":"https://www.britannicaoverseas.com/#organization",
+    "name": "Britannica Overseas Education",
+    "url": "https://www.britannicaoverseas.com/",
+    "logo": "{{ url('front/') }}/assets/img/logo.png",
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "B-16 Ground Floor, Mayfield Garden, Sector 50",
@@ -55,8 +53,8 @@
     "contactPoint": {
       "@type": "ContactPoint",
       "contactType": "contact",
-      "telephone": "+91-9870406867",
-      "email": "info@studyabroad.britannicaoverseas.com"
+      "telephone": "+919818560331",
+      "email": "info.britannicaoverseas.com"
     },
     "sameAs": [
       "https://www.facebook.com/britannicaoverseasedu",

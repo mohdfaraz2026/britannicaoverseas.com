@@ -107,10 +107,10 @@
 
         <div class="col-lg-6 col-md-6 text-right">
           <ul class="footer-bottom-social">
-            <li><a href="#"><i class="ti-facebook"></i></a></li>
-            <li><a href="#"><i class="ti-twitter"></i></a></li>
-            <li><a href="#"><i class="ti-instagram"></i></a></li>
-            <li><a href="#"><i class="ti-linkedin"></i></a></li>
+            <li><a href="https://www.facebook.com/britannicaoverseasedu"><i class="ti-facebook"></i></a></li>
+            <li><a href="https://twitter.com/britannicaoverseas"><i class="ti-twitter"></i></a></li>
+            <li><a href="https://www.instagram.com/britannicaoverseas/"><i class="ti-instagram"></i></a></li>
+            <li><a href="https://www.linkedin.com/company/britannicaoverseas/"><i class="ti-linkedin"></i></a></li>
           </ul>
         </div>
 

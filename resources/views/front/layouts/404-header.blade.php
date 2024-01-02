@@ -1,17 +1,13 @@
-<meta name="robots" content="index, follow" />
-<title>404 Error | Page not found | Tutelage Study</title>
+<title>404 Error | Page not found | Britannica Overseas Education</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
-<meta name="copyright" content="Tutelage Study" />
-<meta name="author" content="Tutelage" />
-<meta name="email" content="info@studyabroad.britannicaoverseas.com" />
+<meta name="copyright" content="Britannica Overseas Education" />
+<meta name="author" content="Britannica Overseas Education" />
 <meta name="Distribution" content="Global" />
-<meta name="language" content="EN" />
 <meta name="googlebot" content=" noindex, follow " />
-<meta property="og:title" content="Page not found | Tutelage Study" />
-<meta name="google-site-verification" content="SokbVdHyUAjOFBjbYT24LZso--Gh5GaYXY2TKUldJIY" />
-<link rel="shortcut icon" href="{{ asset('/front/') }}/img/icon.png" type="image/x-icon">
-<link rel="apple-touch-icon" href="{{ asset('/front/') }}/img/icon.png" />
+<meta property="og:title" content="Page not found | Britannica Overseas Education" />
+<link rel="shortcut icon" href="{{ asset('/front/') }}/img/favicon.png" type="image/x-icon">
+<link rel="apple-touch-icon" href="{{ asset('/front/') }}/img/favicon.png" />
 <!-- CSS -->
 <link href="{{ url('front/') }}/assets/css/styles.css" rel="stylesheet">
 <link href="{{ url('front/') }}/assets/css/colors.css" rel="stylesheet">
@@ -20,35 +16,15 @@
     display: none;
   }
 </style>
-<!-- Google Tag Manager -->
-<script>
-  (function(w, d, s, l, i) {
-    w[l] = w[l] || [];
-    w[l].push({
-      'gtm.start': new Date().getTime(),
-      event: 'gtm.js'
-    });
-    var f = d.getElementsByTagName(s)[0],
-      j = d.createElement(s),
-      dl = l != 'dataLayer' ? '&l=' + l : '';
-    j.async = true;
-    j.src =
-      'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
-    f.parentNode.insertBefore(j, f);
-  })(window, document, 'script', 'dataLayer', 'GTM-T4ZDHCD');
-</script>
-<!-- End Google Tag Manager -->
-
-
 <!-- organization schema code -->
 <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Organization",
-    "@id": "https://www.studyabroad.britannicaoverseas.com/#organization",
-    "name": "Tutelage Study",
-    "url": "https://www.studyabroad.britannicaoverseas.com/",
-    "logo": "{{ asset('/front/') }}/img/logo_light.png",
+    "@id": "https://www.britannicaoverseas.com/#organization",
+    "name": "favicon",
+    "url": "https://www.britannicaoverseas.com/",
+    "logo": "{{ asset('/front/') }}/img/logo.png",
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "B-16 Ground Floor, Mayfield Garden, Sector 50",
@@ -61,16 +37,15 @@
       "@type": "ContactPoint",
       "contactType": "contact",
       "telephone": "+91-9870406867",
-      "email": "info@studyabroad.britannicaoverseas.com"
+      "email": "info@britannicaoverseas.com"
     },
     "sameAs": [
-      "https://www.facebook.com/tutelagestudyabroad/",
-      "https://twitter.com/tutelagestudy",
-      "https://www.youtube.com/channel/UCK2eeC1CkS3YkYrGnnzBUEQ",
-      "https://in.pinterest.com/tutelagestudy/",
-      "https://in.linkedin.com/in/tutelage-study-4085a51ab",
-      "https://www.instagram.com/tutelagestudy/",
-      "https://www.tumblr.com/tutelagestudyabroad/"
+      "https://www.facebook.com/britannicaoverseasedu/",
+      "https://twitter.com/BritannicaOEdu",
+      "https://in.pinterest.com/britannicaoverseas/",
+      "https://www.linkedin.com/company/britannicaoverseas/mycompany/",
+      "https://www.instagram.com/britannicaoverseas/",
+      "https://www.tumblr.com/britannicaoverseas/"
     ]
   }
 </script>

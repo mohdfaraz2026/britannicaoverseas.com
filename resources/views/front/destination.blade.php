@@ -203,7 +203,7 @@
               <div class="item singles_item">
                 <a href="{{ url($destination->destination_slug . '/' . $row->state_slug . '-universities') }}">
                   <div class="fuc-box justify-content-center">
-                    <span><img src="{{ url('front/') }}/assets/img/city-icon.png"></span>
+                    <span><img src="{{ url('front/') }}/assets/img/city-icon.png" alt="city name"></span>
                     <p>{{ $row->state }} <i class="fa fa-angle-right float-right"></i></p>
                   </div>
                 </a>
@@ -1076,7 +1076,7 @@
 <div class="singles_items">
 <div class="instructor_wrap">
 <div class="instructor_thumb">
-<img src="{{ url('front/') }}/assets/img/user-1.jpg" class="img-fluid" alt="gaurav yadav education counsellor"></a>
+<img src="{{ url('front/') }}/img/404.png" class="img-fluid" alt="gaurav yadav education counsellor"></a>
 </div>
 <div class="instructor_caption">
 <h4>Gaurav Yadav</h4>
@@ -1093,7 +1093,7 @@
 <div class="singles_items">
 <div class="instructor_wrap">
 <div class="instructor_thumb">
-<img src="{{ url('front/') }}/assets/img/user-2.jpg" class="img-fluid" alt="gaurav yadav education counsellor"></a>
+<img src="{{ url('front/') }}/img/404.png" class="img-fluid" alt="gaurav yadav education counsellor"></a>
 </div>
 <div class="instructor_caption">
 <h4>Gaurav Yadav</h4>
@@ -1110,7 +1110,7 @@
 <div class="singles_items">
 <div class="instructor_wrap">
 <div class="instructor_thumb">
-<img src="{{ url('front/') }}/assets/img/user-3.jpg" class="img-fluid" alt="gaurav yadav education counsellor"></a>
+<img src="{{ url('front/') }}/img/404.png" class="img-fluid" alt="gaurav yadav education counsellor"></a>
 </div>
 <div class="instructor_caption">
 <h4>Tanu Makan</h4>
@@ -1127,7 +1127,7 @@
 <div class="singles_items">
 <div class="instructor_wrap">
 <div class="instructor_thumb">
-<img src="{{ url('front/') }}/assets/img/user-4.jpg" class="img-fluid" alt="gaurav yadav education counsellor"></a>
+<img src="{{ url('front/') }}/img/404.png" class="img-fluid" alt="gaurav yadav education counsellor"></a>
 </div>
 <div class="instructor_caption">
 <h4>Ankit Rajpal</h4>
@@ -1144,7 +1144,7 @@
 <div class="singles_items">
 <div class="instructor_wrap">
 <div class="instructor_thumb">
-<img src="{{ url('front/') }}/assets/img/user-5.jpg" class="img-fluid" alt="gaurav yadav education counsellor"></a>
+<img src="{{ url('front/') }}/img/404.png" class="img-fluid" alt="gaurav yadav education counsellor"></a>
 </div>
 <div class="instructor_caption">
 <h4>Gaurav Yadav</h4>
