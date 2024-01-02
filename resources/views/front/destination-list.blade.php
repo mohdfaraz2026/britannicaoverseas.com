@@ -15,10 +15,10 @@ use App\Models\University;
         <div class="ed_detail_wrap light">
           <ul class="cources_facts_list">
             <li class="facts-1"><a href="{{ url('/') }}">Home</a></li>
-            <li class="facts-1"><a href="#">Universities</a></li>
+            <li class="facts-1">All Universities</li>
           </ul>
           <div class="ed_header_caption mb-0">
-            <h1 class="ed_title mb-0">Top Universities & Colleges</h1>
+            <h1 class="ed_title mb-0">Top Universities & Colleges for Study Abroad</h1>
           </div>
         </div>
       </div>
@@ -37,12 +37,6 @@ use App\Models\University;
           <div class="col-lg-8 col-md-8 col-sm-12">
             <h3>Top Universities & Colleges</h3>
           </div>
-          <div class="col-lg-4 col-md-4 col-sm-12 ordering">
-            <form class="form-inline addons mb-2">
-              <input class="form-control img-fluid" type="search" placeholder="Search" aria-label="Search">
-              <button class="btn my-2 my-sm-0" type="submit"><i class="ti-search"></i></button>
-            </form>
-          </div>
         </div>
         <!-- all universities -->
         <div class="dashboard_container bg-transparent shadow-0">
@@ -52,12 +46,9 @@ use App\Models\University;
               <div class="card mb-3">
                 <div id="headingOne" class="card-header bg-white shadow-sm border-0 b-b pl-4 pr-4">
                   <h6 class="mb-0 accordion_title">
-                    <a href="#" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true"
-                      aria-controls="collapseOne"
-                      class="d-block position-relative theme-cl collapsible-link py-2 theme-cl">
-                      {{ $row->getDestination->destination_name }}
-                      {{-- <span class="font-size-13 font-weight-bold ml-1 text-dark">(151 Universities)</span> --}}
-                    </a>
+            <a href="javascript:void(0);" onclick="myFunction();" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne" class="d-block position-relative collapsible-link py-2 theme-cl1">
+            Universities in {{ $row->getDestination->destination_name }}
+            </a>
                   </h6>
                 </div>
                 <div id="collapseOne" aria-labelledby="headingOne" data-parent="#accordionExample"
@@ -92,7 +83,7 @@ use App\Models\University;
                             </ul>
                           </div>
                           <a href="{{ url($row->getDestination->destination_slug.'/universities') }}"
-                            class="btn btn-modern float-left mt-3">view all universities<span><i
+                            class="btn btn-modern float-left mt-3">View All Universities<span><i
                                 class="ti-arrow-right"></i></span></a>
                         </div>
                       </div>

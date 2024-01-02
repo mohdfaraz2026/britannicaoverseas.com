@@ -91,37 +91,37 @@ learning</a></li>
 <div class="col-md-4">
 <ul>
 <li><a href="uk"><img
-src="https://studyabroad.britannicaoverseas.com/front/assets/img/flags/unitedkingdomflag.svg">Study in United Kingdom</a></li>
+src="{{ url('front/') }}/assets/img/flags/unitedkingdomflag.svg">Study in United Kingdom</a></li>
 <li><a href="canada"><img
-src="https://studyabroad.britannicaoverseas.com/front/assets/img/flags/canadaflag.svg">Study in Canada</a></li>
+src="{{ url('front/') }}/assets/img/flags/canadaflag.svg">Study in Canada</a></li>
 <li><a href="australia"><img
-src="https://studyabroad.britannicaoverseas.com/front/assets/img/flags/australiaflag.svg">Study in Australia</a></li>
+src="{{ url('front/') }}/assets/img/flags/australiaflag.svg">Study in Australia</a></li>
 <li><a href="germany"><img
-src="https://studyabroad.britannicaoverseas.com/front/assets/img/flags/germanyflag.png">Study in Germany</a></li>
+src="{{ url('front/') }}/assets/img/flags/germanyflag.png">Study in Germany</a></li>
 </ul>
 </div>
 <div class="col-md-4">
 <ul>
 <li><a href="cyprus"><img
-src="https://studyabroad.britannicaoverseas.com/front/assets/img/flags/cyprusflag.png">Study in Cyprus</a></li>
+src="{{ url('front/') }}/assets/img/flags/cyprusflag.png">Study in Cyprus</a></li>
 <li><a href="netherlands"><img
-src="https://studyabroad.britannicaoverseas.com/front/assets/img/flags/netherlandsflag.png">Study in Netherlands</a></li>
+src="{{ url('front/') }}/assets/img/flags/netherlandsflag.png">Study in Netherlands</a></li>
 <li><a href="singapore"><img
-src="https://studyabroad.britannicaoverseas.com/front/assets/img/flags/singapore.svg">Study in Singapore</a></li>
+src="{{ url('front/') }}/assets/img/flags/singapore.svg">Study in Singapore</a></li>
 <li><a href="usa"><img
-src="https://studyabroad.britannicaoverseas.com/front/assets/img/flags/usaflag.svg">Study in USA</a></li>
+src="{{ url('front/') }}/assets/img/flags/usaflag.svg">Study in USA</a></li>
 </ul>
 </div>
 <div class="col-md-4">
 <ul>
 <li><a href="new-zealand"><img
-src="https://studyabroad.britannicaoverseas.com/front/assets/img/flags/newzealandflag.svg">Study in New Zealand</a></li>
+src="{{ url('front/') }}/assets/img/flags/newzealandflag.svg">Study in New Zealand</a></li>
 <li><a href="india"><img
-src="https://studyabroad.britannicaoverseas.com/front/assets/img/flags/indiaflag.png">Study in India</a></li>
+src="{{ url('front/') }}/assets/img/flags/indiaflag.png">Study in India</a></li>
 <li><a href="malaysia"><img
-src="https://studyabroad.britannicaoverseas.com/front/assets/img/flags/malaysia.svg">Study in Malaysia</a></li>
+src="{{ url('front/') }}/assets/img/flags/malaysia.svg">Study in Malaysia</a></li>
 <li><a href="hungary"><img
-src="https://studyabroad.britannicaoverseas.com/front/assets/img/flags/hungary.svg">Study in Hungary</a></li>
+src="{{ url('front/') }}/assets/img/flags/hungary.svg">Study in Hungary</a></li>
 </ul>
 </div>
 </div>
