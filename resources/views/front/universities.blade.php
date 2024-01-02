@@ -101,12 +101,14 @@
                     @endif
                     @if (session()->has('FilterState'))
                       <li><a onclick="removeFilter('FilterState')"
-                          href="javascript:void(0)">{{ session()->get('FilterState') }}<span class="cross">×</span></a>
+                          href="javascript:void(0)">{{ unslugify(session()->get('FilterState')) }}<span
+                            class="cross">×</span></a>
                       </li>
                     @endif
                     @if (session()->has('FilterCity'))
                       <li><a onclick="removeFilter('FilterCity')"
-                          href="javascript:void(0)">{{ session()->get('FilterCity') }}<span class="cross">×</span></a>
+                          href="javascript:void(0)">{{ unslugify(session()->get('FilterCity')) }}<span
+                            class="cross">×</span></a>
                       </li>
                     @endif
                   </ul>
@@ -175,7 +177,8 @@
                         <div class="row">
                           <div class="col-lg-8 col-md-8 col-sm-6">
                             <h6 style="display: inline-block">
-                              <a href="#" contenteditable="false" style="cursor: pointer;"><i
+                              <a href="{{ url($row->getUniversity->slug . '/course/' . $row->program_slug) }}"
+                                contenteditable="false" style="cursor: pointer;"><i
                                   class="fa fa-hand-point-right mr-1 theme-cl"></i> {{ $row->program_name }}</a>
                             </h6>
 

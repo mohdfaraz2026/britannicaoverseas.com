@@ -28,6 +28,8 @@ class UniversityProgramListFc extends Controller
     $curCat = '';
     $curSpc = '';
     $curInstType = '';
+    $curState = '';
+    $curCity = '';
 
     $seg2 = $request->segment(2);
 
@@ -136,7 +138,13 @@ class UniversityProgramListFc extends Controller
     $title = 'universities';
     $d_name = $destination->destination_name;
     $site =  'studyabroad.britannicaoverseas.com';
-    $tagArray = ['title' => $title, 'destination' => $d_name, 'currentmonth' => date('M'), 'currentyear' => date('Y'), 'site' => $site];
+
+    $category = $curCat == '' ? '' : $curCat->category_name;
+    $specialization = $curSpc == '' ? '' : $curSpc->specialization_name;
+    $level = $curLevel == '' ? '' : $curLevel->level;
+    $institute_type = $curInstType == '' ? '' : $curInstType->type;
+
+    $tagArray = ['title' => $title, 'destination' => $d_name, 'currentmonth' => date('M'), 'currentyear' => date('Y'), 'site' => $site, 'category' => $category, 'specialization' => $specialization, 'level' => $level, 'institute_type' => $institute_type];
     $meta_title = replaceTag($dseo->meta_title, $tagArray);
     $meta_keyword = replaceTag($dseo->meta_keyword, $tagArray);
     $page_content = replaceTag($dseo->page_content, $tagArray);
@@ -157,6 +165,8 @@ class UniversityProgramListFc extends Controller
     $curCat = '';
     $curSpc = '';
     $curInstType = '';
+    $curState = '';
+    $curCity = '';
 
     $filter_slug = str_replace('-universities', '', $filter);
 
@@ -301,7 +311,14 @@ class UniversityProgramListFc extends Controller
     $title = 'universities';
     $d_name = $destination->destination_name;
     $site =  'studyabroad.britannicaoverseas.com';
-    $tagArray = ['title' => $title, 'destination' => $d_name, 'currentmonth' => date('M'), 'currentyear' => date('Y'), 'site' => $site];
+
+    $category = $curCat == '' ? '' : $curCat->category_name;
+    $specialization = $curSpc == '' ? '' : $curSpc->specialization_name;
+    $level = $curLevel == '' ? '' : $curLevel->level;
+    $institute_type = $curInstType == '' ? '' : $curInstType->type;
+
+    $tagArray = ['title' => $title, 'destination' => $d_name, 'currentmonth' => date('M'), 'currentyear' => date('Y'), 'site' => $site, 'category' => $category, 'specialization' => $specialization, 'level' => $level, 'institute_type' => $institute_type];
+
     $meta_title = replaceTag($dseo->meta_title, $tagArray);
     $meta_keyword = replaceTag($dseo->meta_keyword, $tagArray);
     $page_content = replaceTag($dseo->page_content, $tagArray);

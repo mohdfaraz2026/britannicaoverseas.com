@@ -43,6 +43,18 @@ if (!function_exists('slugify')) {
     return $text;
   }
 }
+if (!function_exists('unslugify')) {
+  function unslugify($text)
+  {
+    // Swap out Non "-" with a space
+    $text = str_replace('-', ' ', $text);
+    // Trim out extra spaces
+    $text = trim($text, ' ');
+    // Make text lowercase
+    $text = ucwords($text);
+    return $text;
+  }
+}
 if (!function_exists('dateDiff')) {
   function dateDiff($date1, $date2)
   {
