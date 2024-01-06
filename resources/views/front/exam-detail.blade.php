@@ -96,7 +96,7 @@
               <img src="{{ asset($examtab->image_path) }}">
             @endif
 
-            <a href="#" class="big-center-btn">{{ $exam->exam_name }} Exam Pattern Guide</a>
+            <a href="{{ url('exam/'.$exam->exam_slug.'/overview') }}" class="big-center-btn">{{ $exam->exam_name }} Exam Guide</a>
 
             <div class="edu_wraper">
 

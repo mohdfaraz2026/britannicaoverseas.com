@@ -38,13 +38,13 @@
           <div class="footer-widget">
             <span class="widget-title">Top Exam</span>
             <ul class="footer-menu">
-              <li><a href="{{ url('/') }}"><i class="ti-arrow-right"></i> CAT</a></li>
-              <li><a href="{{ url('/') }}"><i class="ti-arrow-right"></i> GATE</a></li>
-              <li><a href="{{ url('/') }}"><i class="ti-arrow-right"></i> JEE-MAIN</a></li>
-              <li><a href="{{ url('/') }}"><i class="ti-arrow-right"></i> NEET</a></li>
-              <li><a href="{{ url('/') }}"><i class="ti-arrow-right"></i> XAT</a></li>
-              <li><a href="{{ url('/') }}"><i class="ti-arrow-right"></i> CLAT</a></li>
-              <li><a href="{{ url('/') }}"><i class="ti-arrow-right"></i> MAT</a></li>
+              <li><a href="{{ url('/') }}/exam/ielts/overview"><i class="ti-arrow-right"></i> IELTS Exam</a></li>
+              <li><a href="{{ url('/') }}/exam/pte/overview"><i class="ti-arrow-right"></i> PTE Exam</a></li>
+              <li><a href="{{ url('/') }}/exam/oet/overview"><i class="ti-arrow-right"></i> OET Exam</a></li>
+              <li><a href="{{ url('/') }}/exam/toefl/overview"><i class="ti-arrow-right"></i> TOEFL Exam</a></li>
+              <li><a href="{{ url('/') }}/exam/gmat/overview"><i class="ti-arrow-right"></i> GMAT Exam</a></li>
+              <li><a href="{{ url('/') }}/exam/nhs/overview"><i class="ti-arrow-right"></i> NHS UK</a></li>
+              <li><a href="{{ url('/') }}/exam/duolingo/overview"><i class="ti-arrow-right"></i> Duolingo Exam</a></li>
             </ul>
           </div>
         </div>
@@ -53,13 +53,13 @@
           <div class="footer-widget">
             <span class="widget-title">Study Abroad</span>
             <ul class="footer-menu">
-              <li><a href="{{ url('/') }}"><i class="ti-arrow-right"></i> CANADA</a></li>
-              <li><a href="{{ url('/') }}"><i class="ti-arrow-right"></i> USA</a></li>
-              <li><a href="{{ url('/') }}"><i class="ti-arrow-right"></i> UK</a></li>
-              <li><a href="{{ url('/') }}"><i class="ti-arrow-right"></i> UAE</a></li>
-              <li><a href="{{ url('/') }}"><i class="ti-arrow-right"></i> AUSTRALIA</a></li>
-              <li><a href="{{ url('/') }}"><i class="ti-arrow-right"></i> GERMANY</a></li>
-              <li><a href="{{ url('/') }}"><i class="ti-arrow-right"></i> SWEDEN</a></li>
+              <li><a href="{{ url('/') }}/canada"><i class="ti-arrow-right"></i> CANADA</a></li>
+              <li><a href="{{ url('/') }}/usa"><i class="ti-arrow-right"></i> USA</a></li>
+              <li><a href="{{ url('/') }}/uk"><i class="ti-arrow-right"></i> UK</a></li>
+              <li><a href="{{ url('/') }}/uae"><i class="ti-arrow-right"></i> UAE</a></li>
+              <li><a href="{{ url('/') }}/australia"><i class="ti-arrow-right"></i> AUSTRALIA</a></li>
+              <li><a href="{{ url('/') }}/germany"><i class="ti-arrow-right"></i> GERMANY</a></li>
+              <li><a href="{{ url('/') }}/cyprus"><i class="ti-arrow-right"></i> Cyprus</a></li>
             </ul>
           </div>
         </div>
@@ -69,12 +69,12 @@
             <span class="widget-title">&nbsp;</span>
             <ul class="footer-menu">
               <li><a href="{{ url('/') }}"><i class="ti-arrow-right"></i> IRELAND</a></li>
-              <li><a href="{{ url('/') }}"><i class="ti-arrow-right"></i> NEW ZEALAND</a></li>
-              <li><a href="{{ url('/') }}"><i class="ti-arrow-right"></i> HONG KONG</a></li>
-              <li><a href="{{ url('/') }}"><i class="ti-arrow-right"></i> SINGAPORE</a></li>
-              <li><a href="{{ url('/') }}"><i class="ti-arrow-right"></i> MALAYSIA</a></li>
-              <li><a href="{{ url('/') }}"><i class="ti-arrow-right"></i> NETHERLANDS</a></li>
-              <li><a href="{{ url('/') }}"><i class="ti-arrow-right"></i> ITALY</a></li>
+              <li><a href="{{ url('/') }}/new-zealand"><i class="ti-arrow-right"></i> NEW ZEALAND</a></li>
+              <li><a href="{{ url('/') }}/hong-kong"><i class="ti-arrow-right"></i> HONG KONG</a></li>
+              <li><a href="{{ url('/') }}/singapore"><i class="ti-arrow-right"></i> SINGAPORE</a></li>
+              <li><a href="{{ url('/') }}/malaysia"><i class="ti-arrow-right"></i> MALAYSIA</a></li>
+              <li><a href="{{ url('/') }}/netherlands"><i class="ti-arrow-right"></i> NETHERLANDS</a></li>
+              <li><a href="{{ url('/') }}/hungary"><i class="ti-arrow-right"></i> Hungary</a></li>
             </ul>
           </div>
         </div>
@@ -120,7 +120,7 @@
 </footer>
 <div class="jsx-66a23b37ae4ff4a1 bottomLeadTickerContainer  bottom-btn">
   <button class="jsx-66a23b37ae4ff4a1 bottomLeadTickerBtn">
-    <span class="jsx-66a23b37ae4ff4a1"><a href="https://studyabroad.britannicaoverseas.com/book-demo" target="blank">Get a Free Expert Advice</a></span>
+    <span class="jsx-66a23b37ae4ff4a1"><a href="https://www.britannicaoverseas.com/book-demo" target="blank">Get a Free Expert Advice</a></span>
     <div id="mouse-scroll" class="jsx-66a23b37ae4ff4a1">
       <span class="jsx-66a23b37ae4ff4a1 down-arrow-1"></span>
       <span class="jsx-66a23b37ae4ff4a1 down-arrow-2"></span>
@@ -129,19 +129,17 @@
   </div>
 <!-- Footer End -->
 
-<a id="back2Top" class="top-scroll" title="Back to top" href="#"><i class="ti-arrow-up"></i></a>
+<a id="back2Top" class="top-scroll" title="Back to top" href="javascript:void(0);"><i class="ti-arrow-up"></i></a>
 </div>
-
-
 <!-- All Js -->
 <script src="{{ url('front/') }}/assets/js/jquery.min.js"></script>
-<script src="{{ url('front/') }}/assets/js/popper.min.js"></script>
-<script src="{{ url('front/') }}/assets/js/bootstrap.min.js"></script>
-<script src="{{ url('front/') }}/assets/js/select2.min.js"></script>
-<script src="{{ url('front/') }}/assets/js/slick.js"></script>
-<script src="{{ url('front/') }}/assets/js/jquery.counterup.min.js"></script>
-<script src="{{ url('front/') }}/assets/js/counterup.min.js"></script>
-<script src="{{ url('front/') }}/assets/js/custom.js"></script>
+<script src="{{ url('front/') }}/assets/js/popper.min.js" async></script>
+<script src="{{ url('front/') }}/assets/js/bootstrap.min.js" async></script>
+<script src="{{ url('front/') }}/assets/js/select2.min.js" async></script>
+<script src="{{ url('front/') }}/assets/js/slick.js" async></script>
+<script src="{{ url('front/') }}/assets/js/jquery.counterup.min.js" async></script>
+<script src="{{ url('front/') }}/assets/js/counterup.min.js" async></script>
+<script src="{{ url('front/') }}/assets/js/custom.js" async></script>
 <script>
   $('#side-menu').metisMenu();
 </script>
@@ -280,14 +278,14 @@
 <div class="whats-float">
 <a href="javascript:void()" class="open-button" onClick="openForm()">
 <span>Need any help<br><small>Chat with us</small></span>
-<img src="https://studyabroad.britannicaoverseas.com/front/assets/img/wa.png" width="30" alt="whatsapp"></a></div>
+<img src="https://www.britannicaoverseas.com/front/assets/img/wa.png" width="30" alt="whatsapp"></a></div>
 
 <div class="chat-popup" id="myForm">
 <div class="wa-container">
 <button type="button" class="cancel" onClick="closeForm()"><i class="ti-close"></i></button>
 <div class="whtsapp-header">
 <div class="row">
-<div class="col-2 pr0"><img src="https://studyabroad.britannicaoverseas.com/front/assets/img/wa.png" alt="whatsapp" class="img-fluid"></div>
+<div class="col-2 pr0"><img src="https://www.britannicaoverseas.com/front/assets/img/wa.png" alt="whatsapp" class="img-fluid"></div>
 <div class="col-10">
 <div class="title">Start a Conversation</div>
 <div class="text">Hi! Click one of our member below to chat on <strong>WhatsApp</strong></div>
@@ -300,34 +298,32 @@
 
 <a class="country-box" target="_blank" href="https://api.whatsapp.com/send?phone=919818560331&text=Hello there!! I want to get counseling by experts. Want to know more information about Study Abroad Consultants in India - Britannica Overseas Education">
 <div class="row align-items-center">
-<div class="col-2 pr-0"><img src="https://studyabroad.britannicaoverseas.com/front/assets/img/flag-india.png" alt="" class="img-fluid"></div>
+<div class="col-2 pr-0"><img src="https://www.britannicaoverseas.com/front/assets/img/flag-india.png" alt="indian flag" class="img-fluid"></div>
 <div class="col-8 pr0">
-<strong>Location: India Gurgaon</strong><br>
-Start Chat with a Counsellor
-</div>
-<div class="col-1 pr-0 text-right"><img src="https://studyabroad.britannicaoverseas.com/front/assets/img/wad.png" alt="counsellor" width="20"></div>
+<strong>Location: India Gurgaon</strong><br>Start Chat with a Counsellor</div>
+<div class="col-1 pr-0 text-right"><img src="https://www.britannicaoverseas.com/front/assets/img/wad.png" alt="counsellor" width="20"></div>
 </div>
 </a>
 
 <a class="country-box" target="_blank" href="https://api.whatsapp.com/send?phone=919342914452&text=Hello there!! I want to get counseling by experts. Want to know more information about Study Abroad Consultants in India - Britannica Overseas Education">
 <div class="row align-items-center">
-<div class="col-2 pr-0"><img src="https://studyabroad.britannicaoverseas.com/front/assets/img/flag-india.png" alt="" class="img-fluid"></div>
+<div class="col-2 pr-0"><img src="https://www.britannicaoverseas.com/front/assets/img/flag-india.png" alt="indian flag" class="img-fluid"></div>
 <div class="col-8 pr0">
 <strong>Location: India Chennai</strong><br>
 Start Chat with a Counsellor
 </div>
-<div class="col-1 pr-0 text-right"><img src="https://studyabroad.britannicaoverseas.com/front/assets/img/wad.png" alt="counsellor" width="20"></div>
+<div class="col-1 pr-0 text-right"><img src="https://www.britannicaoverseas.com/front/assets/img/wad.png" alt="counsellor" width="20"></div>
 </div>
 </a>
 
 <a class="country-box" target="_blank" href="https://api.whatsapp.com/send?phone=601123828704&text=Hello there!! I want to get counseling from experts. Want to know more information about Study Abroad Consultants in India - Britannica Overseas Education">
 <div class="row align-items-center">
-<div class="col-2 pr-0"><img src="https://studyabroad.britannicaoverseas.com/front/assets/img/flag-malaysia.png" alt="" class="img-fluid"></div>
+<div class="col-2 pr-0"><img src="https://www.britannicaoverseas.com/front/assets/img/flag-malaysia.png" alt="indian flag" class="img-fluid"></div>
 <div class="col-8 pr0">
 <strong>Location: Malaysia</strong><br>
 Start Chat with a Counsellor
 </div>
-<div class="col-1 pr-0 text-right"><img src="https://studyabroad.britannicaoverseas.com/front/assets/img/wad.png" alt="counsellor" width="20"></div>
+<div class="col-1 pr-0 text-right"><img src="https://www.britannicaoverseas.com/front/assets/img/wad.png" alt="counsellor" width="20"></div>
 </div>
 </a>
 

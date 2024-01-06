@@ -43,10 +43,11 @@
   <!-- ============================ Hero Banner  Start================================== -->
   <div class="image-cover hero_banner hero-inner-2 shadow rlt" data-overlay="7">
     <div id="main-banner" class="arrow_slide one_slide-dots arrow_middle">
-      <div class="singles_items" style="background:url({{ url('/front/') }}/assets/img/banner-2.jpg) no-repeat;"
-        data-overlay="7"></div>
-      <div class="singles_items" style="background:url({{ url('/front/') }}/assets/img/banner-3.jpg) no-repeat;"
-        data-overlay="7"></div>
+      <div class="singles_items" data-overlay="7">
+          
+      </div>
+      <!--<div class="singles_items" style="background:url({{ url('/front/') }}/assets/img/banner-3.jpg) no-repeat;"-->
+      <!--  data-overlay="7"></div>-->
     </div>
     <div class="container text-center" style="position:absolute">
       <div class="hero-caption mb-2">
@@ -63,7 +64,7 @@
                     <div class="input-with-icon">
                       <input type="text" id="search" class="form-control"
                         placeholder="Search Universities and programs" />
-                      <img src="{{ url('front/') }}/assets/img/search.svg" class="search-icon" alt="" />
+                      <img src="{{ url('front/') }}/assets/img/search.svg" class="search-icon" alt="search icon" />
                     </div>
                   </div>
                 </div>
@@ -996,8 +997,7 @@
           </div>
         </div>
         <div class="col-lg-4 col-md-4 col-sm-12">
-          <div class="list_facts_wrap_img"><img src="{{ url('front/') }}/assets/img/online.jpg" class="img-fluid"
-              alt="">
+        <div class="list_facts_wrap_img"><img src="{{ url('front/') }}/assets/img/online.jpg" class="img-fluid" alt="Talk to Counsellor">
           </div>
         </div>
       </div>
@@ -1027,7 +1027,7 @@
                     style="background:url({{ universityBanner($row->banner_path) }});" data-overlay="8">
                     <div class="row align-items-center justify-content-center">
                       <div class="col-lg-3 col-md-3 col-sm-4 col-4"><img src="{{ universityLogo($row->logo_path) }}"
-                          class="img-fluid circle" alt=""></div>
+                          class="img-fluid circle" alt="{{ $row->name }} Logo"></div>
                       <div class="col-lg-9 col-md-9 col-sm-12 col-12">
                         <div class="ed_detail_wrap light">
                           <div class="ed_header_caption mt-0 mb-0">
@@ -1036,10 +1036,9 @@
                               <li><i class="fa fa-globe"></i>Ranked : {{ $row->university_rank }}</li>
                             </ul>
                             <ul class="cources_facts_list">
-                              <li class="facts-1 mb-0"><a href="#"><i class="ti-download"></i> Download Brochure
-                                  and Fees</a>
+                              <li class="facts-1 mb-0"><a href="{{ url($row->slug) }}"></i> View Details</a>
                               </li>
-                              <li class="facts-1 mb-0"><a href="all-programs"><i class="ti-book"></i> View all
+                              <li class="facts-1 mb-0 mt-2"><a href="all-programs"> View all
                                   courses</a></li>
                             </ul>
                           </div>
@@ -1183,13 +1182,13 @@
                     <th class="d-none d-sm-block">Logo</th>
                     <th>University</th>
                     <th>
-                      <div align="center">The 2023</div>
+                      <div align="center">The 2024</div>
                     </th>
                     <th>
-                      <div align="center">QS 2023</div>
+                      <div align="center">QS 2024</div>
                     </th>
                     <th>
-                      <div align="center">US World 2023</div>
+                      <div align="center">US World 2024</div>
                     </th>
                   </tr>
                 </thead>
@@ -1198,7 +1197,7 @@
                   @foreach ($universities as $row)
                     <tr>
                       <td width="60" class="d-none d-sm-block"><img src="{{ universityLogo($row->logo_path) }}"
-                          alt="{{ $row->name }}">
+                          alt="{{ $row->name }} Logo">
                       </td>
                       <td><a href="{{ url($row->slug) }}">{{ $row->name }}</a><br><br>
                         <a href="{{ url($row->slug . '/courses') }}">VIEW ALL COURSES <i

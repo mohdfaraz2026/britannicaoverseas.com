@@ -152,9 +152,7 @@
                           </div>
                           <div class="dc_head_right">
                             <div class="dropdown">
-                              <a href="https://studyabroad.britannicaoverseas.com/book-demo"
-                                class="btn btn-modern2 univ-btn reviews-btn"><span><i
-                                    class="fa fa-arrow-right"></i></span>Apply Now</a>
+            <a href="https://studyabroad.britannicaoverseas.com/book-demo" class="btn btn-modern2 univ-btn reviews-btn">Apply Now</a>
                             </div>
                           </div>
                         </div>

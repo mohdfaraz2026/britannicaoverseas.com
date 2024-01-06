@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
 <!--Meta Tag Seo-->
 @stack('seo_meta_tag')
@@ -14,19 +13,13 @@ display: none;
 </head>
 
 <body class="red-skin">
-<!-- Preloader -->
-{{-- <div id="preloader">
-<div class="preloader"><span></span><span></span></div>
-</div> --}}
-<!-- Main wrapper -->
 <div id="main-wrapper">
 <!-- Top header-->
 <div class="header header-light head-shadow">
 <div class="container">
 <nav id="navigation" class="navigation navigation-landscape">
 <div class="nav-header">
-<a class="nav-brand" href="{{ url('/') }}"><img src="{{ url('front/') }}/assets/img/logo.png"
-class="logo" alt="Britannica Overseas Education Logo" /></a>
+<a class="nav-brand" href="{{ url('/') }}"><img src="{{ url('front/') }}/assets/img/logo.png" class="logo" alt="Britannica Overseas Education Logo" /></a>
 <div class="nav-toggle"></div>
 </div>
 <div class="nav-menus-wrapper" style="transition-property: none;">
@@ -90,38 +83,27 @@ learning</a></li>
 <div class="row">
 <div class="col-md-4">
 <ul>
-<li><a href="uk"><img
-src="{{ url('front/') }}/assets/img/flags/unitedkingdomflag.svg">Study in United Kingdom</a></li>
-<li><a href="canada"><img
-src="{{ url('front/') }}/assets/img/flags/canadaflag.svg">Study in Canada</a></li>
-<li><a href="australia"><img
-src="{{ url('front/') }}/assets/img/flags/australiaflag.svg">Study in Australia</a></li>
-<li><a href="germany"><img
-src="{{ url('front/') }}/assets/img/flags/germanyflag.png">Study in Germany</a></li>
+<li><a href="{{ url('/') }}/uk"><img src="{{ url('front/') }}/assets/img/flags/unitedkingdomflag.svg" alt="UK flag">Study in United Kingdom</a></li>
+<li><a href="{{ url('/') }}/canada"><img src="{{ url('front/') }}/assets/img/flags/canadaflag.svg" alt="Canada flag">Study in Canada</a></li>
+<li><a href="{{ url('/') }}/australia"><img src="{{ url('front/') }}/assets/img/flags/australiaflag.svg" alt="Australia flag">Study in Australia</a></li>
+<li><a href="{{ url('/') }}/germany"><img src="{{ url('front/') }}/assets/img/flags/germanyflag.png" alt="Germany flag">Study in Germany</a></li>
 </ul>
 </div>
 <div class="col-md-4">
 <ul>
-<li><a href="cyprus"><img
-src="{{ url('front/') }}/assets/img/flags/cyprusflag.png">Study in Cyprus</a></li>
-<li><a href="netherlands"><img
-src="{{ url('front/') }}/assets/img/flags/netherlandsflag.png">Study in Netherlands</a></li>
-<li><a href="singapore"><img
-src="{{ url('front/') }}/assets/img/flags/singapore.svg">Study in Singapore</a></li>
-<li><a href="usa"><img
-src="{{ url('front/') }}/assets/img/flags/usaflag.svg">Study in USA</a></li>
+<li><a href="{{ url('/') }}/cyprus"><img src="{{ url('front/') }}/assets/img/flags/cyprusflag.png" alt="Cyprus flag">Study in Cyprus</a></li>
+<li><a href="{{ url('/') }}/netherlands"><img src="{{ url('front/') }}/assets/img/flags/netherlandsflag.png" alt="Netherlands flag">Study in Netherlands</a></li>
+<li><a href="{{ url('/') }}/singapore"><img src="{{ url('front/') }}/assets/img/flags/singapore.svg" alt="singapore flag">Study in Singapore</a></li>
+<li><a href="{{ url('/') }}/usa"><img
+src="{{ url('front/') }}/assets/img/flags/usaflag.svg" alt="usa flag">Study in USA</a></li>
 </ul>
 </div>
 <div class="col-md-4">
 <ul>
-<li><a href="new-zealand"><img
-src="{{ url('front/') }}/assets/img/flags/newzealandflag.svg">Study in New Zealand</a></li>
-<li><a href="india"><img
-src="{{ url('front/') }}/assets/img/flags/indiaflag.png">Study in India</a></li>
-<li><a href="malaysia"><img
-src="{{ url('front/') }}/assets/img/flags/malaysia.svg">Study in Malaysia</a></li>
-<li><a href="hungary"><img
-src="{{ url('front/') }}/assets/img/flags/hungary.svg">Study in Hungary</a></li>
+<li><a href="{{ url('/') }}/new-zealand"><img src="{{ url('front/') }}/assets/img/flags/newzealandflag.svg" alt="Newzealand flag">Study in New Zealand</a></li>
+<li><a href="{{ url('/') }}/india"><img src="{{ url('front/') }}/assets/img/flags/indiaflag.png" alt="India flag">Study in India</a></li>
+<li><a href="{{ url('/') }}/malaysia"><img src="{{ url('front/') }}/assets/img/flags/malaysia.svg" alt="Malaysia flag">Study in Malaysia</a></li>
+<li><a href="{{ url('/') }}/hungary"><img src="{{ url('front/') }}/assets/img/flags/hungary.svg" alt="hungary flag">Study in Hungary</a></li>
 </ul>
 </div>
 </div>

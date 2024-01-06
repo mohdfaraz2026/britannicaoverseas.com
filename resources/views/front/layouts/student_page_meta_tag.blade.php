@@ -29,14 +29,12 @@
 <meta name="description" content="{{ $meta_description }}">
 <meta name="keywords" content="{{ $meta_keyword }}">
 <link rel="canonical" href="{{ $page_url }}" />
-<meta name="page-topic" content="{{ $page_content }}" />
-<meta name="language" content="EN" />
+<link rel="shortcut icon" href="{{ asset('/front/') }}/assets/img/favicon.png" type="image/x-icon">
+<link rel="apple-touch-icon" href="{{ asset('/front/') }}/assets/img/favicon.png" />
 <meta property="og:title" content="{{ $meta_title }}" />
 <meta property="og:description" content="{{ $meta_description }}" />
-<link rel="shortcut icon" href="{{ asset('/front/') }}/img/favicon.png" type="image/x-icon">
-<link rel="apple-touch-icon" href="{{ asset('/front/') }}/img/favicon.png" />
 <meta property="og:site_name" content="Britannica Overseas Education" />
-<meta property="og:image" content="{{ url('front/img/slider/home-1/germany-banner-2.jpg') }}" />
+<meta property="og:image" content="{{ url('front/assets/img/banner-2.jpg') }}" />
 <meta property="og:url" content="{{ $page_url }}" />
 <meta property="og:image:alt" content="{{ $page_content }}" />
 <meta name="twitter:card" content="summary_large_image" />
@@ -45,11 +43,9 @@
 <meta name="twitter:url" content="{{ $page_url }}/" />
 <meta name="twitter:title" content="{{ $meta_title }}" />
 <meta name="twitter:description" content="{{ $meta_description }}" />
-<meta name="twitter:image" content="{{ url('front/img/slider/home-1/germany-banner-2.jpg') }}" />
+<meta name="twitter:image" content="{{ url('front/assets/img/banner-2.jpg') }}" />
 <meta property="twitter:image:type" content="image/jpeg" />
 <meta name="google-site-verification" content="SokbVdHyUAjOFBjbYT24LZso--Gh5GaYXY2TKUldJIY" />
-
-<link rel="shortcut icon" href="{{ url('front/') }}/assets/img/favicon.png" type="image/x-icon">
 <!-- CSS -->
 <link href="{{ url('front/') }}/assets/css/styles.css" rel="stylesheet">
 <link href="{{ url('front/') }}/assets/css/colors.css" rel="stylesheet">
@@ -95,36 +91,5 @@
   }
 </style>
 <!-- organization schema code -->
-<script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "@id": "https://www.studyabroad.britannicaoverseas.com/#organization",
-    "name": "Tutelage Study",
-    "url": "https://www.studyabroad.britannicaoverseas.com/",
-    "logo": "{{ asset('/front/') }}/img/logo_light.png",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "B-16 Ground Floor, Mayfield Garden, Sector 50",
-      "addressLocality": "Gurugram",
-      "addressRegion": "Haryana",
-      "postalCode": "122002",
-      "addressCountry": "India"
-    },
-    "contactPoint": {
-      "@type": "ContactPoint",
-      "contactType": "contact",
-      "telephone": "+91-9870406867",
-      "email": "info@studyabroad.britannicaoverseas.com"
-    },
-    "sameAs": [
-      "https://www.facebook.com/britannicaoverseasedu",
-      "https://twitter.com/BritannicaOEdu",
-      "https://www.youtube.com/channel/UCK2eeC1CkS3YkYrGnnzBUEQ",
-      "https://in.pinterest.com/Britannicaoverseas/",
-      "https://www.linkedin.com/company/britannicaoverseas/",
-      "https://www.instagram.com/britannicaoverseas/",
-      "https://www.tumblr.com/britannicaoverseas/"
-    ]
-  }
+<script type="application/ld+json"> {"@context":"https://schema.org","@type":"Organization","@id":"https://www.britannicaoverseas.com/#organization","name":"Britannica Overseas Education","url":"https://www.britannicaoverseas.com/","logo":"https://www.britannicaoverseas.com/front/assets/img/logo.png","address":{"@type":"PostalAddress","streetAddress":"B-16 Ground Floor, Mayfield Garden, Sector 50","addressLocality":"Gurugram","addressRegion":"Haryana","postalCode":"122002","addressCountry":"India"},"contactPoint":{"@type":"ContactPoint","contactType":"contact","telephone":"+919818560331","email":"info.britannicaoverseas.com"},"sameAs":["https://www.facebook.com/britannicaoverseasedu","https://twitter.com/BritannicaOEdu","https://www.youtube.com/channel/UCK2eeC1CkS3YkYrGnnzBUEQ","https://in.pinterest.com/Britannicaoverseas/","https://www.linkedin.com/company/britannicaoverseas/","https://www.instagram.com/britannicaoverseas/","https://www.tumblr.com/britannicaoverseas/"]}
 </script>

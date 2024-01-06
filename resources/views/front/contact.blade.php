@@ -49,8 +49,8 @@
               <div class="cn-info-detail">
                 <div class="cn-info-content">
                   <h4 class="cn-info-title"><i class="ti-email mr-1 theme-cl"></i> Drop A Mail</h4>
-                  info@britannicabots.com<br>
-                  sales@britannicabots.com
+                  info@britannicaoverseas.com<br>
+                  sales@britannicaoverseas.com
                 </div>
               </div>
 
@@ -109,7 +109,7 @@
     <div class="row justify-content-center">
       <div class="col-lg-12 col-md-12">
         <div class="sec-heading">
-          <h2>Our <span class="theme-cl">Locations</span></h2>
+          <h2>Our <span class="theme-cl1">Locations</span></h2>
         </div>
       </div>
     </div>
@@ -136,44 +136,58 @@
                 aria-labelledby="admissions-tab" aria-expanded="true">
                 <div class="container">
                   <div class="row">
-                    <div class="col-lg-3 col-md-3 col-sm-6">
+                    <div class="col-lg-4 col-md-4 col-sm-6 mt-2">
                       <div class="card mb-0">
                         <div class="card-body">
                           <h5>GURGAON</h5>
                           <h4 class="cn-info-title"><i class="ti-home mr-1 theme-cl"></i> Location:</h4>
-                          <p class="card-text">B-16 Ground Floor, Mayfield Garden, Sector 50, Gurugram, Haryana, India
-                            122002</p>
-                          <h4 class="cn-info-title"><i class="ti-mobile mr-1 theme-cl"></i> Contact:</h4>
-                          <p class="card-text">+91 9870406867</p>
-                          <h4 class="cn-info-title"><i class="ti-email mr-1 theme-cl"></i> Email:</h4>
-                          <p class="card-text">info@britannicabots.com</p>
+                          <p class="card-text">B-16 Ground Floor, Mayfield Garden, Sector 50, Gurugram, Haryana, India 122002</p>
+                          <p class="cn-info-title theme-cl"><i class="ti-mobile mr-1 theme-cl"></i> Contact: <a href="tel:+919818560331">+91-9818-560-331</a></p>
+                      <p class="cn-info-title theme-cl"><i class="ti-email mr-1 theme-cl"></i> Email: <a href="mailto:info@britannicaoverseas.com">info@britannicaoverseas.com</a></p>
                         </div>
                       </div>
                     </div>
-                    <div class="col-lg-3 col-md-3 col-sm-6">
+                    <div class="col-lg-4 col-md-4 col-sm-6 mt-2">
                       <div class="card mb-0">
                         <div class="card-body">
                           <h5>CHENNAI</h5>
                           <h4 class="cn-info-title"><i class="ti-home mr-1 theme-cl"></i> Location:</h4>
                           <p class="card-text">#1 H, first floor, Vantage Plaza, L.B.Road & MG Road Junction,
                             Thiruvanmiyur-600 041</p>
-                          <h4 class="cn-info-title"><i class="ti-mobile mr-1 theme-cl"></i> Contact:</h4>
-                          <p class="card-text">+91 9342914452</p>
-                          <h4 class="cn-info-title"><i class="ti-email mr-1 theme-cl"></i> Email:</h4>
-                          <p class="card-text">info@britannicabots.com</p>
+                          <p class="cn-info-title theme-cl"><i class="ti-mobile mr-1 theme-cl"></i> Contact: <a href="tel:+919342914452">+91-9342-914-452</a></p>
+                      <p class="cn-info-title theme-cl"><i class="ti-email mr-1 theme-cl"></i> Email: <a href="mailto:info@britannicaoverseas.com">info@britannicaoverseas.com</a></p>
                         </div>
                       </div>
                     </div>
-                    <div class="col-lg-3 col-md-3 col-sm-6">
+                    <div class="col-lg-4 col-md-4 col-sm-6 mt-2">
                       <div class="card mb-0">
                         <div class="card-body">
                           <h5>CHITTOOR</h5>
                           <h4 class="cn-info-title"><i class="ti-home mr-1 theme-cl"></i> Location:</h4>
-                          <p class="card-text">2nd floor, opp. to Indian Bank, Bairagi Patteda, Tirupati 517501</p>
-                          <h4 class="cn-info-title"><i class="ti-mobile mr-1 theme-cl"></i> Contact:</h4>
-                          <p class="card-text">+91 9342914452</p>
-                          <h4 class="cn-info-title"><i class="ti-email mr-1 theme-cl"></i> Email:</h4>
-                          <p class="card-text">info@britannicabots.com</p>
+                      <p class="card-text">2nd floor, opp. to Indian Bank, Bairagi Patteda, Tirupati 517501</p>
+                      <p class="cn-info-title theme-cl"><i class="ti-mobile mr-1 theme-cl"></i> Contact: <a href="tel:+919342914454">+91-9342-914-454</a></p>
+                  <p class="cn-info-title theme-cl"><i class="ti-email mr-1 theme-cl"></i> Email: <a href="mailto:info@britannicaoverseas.com">info@britannicaoverseas.com</a></p>
+                        </div>
+                      </div>
+                    </div>
+                <div class="col-lg-4 col-md-4 col-sm-6 mt-2">
+                      <div class="card mb-0">
+                        <div class="card-body">
+                          <h5>MAHARASHTRA</h5>
+                          <h4 class="cn-info-title"><i class="ti-home mr-1 theme-cl"></i> Location:</h4>
+                          <p class="card-text">Office No. 35, PP Chamber, Fathe Ali Road, Dombivli East, Thane, Maharashtra, 421201</p>
+                         <p class="cn-info-title theme-cl"><i class="ti-mobile mr-1 theme-cl"></i> Contact: <a href="tel:+919619593689">+91-9619-593-689</a></p>
+                  <p class="cn-info-title theme-cl"><i class="ti-email mr-1 theme-cl"></i> Email: <a href="mailto:info@britannicaoverseas.com">info@britannicaoverseas.com</a></p>
+                        </div>
+                      </div>
+                    </div>
+              <div class="col-lg-4 col-md-4 col-sm-6 mt-2">
+                      <div class="card mb-0">
+                        <div class="card-body">
+                          <h5>HYDERABAD</h5>
+                          <h4 class="cn-info-title"><i class="ti-home mr-1 theme-cl"></i> Location:</h4>
+                          <p class="card-text">Flat No - 116, Jamuna Towers, Opp Yashoda Hospital, Malakpet, Hyderabad 500036, <p class="cn-info-title theme-cl"><i class="ti-mobile mr-1 theme-cl"></i> Contact: <a href="tel:+918448587456">+91-8448-587-456</a></p>
+                  <p class="cn-info-title theme-cl"><i class="ti-email mr-1 theme-cl"></i> Email: <a href="mailto:info@britannicaoverseas.com">info@britannicaoverseas.com</a></p>
                         </div>
                       </div>
                     </div>
@@ -185,17 +199,15 @@
                 aria-labelledby="courses-tab" aria-expanded="false">
                 <div class="container">
                   <div class="row">
-                    <div class="col-lg-3 col-md-3 col-sm-6">
+                    <div class="col-lg-4 col-md-4 col-sm-6 mt-2">
                       <div class="card mb-0">
                         <div class="card-body">
                           <h5>KUALA LUMPUR</h5>
                           <h4 class="cn-info-title"><i class="ti-home mr-1 theme-cl"></i> Location:</h4>
                           <p class="card-text">8, Jalan Tun Sambanthan, Wilayah Persekutuan Kuala Lumpur Malaysia 50470
                           </p>
-                          <h4 class="cn-info-title"><i class="ti-mobile mr-1 theme-cl"></i> Contact:</h4>
-                          <p class="card-text">+60 10-4306-704</p>
-                          <h4 class="cn-info-title"><i class="ti-email mr-1 theme-cl"></i> Email:</h4>
-                          <p class="card-text">info@britannicabots.com</p>
+                         <p class="cn-info-title theme-cl"><i class="ti-mobile mr-1 theme-cl"></i> Contact: <a href="tel:+60104306704">+60 10-4306-704</a></p>
+                            <p class="cn-info-title theme-cl"><i class="ti-email mr-1 theme-cl"></i> Email: <a href="mailto:info@britannicaoverseas.com">info@britannicaoverseas.com</a></p>
                         </div>
                       </div>
                     </div>
@@ -207,16 +219,14 @@
                 aria-labelledby="fees-tab" aria-expanded="false">
                 <div class="container">
                   <div class="row">
-                    <div class="col-lg-3 col-md-3 col-sm-6">
+                    <div class="col-lg-4 col-md-4 col-sm-6 mt-2">
                       <div class="card mb-0">
                         <div class="card-body">
                           <h5>UTTARA DHAKA</h5>
                           <h4 class="cn-info-title"><i class="ti-home mr-1 theme-cl"></i> Location:</h4>
                           <p class="card-text">H-16, Road-09, Sector-01, (Flat-A5/B), Uttara, Dhaka, Bangladesh 1230</p>
-                          <h4 class="cn-info-title"><i class="ti-mobile mr-1 theme-cl"></i> Contact:</h4>
-                          <p class="card-text">+60 104306704</p>
-                          <h4 class="cn-info-title"><i class="ti-email mr-1 theme-cl"></i> Email:</h4>
-                          <p class="card-text">info@britannicabots.com</p>
+                                  <p class="cn-info-title theme-cl"><i class="ti-mobile mr-1 theme-cl"></i> Contact: <a href="tel:+60104306704">+60 10-4306-704</a></p>
+                            <p class="cn-info-title theme-cl"><i class="ti-email mr-1 theme-cl"></i> Email: <a href="mailto:info@britannicaoverseas.com">info@britannicaoverseas.com</a></p>
                         </div>
                       </div>
                     </div>
@@ -228,16 +238,14 @@
                 aria-labelledby="scholarship-tab" aria-expanded="false">
                 <div class="container">
                   <div class="row">
-                    <div class="col-lg-3 col-md-3 col-sm-6">
+                    <div class="col-lg-4 col-md-4 col-sm-6 mt-2">
                       <div class="card mb-0">
                         <div class="card-body">
                           <h5>LAHORE</h5>
                           <h4 class="cn-info-title"><i class="ti-home mr-1 theme-cl"></i> Location:</h4>
                           <p class="card-text">#311, Garden Heights, Garden Town Lahore Pakistan 54000</p>
-                          <h4 class="cn-info-title"><i class="ti-mobile mr-1 theme-cl"></i> Contact:</h4>
-                          <p class="card-text">+60 104306704</p>
-                          <h4 class="cn-info-title"><i class="ti-email mr-1 theme-cl"></i> Email:</h4>
-                          <p class="card-text">info@britannicabots.com</p>
+                                <p class="cn-info-title theme-cl"><i class="ti-mobile mr-1 theme-cl"></i> Contact: <a href="tel:+60104306704">+60 10-4306-704</a></p>
+                            <p class="cn-info-title theme-cl"><i class="ti-email mr-1 theme-cl"></i> Email: <a href="mailto:info@britannicaoverseas.com">info@britannicaoverseas.com</a></p>
                         </div>
                       </div>
                     </div>

@@ -8,6 +8,7 @@
       <div class="col-lg-10 col-md-10">
         <div class="ed_detail_wrap light">
           <ul class="cources_facts_list">
+            <li class="facts-1"><a href="{{ url('/') }}">Home</a></li>
             <li class="facts-1"><a
                 href="{{ url($university->getDestination->destination_slug) }}">{{ $university->getDestination->destination_name }}</a>
             </li>

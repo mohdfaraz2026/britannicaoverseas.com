@@ -23,9 +23,7 @@ $og_image_path = $seo->og_image_path??'';
 @endphp
 
 <meta name="robots" content="index, follow" />
-<title>
-  <?php echo ucwords($meta_title); ?>
-</title>
+<title><?php echo ucwords($meta_title); ?></title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
 <meta name="description" content="<?php echo $meta_description; ?>">
@@ -33,10 +31,8 @@ $og_image_path = $seo->og_image_path??'';
 <link rel="canonical" href="<?php echo $page_url; ?>" />
 <meta property="og:title" content="<?php echo $meta_title; ?>" />
 <meta property="og:description" content="<?php echo $meta_description; ?>" />
-<link rel="shortcut icon" href="{{ asset('/front/') }}/img/favicon.png" type="image/x-icon">
-<link rel="apple-touch-icon" href="{{ asset('/front/') }}/img/favicon.png" />
 <meta property="og:site_name" content="Britannica Overseas Education" />
-<meta property="og:image" content="{{ url('front/img/slider/home-1/germany-banner-2.jpg') }}" />
+<meta property="og:image" content="{{ url('front/assets/img/banner-2.jpg') }}" />
 <meta property="og:url" content="<?php echo $page_url; ?>" />
 <meta property="og:image:alt" content="<?php echo $page_content; ?>" />
 <meta name="twitter:card" content="summary_large_image" />
@@ -45,50 +41,19 @@ $og_image_path = $seo->og_image_path??'';
 <meta name="twitter:url" content="<?php echo $page_url; ?>/" />
 <meta name="twitter:title" content="<?php echo $meta_title; ?>" />
 <meta name="twitter:description" content="<?php echo $meta_description; ?>" />
-<meta name="twitter:image" content="{{ url('front/img/slider/home-1/germany-banner-2.jpg') }}" />
+<meta name="twitter:image" content="{{ url('front/assets/img/banner-2.jpg') }}" />
 <meta property="twitter:image:type" content="image/jpeg" />
 <meta name="google-site-verification" content="SokbVdHyUAjOFBjbYT24LZso--Gh5GaYXY2TKUldJIY" />
-
-<link rel="shortcut icon" href="{{ url('front/') }}/assets/img/favicon.png" type="image/x-icon">
 <!-- CSS -->
+<link rel="shortcut icon" href="{{ asset('/front/') }}/assets/img/favicon.png" type="image/x-icon">
+<link rel="apple-touch-icon" href="{{ asset('/front/') }}/assets/img/favicon.png" />
 <link href="{{ url('front/') }}/assets/css/styles.css" rel="stylesheet">
-<link href="{{ url('front/') }}/assets/css/colors.css" rel="stylesheet">
+<link rel="preload" href="{{ url('front/') }}/assets/css/colors.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
 <style>
   .hide-this {
     display: none;
   }
 </style>
 <!-- organization schema code -->
-<script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "@id":"https://www.britannicaoverseas.com/#organization",
-    "name": "Britannica Overseas Education",
-    "url": "https://www.britannicaoverseas.com/",
-    "logo": "{{ url('front/') }}/assets/img/logo.png",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "B-16 Ground Floor, Mayfield Garden, Sector 50",
-      "addressLocality": "Gurugram",
-      "addressRegion": "Haryana",
-      "postalCode": "122002",
-      "addressCountry": "India"
-    },
-    "contactPoint": {
-      "@type": "ContactPoint",
-      "contactType": "contact",
-      "telephone": "+919818560331",
-      "email": "info.britannicaoverseas.com"
-    },
-    "sameAs": [
-      "https://www.facebook.com/britannicaoverseasedu",
-      "https://twitter.com/BritannicaOEdu",
-      "https://www.youtube.com/channel/UCK2eeC1CkS3YkYrGnnzBUEQ",
-      "https://in.pinterest.com/Britannicaoverseas/",
-      "https://www.linkedin.com/company/britannicaoverseas/",
-      "https://www.instagram.com/britannicaoverseas/",
-      "https://www.tumblr.com/britannicaoverseas/"
-    ]
-  }
+<script type="application/ld+json"> {"@context":"https://schema.org","@type":"Organization","@id":"https://www.britannicaoverseas.com/#organization","name":"Britannica Overseas Education","url":"https://www.britannicaoverseas.com/","logo":"https://www.britannicaoverseas.com/front/assets/img/logo.png","address":{"@type":"PostalAddress","streetAddress":"B-16 Ground Floor, Mayfield Garden, Sector 50","addressLocality":"Gurugram","addressRegion":"Haryana","postalCode":"122002","addressCountry":"India"},"contactPoint":{"@type":"ContactPoint","contactType":"contact","telephone":"+919818560331","email":"info.britannicaoverseas.com"},"sameAs":["https://www.facebook.com/britannicaoverseasedu","https://twitter.com/BritannicaOEdu","https://www.youtube.com/channel/UCK2eeC1CkS3YkYrGnnzBUEQ","https://in.pinterest.com/Britannicaoverseas/","https://www.linkedin.com/company/britannicaoverseas/","https://www.instagram.com/britannicaoverseas/","https://www.tumblr.com/britannicaoverseas/"]}
 </script>
