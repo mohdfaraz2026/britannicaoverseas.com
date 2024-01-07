@@ -60,6 +60,7 @@ use App\Http\Controllers\front\StudentServiceFc;
 use App\Http\Controllers\front\UniversityCourseListFc;
 use App\Http\Controllers\front\UniversityProgramListFc;
 use App\Http\Controllers\front\UniversityFc;
+use App\Http\Controllers\front\UniversityListFc;
 use App\Http\Controllers\front\UniversityOtherTabFc;
 use App\Http\Controllers\front\UniversityProfileFc;
 use App\Http\Controllers\front\UniversityReviewFc;
@@ -615,12 +616,6 @@ foreach ($destinations as $row) {
   Route::get('/' . $row->destination_slug . '/universities/', [UniversityProgramListFc::class, 'index']);
   Route::get('/' . $row->destination_slug . '/' . $row->destination_slug . '-universities/', [UniversityProgramListFc::class, 'index']);
 
-  $instTYpe = University::select('institute_type_id')->where(['destination_id' => $row->id, 'status' => 1])->groupBy('institute_type_id')->get();
-  foreach ($instTYpe as $inst) {
-    if ($inst->institute_type_id != null) {
-      Route::get('/' . $row->destination_slug . '/' . $inst->getInstType->slug, [UniversityProgramListFc::class, 'universitybyInstType']);
-    }
-  }
   Route::get('/' . $row->destination_slug . '/{filter}', [UniversityProgramListFc::class, 'filterUniversity']);
 }
 Route::prefix('/course-list')->group(function () {

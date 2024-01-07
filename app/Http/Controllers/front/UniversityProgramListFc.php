@@ -35,6 +35,8 @@ class UniversityProgramListFc extends Controller
 
     $query = UniversityProgram::query();
 
+    $query->groupBy('university_id');
+
     $query->whereHas('getUniversity', function ($subQuery) use ($destination) {
       $subQuery->where('destination_id', $destination->id);
     });
@@ -60,6 +62,9 @@ class UniversityProgramListFc extends Controller
       $query->where('level_id', session()->get('FilterLevel'));
       $curLevel = Level::find(session()->get('FilterLevel'));
     }
+    // else {
+    //   $query->where('level_id', 2);
+    // }
     if (session()->has('FilterCategory')) {
       $query->where('course_category_id', session()->get('FilterCategory'));
       $curCat = CourseCategory::find(session()->get('FilterCategory'));
@@ -151,7 +156,9 @@ class UniversityProgramListFc extends Controller
     $meta_description = replaceTag($dseo->meta_description, $tagArray);
     $og_image_path = null;
 
-    $data = compact('destination', 'rows', 'i', 'instTYpe', 'seg2', 'states', 'total', 'cities', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path', 'destinations', 'levelListForFilter', 'categoryListForFilter', 'spcListForFilter', 'studyModes', 'totalUniqueUniversityIds', 'curInstType', 'curLevel', 'curCat', 'curSpc', 'intakes');
+    $pageHeading = "Top Universities/Colleges in " . $destination->destination_name;
+
+    $data = compact('destination', 'rows', 'i', 'instTYpe', 'seg2', 'states', 'total', 'cities', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path', 'destinations', 'levelListForFilter', 'categoryListForFilter', 'spcListForFilter', 'studyModes', 'totalUniqueUniversityIds', 'curInstType', 'curLevel', 'curCat', 'curSpc', 'intakes', 'pageHeading');
     return view('front.universities')->with($data);
   }
   public function filterUniversity(Request $request, $filter)
@@ -186,12 +193,15 @@ class UniversityProgramListFc extends Controller
     if ($chkLevel !== null) {
       // Match found in levels table
       session()->put('FilterLevel', $chkLevel->id);
+      $headTitle = $chkLevel->level;
     } elseif ($chkCategory !== null) {
       // Match found in course_categories table
       session()->put('FilterCategory', $chkCategory->id);
+      $headTitle = $chkCategory->category_name;
     } elseif ($chkSpecialization !== null) {
       // Match found in course_specializations table
       session()->put('FilterSpecialization', $chkSpecialization->id);
+      $headTitle = $chkSpecialization->specialization_name;
     } elseif ($chkState !== null) {
       // Match found in course_specializations table
       session()->put('FilterState', $filter_slug);
@@ -201,12 +211,15 @@ class UniversityProgramListFc extends Controller
     } elseif ($chkInstType !== null) {
       // Match found in course_specializations table
       session()->put('FilterInstituteType', $chkInstType->id);
+      $headTitle = $chkInstType->seo_title;
     } else {
       abort(404);
     }
 
 
     $query = UniversityProgram::query();
+
+    $query->groupBy('university_id');
 
     $query->whereHas('getUniversity', function ($subQuery) use ($destination) {
       $subQuery->where('destination_id', $destination->id);
@@ -325,7 +338,9 @@ class UniversityProgramListFc extends Controller
     $meta_description = replaceTag($dseo->meta_description, $tagArray);
     $og_image_path = null;
 
-    $data = compact('destination', 'rows', 'i', 'instTYpe', 'states', 'total', 'cities', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path', 'destinations', 'levelListForFilter', 'categoryListForFilter', 'spcListForFilter', 'studyModes', 'totalUniqueUniversityIds', 'curInstType', 'curLevel', 'curCat', 'curSpc', 'intakes');
+    $pageHeading = "Top $headTitle Universities/Colleges in " . $destination->destination_name;
+
+    $data = compact('destination', 'rows', 'i', 'instTYpe', 'states', 'total', 'cities', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path', 'destinations', 'levelListForFilter', 'categoryListForFilter', 'spcListForFilter', 'studyModes', 'totalUniqueUniversityIds', 'curInstType', 'curLevel', 'curCat', 'curSpc', 'intakes', 'pageHeading', 'headTitle');
     return view('front.universities')->with($data);
   }
 

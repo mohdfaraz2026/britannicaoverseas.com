@@ -12,11 +12,21 @@
           <div class="ed_detail_wrap light">
             <ul class="cources_facts_list">
               <li class="facts-1"><a href="{{ url('/') }}">Home</a></li>
-              <li class="facts-1">Universities in {{ $destination->destination_name }}</li>
+              <li class="facts-1"><a href="{{ url($destination->destination_slug) }}">Study In
+                  {{ $destination->destination_name }}</a></li>
+              @if (session()->has('FilterCategory') || session()->has('FilterSpecialization') || session()->has('FilterInstituteType'))
+                <li class="facts-1"><a
+                    href="{{ url($destination->destination_slug . '/' . $destination->destination_slug . '-universities') }}">{{ $destination->destination_name }}
+                    Universities</a></li>
+                <li class="facts-1">{{ $headTitle }}</li>
+              @else
+                <li class="facts-1">{{ $destination->destination_name }} Universities</li>
+              @endif
             </ul>
             <div class="ed_header_caption mb-0">
-              <h1 class="ed_title mb-0">Top Universities & Colleges in {{ $destination->destination_name }} -
-                Universities, Rankings, Subjects & Top Programs</h1>
+              <h1 class="ed_title mb-0">
+                {{ $pageHeading }}
+              </h1>
             </div>
           </div>
         </div>
@@ -48,8 +58,7 @@
         <div class="col-lg-9 col-md-12 col-12">
           <div class="row align-items-center mb-3">
             <div class="col-lg-12 col-md-12 col-sm-12">
-              We found <strong>{{ $total }}</strong> programs from <strong>{{ $totalUniqueUniversityIds }}</strong>
-              Universities in <strong>{{ $destination->destination_name }}</strong> for you
+              Found <strong>{{ $total }}</strong> Universities
             </div>
 
             <div class="col-lg-12 col-md-12 col-sm-12 ordering">
@@ -152,7 +161,8 @@
                           </div>
                           <div class="dc_head_right">
                             <div class="dropdown">
-            <a href="https://studyabroad.britannicaoverseas.com/book-demo" class="btn btn-modern2 univ-btn reviews-btn">Apply Now</a>
+                              <a href="https://studyabroad.britannicaoverseas.com/book-demo"
+                                class="btn btn-modern2 univ-btn reviews-btn">Apply Now</a>
                             </div>
                           </div>
                         </div>
