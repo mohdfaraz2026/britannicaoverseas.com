@@ -14,6 +14,8 @@ use App\Models\StudyMode;
 use App\Models\University;
 use App\Models\UniversityProgram;
 use Illuminate\Http\Request;
+use App\Helpers\UniversityListFilters;
+use App\Helpers\UniversityList;
 
 class UniversityProgramListFc extends Controller
 {
@@ -31,110 +33,64 @@ class UniversityProgramListFc extends Controller
     $curState = '';
     $curCity = '';
 
+    $headTitle = null;
+    $headTail = null;
+
     $seg2 = $request->segment(2);
 
-    $query = UniversityProgram::query();
-
-    $query->groupBy('university_id');
-
-    $query->whereHas('getUniversity', function ($subQuery) use ($destination) {
-      $subQuery->where('destination_id', $destination->id);
-    });
-
     if (session()->has('FilterState')) {
-      $query->whereHas('getUniversity', function ($subQuery) {
-        $subQuery->where('state_slug', session()->get('FilterState'));
-      });
+      $headTail = unslugify(session()->get('FilterState'));
     }
     if (session()->has('FilterCity')) {
-      $query->whereHas('getUniversity', function ($subQuery) {
-        $subQuery->where('city_slug', session()->get('FilterCity'));
-      });
+      $headTail = unslugify(session()->get('FilterCity'));
     }
     if (session()->has('FilterInstituteType')) {
-      $query->whereHas('getUniversity', function ($subQuery) {
-        $subQuery->where('institute_type_id', session()->get('FilterInstituteType'));
-      });
       $curInstType = InstituteType::find(session()->get('FilterInstituteType'));
     }
 
     if (session()->has('FilterLevel')) {
-      $query->where('level_id', session()->get('FilterLevel'));
       $curLevel = Level::find(session()->get('FilterLevel'));
     }
-    // else {
-    //   $query->where('level_id', 2);
-    // }
     if (session()->has('FilterCategory')) {
-      $query->where('course_category_id', session()->get('FilterCategory'));
       $curCat = CourseCategory::find(session()->get('FilterCategory'));
     }
     if (session()->has('FilterSpecialization')) {
-      $query->where('specialization_id', session()->get('FilterSpecialization'));
       $curSpc = CourseSpecialization::find(session()->get('FilterSpecialization'));
     }
-    if ($request->has('study_mode')) {
-      $query->whereJsonContains('study_mode', $request->study_mode);
-    }
-    if ($request->has('intake')) {
-      $query->whereJsonContains('intake', $request->intake);
-    }
 
-
-    $allRows = $query->get();
-    $uniqueUniversityIds = $allRows->pluck('university_id')->unique();
-    $totalUniqueUniversityIds = $uniqueUniversityIds->count();
-
-    $rows = $query->paginate(20)->withQueryString();
+    $request = new Request();
+    $rows = UniversityList::universities($request, $destination);
 
     $total = $rows->total();
     $cp = $rows->currentPage();
     $pp = $rows->perPage();
     $i = ($cp - 1) * $pp + 1;
 
-    $destinations = University::whereHas('getPrograms', function ($query) {
-      $query->whereExists(function ($subQuery) {
-        $subQuery->select('id')->from('university_programs')->whereColumn('university_id', 'universities.id');
-      });
-    })->where('status', 1)->select('destination_id')->groupBy('destination_id')->get();
+    // GET DESTINATION FOR FILTER SIDEBAR
+    $destinations = UniversityListFilters::destinations();
 
-    $levelListForFilter = UniversityProgram::whereHas('getUniversity', function ($query) use ($destinationId) {
-      $query->where('destination_id', $destinationId);
-    })->select('level_id')->groupBy('level_id')->get();
+    // GET LEVEL FOR FILTER SIDEBAR
+    $levelListForFilter = UniversityListFilters::level($destinationId);
 
-    $categoryListForFilter = UniversityProgram::whereHas('getUniversity', function ($query) use ($destinationId) {
-      $query->where('destination_id', $destinationId);
-    })->select('course_category_id')->groupBy('course_category_id');
-    if (session()->has('FilterLevel')) {
-      $categoryListForFilter = $categoryListForFilter->where(['level_id' => session()->get('FilterLevel')]);
-    }
-    $categoryListForFilter = $categoryListForFilter->get();
+    // GET CATEGORY FOR FILTER SIDEBAR
+    $categoryListForFilter = UniversityListFilters::category($destinationId);
 
-    $spcListForFilter = UniversityProgram::whereHas('getUniversity', function ($query) use ($destinationId) {
-      $query->where('destination_id', $destinationId);
-    })->select('specialization_id')->groupBy('specialization_id');
-    if (session()->has('FilterLevel')) {
-      $spcListForFilter = $spcListForFilter->where(['level_id' => session()->get('FilterLevel')]);
-    }
-    if (session()->has('FilterCategory')) {
-      $spcListForFilter = $spcListForFilter->where(['course_category_id' => session()->get('FilterCategory')]);
-    }
-    $spcListForFilter = $spcListForFilter->get();
+    // GET SPECIALIZATION FOR FILTER SIDEBAR
+    $spcListForFilter = UniversityListFilters::specialization($destinationId);
 
-    // printArray($levelListForFilter->toArray());
-    // die;
+    // GET INSTITUTE TYPE FOR FILTER SIDEBAR
+    $instTYpe = UniversityListFilters::instituteType($destinationId);
 
-    $instTYpe = University::select('institute_type_id')->where(['destination_id' => $destination->id, 'status' => 1])->where('institute_type_id', '!=', null)->groupBy('institute_type_id')->get();
+    // GET STATES FOR FILTER SIDEBAR
+    $states = UniversityListFilters::states($destinationId);
 
-    $states = University::select('state', 'state_slug')->where(['destination_id' => $destination->id, 'status' => 1])->where('state', '!=', null)->distinct()->get();
+    // GET CITIES FOR FILTER SIDEBAR
+    $cities = UniversityListFilters::cities($destinationId);
 
-    $cities = University::select('city', 'city_slug')->where(['destination_id' => $destination->id, 'status' => 1])->where('city', '!=', null)->distinct();
-    if (session()->has('FilterState')) {
-      $cities = $cities->where(['state_slug' => session()->get('FilterState')]);
-    }
-    $cities = $cities->get();
-
+    // GET STUDY MODES FOR FILTER SIDEBAR
     $studyModes = StudyMode::orderBy('study_mode')->get();
+
+    // GET INTAKES FOR FILTER SIDEBAR
     $intakes = Month::orderBy('month_number')->get();
 
     $page_url = url()->current();
@@ -148,17 +104,21 @@ class UniversityProgramListFc extends Controller
     $specialization = $curSpc == '' ? '' : $curSpc->specialization_name;
     $level = $curLevel == '' ? '' : $curLevel->level;
     $institute_type = $curInstType == '' ? '' : $curInstType->type;
+    $state = session()->has('FilterState') ? unslugify(session()->get('FilterState')) : '';
+    $city = session()->has('FilterCity') ? unslugify(session()->get('FilterCity')) : '';
 
-    $tagArray = ['title' => $title, 'destination' => $d_name, 'currentmonth' => date('M'), 'currentyear' => date('Y'), 'site' => $site, 'category' => $category, 'specialization' => $specialization, 'level' => $level, 'institute_type' => $institute_type];
+    $tagArray = ['title' => $title, 'destination' => $d_name, 'currentmonth' => date('M'), 'currentyear' => date('Y'), 'site' => $site, 'category' => $category, 'specialization' => $specialization, 'level' => $level, 'institute_type' => $institute_type, 'state' => $state, 'city' => $city];
+
     $meta_title = replaceTag($dseo->meta_title, $tagArray);
     $meta_keyword = replaceTag($dseo->meta_keyword, $tagArray);
     $page_content = replaceTag($dseo->page_content, $tagArray);
     $meta_description = replaceTag($dseo->meta_description, $tagArray);
     $og_image_path = null;
 
-    $pageHeading = "Top Universities/Colleges in " . $destination->destination_name;
+    $headTail = $headTail == null ? $destination->destination_name : $headTail;
+    $pageHeading = "Top Universities/Colleges in " . $headTail;
 
-    $data = compact('destination', 'rows', 'i', 'instTYpe', 'seg2', 'states', 'total', 'cities', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path', 'destinations', 'levelListForFilter', 'categoryListForFilter', 'spcListForFilter', 'studyModes', 'totalUniqueUniversityIds', 'curInstType', 'curLevel', 'curCat', 'curSpc', 'intakes', 'pageHeading');
+    $data = compact('destination', 'rows', 'i', 'instTYpe', 'seg2', 'states', 'total', 'cities', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path', 'destinations', 'levelListForFilter', 'categoryListForFilter', 'spcListForFilter', 'studyModes', 'curInstType', 'curLevel', 'curCat', 'curSpc', 'intakes', 'pageHeading', 'headTitle', 'headTail');
     return view('front.universities')->with($data);
   }
   public function filterUniversity(Request $request, $filter)
@@ -189,133 +149,82 @@ class UniversityProgramListFc extends Controller
     $chkState = University::where('state_slug', $filter_slug)->first();
     $chkCity = University::where('city_slug', $filter_slug)->first();
 
+    $headTitle = null;
+    $headTail = null;
     // Check if any match is found
     if ($chkLevel !== null) {
-      // Match found in levels table
       session()->put('FilterLevel', $chkLevel->id);
       $headTitle = $chkLevel->level;
     } elseif ($chkCategory !== null) {
-      // Match found in course_categories table
       session()->put('FilterCategory', $chkCategory->id);
       $headTitle = $chkCategory->category_name;
     } elseif ($chkSpecialization !== null) {
-      // Match found in course_specializations table
       session()->put('FilterSpecialization', $chkSpecialization->id);
       $headTitle = $chkSpecialization->specialization_name;
     } elseif ($chkState !== null) {
-      // Match found in course_specializations table
       session()->put('FilterState', $filter_slug);
     } elseif ($chkCity !== null) {
-      // Match found in course_specializations table
       session()->put('FilterCity', $filter_slug);
     } elseif ($chkInstType !== null) {
-      // Match found in course_specializations table
       session()->put('FilterInstituteType', $chkInstType->id);
       $headTitle = $chkInstType->seo_title;
     } else {
       abort(404);
     }
 
-
-    $query = UniversityProgram::query();
-
-    $query->groupBy('university_id');
-
-    $query->whereHas('getUniversity', function ($subQuery) use ($destination) {
-      $subQuery->where('destination_id', $destination->id);
-    });
-
     if (session()->has('FilterState')) {
-      $query->whereHas('getUniversity', function ($subQuery) {
-        $subQuery->where('state_slug', session()->get('FilterState'));
-      });
+      $headTail = unslugify(session()->get('FilterState'));
     }
     if (session()->has('FilterCity')) {
-      $query->whereHas('getUniversity', function ($subQuery) {
-        $subQuery->where('city_slug', session()->get('FilterCity'));
-      });
+      $headTail = unslugify(session()->get('FilterCity'));
     }
     if (session()->has('FilterInstituteType')) {
-      $query->whereHas('getUniversity', function ($subQuery) {
-        $subQuery->where('institute_type_id', session()->get('FilterInstituteType'));
-      });
       $curInstType = InstituteType::find(session()->get('FilterInstituteType'));
     }
 
     if (session()->has('FilterLevel')) {
-      $query->where('level_id', session()->get('FilterLevel'));
       $curLevel = Level::find(session()->get('FilterLevel'));
     }
     if (session()->has('FilterCategory')) {
-      $query->where('course_category_id', session()->get('FilterCategory'));
       $curCat = CourseCategory::find(session()->get('FilterCategory'));
     }
     if (session()->has('FilterSpecialization')) {
-      $query->where('specialization_id', session()->get('FilterSpecialization'));
       $curSpc = CourseSpecialization::find(session()->get('FilterSpecialization'));
     }
-    if ($request->has('study_mode')) {
-      $query->whereJsonContains('study_mode', $request->study_mode);
-    }
-    if ($request->has('intake')) {
-      $query->whereJsonContains('intake', $request->intake);
-    }
 
-
-    $allRows = $query->get();
-    $uniqueUniversityIds = $allRows->pluck('university_id')->unique();
-    $totalUniqueUniversityIds = $uniqueUniversityIds->count();
-
-    $rows = $query->paginate(20)->withQueryString();
+    $request = new Request();
+    $rows = UniversityList::universities($request, $destination);
 
     $total = $rows->total();
     $cp = $rows->currentPage();
     $pp = $rows->perPage();
     $i = ($cp - 1) * $pp + 1;
 
-    $destinations = University::whereHas('getPrograms', function ($query) {
-      $query->whereExists(function ($subQuery) {
-        $subQuery->select('id')->from('university_programs')->whereColumn('university_id', 'universities.id');
-      });
-    })->where('status', 1)->select('destination_id')->groupBy('destination_id')->get();
+    // GET DESTINATION FOR FILTER SIDEBAR
+    $destinations = UniversityListFilters::destinations();
 
-    $levelListForFilter = UniversityProgram::whereHas('getUniversity', function ($query) use ($destinationId) {
-      $query->where('destination_id', $destinationId);
-    })->select('level_id')->groupBy('level_id')->get();
+    // GET LEVEL FOR FILTER SIDEBAR
+    $levelListForFilter = UniversityListFilters::level($destinationId);
 
-    $categoryListForFilter = UniversityProgram::whereHas('getUniversity', function ($query) use ($destinationId) {
-      $query->where('destination_id', $destinationId);
-    })->select('course_category_id')->groupBy('course_category_id');
-    if (session()->has('FilterLevel')) {
-      $categoryListForFilter = $categoryListForFilter->where(['level_id' => session()->get('FilterLevel')]);
-    }
-    $categoryListForFilter = $categoryListForFilter->get();
+    // GET CATEGORY FOR FILTER SIDEBAR
+    $categoryListForFilter = UniversityListFilters::category($destinationId);
 
-    $spcListForFilter = UniversityProgram::whereHas('getUniversity', function ($query) use ($destinationId) {
-      $query->where('destination_id', $destinationId);
-    })->select('specialization_id')->groupBy('specialization_id');
-    if (session()->has('FilterLevel')) {
-      $spcListForFilter = $spcListForFilter->where(['level_id' => session()->get('FilterLevel')]);
-    }
-    if (session()->has('FilterCategory')) {
-      $spcListForFilter = $spcListForFilter->where(['course_category_id' => session()->get('FilterCategory')]);
-    }
-    $spcListForFilter = $spcListForFilter->get();
+    // GET SPECIALIZATION FOR FILTER SIDEBAR
+    $spcListForFilter = UniversityListFilters::specialization($destinationId);
 
-    // printArray($levelListForFilter->toArray());
-    // die;
+    // GET INSTITUTE TYPE FOR FILTER SIDEBAR
+    $instTYpe = UniversityListFilters::instituteType($destinationId);
 
-    $instTYpe = University::select('institute_type_id')->where(['destination_id' => $destination->id, 'status' => 1])->where('institute_type_id', '!=', null)->groupBy('institute_type_id')->get();
+    // GET STATES FOR FILTER SIDEBAR
+    $states = UniversityListFilters::states($destinationId);
 
-    $states = University::select('state', 'state_slug')->where(['destination_id' => $destination->id, 'status' => 1])->where('state', '!=', null)->distinct()->get();
+    // GET CITIES FOR FILTER SIDEBAR
+    $cities = UniversityListFilters::cities($destinationId);
 
-    $cities = University::select('city', 'city_slug')->where(['destination_id' => $destination->id, 'status' => 1])->where('city', '!=', null)->distinct();
-    if (session()->has('FilterState')) {
-      $cities = $cities->where(['state_slug' => session()->get('FilterState')]);
-    }
-    $cities = $cities->get();
-
+    // GET STUDY MODES FOR FILTER SIDEBAR
     $studyModes = StudyMode::orderBy('study_mode')->get();
+
+    // GET INTAKES FOR FILTER SIDEBAR
     $intakes = Month::orderBy('month_number')->get();
 
     $page_url = url()->current();
@@ -329,8 +238,10 @@ class UniversityProgramListFc extends Controller
     $specialization = $curSpc == '' ? '' : $curSpc->specialization_name;
     $level = $curLevel == '' ? '' : $curLevel->level;
     $institute_type = $curInstType == '' ? '' : $curInstType->type;
+    $state = session()->has('FilterState') ? unslugify(session()->get('FilterState')) : '';
+    $city = session()->has('FilterCity') ? unslugify(session()->get('FilterCity')) : '';
 
-    $tagArray = ['title' => $title, 'destination' => $d_name, 'currentmonth' => date('M'), 'currentyear' => date('Y'), 'site' => $site, 'category' => $category, 'specialization' => $specialization, 'level' => $level, 'institute_type' => $institute_type];
+    $tagArray = ['title' => $title, 'destination' => $d_name, 'currentmonth' => date('M'), 'currentyear' => date('Y'), 'site' => $site, 'category' => $category, 'specialization' => $specialization, 'level' => $level, 'institute_type' => $institute_type, 'state' => $state, 'city' => $city];
 
     $meta_title = replaceTag($dseo->meta_title, $tagArray);
     $meta_keyword = replaceTag($dseo->meta_keyword, $tagArray);
@@ -338,15 +249,18 @@ class UniversityProgramListFc extends Controller
     $meta_description = replaceTag($dseo->meta_description, $tagArray);
     $og_image_path = null;
 
-    $pageHeading = "Top $headTitle Universities/Colleges in " . $destination->destination_name;
+    $pageHeading = "Top $headTitle Universities/Colleges in " . $headTail ?? $destination->destination_name;
 
-    $data = compact('destination', 'rows', 'i', 'instTYpe', 'states', 'total', 'cities', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path', 'destinations', 'levelListForFilter', 'categoryListForFilter', 'spcListForFilter', 'studyModes', 'totalUniqueUniversityIds', 'curInstType', 'curLevel', 'curCat', 'curSpc', 'intakes', 'pageHeading', 'headTitle');
+    $data = compact('destination', 'rows', 'i', 'instTYpe', 'states', 'total', 'cities', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path', 'destinations', 'levelListForFilter', 'categoryListForFilter', 'spcListForFilter', 'studyModes', 'curInstType', 'curLevel', 'curCat', 'curSpc', 'intakes', 'pageHeading', 'headTitle');
     return view('front.universities')->with($data);
   }
 
 
   public function removeFilter(Request $request)
   {
+    if ($request->value == 'FilterCategory') {
+      session()->forget('FilterSpecialization');
+    }
     session()->forget($request->value);
   }
   public function removeAllFilter(Request $request)

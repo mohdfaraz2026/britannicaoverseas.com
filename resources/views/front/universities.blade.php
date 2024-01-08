@@ -14,7 +14,11 @@
               <li class="facts-1"><a href="{{ url('/') }}">Home</a></li>
               <li class="facts-1"><a href="{{ url($destination->destination_slug) }}">Study In
                   {{ $destination->destination_name }}</a></li>
-              @if (session()->has('FilterCategory') || session()->has('FilterSpecialization') || session()->has('FilterInstituteType'))
+              @if (
+                  (session()->has('FilterCategory') ||
+                      session()->has('FilterSpecialization') ||
+                      session()->has('FilterInstituteType')) &&
+                      $headTitle != null)
                 <li class="facts-1"><a
                     href="{{ url($destination->destination_slug . '/' . $destination->destination_slug . '-universities') }}">{{ $destination->destination_name }}
                     Universities</a></li>
@@ -146,7 +150,8 @@
 
                     <div class="row align-items-center">
                       <div class="col-lg-1 col-12">
-                        <img src="{{ asset($row->getUniversity->logo_path) }}" class="w-100" alt="">
+                        <img src="{{ asset($row->getUniversity->logo_path) }}" class="w-100"
+                          alt="{{ $row->getUniversity->name }} Logo">
                       </div>
 
                       <div class="dashboard_single_course_caption col-lg-11 col-12">
@@ -161,8 +166,7 @@
                           </div>
                           <div class="dc_head_right">
                             <div class="dropdown">
-                              <a href="https://studyabroad.britannicaoverseas.com/book-demo"
-                                class="btn btn-modern2 univ-btn reviews-btn">Apply Now</a>
+                              <a href="{{ url('book-demo') }}" class="btn btn-modern2 univ-btn reviews-btn">Apply Now</a>
                             </div>
                           </div>
                         </div>
