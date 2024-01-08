@@ -1,11 +1,13 @@
 <div class="card mb-2">
   <div id="headingLevel" class="card-header bg-white shadow-sm border-0 pt-2 pb-2 pl-4 pr-4">
     <h6 class="mb-0 accordion_title size-xs">
-      <a href="#" data-toggle="collapse" data-target="#collapseLevel" aria-expanded="true"
-        aria-controls="collapseLevel" class="d-block position-relative text-dark collapsible-link py-2">Study Level</a>
+      <a rel="nofollow" href="#" data-toggle="collapse" data-target="#collapseLevel" aria-expanded="true"
+        aria-controls="collapseLevel" class="d-block position-relative text-dark collapsible-link py-2"
+        role="region">Study Level</a>
     </h6>
   </div>
-  <div id="collapseLevel" aria-labelledby="headingLevel" data-parent="#accordionExample" class="collapse show">
+  <div id="collapseLevel" aria-labelledby="headingLevel" data-parent="#accordionExample" class="collapse show"
+    role="region">
     <div class="scrlbar">
       <div class="card-body pl-4 pr-4 pb-2">
         <ul class="no-ul-list mb-3">
@@ -29,12 +31,14 @@
 <div class="card mb-2">
   <div id="headingCat" class="card-header bg-white shadow-sm border-0 pt-2 pb-2 pl-4 pr-4">
     <h6 class="mb-0 accordion_title size-xs">
-      <a href="#" data-toggle="collapse" data-target="#collapseCat" aria-expanded="true"
-        aria-controls="collapseCat" class="d-block position-relative text-dark collapsible-link py-2">Course
+      <a rel="nofollow" href="#" data-toggle="collapse" data-target="#collapseCat" aria-expanded="true"
+        aria-controls="collapseCat" class="d-block position-relative text-dark collapsible-link py-2"
+        role="region">Course
         Category</a>
     </h6>
   </div>
-  <div id="collapseCat" aria-labelledby="headingCat" data-parent="#accordionExample" class="collapse show">
+  <div id="collapseCat" aria-labelledby="headingCat" data-parent="#accordionExample" class="collapse show"
+    role="region">
     <div class="scrlbar">
       <div class="card-body pl-4 pr-4 pb-2">
         <ul class="no-ul-list mb-3">
@@ -58,11 +62,13 @@
 <div class="card mb-2">
   <div id="headingSpc" class="card-header bg-white shadow-sm border-0 pt-2 pb-2 pl-4 pr-4">
     <h6 class="mb-0 accordion_title size-xs">
-      <a href="#" data-toggle="collapse" data-target="#collapseSpc" aria-expanded="true"
-        aria-controls="collapseSpc" class="d-block position-relative text-dark collapsible-link py-2">Stream</a>
+      <a rel="nofollow" href="#" data-toggle="collapse" data-target="#collapseSpc" aria-expanded="true"
+        aria-controls="collapseSpc" class="d-block position-relative text-dark collapsible-link py-2"
+        role="region">Stream</a>
     </h6>
   </div>
-  <div id="collapseSpc" aria-labelledby="headingSpc" data-parent="#accordionExample" class="collapse show">
+  <div id="collapseSpc" aria-labelledby="headingSpc" data-parent="#accordionExample" class="collapse show"
+    role="region">
     <div class="scrlbar">
       <div class="card-body pl-4 pr-4 pb-2">
         <ul class="no-ul-list mb-3">
@@ -87,14 +93,15 @@
 <div class="card mb-2">
   <div id="headingStudyModes" class="card-header bg-white shadow-sm border-0 pt-2 pb-2 pl-4 pr-4">
     <h6 class="mb-0 accordion_title size-xs">
-      <a href="#" data-toggle="collapse" data-target="#collapseStudyModes" aria-expanded="true"
-        aria-controls="collapseStudyModes" class="d-block position-relative text-dark collapsible-link py-2">
+      <a rel="nofollow" href="#" data-toggle="collapse" data-target="#collapseStudyModes" aria-expanded="true"
+        aria-controls="collapseStudyModes" class="d-block position-relative text-dark collapsible-link py-2"
+        role="region">
         Study Mode
       </a>
     </h6>
   </div>
-  <div id="collapseStudyModes" aria-labelledby="headingStudyModes" data-parent="#accordionExample"
-    class="collapse show">
+  <div id="collapseStudyModes" aria-labelledby="headingStudyModes" data-parent="#accordionExample" class="collapse show"
+    role="region">
     <div class="scrlbar">
       <div class="card-body pl-4 pr-4 pb-2">
         <ul class="no-ul-list mb-3">
@@ -118,13 +125,15 @@
 <div class="card mb-2">
   <div id="headingIntake" class="card-header bg-white shadow-sm border-0 pt-2 pb-2 pl-4 pr-4">
     <h6 class="mb-0 accordion_title size-xs">
-      <a href="#" data-toggle="collapse" data-target="#collapseIntake" aria-expanded="true"
-        aria-controls="collapseIntake" class="d-block position-relative text-dark collapsible-link py-2">
+      <a rel="nofollow" href="#" data-toggle="collapse" data-target="#collapseIntake" aria-expanded="true"
+        aria-controls="collapseIntake" class="d-block position-relative text-dark collapsible-link py-2"
+        role="region">
         Intake
       </a>
     </h6>
   </div>
-  <div id="collapseIntake" aria-labelledby="headingIntake" data-parent="#accordionExample" class="collapse show">
+  <div id="collapseIntake" aria-labelledby="headingIntake" data-parent="#accordionExample" class="collapse show"
+    role="region">
     <div class="scrlbar">
       <div class="card-body pl-4 pr-4 pb-2">
         <ul class="no-ul-list mb-3">
@@ -149,11 +158,12 @@
 
 <div class="card mb-2">
   <div id="headingOne" class="card-header bg-white shadow-sm border-0 pt-2 pb-2 pl-4 pr-4">
-    <h6 class="mb-0 accordion_title size-xs"><a href="#" data-toggle="collapse" data-target="#collapseOne"
-        aria-expanded="true" aria-controls="collapseOne"
-        class="d-block position-relative text-dark collapsible-link py-2">Institute Type</a></h6>
+    <h6 class="mb-0 accordion_title size-xs"><a rel="nofollow" href="#" data-toggle="collapse"
+        data-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne"
+        class="d-block position-relative text-dark collapsible-link py-2" role="region">Institute Type</a></h6>
   </div>
-  <div id="collapseOne" aria-labelledby="headingOne" data-parent="#accordionExample" class="collapse show">
+  <div id="collapseOne" aria-labelledby="headingOne" data-parent="#accordionExample" class="collapse show"
+    role="region">
     <div class="scrlbar">
       <div class="card-body pl-4 pr-4 pb-2">
         <ul class="no-ul-list mb-3">
@@ -174,11 +184,12 @@
 </div>
 <div class="card mb-2">
   <div id="headingTwo" class="card-header bg-white shadow-sm border-0 pt-2 pb-2 pl-4 pr-4">
-    <h6 class="mb-0 accordion_title size-xs"><a href="#" data-toggle="collapse" data-target="#collapseTwo"
-        aria-expanded="true" aria-controls="collapseTwo"
-        class="d-block position-relative text-dark collapsible-link py-2">State</a></h6>
+    <h6 class="mb-0 accordion_title size-xs"><a rel="nofollow" href="#" data-toggle="collapse"
+        data-target="#collapseTwo" aria-expanded="true" aria-controls="collapseTwo"
+        class="d-block position-relative text-dark collapsible-link py-2" role="region">State</a></h6>
   </div>
-  <div id="collapseTwo" aria-labelledby="headingTwo" data-parent="#accordionExample" class="collapse show">
+  <div id="collapseTwo" aria-labelledby="headingTwo" data-parent="#accordionExample" class="collapse show"
+    role="region">
     <div class="scrlbar">
       <div class="card-body pl-4 pr-4 pb-2">
         <ul class="no-ul-list mb-3">
@@ -200,11 +211,12 @@
 </div>
 <div class="card mb-2">
   <div id="headingThree" class="card-header bg-white shadow-sm border-0 pt-2 pb-2 pl-4 pr-4">
-    <h6 class="mb-0 accordion_title size-xs"><a href="#" data-toggle="collapse" data-target="#collapseThree"
-        aria-expanded="true" aria-controls="collapseThree"
-        class="d-block position-relative text-dark collapsible-link py-2">City</a></h6>
+    <h6 class="mb-0 accordion_title size-xs"><a rel="nofollow" href="#" data-toggle="collapse"
+        data-target="#collapseThree" aria-expanded="true" aria-controls="collapseThree"
+        class="d-block position-relative text-dark collapsible-link py-2" role="region">City</a></h6>
   </div>
-  <div id="collapseThree" aria-labelledby="headingThree" data-parent="#accordionExample" class="collapse show">
+  <div id="collapseThree" aria-labelledby="headingThree" data-parent="#accordionExample" class="collapse show"
+    role="region">
     <div class="scrlbar">
       <div class="card-body pl-4 pr-4 pb-2">
         <ul class="no-ul-list mb-3">
