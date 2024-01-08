@@ -230,7 +230,7 @@
                         <li>
                           <input id="category{{ $row->getCategory->id }}" class="checkbox-custom" name="institute_type"
                             type="checkbox"
-                            onclick="{{ session()->get('UCF_course_category') == $row->getCategory->id ? 'removeFilter(`UCF_course_category`)' : 'ApplyCategoryFilter(`.$row->getCategory->id.`)' }}"
+                            onclick="{{ session()->get('UCF_course_category') == $row->getCategory->id ? 'removeFilter(`UCF_course_category`)' : 'ApplyCategoryFilter(`' . $row->getCategory->id . '`)' }}"
                             {{ session()->get('UCF_course_category') == $row->getCategory->id ? 'checked' : '' }}>
                           <label for="category{{ $row->getCategory->id }}"
                             class="checkbox-custom-label">{{ $row->getCategory->category_name }}</label>
