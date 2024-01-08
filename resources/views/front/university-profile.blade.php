@@ -13,6 +13,9 @@
                 href="{{ url($university->getDestination->destination_slug) }}">{{ $university->getDestination->destination_name }}</a>
             </li>
             <li class="facts-1"><a href="{{ url($university->slug) }}">{{ $university->name }}</a></li>
+            @if (Request::segment(2) == 'course')
+              <li class="facts-1"><a href="{{ url($university->slug . '/courses') }}">Courses</a></li>
+            @endif
             {!! $breadcrumbCurrent ?? '' !!}
           </ul>
           <div class="ed_header_caption">

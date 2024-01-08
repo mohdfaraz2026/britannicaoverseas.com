@@ -2,6 +2,46 @@
 @push('seo_meta_tag')
   @include('front.layouts.dynamic_page_meta_tag')
 @endpush
+@push('breadcrumb_schema')
+  <!-- breadcrumb schema Code -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org/",
+      "@type": "BreadcrumbList",
+      "name": "{{ ucwords($meta_title) }}",
+      "description": "{{ $meta_description }}",
+      "itemListElement": [{
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "{{ url('/') }}"
+      }, {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "{{ $article->getDestination->destination_name }}",
+        "item": "{{ url($article->getDestination->destination_slug) }}"
+      }, {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "{{ $article->title }}",
+        "item": "{{ url()->current() }}"
+      }]
+    }
+  </script>
+  <!-- breadcrumb schema Code End -->
+  <!-- webpage schema Code Destinations -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org/",
+      "@type": "webpage",
+      "url": "{{ url()->current() }}",
+      "name": "{{ $meta_title }}",
+      "description": "{{ $meta_description }}",
+      "inLanguage": "en-US",
+      "keywords": ["{{ $meta_keyword }}"]
+    }
+  </script>
+@endpush
 @section('main-section')
   <!-- Breadcrumb -->
   <!-- Breadcrumb -->
@@ -17,7 +57,6 @@
                   {{ $article->getDestination->destination_name }}
                 </a>
               </li>
-              <li class="facts-1">Article</li>
               <li class="facts-1">{{ $article->title }}</li>
             </ul>
             <div class="ed_header_caption mb-0">
@@ -74,7 +113,7 @@
             </div>
 
             @if ($article->image_path != null)
-              <img src="{{ asset($article->image_path) }}">
+              <img src="{{ asset($article->image_path) }}" alt="{{ $article->title }}">
             @endif
 
             {{-- <a href="#" class="big-center-btn">{{ $exam->exam_name }} Exam Pattern Guide</a> --}}

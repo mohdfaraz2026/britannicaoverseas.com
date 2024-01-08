@@ -2,6 +2,46 @@
 @push('seo_meta_tag')
   @include('front.layouts.dynamic_page_meta_tag')
 @endpush
+@push('breadcrumb_schema')
+  <!-- breadcrumb schema Code -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org/",
+      "@type": "BreadcrumbList",
+      "name": "{{ ucwords($meta_title) }}",
+      "description": "{{ $meta_description }}",
+      "itemListElement": [{
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "{{ url('/') }}"
+      }, {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Articles",
+        "item": "{{ url('articles') }}"
+      }, {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "{{ $blog->title }}",
+        "item": "{{ url()->current() }}"
+      }]
+    }
+  </script>
+  <!-- breadcrumb schema Code End -->
+  <!-- webpage schema Code Destinations -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org/",
+      "@type": "webpage",
+      "url": "{{ url()->current() }}",
+      "name": "{{ $meta_title }}",
+      "description": "{{ $meta_description }}",
+      "inLanguage": "en-US",
+      "keywords": ["{{ $meta_keyword }}"]
+    }
+  </script>
+@endpush
 @section('main-section')
   <!-- Breadcrumb -->
   <div class="image-cover ed_detail_head lg" style="background:url({{ url('/front/') }}/assets/img/ub.jpg);"
@@ -12,6 +52,7 @@
           <div class="ed_detail_wrap light">
             <ul class="cources_facts_list">
               <li class="facts-1"><a href="{{ url('/') }}">Home</a></li>
+              <li class="facts-1"><a href="{{ url('articles') }}">Articles</a></li>
               <li class="facts-1">{{ $blog->title }}</li>
             </ul>
             <div class="ed_header_caption mb-0">

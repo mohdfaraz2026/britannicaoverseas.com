@@ -11,6 +11,56 @@
 @push('seo_meta_tag')
   @include('front.layouts.dynamic_page_meta_tag')
 @endpush
+@push('breadcrumb_schema')
+  <!-- breadcrumb schema Code -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org/",
+      "@type": "BreadcrumbList",
+      "name": "{{ ucwords($meta_title) }}",
+      "description": "{{ $meta_description }}",
+      "itemListElement": [{
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "{{ url('/') }}"
+      }, {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "{{ $university->getDestination->destination_name }}",
+        "item": "{{ url($university->getDestination->destination_slug) }}"
+      }, {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "{{ url($university->slug) }}",
+        "item": "{{ $university->name }}"
+      }, {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "Courses",
+        "item": "{{ url($university->slug.'/courses') }}"
+      }, {
+        "@type": "ListItem",
+        "position": 5,
+        "name": "{{ $title }}",
+        "item": "{{ url()->current() }}"
+      }]
+    }
+  </script>
+  <!-- breadcrumb schema Code End -->
+  <!-- webpage schema Code Destinations -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org/",
+      "@type": "webpage",
+      "url": "{{ url()->current() }}",
+      "name": "{{ $meta_title }}",
+      "description": "{{ $meta_description }}",
+      "inLanguage": "en-US",
+      "keywords": ["{{ $meta_keyword }}"]
+    }
+  </script>
+@endpush
 @section('main-section')
   <!-- Breadcrumb -->
   @include('front.university-profile')

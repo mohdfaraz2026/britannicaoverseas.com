@@ -5,6 +5,51 @@
 @push('seo_meta_tag')
   @include('front.layouts.dynamic_page_meta_tag')
 @endpush
+@push('breadcrumb_schema')
+  <!-- breadcrumb schema Code -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org/",
+      "@type": "BreadcrumbList",
+      "name": "{{ ucwords($meta_title) }}",
+      "description": "{{ $meta_description }}",
+      "itemListElement": [{
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "{{ url('/') }}"
+      }, {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "{{ $university->getDestination->destination_name }}",
+        "item": "{{ url($university->getDestination->destination_slug) }}"
+      }, {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "{{ url($university->slug) }}",
+        "item": "{{ $university->name }}"
+      }, {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "Courses",
+        "item": "{{ url()->current() }}"
+      }]
+    }
+  </script>
+  <!-- breadcrumb schema Code End -->
+  <!-- webpage schema Code Destinations -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org/",
+      "@type": "webpage",
+      "url": "{{ url()->current() }}",
+      "name": "{{ $meta_title }}",
+      "description": "{{ $meta_description }}",
+      "inLanguage": "en-US",
+      "keywords": ["{{ $meta_keyword }}"]
+    }
+  </script>
+@endpush
 @section('main-section')
   <!-- Top header-->
   @include('front.university-profile')
@@ -424,8 +469,8 @@
 
                     <div class="row mt-3 align-items-center">
                       <div class="col-md-12">
-                        <a href="{{ url($university->slug . '/course/' . $row->program_slug) }}"
-                          class="card-btn2">View Details</a>
+                        <a href="{{ url($university->slug . '/course/' . $row->program_slug) }}" class="card-btn2">View
+                          Details</a>
                         <a href="{{ url($university->slug . '/course/' . $row->program_slug) }}"
                           class="btn btn-modern2">Compare<span><i class="ti-reload"></i></span></a>
                       </div>

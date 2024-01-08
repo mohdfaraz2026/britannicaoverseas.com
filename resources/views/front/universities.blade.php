@@ -2,6 +2,62 @@
 @push('seo_meta_tag')
   @include('front.layouts.dynamic_page_meta_tag')
 @endpush
+@push('breadcrumb_schema')
+  <!-- breadcrumb schema Code -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org/",
+      "@type": "BreadcrumbList",
+      "name": "{{ ucwords($meta_title) }}",
+      "description": "{{ $meta_description }}",
+      "itemListElement": [{
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "{{ url('/') }}"
+      }, {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Study In {{ $destination->destination_name }}",
+        "item": "{{ url($destination->destination_slug) }}"
+      }
+      @if ((session()->has('FilterCategory') || session()->has('FilterSpecialization') || session()->has('FilterInstituteType')) && $headTitle != null)
+      , {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "{{ $destination->destination_name }} Universities",
+        "item": "{{ url($destination->destination_slug . '/' . $destination->destination_slug . '-universities') }}"
+      }, {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "{{ $headTitle }}",
+        "item": "{{ url()->current() }}"
+      }
+      @else
+      , {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "{{ $destination->destination_name }} Universities",
+        "item": "{{ url()->current() }}"
+      }
+      @endif
+      ]
+    }
+  </script>
+  <!-- breadcrumb schema Code End -->
+  <!-- webpage schema Code Destinations -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org/",
+      "@type": "webpage",
+      "url": "{{ url()->current() }}",
+      "name": "{{ $pageHeading }}",
+      "description": "{{ $meta_description }}",
+      "inLanguage": "en-US",
+      "keywords": ["{{ $meta_keyword }}"]
+    }
+  </script>
+@endpush
 @section('main-section')
   <!-- Breadcrumb -->
   <div class="image-cover ed_detail_head lg" style="background:url({{ url('/front/') }}/assets/img/ub.jpg);"

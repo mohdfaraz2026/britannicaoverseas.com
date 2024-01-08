@@ -2,6 +2,51 @@
 @push('seo_meta_tag')
   @include('front.layouts.dynamic_page_meta_tag')
 @endpush
+@push('breadcrumb_schema')
+  <!-- breadcrumb schema Code -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org/",
+      "@type": "BreadcrumbList",
+      "name": "{{ ucwords($meta_title) }}",
+      "description": "{{ $meta_description }}",
+      "itemListElement": [{
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "{{ url('/') }}"
+      }, {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Exams",
+        "item": "{{ url('exams') }}"
+      }, {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "{{ $exam->exam_name }}",
+        "item": "{{ url('exam/' . $exam->exam_slug . '/overview') }}"
+      }, {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "{{ $examtab->heading }}",
+        "item": "{{ url()->current() }}"
+      }]
+    }
+  </script>
+  <!-- breadcrumb schema Code End -->
+  <!-- webpage schema Code Destinations -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org/",
+      "@type": "webpage",
+      "url": "{{ url()->current() }}",
+      "name": "{{ $examtab->heading }}",
+      "description": "{{ $meta_description }}",
+      "inLanguage": "en-US",
+      "keywords": ["{{ $meta_keyword }}"]
+    }
+  </script>
+@endpush
 @section('main-section')
   <!-- Breadcrumb -->
   <!-- Breadcrumb -->
@@ -12,10 +57,10 @@
           <div class="ed_detail_wrap light">
             <ul class="cources_facts_list">
               <li class="facts-1"><a href="{{ url('/') }}">Home</a></li>
+              <li class="facts-1"><a href="{{ url('exams') }}">Exams</a></li>
               <li class="facts-1"><a href="{{ url('exam/' . $exam->exam_slug . '/overview') }}">{{ $exam->exam_name }}</a>
               </li>
-              <li class="facts-1">{{ $examtab->heading }}</>
-              </li>
+              <li class="facts-1">{{ $examtab->heading }}</li>
             </ul>
             <div class="ed_header_caption mb-0">
               <h1 class="ed_title mb-0">{{ $examtab->heading }}</h1>
@@ -49,7 +94,8 @@
                     @if ($row->getAllChild->count() > 0)
                       @foreach ($row->getAllChild as $ct)
                         <li><a href="{{ url('exam/' . $exam->exam_slug . '/' . $ct->tab_slug) }}"
-                            class="{{ $tab_slug == $ct->tab_slug ? 'active' : 'notactive' }}">{{ $ct->tab_name }}</a></li>
+                            class="{{ $tab_slug == $ct->tab_slug ? 'active' : 'notactive' }}">{{ $ct->tab_name }}</a>
+                        </li>
                       @endforeach
                     @endif
                   </ul>
@@ -93,10 +139,12 @@
             </div>
 
             @if ($examtab->image_path != null)
-              <img src="{{ asset($examtab->image_path) }}">
+              <img src="{{ asset($examtab->image_path) }}" alt="{{ $examtab->heading }}">
             @endif
 
-            <a href="{{ url('exam/'.$exam->exam_slug.'/overview') }}" class="big-center-btn">{{ $exam->exam_name }} Exam Guide</a>
+            <a href="{{ url('exam/' . $exam->exam_slug . '/overview') }}" class="big-center-btn">{{ $exam->exam_name }}
+              Exam
+              Guide</a>
 
             <div class="edu_wraper">
 
@@ -290,7 +338,8 @@
 
               <form action="{{ url('inquiry/exam-page') }}" method="post">
                 @csrf
-                <input type="hidden" name="retpath" value="{{ 'exam/' . $exam->exam_slug . '/' . $examtab->tab_slug }}">
+                <input type="hidden" name="retpath"
+                  value="{{ 'exam/' . $exam->exam_slug . '/' . $examtab->tab_slug }}">
                 <input type="hidden" name="intrest" value="{{ $exam->exam_name }}">
                 <div class="col-lg-12">
                   <div class="form-group">

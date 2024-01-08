@@ -46,7 +46,7 @@ class DestinationArticleFc extends Controller
     $meta_description = $article->meta_description == '' ? $dseo->meta_description : $article->meta_description;
     $meta_description = replaceTag($meta_description, $tagArray);
 
-    $og_image_path = $article->thumbnail_path == '' ? $dseo->og_image_path : $article->thumbnail_path;
+    $og_image_path = $article->image_path == '' ? $dseo->og_image_path : $article->image_path;
 
     $data = compact('articles', 'article', 'page_url', 'dseo', 'sub_slug', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path', 'countries');
     return view('front.article-detail')->with($data);

@@ -2,6 +2,46 @@
 @push('seo_meta_tag')
   @include('front.layouts.dynamic_page_meta_tag')
 @endpush
+@push('breadcrumb_schema')
+  <!-- breadcrumb schema Code -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org/",
+      "@type": "BreadcrumbList",
+      "name": "{{ ucwords($meta_title) }}",
+      "description": "{{ $meta_description }}",
+      "itemListElement": [{
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "{{ url('/') }}"
+      }, {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "{{ $university->getDestination->destination_name }}",
+        "item": "{{ url($university->getDestination->destination_slug) }}"
+      }, {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "{{ url($university->slug) }}",
+        "item": "{{ $university->name }}"
+      }]
+    }
+  </script>
+  <!-- breadcrumb schema Code End -->
+  <!-- webpage schema Code Destinations -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org/",
+      "@type": "webpage",
+      "url": "{{ url()->current() }}",
+      "name": "{{ $meta_title }}",
+      "description": "{{ $meta_description }}",
+      "inLanguage": "en-US",
+      "keywords": ["{{ $meta_keyword }}"]
+    }
+  </script>
+@endpush
 @section('main-section')
   <!-- Breadcrumb -->
   @include('front.university-profile')
@@ -16,14 +56,14 @@
       <div class="row">
         <div class="col-lg-8 col-md-8">
 
-          @if ($overview->count()>0)
+          @if ($overview->count() > 0)
             <!-- Overview -->
             <div class="edu_wraper">
               <div class="show-more-box">
                 <div class="text show-more-height">
                   @foreach ($overview as $ov)
-                  <h2 class="edu_title">{{ $ov->title }}</h2>
-                  {!! $ov->description !!}
+                    <h2 class="edu_title">{{ $ov->title }}</h2>
+                    {!! $ov->description !!}
                   @endforeach
                 </div>
                 <div class="show-more">(Show More)</div>
