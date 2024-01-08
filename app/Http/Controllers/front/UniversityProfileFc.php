@@ -8,6 +8,7 @@ use App\Models\FeesAndDeadline;
 use App\Models\University;
 use App\Models\UniversityGallery;
 use App\Models\UniversityOverview;
+use App\Models\UniversityProgram;
 use App\Models\UniversityVideoGallery;
 use Illuminate\Http\Request;
 
@@ -16,13 +17,14 @@ class UniversityProfileFc extends Controller
   public function index($university_slug, Request $request)
   {
     $slug = $request->segment(1);
-    $university = University::where(['slug' => $slug])->firstOrFail();
+    $university = University::where(['slug' => $slug])->where('status', '1')->firstOrFail();
     $overview = UniversityOverview::where(['university_id' => $university->id])->get();
     $gallery = UniversityGallery::where(['university_id' => $university->id])->get();
     $video = UniversityVideoGallery::where(['university_id' => $university->id])->get();
     $feesandapp = FeesAndDeadline::where(['university_id' => $university->id])->get();
     $trendingUniversity = University::where(['destination_id' => $university->destination_id])->limit(10)->get();
 
+    $categories = UniversityProgram::groupBy('course_category_id')->where('university_id', $university->id)->get();
 
     $page_url = url()->current();
     $wrdseo = ['url' => 'university-overview'];
@@ -40,7 +42,7 @@ class UniversityProfileFc extends Controller
     $meta_description = replaceTag($meta_description, $tagArray);
     $og_image_path = null;
 
-    $data = compact('university', 'overview', 'gallery', 'video', 'trendingUniversity', 'feesandapp', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path');
+    $data = compact('university', 'overview', 'gallery', 'video', 'trendingUniversity', 'feesandapp', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path', 'categories');
     return view('front.university-overview')->with($data);
   }
 }

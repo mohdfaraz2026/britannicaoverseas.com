@@ -144,6 +144,16 @@ if (!function_exists('userIcon')) {
     }
   }
 }
+if (!function_exists('categoryIcon')) {
+  function categoryIcon($path = null)
+  {
+    if ($path != null || $path != '') {
+      return asset($path);
+    } else {
+      return asset('default/category.svg');
+    }
+  }
+}
 if (!function_exists('json_to_string')) {
   function json_to_string($value)
   {

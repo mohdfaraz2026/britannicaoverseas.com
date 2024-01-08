@@ -9,6 +9,7 @@ use App\Models\DestinationArticle;
 use App\Models\DestinationFaq;
 use App\Models\DynamicPageSeo;
 use App\Models\University;
+use App\Models\UniversityProgram;
 use Illuminate\Http\Request;
 
 class DestinationFc extends Controller
@@ -24,6 +25,16 @@ class DestinationFc extends Controller
     $faqs = DestinationFaq::where('destination_id', $destination->id)->get();
     $states = University::where('destination_id', $destination->id)->groupBy('state')->get();
     $universities = University::where('destination_id', $destination->id)->limit(12)->get();
+
+    $query = UniversityProgram::query();
+    $query->groupBy('course_category_id');
+    $query->whereHas('getUniversity', function ($subQuery) use ($destination) {
+      $subQuery->where('destination_id', $destination->id);
+    });
+    $query->whereHas('getUniversity', function ($subQuery) use ($destination) {
+      $subQuery->where('status', 1);
+    });
+    $categories = $query->get();
 
     $page_url = url()->current();
 
@@ -46,11 +57,11 @@ class DestinationFc extends Controller
     $meta_description = $destination->meta_description == '' ? $dseo->meta_description : $destination->meta_description;
     $meta_description = replaceTag($meta_description, $tagArray);
 
-    $og_image_path = null;
+    $og_image_path = $destination->thumbnail_path;
 
     $blogs = Blog::limit(9)->orderBy('id', 'desc')->get();
 
-    $data = compact('destination', 'destinations', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path', 'faqs', 'states', 'universities', 'blogs', 'destinationArticles');
+    $data = compact('destination', 'destinations', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path', 'faqs', 'states', 'universities', 'blogs', 'destinationArticles', 'categories');
     return view('front.destination')->with($data);
   }
   public function destinationList(Request $request)
