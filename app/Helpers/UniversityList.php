@@ -22,6 +22,9 @@ class UniversityList
     $query->whereHas('getUniversity', function ($subQuery) use ($destination) {
       $subQuery->where('destination_id', $destination->id);
     });
+    $query->whereHas('getUniversity', function ($subQuery) use ($destination) {
+      $subQuery->where('status', 1);
+    });
 
     if (session()->has('FilterState')) {
       $query->whereHas('getUniversity', function ($subQuery) {
