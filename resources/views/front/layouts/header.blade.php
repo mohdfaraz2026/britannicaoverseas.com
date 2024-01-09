@@ -44,7 +44,7 @@ display: none;
 </ul>
 </li-->
 
-<li class="mega-dropdown"><a href="">Courses<span class="submenu-indicator"></span></a>
+<li class="mega-dropdown"><a>Courses<span class="submenu-indicator"></span></a>
 <ul class="nav-dropdown nav-submenu mega-dropdown-menu">
 <div class="row">
 <div class="col-md-4">
@@ -78,7 +78,7 @@ learning</a></li>
 </ul>
 </li>
 
-<li class="mega-dropdown"><a href="">Study Destination<span class="submenu-indicator"></span></a>
+<li class="mega-dropdown"><a>Study Destination<span class="submenu-indicator"></span></a>
 <ul class="nav-dropdown nav-submenu mega-dropdown-menu">
 <div class="row">
 <div class="col-md-4">
