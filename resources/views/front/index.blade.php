@@ -3,41 +3,6 @@
   @include('front.layouts.static_page_meta_tag')
 @endpush
 @section('main-section')
-  <style>
-    .sItems {
-      width: 100%;
-      height: 118px;
-      overflow: auto;
-      top: 0px;
-    }
-
-    .sItems ul {}
-
-    .sItems ul li {
-      border-bottom: 1px solid #eee;
-    }
-
-    .sItems ul li.active {
-      font-size: 15px;
-      text-align: left;
-      padding: 8px 15px;
-      display: block;
-      background: #ff57221c;
-      color: #da0b4e;
-      text-transform: uppercase;
-      font-weight: 600;
-    }
-
-    .sItems ul li a {
-      padding: 8px 15px;
-      display: block
-    }
-
-    .sItems ul li a:hover {
-      background: #da0b4e;
-      color: #fff
-    }
-  </style>
   <!-- Top header-->
   <!-- Content -->
   <!-- ============================ Hero Banner  Start================================== -->
@@ -51,7 +16,9 @@
     <div class="container text-center" style="position:absolute">
       <div class="hero-caption mb-2">
         <h1 class="big-header-capt cl_2 mb-0">Britannica Overseas Education Your Gateway to Global Education</h1>
-        <p class="text-center">Welcome to Britannica Overseas Education, your trusted partner in realizing your dreams of pursuing world-class education. We take immense pride in being the bridge that connects you to an array of global opportunities in education.</p>
+        <p class="text-center">Welcome to Britannica Overseas Education, your trusted partner in realizing your dreams of
+          pursuing world-class education. We take immense pride in being the bridge that connects you to an array of
+          global opportunities in education.</p>
       </div>
       <!-- Type -->
       <div class="row justify-content-center">
@@ -65,7 +32,7 @@
                       {{-- <input type="file" capture="enviroment" accept="image/*"> --}}
                       <input type="text" id="search" class="form-control"
                         placeholder="Search Universities and programs" />
-                      <img src="{{ url('front/') }}/assets/img/search.svg" class="search-icon" alt="" />
+                      <img data-src="{{ asset('front/') }}/assets/img/search.svg" class="search-icon" alt="" />
                     </div>
                   </div>
                 </div>
@@ -116,7 +83,8 @@
             </div>
             <div class="trips_detail">
               <h4>8 Glorious Years</h4>
-              <p>With years of expertise, we have established ourselves as a reliable and all-encompassing provider of educational services.</p>
+              <p>With years of expertise, we have established ourselves as a reliable and all-encompassing provider of
+                educational services.</p>
             </div>
           </div>
         </div>
@@ -128,7 +96,8 @@
             </div>
             <div class="trips_detail">
               <h4>Partner of over 1200 Universities</h4>
-              <p>We take immense pride in being the bridge that connects you to an array of global opportunities in education.</p>
+              <p>We take immense pride in being the bridge that connects you to an array of global opportunities in
+                education.</p>
             </div>
           </div>
         </div>
@@ -140,7 +109,8 @@
             </div>
             <div class="trips_detail">
               <h4>50+ Global Offices (Own + Franchise)</h4>
-              <p>We are dedicated to assisting students from every corner of the globe in realizing and accomplishing their academic aspirations.</p>
+              <p>We are dedicated to assisting students from every corner of the globe in realizing and accomplishing
+                their academic aspirations.</p>
             </div>
           </div>
         </div>
@@ -168,52 +138,72 @@
         <div class="item singles_item" style="height:400px;">
           <i class="fas fa-pen-fancy"></i>
           <h4>Register Yourself / Sign Up</h4>
-          <p>Ready to begin your academic journey? Our educational counseling services are tailored to empower you with the confidence and clarity needed to achieve your goals—just register for a counseling session with us to get started.</p>
+          <p>Ready to begin your academic journey? Our educational counseling services are tailored to empower you with
+            the confidence and clarity needed to achieve your goals—just register for a counseling session with us to get
+            started.</p>
         </div>
         <div class="item singles_item" style="height:400px;">
           <i class="fas fa-comment fa-comments"></i>
           <h4>Test Preparation</h4>
-          <p>Standardized test preparation is a pivotal component of your study abroad path, and our counselors are wholly committed to your success. We start by evaluating your academic history, English skills, and your chosen universities' criteria to identify the ideal tests for you.</p>
+          <p>Standardized test preparation is a pivotal component of your study abroad path, and our counselors are wholly
+            committed to your success. We start by evaluating your academic history, English skills, and your chosen
+            universities' criteria to identify the ideal tests for you.</p>
         </div>
         <div class="item singles_item" style="height:400px;">
           <i class="fas fa-file-alt"></i>
           <h4>Academic Planning for Goal Clarity</h4>
-          <p>Once we've established your educational objectives, we assist you in selecting the right academic programs, universities, and countries that align with your goals, providing the clarity you need for informed decisions about study options, scholarships, and career prospects.</p>
+          <p>Once we've established your educational objectives, we assist you in selecting the right academic programs,
+            universities, and countries that align with your goals, providing the clarity you need for informed decisions
+            about study options, scholarships, and career prospects.</p>
         </div>
         <div class="item singles_item" style="height:400px;">
           <i class="fas fa-building"></i>
           <h4>University Shortlist</h4>
-          <p>Our mission is to empower you with the knowledge and guidance needed to craft a tailored university shortlist that aligns with your academic and career aspirations, recognizing the uniqueness of your dreams and supporting you on this exciting journey.</p>
+          <p>Our mission is to empower you with the knowledge and guidance needed to craft a tailored university shortlist
+            that aligns with your academic and career aspirations, recognizing the uniqueness of your dreams and
+            supporting you on this exciting journey.</p>
         </div>
         <div class="item singles_item" style="height:400px;">
           <i class="fas fa-folder-open"></i>
           <h4>Document Guidance</h4>
-          <p>Embarking on the journey of applying to international universities entails a meticulous documentation process, from providing document guidance to crafting outstanding SOPs, LORs, and resumes, we're your partners in this essential endeavor.</p>
+          <p>Embarking on the journey of applying to international universities entails a meticulous documentation
+            process, from providing document guidance to crafting outstanding SOPs, LORs, and resumes, we're your partners
+            in this essential endeavor.</p>
         </div>
         <div class="item singles_item" style="height:400px;">
           <i class="fas fa-address-card"></i>
           <h4>Application Submission and Tracking</h4>
-          <p>Our counselors ensure the smooth submission of your university applications with well-organized and punctual document submissions, supported by our user-friendly real-time application tracking system to maintain accuracy and meet deadlines.</p>
+          <p>Our counselors ensure the smooth submission of your university applications with well-organized and punctual
+            document submissions, supported by our user-friendly real-time application tracking system to maintain
+            accuracy and meet deadlines.</p>
         </div>
         <div class="item singles_item" style="height:400px;">
           <i class="fas fa-wallet"></i>
           <h4>Finances Planning</h4>
-          <p>Beyond academic dreams, studying abroad demands sound financial planning. Our counselors help with financial assessments, scholarship exploration, application guidance, budgeting, loan advice, and continuous support throughout your educational journey.</p>
+          <p>Beyond academic dreams, studying abroad demands sound financial planning. Our counselors help with financial
+            assessments, scholarship exploration, application guidance, budgeting, loan advice, and continuous support
+            throughout your educational journey.</p>
         </div>
         <div class="item singles_item" style="height:400px;">
           <i class="fas fa-passport"></i>
           <h4>Effortless Visa Support</h4>
-          <p>Visa application is a pivotal part of your study abroad journey, and our seasoned counselors are here to ensure a seamless process. We offer Visa Guidance, Application Support, and Interview Preparation to make your transition as smooth as possible.</p>
+          <p>Visa application is a pivotal part of your study abroad journey, and our seasoned counselors are here to
+            ensure a seamless process. We offer Visa Guidance, Application Support, and Interview Preparation to make your
+            transition as smooth as possible.</p>
         </div>
         <div class="item singles_item" style="height:400px;">
           <i class="fas fa-plane-departure"></i>
           <h4>Post Visa Support</h4>
-          <p>Our dedication extends beyond the visa; we're here to support you through your entire study abroad journey, providing Pre-Departure Briefing, Cultural Integration, and Ongoing Assistance. Your success and well-being remain our foremost concerns.</p>
+          <p>Our dedication extends beyond the visa; we're here to support you through your entire study abroad journey,
+            providing Pre-Departure Briefing, Cultural Integration, and Ongoing Assistance. Your success and well-being
+            remain our foremost concerns.</p>
         </div>
         <div class="item singles_item" style="height:400px;">
           <i class="fas fa-headphones-alt"></i>
           <h4>Talk to Counselor</h4>
-          <p>Unlock the power of personalized guidance, steering students toward their dreams in international education. Whether it's choosing studies, scholarships, or careers, our counseling sessions illuminate the path to informed decisions</p>
+          <p>Unlock the power of personalized guidance, steering students toward their dreams in international education.
+            Whether it's choosing studies, scholarships, or careers, our counseling sessions illuminate the path to
+            informed decisions</p>
         </div>
       </div>
     </div>
@@ -227,7 +217,13 @@
             <div class="sec-heading">
               <h2>Few <span class="theme-cl1">Facts</span> About Us</h2>
             </div>
-            <p>Britannica Overseas Education is your gateway to international education on a global stage. With over 8 years of expertise, we have established ourselves as a reliable and all-encompassing provider of educational services. We are dedicated to assisting students from every corner of the globe in realizing and accomplishing their academic aspirations. Our team of experienced consultants deeply comprehends the profound impact of education as a transformative experience. We provide customized guidance to aid you in selecting the perfect program and institution, streamlining the application procedure, and guaranteeing a smooth transition to your overseas studies.</p>
+            <p>Britannica Overseas Education is your gateway to international education on a global stage. With over 8
+              years of expertise, we have established ourselves as a reliable and all-encompassing provider of educational
+              services. We are dedicated to assisting students from every corner of the globe in realizing and
+              accomplishing their academic aspirations. Our team of experienced consultants deeply comprehends the
+              profound impact of education as a transformative experience. We provide customized guidance to aid you in
+              selecting the perfect program and institution, streamlining the application procedure, and guaranteeing a
+              smooth transition to your overseas studies.</p>
             <div class="cource_facts">
               <ul>
                 <li><span class="theme-cl1">500+</span>Universities</li>
@@ -240,47 +236,13 @@
           </div>
         </div>
         <div class="col-lg-6 col-md-6 col-sm-12">
-          <div class="list_facts_wrap_img"><img src="{{ url('front/') }}/assets/img/edu_2.png" class="img-fluid"
+          <div class="list_facts_wrap_img"><img data-src="{{ url('front/') }}/assets/img/edu_2.png" class="img-fluid"
               alt="">
           </div>
         </div>
       </div>
     </div>
   </section>
-
-  <!--<section class="strengths pb-0">-->
-  <!--  <div class="container">-->
-  <!--    <div class="row">-->
-  <!--      <div class="col-lg-12 col-sm-12 text-center">-->
-  <!--        <h2>Our Core Strengths</h2>-->
-  <!--      </div>-->
-  <!--    </div>-->
-
-  <!--    <div class="row mt-3">-->
-  <!--      <div class="col-lg-4 text-center">-->
-  <!--        <h3 class="orange">700+</h3>-->
-  <!--        <h4>Global University Tie Ups</h4>-->
-  <!--        <p class="text-center">Our students aren’t just pursuing their higher education, but their dreams and ambitions-->
-  <!--          in eminent universities across the globe</p>-->
-  <!--      </div>-->
-
-  <!--      <div class="col-lg-4 text-center">-->
-  <!--        <h3 class="green">65+</h3>-->
-  <!--        <h4>Offices across the Globe</h4>-->
-  <!--        <p class="text-center">We’re growing, we’re expanding and we’re doing that fast! Join the fastest growing-->
-  <!--          EdTech brand in South and South-East Asia.</p>-->
-  <!--      </div>-->
-
-  <!--      <div class="col-lg-4 text-center">-->
-  <!--        <h3 class="blue">25+</h3>-->
-  <!--        <h4>Years of Industry Presence</h4>-->
-  <!--        <p class="text-center">With over two decades of industry expertise, we know what’s best for you and that makes-->
-  <!--          us really good at what we do!</p>-->
-  <!--      </div>-->
-  <!--    </div>-->
-
-  <!--  </div>-->
-  <!--</section>-->
 
   <section class="bg-light-1 pb-0">
     <div class="container">
@@ -296,8 +258,9 @@
           <div class="col-lg-7">
             <div class="about-short">
               <h3> Services For <b class="theme-cl1">Students</b></h3>
-              <p class="mb-4">Our services are designed to be comprehensive, empowering you to navigate every step of the
-study abroad journey with confidence and success.</p>
+              <p class="mb-4">Our services are designed to be comprehensive, empowering you to navigate every step of
+                the
+                study abroad journey with confidence and success.</p>
 
               <h5 class="mb-3">Offerings</h5>
               <span class="list_facts">
@@ -327,8 +290,8 @@ study abroad journey with confidence and success.</p>
           </div>
 
           <div class="col-lg-5">
-            <div class="list_facts_wrap_img"><img src="{{ url('front/') }}/assets/img/student2.png" class="img-fluid"
-                alt="">
+            <div class="list_facts_wrap_img"><img data-src="{{ url('front/') }}/assets/img/student2.png"
+                class="img-fluid" alt="">
             </div>
           </div>
         </div>
@@ -338,15 +301,16 @@ study abroad journey with confidence and success.</p>
         <div class="row align-items-center">
 
           <div class="col-lg-5">
-            <div class="list_facts_wrap_img"><img src="{{ url('front/') }}/assets/img/partners.png" class="img-fluid"
-                alt="">
+            <div class="list_facts_wrap_img"><img data-src="{{ url('front/') }}/assets/img/partners.png"
+                class="img-fluid" alt="">
             </div>
           </div>
 
           <div class="col-lg-7">
             <div class="about-short">
               <h3>Services For <b class="theme-cl1">Partners</b></h3>
-              <p class="mb-4"><em><b>"Your Success is Our Only Benchmark"</b></em> Partner with our experts and cutting-edge tech solutions to discover their game-changing impact on your business.</p>
+              <p class="mb-4"><em><b>"Your Success is Our Only Benchmark"</b></em> Partner with our experts and
+                cutting-edge tech solutions to discover their game-changing impact on your business.</p>
 
               <h5 class="mb-3">Offerings</h5>
               <span class="list_facts">
@@ -383,7 +347,9 @@ study abroad journey with confidence and success.</p>
           <div class="col-lg-7">
             <div class="about-short">
               <h3>Services For <b class="theme-cl1">Franchisees</b></h3>
-              <p class="mb-4">At Britannica Overseas Education, we understand the unique needs and challenges faced by our franchisees. We are dedicated to providing comprehensive support and resources to ensure your success as a franchise partner.</p>
+              <p class="mb-4">At Britannica Overseas Education, we understand the unique needs and challenges faced by
+                our franchisees. We are dedicated to providing comprehensive support and resources to ensure your success
+                as a franchise partner.</p>
 
               <h5 class="mb-3">Offerings</h5>
               <span class="list_facts">
@@ -413,8 +379,8 @@ study abroad journey with confidence and success.</p>
           </div>
 
           <div class="col-lg-5">
-            <div class="list_facts_wrap_img"><img src="{{ url('front/') }}/assets/img/franchise.png" class="img-fluid"
-                alt="">
+            <div class="list_facts_wrap_img"><img data-src="{{ url('front/') }}/assets/img/franchise.png"
+                class="img-fluid" alt="">
             </div>
           </div>
 
@@ -425,7 +391,7 @@ study abroad journey with confidence and success.</p>
         <div class="row align-items-center">
 
           <div class="col-lg-5">
-            <div class="list_facts_wrap_img"><img src="{{ url('front/') }}/assets/img/university2.png"
+            <div class="list_facts_wrap_img"><img data-src="{{ url('front/') }}/assets/img/university2.png"
                 class="img-fluid" alt="">
             </div>
           </div>
@@ -433,7 +399,9 @@ study abroad journey with confidence and success.</p>
           <div class="col-lg-7">
             <div class="about-short">
               <h3>Services For <b class="theme-cl1">Universities</b></h3>
-              <p class="mb-4">At Britannica Overseas Education, we take pride in being a bridge between universities and international students. Our dedication to facilitating academic pursuits has made us a reliable partner for universities worldwide.</p>
+              <p class="mb-4">At Britannica Overseas Education, we take pride in being a bridge between universities
+                and international students. Our dedication to facilitating academic pursuits has made us a reliable
+                partner for universities worldwide.</p>
 
               <h5 class="mb-3">Assistances</h5>
               <span class="list_facts">
@@ -482,7 +450,8 @@ study abroad journey with confidence and success.</p>
           @foreach ($destinations as $row)
             <div class="singles_items">
               <div class="card shadow-0 mb-0">
-                <img src="{{ asset($row->thumbnail_path) }}" class="img-fluid" alt="{{ $row->destination_name }}">
+                <img data-src="{{ asset($row->thumbnail_path) }}" class="img-fluid"
+                  alt="{{ $row->destination_name }}">
                 <div class="card-header bg-light border-0 pl-4 pr-4">
                   <h4 class="text-center" style="font-size:15px; font-weight:600;">Study in
                     {{ $row->destination_name }}</h4>
@@ -572,7 +541,8 @@ study abroad journey with confidence and success.</p>
               <h4 class="bl-title">National Health Service (NHS) In UK</h4>
             </div>
             <div class="cources_info_style3">
-              <p class="mb-0">NHS—The National Health Service is the United Kingdom’s publicly funded healthcare system. NHS UK stands for the National Health Service of the United Kingdom...</p>
+              <p class="mb-0">NHS—The National Health Service is the United Kingdom’s publicly funded healthcare
+                system. NHS UK stands for the National Health Service of the United Kingdom...</p>
             </div>
             <div class="education_block_footer align-items-center p-3">
               <div class="education_block_author"><a href="exam/nhs/overview" class="card-btn">Click more info <i
@@ -605,7 +575,8 @@ study abroad journey with confidence and success.</p>
               <h4 class="bl-title">Occupational English Test</h4>
             </div>
             <div class="cources_info_style3">
-              <p class="mb-0">OET Test is considered as a verification of the candidate’s ability to communicate effectively in different organizations including Hospitals & Universities.</p>
+              <p class="mb-0">OET Test is considered as a verification of the candidate’s ability to communicate
+                effectively in different organizations including Hospitals & Universities.</p>
             </div>
             <div class="education_block_footer align-items-center p-3">
               <div class="education_block_author"><a href="exam/oet/overview" class="card-btn">Click more info <i
@@ -727,7 +698,7 @@ study abroad journey with confidence and success.</p>
                       <div class="singles_items">
                         <div class="education_block_grid style_2">
                           <div class="education_block_thumb n-shadow">
-                            <a href="{{ url($row->slug) }}"><img src="{{ asset($row->thumbnail_path) }}"
+                            <a href="{{ url($row->slug) }}"><img data-src="{{ asset($row->thumbnail_path) }}"
                                 class="article-img" alt="{{ $row->title }}"></a>
                             <div class="cources_price">{{ $row->getCategory->category_name }}</div>
                           </div>
@@ -760,8 +731,8 @@ study abroad journey with confidence and success.</p>
     </div>
   </section>
   <!-- ============================== Start Newsletter ================================== -->
-  <section class="bg-cover newsletter inverse-theme"
-    style="background:url({{ url('/front/') }}/assets/img/bg-sv.svg);" data-overlay="9">
+  <section class="bg-cover newsletter inverse-theme" style="background:url({{ url('/front/') }}/assets/img/bg-sv.svg);"
+    data-overlay="9">
     <div class="container">
       <div class="row justify-content-center">
         <div class="col-lg-7 col-md-8 col-sm-12">

@@ -3,42 +3,6 @@
   @include('front.layouts.dynamic_page_meta_tag')
 @endpush
 @section('main-section')
-  <style>
-    .sItems {
-      width: 100%;
-      height: 118px;
-      overflow: auto;
-      top: 0px;
-    }
-
-    .sItems ul {}
-
-    .sItems ul li {
-      border-bottom: 1px solid #eee;
-      text-align: left
-    }
-
-    .sItems ul li.active {
-      font-size: 15px;
-      text-align: left;
-      padding: 8px 15px;
-      display: block;
-      background: #ff57221c;
-      color: #da0b4e;
-      text-transform: uppercase;
-      font-weight: 600;
-    }
-
-    .sItems ul li a {
-      padding: 8px 15px;
-      display: block
-    }
-
-    .sItems ul li a:hover {
-      background: #da0b4e;
-      color: #fff
-    }
-  </style>
   <!-- Content -->
   <!-- ============================ Hero Banner  Start================================== -->
   <div class="image-cover hero_banner hero-inner-2 shadow rlt" data-overlay="7">
@@ -46,8 +10,6 @@
       <div class="singles_items" data-overlay="7">
 
       </div>
-      <!--<div class="singles_items" style="background:url({{ url('/front/') }}/assets/img/banner-3.jpg) no-repeat;"-->
-      <!--  data-overlay="7"></div>-->
     </div>
     <div class="container text-center" style="position:absolute">
       <div class="hero-caption mb-2">
@@ -64,7 +26,7 @@
                     <div class="input-with-icon">
                       <input type="text" id="search" class="form-control"
                         placeholder="Search Universities and programs" />
-                      <img src="{{ url('front/') }}/assets/img/search.svg" class="search-icon" alt="search icon" />
+                      <img data-src="{{ url('front/') }}/assets/img/search.svg" class="search-icon" alt="search icon" />
                     </div>
                   </div>
                 </div>
@@ -116,7 +78,7 @@
               </div>
               <div class="author">
                 <div class="img-div">
-                  <img src="{{ userIcon($destination->getUser->profile_picture ?? null) }}"
+                  <img data-src="{{ userIcon($destination->getUser->profile_picture ?? null) }}"
                     alt="{{ $destination->getUser->name ?? 'Author' }}"><i class="fa fa-check-circle"></i>
                 </div>
                 <div class="cont-div">
@@ -204,7 +166,7 @@
               <div class="item singles_item">
                 <a href="{{ url($destination->destination_slug . '/' . $row->state_slug . '-universities') }}">
                   <div class="fuc-box justify-content-center">
-                    <span><img src="{{ url('front/') }}/assets/img/city-icon.png" alt="city name"></span>
+                    <span><img data-src="{{ url('front/') }}/assets/img/city-icon.png" alt="city name"></span>
                     <p>{{ $row->state }} <i class="fa fa-angle-right float-right"></i></p>
                   </div>
                 </a>
@@ -233,7 +195,7 @@
               <div class="courses">
                 <a
                   href="{{ url($destination->destination_slug . '/' . $row->getCategory->category_slug . '-universities') }}">
-                  <img src="{{ categoryIcon($row->getCategory->icon_path) }}" alt="icon" height="40"
+                  <img data-src="{{ categoryIcon($row->getCategory->icon_path) }}" alt="icon" height="40"
                     width="40">
                   <span>{{ $row->getCategory->category_name }}</span>
                 </a>
@@ -338,7 +300,7 @@
           </div>
         </div>
         <div class="col-lg-4 col-md-4 col-sm-12">
-          <div class="list_facts_wrap_img"><img src="{{ url('front/') }}/assets/img/online.jpg" class="img-fluid"
+          <div class="list_facts_wrap_img"><img data-src="{{ url('front/') }}/assets/img/online.jpg" class="img-fluid"
               alt="Talk to Counsellor">
           </div>
         </div>
@@ -368,8 +330,9 @@
                   <div class="image-cover ed_detail_head lg p-3 mb-3"
                     style="background:url({{ universityBanner($row->banner_path) }});" data-overlay="8">
                     <div class="row align-items-center justify-content-center">
-                      <div class="col-lg-3 col-md-3 col-sm-4 col-4"><img src="{{ universityLogo($row->logo_path) }}"
-                          class="img-fluid circle" alt="{{ $row->name }} Logo"></div>
+                      <div class="col-lg-3 col-md-3 col-sm-4 col-4"><img
+                          data-src="{{ universityLogo($row->logo_path) }}" class="img-fluid circle"
+                          alt="{{ $row->name }} Logo"></div>
                       <div class="col-lg-9 col-md-9 col-sm-12 col-12">
                         <div class="ed_detail_wrap light">
                           <div class="ed_header_caption mt-0 mb-0">
@@ -417,7 +380,7 @@
             <div class="singles_items">
               <div class="instructor_wrap">
                 <div class="instructor_thumb">
-                  <img src="{{ url('front/') }}/img/404.png" class="img-fluid"
+                  <img data-src="{{ url('front/') }}/img/404.png" class="img-fluid"
                     alt="gaurav yadav education counsellor"></a>
                 </div>
                 <div class="instructor_caption">
@@ -435,7 +398,7 @@
             <div class="singles_items">
               <div class="instructor_wrap">
                 <div class="instructor_thumb">
-                  <img src="{{ url('front/') }}/img/404.png" class="img-fluid"
+                  <img data-src="{{ url('front/') }}/img/404.png" class="img-fluid"
                     alt="gaurav yadav education counsellor"></a>
                 </div>
                 <div class="instructor_caption">
@@ -453,7 +416,7 @@
             <div class="singles_items">
               <div class="instructor_wrap">
                 <div class="instructor_thumb">
-                  <img src="{{ url('front/') }}/img/404.png" class="img-fluid"
+                  <img data-src="{{ url('front/') }}/img/404.png" class="img-fluid"
                     alt="gaurav yadav education counsellor"></a>
                 </div>
                 <div class="instructor_caption">
@@ -471,7 +434,7 @@
             <div class="singles_items">
               <div class="instructor_wrap">
                 <div class="instructor_thumb">
-                  <img src="{{ url('front/') }}/img/404.png" class="img-fluid"
+                  <img data-src="{{ url('front/') }}/img/404.png" class="img-fluid"
                     alt="gaurav yadav education counsellor"></a>
                 </div>
                 <div class="instructor_caption">
@@ -489,7 +452,7 @@
             <div class="singles_items">
               <div class="instructor_wrap">
                 <div class="instructor_thumb">
-                  <img src="{{ url('front/') }}/img/404.png" class="img-fluid"
+                  <img data-src="{{ url('front/') }}/img/404.png" class="img-fluid"
                     alt="gaurav yadav education counsellor"></a>
                 </div>
                 <div class="instructor_caption">
@@ -543,8 +506,8 @@
 
                   @foreach ($universities as $row)
                     <tr>
-                      <td width="60" class="d-none d-sm-block"><img src="{{ universityLogo($row->logo_path) }}"
-                          alt="{{ $row->name }} Logo">
+                      <td width="60" class="d-none d-sm-block"><img
+                          data-src="{{ universityLogo($row->logo_path) }}" alt="{{ $row->name }} Logo">
                       </td>
                       <td><a href="{{ url($row->slug) }}">{{ $row->name }}</a><br><br>
                         <a href="{{ url($row->slug . '/courses') }}">VIEW ALL COURSES <i
@@ -599,7 +562,7 @@
                           <div class="education_block_grid style_2">
                             <div class="education_block_thumb n-shadow">
                               <a href="{{ url($row->slug) }}">
-                                <img src="{{ asset($row->thumbnail_path) }}" class="img-fluid"
+                                <img data-src="{{ asset($row->thumbnail_path) }}" class="img-fluid"
                                   alt="{{ $row->title }}">
                               </a>
                               <div class="cources_price">{{ $row->getCategory->category_name }}</div>
@@ -660,7 +623,8 @@
                           <div class="education_block_grid style_2">
                             <div class="education_block_thumb n-shadow">
                               <a href="{{ url($destination->destination_slug . '/articles/' . $row->page_url) }}">
-                                <img src="{{ asset($row->image_path) }}" class="img-fluid" alt="{{ $row->title }}">
+                                <img data-src="{{ asset($row->image_path) }}" class="img-fluid"
+                                  alt="{{ $row->title }}">
                               </a>
                               {{-- <div class="cources_price">{{ $row->getCategory->category_name }}</div> --}}
                             </div>
@@ -726,7 +690,7 @@
       //alert(`${start_date} ${to}`);
       if (keyword != '') {
         return new Promise(function(resolve, reject) {
-          //$('#countLeadBtn').text('Fetching...');
+          $('#searchBtn').text('Searching...');
           setTimeout(() => {
             $.ajax({
               url: "{{ url('common/search-university-and-program') }}",
@@ -737,12 +701,14 @@
               success: function(data) {
                 //alert(data);
                 $(".sItems").show();
-                $(".sItemsUl")(data);
+                $(".sItems").html(data);
+                //$(".sItemsUl").html(data);
+                $('#searchBtn').text('Search');
               }
             }).fail(err => {
               console('Failed');
             });
-          }, 2000);
+          }, 3000);
         });
       } else {
         $("#errsd").text('Please select start date');

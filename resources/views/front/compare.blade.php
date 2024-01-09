@@ -187,7 +187,7 @@
                                   <span>
                                     <div class="WBGridTable-content">
                                       <a href="{{ url($row->getUniversity->slug) }}" target="_blank">
-                                        <img src="{{ asset($row->getUniversity->logo_path) }}" alt="Logo" />
+                                        <img data-src="{{ asset($row->getUniversity->logo_path) }}" alt="Logo" />
                                       </a>
                                     </div>
                                   </span>

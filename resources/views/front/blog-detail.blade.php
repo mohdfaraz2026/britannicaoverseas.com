@@ -103,7 +103,7 @@
                 <ul>
                   <li class="article_comments_wrap">
                     <article>
-                      <div class="article_comments_thumb"><img src="{{ url('front/') }}/assets/img/user-1.jpg" alt="">
+                      <div class="article_comments_thumb"><img data-src="{{ url('front/') }}/assets/img/user-1.jpg" alt="">
                       </div>
                       <div class="comment-details">
                         <div class="comment-meta">
@@ -127,7 +127,7 @@
                     <ul class="children">
                       <li class="article_comments_wrap">
                         <article>
-                          <div class="article_comments_thumb"><img src="{{ url('front/') }}/assets/img/user-2.jpg"
+                          <div class="article_comments_thumb"><img data-src="{{ url('front/') }}/assets/img/user-2.jpg"
                               alt=""></div>
                           <div class="comment-details">
                             <div class="comment-meta">
@@ -151,7 +151,7 @@
                         <ul class="children">
                           <li class="article_comments_wrap">
                             <article>
-                              <div class="article_comments_thumb"><img src="{{ url('front/') }}/assets/img/user-4.jpg"
+                              <div class="article_comments_thumb"><img data-src="{{ url('front/') }}/assets/img/user-4.jpg"
                                   alt=""></div>
                               <div class="comment-details">
                                 <div class="comment-meta">
@@ -179,7 +179,7 @@
                   </li>
                   <li class="article_comments_wrap">
                     <article>
-                      <div class="article_comments_thumb"><img src="{{ url('front/') }}/assets/img/user-5.jpg" alt="">
+                      <div class="article_comments_thumb"><img data-src="{{ url('front/') }}/assets/img/user-5.jpg" alt="">
                       </div>
                       <div class="comment-details">
                         <div class="comment-meta">
@@ -254,7 +254,7 @@
 
               @foreach ($blogs as $row)
                 <li>
-                  <span class="left"><img src="{{ asset($row->thumbnail_path) }}" alt="{{ $row->title }}"
+                  <span class="left"><img data-src="{{ asset($row->thumbnail_path) }}" alt="{{ $row->title }}"
                       class=""></span>
                   <span class="right">
                     <a class="feed-title" href="{{ url($row->slug) }}">{{ $row->title }}</a>

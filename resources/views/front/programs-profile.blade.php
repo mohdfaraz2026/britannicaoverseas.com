@@ -276,7 +276,7 @@
                                   <div class="row align-items-center mb-2">
                                     <div class="col-3 pr-0">
                                       <div class="path-img border-primary border rounded">
-                                        <img src="{{ asset($tu->logo_path) }}" class="img-fluid rounded"
+                                        <img data-src="{{ asset($tu->logo_path) }}" class="img-fluid rounded"
                                           alt="">
                                       </div>
                                     </div>
@@ -332,7 +332,7 @@
                 <div class="learnup-list">
                   <div class="learnup-list-thumb">
                     <a href="{{ url($uni->slug) }}">
-                      <img src="{{ asset($uni->logo_path) }}" class="img-fluid" alt="{{ $uni->name }}">
+                      <img data-src="{{ asset($uni->logo_path) }}" class="img-fluid" alt="{{ $uni->name }}">
                     </a>
                   </div>
                   <div class="learnup-list-caption">

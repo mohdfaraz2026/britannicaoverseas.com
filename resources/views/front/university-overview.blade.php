@@ -127,8 +127,8 @@
                           <div class="courses b-all">
                             <a
                               href="{{ url($university->slug . '/' . $row->getCategory->category_slug . '-universities') }}">
-                              <img src="{{ categoryIcon($row->getCategory->icon_path) }}" alt="icon" height="40"
-                                width="40">
+                              <img data-src="{{ categoryIcon($row->getCategory->icon_path) }}" alt="icon"
+                                height="40" width="40">
                               <span>{{ $row->getCategory->category_name }}</span>
                             </a>
                           </div>
@@ -163,7 +163,7 @@
                             <div class="course_overlay_cat_thumb">
                               <a href="{{ asset($g->image_path) }}" class="fancybox" data-fancybox="gallery"
                                 data-caption="Image title type here">
-                                <img src="{{ asset($g->image_path) }}" class="img-fluid" alt="{{ $g->title }}">
+                                <img data-src="{{ asset($g->image_path) }}" class="img-fluid" alt="{{ $g->title }}">
                               </a>
                             </div>
                           </div>
@@ -234,7 +234,7 @@
                                   <div class="row align-items-center mb-2">
                                     <div class="col-3 pr-0">
                                       <div class="path-img border-primary border rounded">
-                                        <img src="{{ asset($tu->logo_path) }}" class="img-fluid rounded"
+                                        <img data-src="{{ asset($tu->logo_path) }}" class="img-fluid rounded"
                                           alt="">
                                       </div>
                                     </div>
@@ -280,7 +280,7 @@
               <div class="learnup-list">
                 <div class="learnup-list-thumb">
                   <a href="{{ url($uni->slug) }}">
-                    <img src="{{ asset($uni->logo_path) }}" class="img-fluid" alt="{{ $uni->name }}">
+                    <img data-src="{{ asset($uni->logo_path) }}" class="img-fluid" alt="{{ $uni->name }}">
                   </a>
                 </div>
                 <div class="learnup-list-caption">

@@ -40,7 +40,7 @@
                 <div class="card mb-3 p-4">
 
                   <div class="row align-items-center">
-                    <div class="col-md-3"><img src="{{ userIcon($author->profile_picture) }}"
+                    <div class="col-md-3"><img data-src="{{ userIcon($author->profile_picture) }}"
                         class="rounded img-fluid mb-4"></div>
                     <div class="col-md-9">
                       <h4 class="b-b pb-2 theme-cl">Highlights</h4>
@@ -101,7 +101,8 @@
                           <div class="education_block_grid style_2">
                             <div class="education_block_thumb n-shadow">
                               <a href="{{ url($row->slug) }}">
-                                <img src="{{ asset($row->thumbnail_path) }}" class="img-fluid" alt="{{ $row->title }}">
+                                <img data-src="{{ asset($row->thumbnail_path) }}" class="img-fluid"
+                                  alt="{{ $row->title }}">
                               </a>
                               <div class="cources_price">{{ $row->getCategory->category_name }}</div>
                             </div>

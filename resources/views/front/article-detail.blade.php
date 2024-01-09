@@ -86,7 +86,7 @@
                 <div class="col-8">
                   <div class="new-author">
                     <div class="img-div">
-                      <img src="{{ userIcon($article->getUser->profile_picture ?? null) }}"
+                      <img data-src="{{ userIcon($article->getUser->profile_picture ?? null) }}"
                         alt="{{ $article->getUser->name }}"><i class="fa fa-check-circle"></i>
                     </div>
                     <div class="cont-div">
@@ -99,10 +99,14 @@
               <div class="col-4">
                 <div class="share-button">
                   <div class="share-button__back">
-                    <a class="share__link" href="#" aria-label="Share This Page"><i class="ti-facebook share__icon"></i></a>
-                    <a class="share__link" href="#" aria-label="Share This Page"><i class="ti-twitter share__icon"></i></a>
-                    <a class="share__link" href="#" aria-label="Share This Page"><i class="ti-instagram share__icon"></i></a>
-                    <a class="share__link" href="#" aria-label="Share This Page"><i class="ti-linkedin share__icon"></i></a>
+                    <a class="share__link" href="#" aria-label="Share This Page"><i
+                        class="ti-facebook share__icon"></i></a>
+                    <a class="share__link" href="#" aria-label="Share This Page"><i
+                        class="ti-twitter share__icon"></i></a>
+                    <a class="share__link" href="#" aria-label="Share This Page"><i
+                        class="ti-instagram share__icon"></i></a>
+                    <a class="share__link" href="#" aria-label="Share This Page"><i
+                        class="ti-linkedin share__icon"></i></a>
                   </div>
                   <div class="share-button__front">
                     <p class="share-button__text">Share <i class="fa fa-share-alt"></i></p>
@@ -112,7 +116,7 @@
             </div>
 
             @if ($article->image_path != null)
-              <img src="{{ asset($article->image_path) }}" alt="{{ $article->title }}">
+              <img data-src="{{ asset($article->image_path) }}" alt="{{ $article->title }}">
             @endif
 
             {{-- <a href="#" class="big-center-btn">{{ $exam->exam_name }} Exam Pattern Guide</a> --}}
@@ -120,13 +124,14 @@
             <div class="edu_wraper">
 
               {!! $article->description !!}
-              <a href="https://www.britannicaoverseas.com/book-demo" class="big-center-btn btn-theme text-white rounded"> Enquiry Now</a>
+              <a href="https://www.britannicaoverseas.com/book-demo" class="big-center-btn btn-theme text-white rounded">
+                Enquiry Now</a>
 
               <div id="accordionExample" class="accordion circullum">
                 <div class="card mt-4 mb-4 shadow-0">
                   <div id="headingOne" class="card-header border-0 pl-4 pr-4 bg-light">
-                    <h3 class="mb-0"><a data-toggle="collapse" data-target="#collapseOne"
-                        aria-expanded="false" role="button" aria-controls="collapseOne"
+                    <h3 class="mb-0"><a data-toggle="collapse" data-target="#collapseOne" aria-expanded="false"
+                        role="button" aria-controls="collapseOne"
                         class="d-block position-relative text-dark collapsible-link">Table of
                         Content</a></h3>
                   </div>

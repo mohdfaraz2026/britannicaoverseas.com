@@ -32,7 +32,7 @@ class HomeFc extends Controller
   public function searchUniversity(Request $request)
   {
     $keyword = $request->keyword;
-    $field = DB::table('universities')->where('name', 'LIKE', '%' . $keyword . '%')->get();
+    $field = DB::table('universities')->where('status', 1)->where('name', 'LIKE', '%' . $keyword . '%')->get();
     if ($field->count()) {
       $output = '<ul class="sItemsUl"><li class="active">UNIVERSITIES</li>';
       foreach ($field as $row) {

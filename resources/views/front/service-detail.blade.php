@@ -75,7 +75,7 @@
                 <h2>{{ $row->title }}</h2>
               </div>
               <hr>
-              <img src="{{ asset($row->thumbnail_path) }}" class="img-fluid w-100 mb-3" alt="{{ $row->title }}">
+              <img data-src="{{ asset($row->thumbnail_path) }}" class="img-fluid w-100 mb-3" alt="{{ $row->title }}">
             </div>
           </div>
 

@@ -34,7 +34,7 @@
               <div class="education_block_grid style_2">
                 <div class="education_block_thumb n-shadow">
                   <a href="{{ url($row->slug) }}">
-                    <img src="{{ asset($row->thumbnail_path) }}" class="img-fluid" alt="{{ $row->title }}">
+                    <img data-src="{{ asset($row->thumbnail_path) }}" class="img-fluid" alt="{{ $row->title }}">
                   </a>
                   <div class="cources_price">{{ $row->getCategory->category_name }}</div>
                 </div>

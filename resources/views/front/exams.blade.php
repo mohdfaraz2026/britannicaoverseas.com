@@ -39,7 +39,7 @@
           <div class="col-lg-4 col-md-4 col-sm-6">
             <div class="education_block_grid style_2 mb-4">
               <div class="education_block_thumb n-shadow">
-                <img src="{{ asset($row->thumbnail_path) }}" class="img-fluid" alt="{{ $row->exam_name }}">
+                <img data-src="{{ asset($row->thumbnail_path) }}" class="img-fluid" alt="{{ $row->exam_name }}">
                 <div class="cources_price">{{ $row->exam_name }}</div>
               </div>
               <div class="education_block_body">

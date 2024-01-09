@@ -112,7 +112,7 @@
                 <div class="col-8">
                   <div class="new-author">
                     <div class="img-div">
-                      <img src="{{ userIcon($examtab->getUser->profile_picture ?? null) }}"
+                      <img data-src="{{ userIcon($examtab->getUser->profile_picture ?? null) }}"
                         alt="{{ $examtab->getUser->name }}"><i class="fa fa-check-circle"></i>
                     </div>
                     <div class="cont-div">
@@ -125,10 +125,14 @@
               <div class="col-4">
                 <div class="share-button">
                   <div class="share-button__back">
-                    <a class="share__link" href="#" aria-label="Share This Page"><i class="ti-facebook share__icon"></i></a>
-                    <a class="share__link" href="#" aria-label="Share This Page"><i class="ti-twitter share__icon"></i></a>
-                    <a class="share__link" href="#" aria-label="Share This Page"><i class="ti-instagram share__icon"></i></a>
-                    <a class="share__link" href="#" aria-label="Share This Page"><i class="ti-linkedin share__icon"></i></a>
+                    <a class="share__link" href="#" aria-label="Share This Page"><i
+                        class="ti-facebook share__icon"></i></a>
+                    <a class="share__link" href="#" aria-label="Share This Page"><i
+                        class="ti-twitter share__icon"></i></a>
+                    <a class="share__link" href="#" aria-label="Share This Page"><i
+                        class="ti-instagram share__icon"></i></a>
+                    <a class="share__link" href="#" aria-label="Share This Page"><i
+                        class="ti-linkedin share__icon"></i></a>
                   </div>
                   <div class="share-button__front">
                     <p class="share-button__text">Share <i class="fa fa-share-alt"></i></p>
@@ -138,7 +142,7 @@
             </div>
 
             @if ($examtab->image_path != null)
-              <img src="{{ asset($examtab->image_path) }}" alt="{{ $examtab->heading }}">
+              <img data-src="{{ asset($examtab->image_path) }}" alt="{{ $examtab->heading }}">
             @endif
 
             <a href="{{ url('exam/' . $exam->exam_slug . '/overview') }}" class="big-center-btn">{{ $exam->exam_name }}
@@ -148,13 +152,14 @@
             <div class="edu_wraper">
 
               {!! $examtab->description !!}
-              <a href="https://www.britannicaoverseas.com/book-demo" class="big-center-btn btn-theme text-white rounded"> Enquiry Now</a>
+              <a href="https://www.britannicaoverseas.com/book-demo" class="big-center-btn btn-theme text-white rounded">
+                Enquiry Now</a>
 
               <div id="accordionExample" class="accordion circullum">
                 <div class="card mt-4 mb-4 shadow-0">
                   <div id="headingOne" class="card-header border-0 pl-4 pr-4 bg-light">
-                    <h3 class="mb-0"><a data-toggle="collapse" data-target="#collapseOne"
-                        aria-expanded="false" role="button" aria-controls="collapseOne"
+                    <h3 class="mb-0"><a data-toggle="collapse" data-target="#collapseOne" aria-expanded="false"
+                        role="button" aria-controls="collapseOne"
                         class="d-block position-relative text-dark collapsible-link">Table of
                         Content</a></h3>
                   </div>
@@ -273,7 +278,7 @@
                     @foreach ($destinations as $row)
                       <div class="singles_items">
                         <div class="card shadow-0 mb-0">
-                          <img src="{{ asset($row->thumbnail_path) }}" class="img-fluid"
+                          <img data-src="{{ asset($row->thumbnail_path) }}" class="img-fluid"
                             alt="{{ $row->destination_name }}">
                           <div class="card-header bg-light border-0 pl-4 pr-4">
                             <h4 class="text-center" style="font-size:18px; font-weight:600;">Study in

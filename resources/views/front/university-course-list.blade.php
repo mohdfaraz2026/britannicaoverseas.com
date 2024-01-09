@@ -64,7 +64,7 @@
         <div class="show-more-box-country">
           <div class="text show-more-height">
             <div class="author pt-0">
-              <div class="img-div"><img src="{{ url('front/') }}/assets/img/user-3.jpg" alt=""><i
+              <div class="img-div"><img data-src="{{ url('front/') }}/assets/img/user-3.jpg" alt=""><i
                   class="fa fa-check-circle"></i></div>
               <div class="cont-div"><a href="author.html">Mohd Abdul Rafay</a><span>Updated on - Jan 5, 2023</span></div>
             </div>

@@ -206,7 +206,7 @@
 
                     <div class="row align-items-center">
                       <div class="col-lg-1 col-12">
-                        <img src="{{ asset($row->getUniversity->logo_path) }}" class="w-100"
+                        <img data-src="{{ asset($row->getUniversity->logo_path) }}" class="w-100"
                           alt="{{ $row->getUniversity->name }} Logo">
                       </div>
 

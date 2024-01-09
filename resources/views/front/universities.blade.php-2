@@ -137,7 +137,7 @@
 
                     <div class="row align-items-center">
                       <div class="col-lg-1 col-12">
-                        <img src="{{ asset($row->logo_path) }}" class="w-100" alt="">
+                        <img data-src="{{ asset($row->logo_path) }}" class="w-100" alt="">
                       </div>
 
                       <div class="dashboard_single_course_caption col-lg-11 col-12">
