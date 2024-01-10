@@ -10,6 +10,7 @@ use App\Models\DestinationFaq;
 use App\Models\DynamicPageSeo;
 use App\Models\University;
 use App\Models\UniversityProgram;
+use App\Models\User;
 use Illuminate\Http\Request;
 
 class DestinationFc extends Controller
@@ -36,6 +37,8 @@ class DestinationFc extends Controller
     });
     $categories = $query->get();
 
+    $counsellors = User::where('role', 'counsellor')->get();
+
     $page_url = url()->current();
 
     $wrdseo = ['url' => 'destination-single-page'];
@@ -61,7 +64,7 @@ class DestinationFc extends Controller
 
     $blogs = Blog::limit(9)->orderBy('id', 'desc')->get();
 
-    $data = compact('destination', 'destinations', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path', 'faqs', 'states', 'universities', 'blogs', 'destinationArticles', 'categories');
+    $data = compact('destination', 'destinations', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path', 'faqs', 'states', 'universities', 'blogs', 'destinationArticles', 'categories', 'counsellors');
     return view('front.destination')->with($data);
   }
   public function destinationList(Request $request)

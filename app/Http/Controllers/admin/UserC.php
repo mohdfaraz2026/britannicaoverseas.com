@@ -13,8 +13,9 @@ class UserC extends Controller
 {
   public function index($id = null)
   {
+    $roles = ['Admin' => 'admin', 'Author' => 'author', 'Counsellor' => 'counsellor'];
     $page_no = $_GET['page'] ?? 1;
-    $roles = Role::all();
+    //$roles = Role::all();
     if ($id != null) {
       $sd = User::find($id);
       if (!is_null($sd)) {
@@ -127,6 +128,7 @@ class UserC extends Controller
       'name' => 'required',
       'email' => 'nullable|unique:users,email',
       'mobile' => 'nullable|unique:users,mobile',
+      'role' => 'required',
       'profile_picture' => 'nullable|max:5000|mimes:jpg,jpeg,png,gif',
     ]);
 
@@ -154,7 +156,8 @@ class UserC extends Controller
     $field->username = $request['email'];
     $field->password = Str::random(10);
     $field->mobile = $request['mobile'];
-    $field->role = 'author';
+    $field->role = $request['role'];
+    $field->designation = $request['designation'];
     $field->shortnote = $request['shortnote'];
     $field->highlights = $request['highlights'];
     $field->experiance = $request['experiance'];
@@ -191,7 +194,8 @@ class UserC extends Controller
     $field->username = $request['email'];
     $field->password = Str::random(10);
     $field->mobile = $request['mobile'];
-    $field->role = 'author';
+    $field->role = $request['role'];
+    $field->designation = $request['designation'];
     $field->shortnote = $request['shortnote'];
     $field->highlights = $request['highlights'];
     $field->experiance = $request['experiance'];

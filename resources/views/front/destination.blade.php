@@ -360,119 +360,51 @@
       </div>
     </section>
   @endif
-  <section class="edu_cat_2 cat-3">
-    <div class="container">
+  @if ($counsellors->count() > 0)
+    <section class="edu_cat_2 cat-3">
+      <div class="container">
 
-      <div class="row justify-content-center">
-        <div class="col-lg-12 col-md-12 col-sm-12">
-          <div class="sec-heading">
-            <h2><span class="theme-cl1">Top Counsellors</span> Start Virtual Meeting</h2>
+        <div class="row justify-content-center">
+          <div class="col-lg-12 col-md-12 col-sm-12">
+            <div class="sec-heading">
+              <h2><span class="theme-cl1">Top Counsellors</span> Start Virtual Meeting</h2>
+            </div>
           </div>
         </div>
-      </div>
 
-      <div class="row">
-        <div class="col-lg-12 col-md-12 col-sm-12">
+        <div class="row">
+          <div class="col-lg-12 col-md-12 col-sm-12">
 
-          <div class="four_slide-dots arrow_middle">
+            <div class="four_slide-dots arrow_middle">
 
-            <!-- Single Slide -->
-            <div class="singles_items">
-              <div class="instructor_wrap">
-                <div class="instructor_thumb">
-                  <img data-src="{{ url('front/') }}/img/404.png" class="img-fluid"
-                    alt="gaurav yadav education counsellor"></a>
+              @foreach ($counsellors as $row)
+                <div class="singles_items">
+                  <div class="instructor_wrap">
+                    <div class="instructor_thumb">
+                      <img data-src="{{ userIcon($row->profile_pic) }}" class="img-fluid"
+                        alt="{{ $row->name }} education counsellor"></a>
+                    </div>
+                    <div class="instructor_caption">
+                      <h4>{{ $row->name }}</h4>
+                      <ul class="instructor_info">
+                        <li><i class="ti-tag"></i> {{ $row->designation }}</li>
+                        <li> <i class="ti-tag"></i>{{ $row->experience }}</li>
+                      </ul>
+                      <a href="{{ url('book-demo') }}" class="btn btn-outline-theme">Book Appointment <i
+                          class="ti-arrow-right"></i></a>
+                    </div>
+                  </div>
                 </div>
-                <div class="instructor_caption">
-                  <h4>Gaurav Yadav</h4>
-                  <ul class="instructor_info">
-                    <li><i class="ti-tag"></i> Senior Counsellor</li>
-                    <li> <i class="ti-tag"></i>3+ Years Of Experience</li>
-                  </ul>
-                  <a href="#" class="btn btn-outline-theme">Book Appointment <i class="ti-arrow-right"></i></a>
-                </div>
-              </div>
-            </div>
+              @endforeach
 
-            <!-- Single Slide -->
-            <div class="singles_items">
-              <div class="instructor_wrap">
-                <div class="instructor_thumb">
-                  <img data-src="{{ url('front/') }}/img/404.png" class="img-fluid"
-                    alt="gaurav yadav education counsellor"></a>
-                </div>
-                <div class="instructor_caption">
-                  <h4>Gaurav Yadav</h4>
-                  <ul class="instructor_info">
-                    <li><i class="ti-tag"></i> Senior Counsellor</li>
-                    <li><i class="ti-user"></i> 5+ Years Of Experience</li>
-                  </ul>
-                  <a href="#" class="btn btn-outline-theme">Book Appointment <i class="ti-arrow-right"></i></a>
-                </div>
-              </div>
-            </div>
-
-            <!-- Single Slide -->
-            <div class="singles_items">
-              <div class="instructor_wrap">
-                <div class="instructor_thumb">
-                  <img data-src="{{ url('front/') }}/img/404.png" class="img-fluid"
-                    alt="gaurav yadav education counsellor"></a>
-                </div>
-                <div class="instructor_caption">
-                  <h4>Tanu Makan</h4>
-                  <ul class="instructor_info">
-                    <li><i class="ti-tag"></i> Junior Counsellor</li>
-                    <li><i class="ti-user"></i> 2+ Years Of Experience</li>
-                  </ul>
-                  <a href="#" class="btn btn-outline-theme">Book Appointment <i class="ti-arrow-right"></i></a>
-                </div>
-              </div>
-            </div>
-
-            <!-- Single Slide -->
-            <div class="singles_items">
-              <div class="instructor_wrap">
-                <div class="instructor_thumb">
-                  <img data-src="{{ url('front/') }}/img/404.png" class="img-fluid"
-                    alt="gaurav yadav education counsellor"></a>
-                </div>
-                <div class="instructor_caption">
-                  <h4>Ankit Rajpal</h4>
-                  <ul class="instructor_info">
-                    <li><i class="ti-tag"></i> Senior Counsellor</li>
-                    <li><i class="ti-user"></i>8+ Years Of Experience</li>
-                  </ul>
-                  <a href="#" class="btn btn-outline-theme">Book Appointment <i class="ti-arrow-right"></i></a>
-                </div>
-              </div>
-            </div>
-
-            <!-- Single Slide -->
-            <div class="singles_items">
-              <div class="instructor_wrap">
-                <div class="instructor_thumb">
-                  <img data-src="{{ url('front/') }}/img/404.png" class="img-fluid"
-                    alt="gaurav yadav education counsellor"></a>
-                </div>
-                <div class="instructor_caption">
-                  <h4>Gaurav Yadav</h4>
-                  <ul class="instructor_info">
-                    <li><i class="ti-tag"></i>Senior Counsellor</li>
-                    <li><i class="ti-user"></i> 3+ Years Of Experience</li>
-                  </ul>
-                  <a href="#" class="btn btn-outline-theme">Book Appointment <i class="ti-arrow-right"></i></a>
-                </div>
-              </div>
             </div>
 
           </div>
-
         </div>
-      </div>
 
-    </div>
-  </section>
+      </div>
+    </section>
+  @endif
   @if ($universities->count() > 0)
     <section>
       <div class="container">
