@@ -8,7 +8,7 @@ use App\Models\CourseCategory;
 use App\Models\Level;
 use App\Models\Student;
 use Illuminate\Http\Request;
-use Mail;
+use Illuminate\Support\Facades\Mail;
 
 class BookDemoC extends Controller
 {

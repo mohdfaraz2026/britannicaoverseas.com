@@ -7,7 +7,7 @@ use App\Models\Student;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Validator;
-use Mail;
+use Illuminate\Support\Facades\Mail;
 
 class InquiryController extends Controller
 {

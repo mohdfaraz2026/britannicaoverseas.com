@@ -10,7 +10,7 @@ use App\Models\Level;
 use App\Models\Student;
 use App\Models\UniversityProgram;
 use Illuminate\Http\Request;
-use Mail;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rules\Password;
 
