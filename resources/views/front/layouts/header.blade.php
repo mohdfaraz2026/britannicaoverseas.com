@@ -55,7 +55,7 @@
       <div class="container">
         <nav id="navigation" class="navigation navigation-landscape">
           <div class="nav-header">
-            <a class="nav-brand" href="{{ url('/') }}"><img data-src="{{ url('front/') }}/assets/img/logo.png"
+            <a class="nav-brand" href="{{ url('/') }}"><img src="{{ url('front/') }}/assets/img/logo.png"
                 class="logo" alt="Britannica Overseas Education Logo" /></a>
             <div class="nav-toggle"></div>
           </div>
@@ -64,8 +64,8 @@
               @if (session()->has('studentLoggedIn'))
                 <li class="login_click light"><a href="{{ url('/student/profile/') }}">Profile</a></li>
               @else
-                <li class="login_click light"><a href="{{ url('/') }}/sign-in">Sign in</a></li>
-                <li class="login_click theme-bg"><a href="{{ url('/') }}/sign-up">Sign up</a></li>
+                <li class="login_click light"><a href="{{ url('/') }}/sign-in">Login</a></li>
+                <!--<li class="login_click theme-bg"><a href="{{ url('/') }}/sign-up">Sign up</a></li>-->
               @endif
             </ul>
             <ul class="nav-menu align-to-right">

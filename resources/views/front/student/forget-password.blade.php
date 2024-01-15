@@ -71,7 +71,7 @@
                 @csrf
                 <div class="log_wraps">
                   <div class="log__heads">
-                    <h4 class="mt-0 logs_title">Forgot <span class="theme-cl">Password</span></h4>
+                    <h4 class="mt-0 logs_title">Forgot <span class="theme-cl1">Password</span></h4>
                   </div>
 
                   <div class="form-group">
@@ -93,7 +93,7 @@
                   </div>
 
                   <div class="form-group text-center mb-0">
-                    Are you a already member?&nbsp;&nbsp; <a href="{{ url('sign-in') }}" class="theme-cl">Sign In</a>
+                    Are you a already member?&nbsp;&nbsp; <a href="{{ url('sign-in') }}" class="theme-cl1">Sign In</a>
                   </div>
 
                 </div>

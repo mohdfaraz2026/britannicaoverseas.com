@@ -73,7 +73,7 @@
                 <input type="hidden" name="program_id" value="{{ $_GET['program_id'] ?? null }}">
                 <div class="log_wraps">
                   <div class="log__heads">
-                    <h4 class="mt-0 logs_title">Sign <span class="theme-cl">Up</span></h4>
+                    <h4 class="mt-0 logs_title">Sign <span class="theme-cl1">Up</span></h4>
                   </div>
                   <div class="form-group">
                     <div class="input-group">
@@ -198,7 +198,7 @@
                     <button type="submit" class="btn btn-theme-2 rounded w-100">Sign Up</button>
                   </div>
                   <div class="form-group text-center mb-0">
-                    Are you a already member? &nbsp;&nbsp; <a href="{{ url('sign-in') }}" class="theme-cl">Sign In</a>
+                    Are you a already member? &nbsp;&nbsp; <a href="{{ url('sign-in') }}" class="theme-cl1">Sign In</a>
                   </div>
                 </div>
               </form>

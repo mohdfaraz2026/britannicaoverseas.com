@@ -77,7 +77,7 @@
                 <input type="hidden" name="program_id" value="{{ $_GET['program_id'] ?? null }}">
                 <div class="log_wraps">
                   <div class="log__heads">
-                    <h4 class="mt-0 logs_title">Sign <span class="theme-cl">In</span></h4>
+                    <h4 class="mt-0 logs_title">Sign <span class="theme-cl1">In</span></h4>
                   </div>
 
                   <div class="form-group">
@@ -106,7 +106,7 @@
                         <input id="reg" class="checkbox-custom" name="reg" type="checkbox">
                         <label for="reg" class="checkbox-custom-label">Remember me</label>
                       </li>
-                      <li class="right"><a href="{{ url('account/password/reset') }}" class="theme-cl">Forgot
+                      <li class="right"><a href="{{ url('account/password/reset') }}" class="theme-cl1">Forgot
                           Password?</a>
                       </li>
                     </ul>
@@ -119,7 +119,7 @@
                   <div class="form-group text-center mb-0">
                     Don't have an account?&nbsp;&nbsp;
                     <a href="{{ url('/sign-up/?') }}{{ isset($_GET['return_to']) && $_GET['return_to']!=null?'return_to='.$_GET['return_to']:'' }}{{ isset($_GET['program_id']) && $_GET['program_id']!=null?'&program_id='.$_GET['program_id']:'' }}"
-                      class="theme-cl">Sign Up</a>
+                      class="theme-cl1">Sign Up</a>
                   </div>
 
                 </div>
