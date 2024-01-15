@@ -1,4 +1,4 @@
-,@php
+@php
   use App\Models\AppliedProgram;
   if (session()->has('studentLoggedIn')) {
       $where = ['program_id' => $program->id, 'student_id' => session()->get('student_id')];
@@ -174,8 +174,13 @@
                 <div class="col-md-12 col-12">
                   <div class="course-intake">
                     @foreach ($months as $row)
-                      <span
-                        class="{{ in_array($row->month_short_name, json_decode($program->intake)) ? 'active' : '' }}">{{ $row->month_short_name }}</span>
+                      <?php
+                      $shortNameMatch = in_array(strtolower($row->month_short_name), array_map('strtolower', json_decode($program->intake)));
+                      $fullNameMatch = in_array(strtolower($row->month_full_name), array_map('strtolower', json_decode($program->intake)));
+                      ?>
+                      <span class="{{ $shortNameMatch || $fullNameMatch ? 'active' : '' }}">
+                        {{ $row->month_short_name }}
+                      </span>
                     @endforeach
                   </div>
                 </div>
