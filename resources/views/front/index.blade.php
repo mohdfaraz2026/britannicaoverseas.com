@@ -762,7 +762,7 @@
           $('#searchBtn').text('Searching...');
           setTimeout(() => {
             $.ajax({
-              url: "{{ url('common/search-university-and-program') }}",
+              url: "{{ url('search-university-and-program') }}",
               method: "GET",
               data: {
                 keyword: keyword

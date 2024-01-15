@@ -554,16 +554,14 @@ Route::middleware(['adminLoggedIn'])->group(function () {
       Route::post('/{article_id}/update/{id}', [DestinationArticleContentC::class, 'update']);
     });
   });
-});
-
-Route::prefix('common')->group(function () {
-  Route::get('/change-status', [CommonController::class, 'changeStatus']);
-  Route::get('/update-field', [CommonController::class, 'updateFieldById']);
-  Route::get('/update-bulk-field', [CommonController::class, 'updateBulkField']);
-  Route::get('/bulk-delete', [CommonController::class, 'bulkDelete']);
-  Route::get('/get-country-by-destination', [CommonController::class, 'getCountryByDestination']);
-  Route::get('/search-university-and-program', [HomeFc::class, 'searchUniversity']);
-  Route::get('/slugify', [CommonController::class, 'slugify']);
+  Route::prefix('common')->group(function () {
+    Route::get('/change-status', [CommonController::class, 'changeStatus']);
+    Route::get('/update-field', [CommonController::class, 'updateFieldById']);
+    Route::get('/update-bulk-field', [CommonController::class, 'updateBulkField']);
+    Route::get('/bulk-delete', [CommonController::class, 'bulkDelete']);
+    Route::get('/get-country-by-destination', [CommonController::class, 'getCountryByDestination']);
+    Route::get('/slugify', [CommonController::class, 'slugify']);
+  });
 });
 
 /* BOOK DEMO FORM */
@@ -582,7 +580,7 @@ Route::prefix('book-demo')->group(function () {
 });
 
 /* FRONT ROUTES */
-Route::get('add-program', [TestController::class, 'index']);
+//Route::get('add-program', [TestController::class, 'index']);
 
 Route::get('/', [HomeFc::class, 'index']);
 Route::get('/home', [HomeFc::class, 'index']);
@@ -604,6 +602,8 @@ Route::get('/partner-services', [StudentServiceFc::class, 'partner']);
 Route::get('/universities-services', [StudentServiceFc::class, 'university']);
 
 Route::get('/author/{author_slug}', [AuthorFc::class, 'index']);
+
+Route::get('search-university-and-program', [HomeFc::class, 'searchUniversity']);
 
 Route::prefix('/inquiry')->group(function () {
   Route::post('/exam-page', [InquiryController::class, 'examPage']);
