@@ -75,9 +75,15 @@ class UniversityCourseListFc extends Controller
     $wrdseo = ['url' => 'university-course-list'];
     $dseo = DynamicPageSeo::where($wrdseo)->first();
 
+    $category = $filter_category == null ? '' : $filter_category->category_name;
+    $specialization = $filter_specialization == '' ? '' : $filter_specialization->specialization_name;
+    $level = $filter_level == null ? '' : $filter_level->level;
+    $university_name = $university->name;
+    $destination = $university->getDestination->destination_name;
+
     $title = $university->name;
     $site =  'studyabroad.britannicaoverseas.com';
-    $tagArray = ['title' => $title, 'currentmonth' => date('M'), 'currentyear' => date('Y'), 'site' => $site];
+    $tagArray = ['title' => $title, 'currentmonth' => date('M'), 'currentyear' => date('Y'), 'site' => $site, 'category' => $category, 'specialization' => $specialization, 'level' => $level, 'university' => $university_name, 'destination' => $destination];
 
     $meta_title = $university->meta_title == '' ? $dseo->meta_title : $university->meta_title;
     $meta_title = replaceTag($meta_title, $tagArray);
