@@ -265,12 +265,12 @@
                           <div class="col-lg-7 col-md-7">
                             <div class="row">
                               <div class="col-md-3 col-4 mt-1 mb-1"><span class="theme-cl">
-                                  Mode:</span><br>{{ j2s($row->study_mode) }}</div>
+                                  Mode:</span><br>{{ jsonToTextByLimit($row->study_mode, '2') }}</div>
                               <div class="col-md-3 col-4 mt-1 mb-1"><span
                                   class="theme-cl">Duration:</span><br>{{ $row->duration }}
                               </div>
                               <div class="col-md-4 col-4 mt-1 mb-1"><span class="theme-cl">Intakes:</span><br>
-                                {{ j2s($row->intake) }}</div>
+                                {{ jsonToTextByLimit($row->intake, '3') }}</div>
                             </div>
                           </div>
                           <div class="col-lg-5 col-md-5  mt-1">

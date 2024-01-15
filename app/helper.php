@@ -97,6 +97,18 @@ if (!function_exists('j2s')) {
     return $output;
   }
 }
+if (!function_exists('jsonToTextByLimit')) {
+  function jsonToTextByLimit($data, $limit)
+  {
+    if ($data != null) {
+      $arr = json_decode($data, true); // Decode JSON as associative array
+      $output = implode(', ', array_slice($arr, 0, $limit)); // Get the first three elements
+    } else {
+      $output = 'N/A';
+    }
+    return $output;
+  }
+}
 if (!function_exists('replaceTag')) {
   function replaceTag($string, $array)
   {
