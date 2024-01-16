@@ -83,7 +83,7 @@ class UniversityCourseListFc extends Controller
 
     $title = $university->name;
     $site =  'studyabroad.britannicaoverseas.com';
-    $tagArray = ['title' => $title, 'currentmonth' => date('M'), 'currentyear' => date('Y'), 'site' => $site, 'category' => $category, 'specialization' => $specialization, 'level' => $level, 'university' => $university_name, 'destination' => $destination];
+    $tagArray = ['title' => $title, 'currentmonth' => date('M'), 'currentyear' => date('Y'), 'site' => $site, 'category' => $category, 'specialization' => $specialization, 'level' => $level, 'university' => $university_name, 'destination' => $destination, 'noc' => $total];
 
     $meta_title = $university->meta_title == '' ? $dseo->meta_title : $university->meta_title;
     $meta_title = replaceTag($meta_title, $tagArray);

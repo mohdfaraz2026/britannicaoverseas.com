@@ -86,7 +86,7 @@
                 <div class="col-8">
                   <div class="new-author">
                     <div class="img-div">
-                      <img data-src="{{ userIcon($article->getUser->profile_picture ?? null) }}"
+                      <img src="{{ userIcon($article->getUser->profile_picture ?? null) }}"
                         alt="{{ $article->getUser->name }}"><i class="fa fa-check-circle"></i>
                     </div>
                     <div class="cont-div">
@@ -116,11 +116,11 @@
             </div>
 
             @if ($article->image_path != null)
-              <img data-src="{{ asset($article->image_path) }}" alt="{{ $article->title }}">
+              <img src="{{ asset($article->image_path) }}" alt="{{ $article->title }}">
             @endif
-
-            {{-- <a href="#" class="big-center-btn">{{ $exam->exam_name }} Exam Pattern Guide</a> --}}
-
+            <a href="{{ url($article->getDestination->destination_slug) }}" class="big-center-btn text-white">Study In
+                  {{ $article->getDestination->destination_name }}
+                </a>
             <div class="edu_wraper">
 
               {!! $article->description !!}

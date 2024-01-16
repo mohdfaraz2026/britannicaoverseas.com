@@ -107,7 +107,7 @@ class UniversityProgramListFc extends Controller
     $state = session()->has('FilterState') ? unslugify(session()->get('FilterState')) : '';
     $city = session()->has('FilterCity') ? unslugify(session()->get('FilterCity')) : '';
 
-    $tagArray = ['title' => $title, 'destination' => $d_name, 'currentmonth' => date('M'), 'currentyear' => date('Y'), 'site' => $site, 'category' => $category, 'specialization' => $specialization, 'level' => $level, 'institute_type' => $institute_type, 'state' => $state, 'city' => $city];
+    $tagArray = ['title' => $title, 'destination' => $d_name, 'currentmonth' => date('M'), 'currentyear' => date('Y'), 'site' => $site, 'category' => $category, 'specialization' => $specialization, 'level' => $level, 'institute_type' => $institute_type, 'state' => $state, 'city' => $city, 'nou' => $total];
 
     $meta_title = replaceTag($dseo->meta_title, $tagArray);
     $meta_keyword = replaceTag($dseo->meta_keyword, $tagArray);
@@ -241,7 +241,7 @@ class UniversityProgramListFc extends Controller
     $state = session()->has('FilterState') ? unslugify(session()->get('FilterState')) : '';
     $city = session()->has('FilterCity') ? unslugify(session()->get('FilterCity')) : '';
 
-    $tagArray = ['title' => $title, 'destination' => $d_name, 'currentmonth' => date('M'), 'currentyear' => date('Y'), 'site' => $site, 'category' => $category, 'specialization' => $specialization, 'level' => $level, 'institute_type' => $institute_type, 'state' => $state, 'city' => $city];
+    $tagArray = ['title' => $title, 'destination' => $d_name, 'currentmonth' => date('M'), 'currentyear' => date('Y'), 'site' => $site, 'category' => $category, 'specialization' => $specialization, 'level' => $level, 'institute_type' => $institute_type, 'state' => $state, 'city' => $city, 'nou' => $total];
 
     $meta_title = replaceTag($dseo->meta_title, $tagArray);
     $meta_keyword = replaceTag($dseo->meta_keyword, $tagArray);
