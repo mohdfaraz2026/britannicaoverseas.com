@@ -30,8 +30,9 @@ class UniversityProfileFc extends Controller
     $wrdseo = ['url' => 'university-overview'];
     $dseo = DynamicPageSeo::where($wrdseo)->first();
     $title = $university->name;
+    $destination = $university->getDestination->destination_name;
     $site =  'studyabroad.britannicaoverseas.com';
-    $tagArray = ['title' => $title, 'currentmonth' => date('M'), 'currentyear' => date('Y'), 'site' => $site];
+    $tagArray = ['title' => $title, 'currentmonth' => date('M'), 'currentyear' => date('Y'), 'site' => $site, 'destination' => $destination];
     $meta_title = $university->meta_title == '' ? $dseo->meta_title : $university->meta_title;
     $meta_title = replaceTag($meta_title, $tagArray);
     $meta_keyword = $university->meta_keyword == '' ? $dseo->meta_keyword : $university->meta_keyword;

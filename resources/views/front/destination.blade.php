@@ -13,8 +13,43 @@
         <h1 class="big-header-capt cl_2 mb-0">Study in {{ $destination->country }}</h1>
         <p class="text-center">Study any topic, anytime. Explore thousands of courses for the lowest price ever!</p>
       </div>
-<div class="row justify-content-center"> <div class="col-lg-9 col-md-12 col-sm-12"> <div class="banner-search shadow_high"> <div class="search_hero_wrapping"> <div class="row"> <div class="col-lg-10 col-md-10 col-sm-9 col-9 pr-0"> <div class="form-group"> <div class="input-with-icon"> <input type="text" id="search" class="form-control" placeholder="Search Universities and programs" /> <img src="{{ url('front/') }}/assets/img/search.svg" class="search-icon" alt="search icon" /> </div> </div> </div> <div class="col-lg-2 col-md-2 col-sm-3 pl-0 col-3"> <div class="form-group none"> <a onclick="check()" href="javascript:void()" class="btn search-btn full-width">Search</a> </div> </div> </div> <div class="sItems" style="display:none"> <ul class="sItemsUl"> </ul> </div> </div> </div> </div> </div>
-<div class="row justify-content-center mt-3"> <div class="col-lg-7 col-md-12 col-sm-12"> <div class="row align-items-center justify-content-center"> <div class="col-lg-2 col-md-2 col-sm-2 text-white text-right d-none d-sm-inline-block pb-2 pr-0">Other Countries:</div> <div class="col-lg-9 col-md-9 col-sm-9 mini-btns"> @foreach ($destinations as $row) <a href="{{ url($row->destination_slug) }}">{{ $row->destination_name }}</a> @endforeach </div> </div> </div> </div>
+      <div class="row justify-content-center">
+        <div class="col-lg-9 col-md-12 col-sm-12">
+          <div class="banner-search shadow_high">
+            <div class="search_hero_wrapping">
+              <div class="row">
+                <div class="col-lg-10 col-md-10 col-sm-9 col-9 pr-0">
+                  <div class="form-group">
+                    <div class="input-with-icon"> <input type="text" id="search" class="form-control"
+                        placeholder="Search Universities and programs" /> <img
+                        src="{{ url('front/') }}/assets/img/search.svg" class="search-icon" alt="search icon" /> </div>
+                  </div>
+                </div>
+                <div class="col-lg-2 col-md-2 col-sm-3 pl-0 col-3">
+                  <div class="form-group none"> <a onclick="check()" href="javascript:void()"
+                      class="btn search-btn full-width">Search</a> </div>
+                </div>
+              </div>
+              <div class="sItems" style="display:none">
+                <ul class="sItemsUl"> </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row justify-content-center mt-3">
+        <div class="col-lg-7 col-md-12 col-sm-12">
+          <div class="row align-items-center justify-content-center">
+            <div class="col-lg-2 col-md-2 col-sm-2 text-white text-right d-none d-sm-inline-block pb-2 pr-0">Other
+              Countries:</div>
+            <div class="col-lg-9 col-md-9 col-sm-9 mini-btns">
+              @foreach ($destinations as $row)
+                <a href="{{ url($row->destination_slug) }}">{{ $row->destination_name }}</a>
+              @endforeach
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
   <!-- ============================ Hero Banner End ================================== -->
@@ -131,6 +166,41 @@
     @endif
   </section>
 
+  @if ($destinationArticles->count() > 0)
+    <section>
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-12 col-md-12 col-sm-12">
+            <div class="sec-heading">
+              <div class="sec-heading">
+                <h2>Study in <span class="theme-cl">{{ $destination->destination_name }} </span> Guides & Resources</h2>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-lg-12 col-md-12 col-sm-12 p-0">
+            <div class="three_slide ">
+              @foreach ($destinationArticles as $row)
+                <div class="singles_items">
+                  <div class="education_block_grid style_2">
+                    <div class="education_block_body">
+                      <h4 class="bl-title">{{ $row->title }}</h4>
+                      <p>{{ substr($row->heading, 0, 115) }}</p>
+                      <a href="{{ url($destination->destination_slug . '/articles/' . $row->page_url) }}"
+                        class="btn btn-theme-2 ml-2 rounded rounded-circle mt-3 mb-4">View
+                        Details</a>
+                    </div>
+                  </div>
+                </div>
+              @endforeach
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  @endif
+
   @if ($categories->count() > 0)
     <section class="bg-light">
       <div class="container">
@@ -165,7 +235,89 @@
     </section>
   @endif
 
-<section> <div class="container"> <div class="row align-items-center"> <div class="col-lg-8 col-md-8 col-sm-12"> <div class="about-short"> <div class="sec-heading"> <h2>How Our <span class="theme-cl1">Academic Counsellor</span> Can Help You Get Admission</h2> </div> <div class="row card-items"> <div class="col-lg-4 col-md-4 col-sm-6"> <div class="card"> <div class="card-body pt-3 pr-3 pb-3 pl-4"> <i class="fas fa-pen-fancy"></i> <h5 class="card-title mt-2 mb-0">Register<br><span>Yourself</span></h5> </div> </div> </div> <div class="col-lg-4 col-md-4 col-sm-6"> <div class="card"> <div class="card-body pt-3 pr-3 pb-3 pl-4"> <i class="fas fa-comments"></i> <h5 class="card-title mt-2 mb-0">Document<br><span>Counselling</span></h5> </div> </div> </div> <div class="col-lg-4 col-md-4 col-sm-6"> <div class="card"> <div class="card-body pt-3 pr-3 pb-3 pl-4"> <i class="fas fa-file-alt"></i> <h5 class="card-title mt-2 mb-0">Entrance<br><span>Test</span></h5> </div> </div> </div> <div class="col-lg-4 col-md-4 col-sm-6"> <div class="card"> <div class="card-body pt-3 pr-3 pb-3 pl-4"> <i class="fas fa-building"></i> <h5 class="card-title mt-2 mb-0">University<br><span>Shortlist</span></h5> </div> </div> </div> <div class="col-lg-4 col-md-4 col-sm-6"> <div class="card"> <div class="card-body pt-3 pr-3 pb-3 pl-4"> <i class="fas fa-folder-open"></i> <h5 class="card-title mt-2 mb-0">Preparing<br><span>Documentation</span></h5> </div> </div> </div> <div class="col-lg-4 col-md-4 col-sm-6"> <div class="card"> <div class="card-body pt-3 pr-3 pb-3 pl-4"> <i class="fas fa-address-card"></i> <h5 class="card-title mt-2 mb-0">Application<br><span>Guidance</span></h5> </div> </div> </div> <div class="col-lg-4 col-md-4 col-sm-6"> <div class="card"> <div class="card-body pt-3 pr-3 pb-3 pl-4"> <i class="fas fa-wallet"></i> <h5 class="card-title mt-2 mb-0">Financial<br><span>Documentation</span></h5> </div> </div> </div> <div class="col-lg-4 col-md-4 col-sm-6"> <div class="card"> <div class="card-body pt-3 pr-3 pb-3 pl-4"> <i class="fas fa-passport"></i> <h5 class="card-title mt-2 mb-0">VISA<br><span>Application</span></h5> </div> </div> </div> <div class="col-lg-4 col-md-4 col-sm-6"> <div class="card"> <div class="card-body pt-3 pr-3 pb-3 pl-4"> <i class="fas fa-plane-departure"></i> <h5 class="card-title mt-2 mb-0">Post<br><span>Visa</span></h5> </div> </div> </div> </div> <a href="sign-in" class="btn btn-modern float-none">Talk to Counsellor<span><i class="ti-arrow-right"></i></span></a> </div> </div> <div class="col-lg-4 col-md-4 col-sm-12"> <div class="list_facts_wrap_img"><img data-src="{{ url('front/') }}/assets/img/online.jpg" class="img-fluid" alt="Talk to Counsellor"> </div> </div> </div> </div> </section>
+  <section>
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-8 col-md-8 col-sm-12">
+          <div class="about-short">
+            <div class="sec-heading">
+              <h2>How Our <span class="theme-cl1">Academic Counsellor</span> Can Help You Get Admission</h2>
+            </div>
+            <div class="row card-items">
+              <div class="col-lg-4 col-md-4 col-sm-6">
+                <div class="card">
+                  <div class="card-body pt-3 pr-3 pb-3 pl-4"> <i class="fas fa-pen-fancy"></i>
+                    <h5 class="card-title mt-2 mb-0">Register<br><span>Yourself</span></h5>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-4 col-md-4 col-sm-6">
+                <div class="card">
+                  <div class="card-body pt-3 pr-3 pb-3 pl-4"> <i class="fas fa-comments"></i>
+                    <h5 class="card-title mt-2 mb-0">Document<br><span>Counselling</span></h5>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-4 col-md-4 col-sm-6">
+                <div class="card">
+                  <div class="card-body pt-3 pr-3 pb-3 pl-4"> <i class="fas fa-file-alt"></i>
+                    <h5 class="card-title mt-2 mb-0">Entrance<br><span>Test</span></h5>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-4 col-md-4 col-sm-6">
+                <div class="card">
+                  <div class="card-body pt-3 pr-3 pb-3 pl-4"> <i class="fas fa-building"></i>
+                    <h5 class="card-title mt-2 mb-0">University<br><span>Shortlist</span></h5>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-4 col-md-4 col-sm-6">
+                <div class="card">
+                  <div class="card-body pt-3 pr-3 pb-3 pl-4"> <i class="fas fa-folder-open"></i>
+                    <h5 class="card-title mt-2 mb-0">Preparing<br><span>Documentation</span></h5>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-4 col-md-4 col-sm-6">
+                <div class="card">
+                  <div class="card-body pt-3 pr-3 pb-3 pl-4"> <i class="fas fa-address-card"></i>
+                    <h5 class="card-title mt-2 mb-0">Application<br><span>Guidance</span></h5>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-4 col-md-4 col-sm-6">
+                <div class="card">
+                  <div class="card-body pt-3 pr-3 pb-3 pl-4"> <i class="fas fa-wallet"></i>
+                    <h5 class="card-title mt-2 mb-0">Financial<br><span>Documentation</span></h5>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-4 col-md-4 col-sm-6">
+                <div class="card">
+                  <div class="card-body pt-3 pr-3 pb-3 pl-4"> <i class="fas fa-passport"></i>
+                    <h5 class="card-title mt-2 mb-0">VISA<br><span>Application</span></h5>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-4 col-md-4 col-sm-6">
+                <div class="card">
+                  <div class="card-body pt-3 pr-3 pb-3 pl-4"> <i class="fas fa-plane-departure"></i>
+                    <h5 class="card-title mt-2 mb-0">Post<br><span>Visa</span></h5>
+                  </div>
+                </div>
+              </div>
+            </div> <a href="sign-in" class="btn btn-modern float-none">Talk to Counsellor<span><i
+                  class="ti-arrow-right"></i></span></a>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-4 col-sm-12">
+          <div class="list_facts_wrap_img"><img data-src="{{ url('front/') }}/assets/img/online.jpg" class="img-fluid"
+              alt="Talk to Counsellor"> </div>
+        </div>
+      </div>
+    </div>
+  </section>
   @if ($universities->count() > 0)
     <section class="bg-light">
       <div class="container">
@@ -201,8 +353,10 @@
                             <ul class="cources_facts_list">
                               <li class="facts-1 mb-0"><a href="{{ url($row->slug) }}"></i> View Details</a>
                               </li>
-                              <li class="facts-1 mb-0 mt-2"><a href="all-programs"> View all
-                                  courses</a></li>
+                              @if ($row->getPrograms->count() > 0)
+                                <li class="facts-1 mb-0 mt-2"><a href="{{ url($row->slug . '/courses') }}"> View all
+                                    courses</a></li>
+                              @endif
                             </ul>
                           </div>
                         </div>
@@ -255,7 +409,7 @@
                 </div>
               @endforeach
             </div>
-         </div>
+          </div>
         </div>
       </div>
     </section>
@@ -384,67 +538,21 @@
     </section>
   @endif
 
-  @if ($destinationArticles->count() > 0)
-    <section class="min-sec bg-light">
-      <div class="container">
-        <div class="row justify-content-center">
-          <div class="col-lg-12 col-md-12">
-            <div class="sec-heading">
-              <h2>Recent Articles</h2>
-            </div>
+  <section class="bg-cover newsletter inverse-theme" data-overlay="8">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-7 col-md-8 col-sm-12">
+          <div class="text-center">
+            <h2>Join Thousand of Happy Students!</h2>
+            <p>Subscribe our newsletter & get latest news and updation!</p>
+            <form class="sup-form"> <input type="email" class="form-control sigmup-me"
+                placeholder="Your Email Address" required="required"> <input type="submit" class="btn btn-theme"
+                value="Get Started"> </form>
           </div>
-        </div>
-        <div class="row">
-          <div class="col-lg-12 col-md-12 col-sm-12 p-0">
-            <div class="container">
-              <div class="custom-tab customize-tab tabs_creative mb-0">
-
-                <div class="tab-content" id="myTabContent" style="margin:0px -10px">
-                  <div class="tab-pane fade active show pb-0" id="artical1" role="tabpanel"
-                    aria-labelledby="artical1-tab" aria-expanded="true">
-                    <div class="arrow_slide three_slide arrow_middle">
-
-                      @foreach ($destinationArticles as $row)
-                        <div class="singles_items">
-                          <div class="education_block_grid style_2">
-                            <div class="education_block_thumb n-shadow">
-                              <a href="{{ url($destination->destination_slug . '/articles/' . $row->page_url) }}">
-                                <img data-src="{{ asset($row->image_path) }}" class="img-fluid"
-                                  alt="{{ $row->title }}">
-                              </a>
-                              {{-- <div class="cources_price">{{ $row->getCategory->category_name }}</div> --}}
-                            </div>
-                            <div class="education_block_body">
-                              <h4 class="bl-title">
-                                <a
-                                  href="{{ url($destination->destination_slug . '/articles/' . $row->page_url) }}">{{ $row->title }}</a>
-                              </h4>
-                            </div>
-                            <div class="cources_info_style3">
-                              <ul>
-                                <li><i class="ti-calendar mr-2"></i>{{ getFormattedDate($row->created_at, 'M d, Y') }}
-                                </li>
-                              </ul>
-                            </div>
-                          </div>
-                        </div>
-                      @endforeach
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="row justify-content-center">
-          <a href="{{ url('articles') }}" class="btn btn-modern float-none">
-            View all Articals<span><i class="ti-arrow-right"></i></span>
-          </a>
         </div>
       </div>
-    </section>
-  @endif
-<section class="bg-cover newsletter inverse-theme" data-overlay="8"> <div class="container"> <div class="row justify-content-center"> <div class="col-lg-7 col-md-8 col-sm-12"> <div class="text-center"> <h2>Join Thousand of Happy Students!</h2> <p>Subscribe our newsletter & get latest news and updation!</p> <form class="sup-form"> <input type="email" class="form-control sigmup-me" placeholder="Your Email Address" required="required"> <input type="submit" class="btn btn-theme" value="Get Started"> </form> </div> </div> </div> </div> </section>
+    </div>
+  </section>
   <!-- Content -->
 
   <!-- Show more -->

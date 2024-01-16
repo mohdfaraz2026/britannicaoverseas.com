@@ -119,10 +119,10 @@
               <img src="{{ asset($article->image_path) }}" alt="{{ $article->title }}">
             @endif
             <a href="{{ url($article->getDestination->destination_slug) }}" class="big-center-btn text-white">Study In
-                  {{ $article->getDestination->destination_name }}
-                </a>
+              {{ $article->getDestination->destination_name }}
+            </a>
             <div class="edu_wraper">
-
+              <h2>{{ $article->heading }}</h2>
               {!! $article->description !!}
               <a href="https://www.britannicaoverseas.com/book-demo" class="big-center-btn btn-theme text-white rounded">
                 Enquiry Now</a>

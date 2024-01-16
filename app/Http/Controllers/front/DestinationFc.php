@@ -25,7 +25,7 @@ class DestinationFc extends Controller
 
     $faqs = DestinationFaq::where('destination_id', $destination->id)->get();
     $states = University::where('destination_id', $destination->id)->groupBy('state')->get();
-    $universities = University::where('destination_id', $destination->id)->limit(12)->get();
+    $universities = University::inRandomOrder()->where('destination_id', $destination->id)->where('status', 1)->limit(12)->get();
 
     $query = UniversityProgram::query();
     $query->groupBy('course_category_id');
