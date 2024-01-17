@@ -22,7 +22,7 @@ class UniversityProfileFc extends Controller
     $gallery = UniversityGallery::where(['university_id' => $university->id])->get();
     $video = UniversityVideoGallery::where(['university_id' => $university->id])->get();
     $feesandapp = FeesAndDeadline::where(['university_id' => $university->id])->get();
-    $trendingUniversity = University::where(['destination_id' => $university->destination_id])->limit(10)->get();
+    $trendingUniversity = University::active()->where(['destination_id' => $university->destination_id])->limit(10)->get();
 
     $categories = UniversityProgram::groupBy('course_category_id')->where('university_id', $university->id)->get();
 

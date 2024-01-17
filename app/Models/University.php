@@ -37,4 +37,8 @@ class University extends Model
   {
     return $this->hasMany(UniversityGallery::class, 'university_id', 'id');
   }
+  public function scopeActive($query)
+  {
+    return $query->where('status', 1);
+  }
 }
