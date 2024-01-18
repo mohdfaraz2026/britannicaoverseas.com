@@ -23,18 +23,18 @@
     </div>
   </div>
   <!-- Breadcrumb -->
-<div class="container-fluid pt-2 pb-1" data-overlay="9">
-  <div class="row align-items-center">
-    <div class="col-lg-12 col-md-12">
-      <div class="ed_detail_wrap light">
-        <ul class="cources_facts_list">
-          <li class="facts-1"><a href="{{ url('/') }}">Home</a></li>
-          <li class="facts-1">Services for students</li>
-        </ul>
+  <div class="container-fluid pt-2 pb-1" data-overlay="9">
+    <div class="row align-items-center">
+      <div class="col-lg-12 col-md-12">
+        <div class="ed_detail_wrap light">
+          <ul class="cources_facts_list">
+            <li class="facts-1"><a href="{{ url('/') }}">Home</a></li>
+            <li class="facts-1">Services for students</li>
+          </ul>
+        </div>
       </div>
     </div>
   </div>
-</div>
   <!-- Content -->
   <section class=" pb-0 service-section">
     <div class="container">
@@ -304,8 +304,8 @@
           </div>
           <div class="col-lg-5">
             <div class="list_facts_wrap_img ser image-services"><img
-                data-src="https://www.britannicaoverseas.com/front/assets/img/franchises-service.png"
-                class="img-fluid" alt="">
+                data-src="https://www.britannicaoverseas.com/front/assets/img/franchises-service.png" class="img-fluid"
+                alt="">
             </div>
           </div>
         </div>
@@ -611,176 +611,64 @@
 
     </div>
   </section>
-  <section class="min-sec bg-light">
-    <div class="container">
-      <div class="row justify-content-center">
-        <div class="col-lg-12 col-md-12">
-          <div class="sec-heading">
-            <h2>Recent Articles</h2>
+
+  @if ($blogs->count() > 0)
+    <section class="min-sec bg-light">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-12 col-md-12">
+            <div class="sec-heading">
+              <h2>Recent Articles</h2>
+            </div>
           </div>
         </div>
-      </div>
-      <div class="row">
-        <div class="col-lg-12 col-md-12 col-sm-12 p-0">
-          <div class="container">
-            <div class="custom-tab customize-tab tabs_creative mb-0">
+        <div class="row">
+          <div class="col-lg-12 col-md-12 col-sm-12 p-0">
+            <div class="container">
+              <div class="custom-tab customize-tab tabs_creative mb-0">
 
-              <div class="tab-content" id="myTabContent" style="margin:0px -10px">
-                <div class="tab-pane fade active show pb-0" id="artical1" role="tabpanel"
-                  aria-labelledby="artical1-tab" aria-expanded="true">
-                  <div class="arrow_slide three_slide arrow_middle">
-                    <!-- Single Slide -->
-                    <div class="singles_items">
-                      <div class="education_block_grid style_2">
-                        <div class="education_block_thumb n-shadow">
-                          <a href="https://www.britannicaoverseas.com/tips-to-get-9-bands-in-ielts"><img
-                              data-src="https://www.britannicaoverseas.com/uploads/blogs/benefits-of-ielts-test_1692258911.jpg"
-                              class="article-img" alt="Tips To Get 9 Bands In IELTS"></a>
-                          <div class="cources_price">Exam</div>
+                <div class="tab-content" id="myTabContent" style="margin:0px -10px">
+                  <div class="tab-pane fade active show pb-0" id="artical1" role="tabpanel"
+                    aria-labelledby="artical1-tab" aria-expanded="true">
+                    <div class="arrow_slide three_slide arrow_middle">
+                      @foreach ($blogs as $row)
+                        <!-- Single Slide -->
+                        <div class="singles_items">
+                          <div class="education_block_grid style_2">
+                            <div class="education_block_thumb n-shadow">
+                              <a href="{{ url($row->slug) }}"><img data-src="{{ asset($row->thumbnail_path) }}"
+                                  class="article-img" alt="{{ $row->title }}"></a>
+                              <div class="cources_price">{{ $row->getCategory->category_name }}</div>
+                            </div>
+                            <div class="education_block_body">
+                              <h4 class="bl-title"><a href="{{ url($row->slug) }}">{{ $row->title }}</a></h4>
+                            </div>
+                            <div class="cources_info_style3">
+                              <ul>
+                                <li><i class="ti-calendar mr-2"></i>{{ getFormattedDate($row->created_at, 'd M, Y') }}
+                                </li>
+                                {{-- <li><i class="ti-eye mr-2"></i>55 Views</li>
+                          <li><i class="ti-star text-warning mr-2"></i>4.7 Rating</li> --}}
+                              </ul>
+                            </div>
+                          </div>
                         </div>
-                        <div class="education_block_body">
-                          <h4 class="bl-title"><a
-                              href="https://www.britannicaoverseas.com/tips-to-get-9-bands-in-ielts">Tips To Get
-                              9 Bands In IELTS</a></h4>
-                        </div>
-                        <div class="cources_info_style3">
-                          <ul>
-                            <li><i class="ti-calendar mr-2"></i>17 Aug, 2023
-                            </li>
+                      @endforeach
 
-                          </ul>
-                        </div>
-                      </div>
                     </div>
-                    <!-- Single Slide -->
-                    <div class="singles_items">
-                      <div class="education_block_grid style_2">
-                        <div class="education_block_thumb n-shadow">
-                          <a href="https://www.britannicaoverseas.com/benefits-of-studying-abroad"><img
-                              data-src="https://www.britannicaoverseas.com/uploads/blogs/benefits-of-study-in-abroad-1-1_1692260911.jpg"
-                              class="article-img" alt="Benefits Of Studying Abroad"></a>
-                          <div class="cources_price">Study Abroad</div>
-                        </div>
-                        <div class="education_block_body">
-                          <h4 class="bl-title"><a
-                              href="https://www.britannicaoverseas.com/benefits-of-studying-abroad">Benefits Of
-                              Studying Abroad</a></h4>
-                        </div>
-                        <div class="cources_info_style3">
-                          <ul>
-                            <li><i class="ti-calendar mr-2"></i>17 Aug, 2023
-                            </li>
-
-                          </ul>
-                        </div>
-                      </div>
-                    </div>
-                    <!-- Single Slide -->
-                    <div class="singles_items">
-                      <div class="education_block_grid style_2">
-                        <div class="education_block_thumb n-shadow">
-                          <a href="https://www.britannicaoverseas.com/mba-in-marketing-in-canada"><img
-                              data-src="https://www.britannicaoverseas.com/uploads/blogs/mba-in-marketing-in-canada_1692266793.jpg"
-                              class="article-img" alt="MBA In Marketing In Canada"></a>
-                          <div class="cources_price">MBA</div>
-                        </div>
-                        <div class="education_block_body">
-                          <h4 class="bl-title"><a
-                              href="https://www.britannicaoverseas.com/mba-in-marketing-in-canada">MBA In
-                              Marketing In Canada</a></h4>
-                        </div>
-                        <div class="cources_info_style3">
-                          <ul>
-                            <li><i class="ti-calendar mr-2"></i>17 Aug, 2023
-                            </li>
-
-                          </ul>
-                        </div>
-                      </div>
-                    </div>
-                    <!-- Single Slide -->
-                    <div class="singles_items">
-                      <div class="education_block_grid style_2">
-                        <div class="education_block_thumb n-shadow">
-                          <a href="https://www.britannicaoverseas.com/scholarships-to-study-in-usa"><img
-                              data-src="https://www.britannicaoverseas.com/uploads/blogs/scholarships-to-study-in-usa_1692274071.png"
-                              class="article-img" alt="Scholarships To Study In USA"></a>
-                          <div class="cources_price">Scholarship</div>
-                        </div>
-                        <div class="education_block_body">
-                          <h4 class="bl-title"><a
-                              href="https://www.britannicaoverseas.com/scholarships-to-study-in-usa">Scholarships
-                              To Study In USA</a></h4>
-                        </div>
-                        <div class="cources_info_style3">
-                          <ul>
-                            <li><i class="ti-calendar mr-2"></i>17 Aug, 2023
-                            </li>
-
-                          </ul>
-                        </div>
-                      </div>
-                    </div>
-                    <!-- Single Slide -->
-                    <div class="singles_items">
-                      <div class="education_block_grid style_2">
-                        <div class="education_block_thumb n-shadow">
-                          <a href="https://www.britannicaoverseas.com/reasons-to-study-abroad"><img
-                              data-src="https://www.britannicaoverseas.com/uploads/blogs/top-reasons-to-study-abroad_1692276553.jpg"
-                              class="article-img" alt="Reasons To Study Abroad"></a>
-                          <div class="cources_price">Study Abroad</div>
-                        </div>
-                        <div class="education_block_body">
-                          <h4 class="bl-title"><a
-                              href="https://www.britannicaoverseas.com/reasons-to-study-abroad">Reasons To Study
-                              Abroad</a></h4>
-                        </div>
-                        <div class="cources_info_style3">
-                          <ul>
-                            <li><i class="ti-calendar mr-2"></i>17 Aug, 2023
-                            </li>
-
-                          </ul>
-                        </div>
-                      </div>
-                    </div>
-                    <!-- Single Slide -->
-                    <div class="singles_items">
-                      <div class="education_block_grid style_2">
-                        <div class="education_block_thumb n-shadow">
-                          <a href="https://www.britannicaoverseas.com/international-students-study-in-india"><img
-                              data-src="https://www.britannicaoverseas.com/uploads/blogs/international-students-study-in-india_1692279091.jpg"
-                              class="article-img" alt="International Students Study In India"></a>
-                          <div class="cources_price">Study Abroad</div>
-                        </div>
-                        <div class="education_block_body">
-                          <h4 class="bl-title"><a
-                              href="https://www.britannicaoverseas.com/international-students-study-in-india">International
-                              Students Study In India</a></h4>
-                        </div>
-                        <div class="cources_info_style3">
-                          <ul>
-                            <li><i class="ti-calendar mr-2"></i>17 Aug, 2023
-                            </li>
-
-                          </ul>
-                        </div>
-                      </div>
-                    </div>
-
                   </div>
                 </div>
               </div>
             </div>
           </div>
         </div>
+        <div class="row justify-content-center">
+          <a href="{{ url('/articles') }}" class="btn btn-modern float-none">View all Articals<span><i
+                class="ti-arrow-right"></i></span></a>
+        </div>
       </div>
-      <div class="row justify-content-center">
-        <a href="{{ url('articles') }}" class="btn btn-modern float-none">View all
-          Articals<span><i class="ti-arrow-right"></i></span></a>
-      </div>
-    </div>
-  </section>
+    </section>
+  @endif
 
   <!-- Content -->
 @endsection

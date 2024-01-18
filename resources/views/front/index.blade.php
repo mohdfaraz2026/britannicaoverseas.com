@@ -494,8 +494,8 @@
                 test that measures the level...</p>
             </div>
             <div class="education_block_footer align-items-center p-3">
-              <div class="education_block_author"><a href="{{ url('/exam/ielts/overview') }}" class="card-btn">Click more info <i
-                    class="fa fa-arrow-right ml-1"></i></a></div>
+              <div class="education_block_author"><a href="{{ url('/exam/ielts/overview') }}" class="card-btn">Click
+                  more info <i class="fa fa-arrow-right ml-1"></i></a></div>
             </div>
           </div>
         </div>
@@ -511,8 +511,8 @@
                 conducted to assess the level of English fluency of non-native speakers...</p>
             </div>
             <div class="education_block_footer align-items-center p-3">
-              <div class="education_block_author"><a href="{{ url('/exam/toefl/overview') }}" class="card-btn">Click more info <i
-                    class="fa fa-arrow-right ml-1"></i></a></div>
+              <div class="education_block_author"><a href="{{ url('/exam/toefl/overview') }}" class="card-btn">Click
+                  more info <i class="fa fa-arrow-right ml-1"></i></a></div>
             </div>
           </div>
         </div>
@@ -528,8 +528,8 @@
                 Pearson PCL group in association with Edexcel. Any person whose na...</p>
             </div>
             <div class="education_block_footer align-items-center p-3">
-              <div class="education_block_author"><a href="{{ url('/exam/pte/overview') }}" class="card-btn">Click more info <i
-                    class="fa fa-arrow-right ml-1"></i></a></div>
+              <div class="education_block_author"><a href="{{ url('/exam/pte/overview') }}" class="card-btn">Click
+                  more info <i class="fa fa-arrow-right ml-1"></i></a></div>
             </div>
           </div>
         </div>
@@ -545,8 +545,8 @@
                 system. NHS UK stands for the National Health Service of the United Kingdom...</p>
             </div>
             <div class="education_block_footer align-items-center p-3">
-              <div class="education_block_author"><a href="{{ url('/exam/nhs/overview') }}" class="card-btn">Click more info <i
-                    class="fa fa-arrow-right ml-1"></i></a></div>
+              <div class="education_block_author"><a href="{{ url('/exam/nhs/overview') }}" class="card-btn">Click
+                  more info <i class="fa fa-arrow-right ml-1"></i></a></div>
             </div>
           </div>
         </div>
@@ -562,8 +562,8 @@
                 5400 management courses in various Business...</p>
             </div>
             <div class="education_block_footer align-items-center p-3">
-              <div class="education_block_author"><a href="{{ url('/exam/gmat/overview') }}" class="card-btn">Click more info <i
-                    class="fa fa-arrow-right ml-1"></i></a></div>
+              <div class="education_block_author"><a href="{{ url('/exam/gmat/overview') }}" class="card-btn">Click
+                  more info <i class="fa fa-arrow-right ml-1"></i></a></div>
             </div>
           </div>
         </div>
@@ -579,8 +579,8 @@
                 effectively in different organizations including Hospitals & Universities.</p>
             </div>
             <div class="education_block_footer align-items-center p-3">
-              <div class="education_block_author"><a href="{{ url('/exam/oet/overview') }}" class="card-btn">Click more info <i
-                    class="fa fa-arrow-right ml-1"></i></a></div>
+              <div class="education_block_author"><a href="{{ url('/exam/oet/overview') }}" class="card-btn">Click
+                  more info <i class="fa fa-arrow-right ml-1"></i></a></div>
             </div>
           </div>
         </div>
@@ -675,61 +675,63 @@
     </div>
   </section>
 
-  <section class="min-sec bg-light">
-    <div class="container">
-      <div class="row justify-content-center">
-        <div class="col-lg-12 col-md-12">
-          <div class="sec-heading">
-            <h2>Recent Articles</h2>
+  @if ($blogs->count() > 0)
+    <section class="min-sec bg-light">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-12 col-md-12">
+            <div class="sec-heading">
+              <h2>Recent Articles</h2>
+            </div>
           </div>
         </div>
-      </div>
-      <div class="row">
-        <div class="col-lg-12 col-md-12 col-sm-12 p-0">
-          <div class="container">
-            <div class="custom-tab customize-tab tabs_creative mb-0">
+        <div class="row">
+          <div class="col-lg-12 col-md-12 col-sm-12 p-0">
+            <div class="container">
+              <div class="custom-tab customize-tab tabs_creative mb-0">
 
-              <div class="tab-content" id="myTabContent" style="margin:0px -10px">
-                <div class="tab-pane fade active show pb-0" id="artical1" role="tabpanel"
-                  aria-labelledby="artical1-tab" aria-expanded="true">
-                  <div class="arrow_slide three_slide arrow_middle">
-                    @foreach ($blogs as $row)
-                      <!-- Single Slide -->
-                      <div class="singles_items">
-                        <div class="education_block_grid style_2">
-                          <div class="education_block_thumb n-shadow">
-                            <a href="{{ url($row->slug) }}"><img data-src="{{ asset($row->thumbnail_path) }}"
-                                class="article-img" alt="{{ $row->title }}"></a>
-                            <div class="cources_price">{{ $row->getCategory->category_name }}</div>
-                          </div>
-                          <div class="education_block_body">
-                            <h4 class="bl-title"><a href="{{ url($row->slug) }}">{{ $row->title }}</a></h4>
-                          </div>
-                          <div class="cources_info_style3">
-                            <ul>
-                              <li><i class="ti-calendar mr-2"></i>{{ getFormattedDate($row->created_at, 'd M, Y') }}
-                              </li>
-                              {{-- <li><i class="ti-eye mr-2"></i>55 Views</li>
+                <div class="tab-content" id="myTabContent" style="margin:0px -10px">
+                  <div class="tab-pane fade active show pb-0" id="artical1" role="tabpanel"
+                    aria-labelledby="artical1-tab" aria-expanded="true">
+                    <div class="arrow_slide three_slide arrow_middle">
+                      @foreach ($blogs as $row)
+                        <!-- Single Slide -->
+                        <div class="singles_items">
+                          <div class="education_block_grid style_2">
+                            <div class="education_block_thumb n-shadow">
+                              <a href="{{ url($row->slug) }}"><img data-src="{{ asset($row->thumbnail_path) }}"
+                                  class="article-img" alt="{{ $row->title }}"></a>
+                              <div class="cources_price">{{ $row->getCategory->category_name }}</div>
+                            </div>
+                            <div class="education_block_body">
+                              <h4 class="bl-title"><a href="{{ url($row->slug) }}">{{ $row->title }}</a></h4>
+                            </div>
+                            <div class="cources_info_style3">
+                              <ul>
+                                <li><i class="ti-calendar mr-2"></i>{{ getFormattedDate($row->created_at, 'd M, Y') }}
+                                </li>
+                                {{-- <li><i class="ti-eye mr-2"></i>55 Views</li>
                           <li><i class="ti-star text-warning mr-2"></i>4.7 Rating</li> --}}
-                            </ul>
+                              </ul>
+                            </div>
                           </div>
                         </div>
-                      </div>
-                    @endforeach
+                      @endforeach
 
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
         </div>
+        <div class="row justify-content-center">
+          <a href="{{ url('/articles') }}" class="btn btn-modern float-none">View all Articals<span><i
+                class="ti-arrow-right"></i></span></a>
+        </div>
       </div>
-      <div class="row justify-content-center">
-        <a href="{{ url('/articles') }}" class="btn btn-modern float-none">View all Articals<span><i
-              class="ti-arrow-right"></i></span></a>
-      </div>
-    </div>
-  </section>
+    </section>
+  @endif
   <!-- ============================== Start Newsletter ================================== -->
   <section class="bg-cover newsletter inverse-theme" style="background:url({{ url('/front/') }}/assets/img/bg-sv.svg);"
     data-overlay="9">

@@ -43,7 +43,7 @@
                 <div class="cources_price">{{ $row->exam_name }}</div>
               </div>
               <div class="education_block_body">
-                <h4 class="bl-title"><a href="{{ url($row->exam_slug) }}">{{ $row->title }}</a></h4>
+                <h4 class="bl-title">{{ $row->title }}</h4>
               </div>
               <div class="cources_info_style3">
                 <p class="mb-0">{{ $row->shortnote }}</p>
