@@ -465,7 +465,7 @@
       @endif
 
       <div class="row justify-content-center mt-4">
-        <a href="universities" class="btn btn-modern float-none">View all Destinations<span><i
+        <a href="{{ url('cities') }}" class="btn btn-modern float-none">View all Destinations<span><i
               class="ti-arrow-right"></i></span></a>
       </div>
     </div>
@@ -494,7 +494,7 @@
                 test that measures the level...</p>
             </div>
             <div class="education_block_footer align-items-center p-3">
-              <div class="education_block_author"><a href="exam/ielts/overview" class="card-btn">Click more info <i
+              <div class="education_block_author"><a href="{{ url('/exam/ielts/overview') }}" class="card-btn">Click more info <i
                     class="fa fa-arrow-right ml-1"></i></a></div>
             </div>
           </div>
@@ -511,7 +511,7 @@
                 conducted to assess the level of English fluency of non-native speakers...</p>
             </div>
             <div class="education_block_footer align-items-center p-3">
-              <div class="education_block_author"><a href="exam/toefl/overview" class="card-btn">Click more info <i
+              <div class="education_block_author"><a href="{{ url('/exam/toefl/overview') }}" class="card-btn">Click more info <i
                     class="fa fa-arrow-right ml-1"></i></a></div>
             </div>
           </div>
@@ -528,7 +528,7 @@
                 Pearson PCL group in association with Edexcel. Any person whose na...</p>
             </div>
             <div class="education_block_footer align-items-center p-3">
-              <div class="education_block_author"><a href="exam/pte/overview" class="card-btn">Click more info <i
+              <div class="education_block_author"><a href="{{ url('/exam/pte/overview') }}" class="card-btn">Click more info <i
                     class="fa fa-arrow-right ml-1"></i></a></div>
             </div>
           </div>
@@ -545,7 +545,7 @@
                 system. NHS UK stands for the National Health Service of the United Kingdom...</p>
             </div>
             <div class="education_block_footer align-items-center p-3">
-              <div class="education_block_author"><a href="exam/nhs/overview" class="card-btn">Click more info <i
+              <div class="education_block_author"><a href="{{ url('/exam/nhs/overview') }}" class="card-btn">Click more info <i
                     class="fa fa-arrow-right ml-1"></i></a></div>
             </div>
           </div>
@@ -562,7 +562,7 @@
                 5400 management courses in various Business...</p>
             </div>
             <div class="education_block_footer align-items-center p-3">
-              <div class="education_block_author"><a href="exam/gmat/overview" class="card-btn">Click more info <i
+              <div class="education_block_author"><a href="{{ url('/exam/gmat/overview') }}" class="card-btn">Click more info <i
                     class="fa fa-arrow-right ml-1"></i></a></div>
             </div>
           </div>
@@ -579,20 +579,20 @@
                 effectively in different organizations including Hospitals & Universities.</p>
             </div>
             <div class="education_block_footer align-items-center p-3">
-              <div class="education_block_author"><a href="exam/oet/overview" class="card-btn">Click more info <i
+              <div class="education_block_author"><a href="{{ url('/exam/oet/overview') }}" class="card-btn">Click more info <i
                     class="fa fa-arrow-right ml-1"></i></a></div>
             </div>
           </div>
         </div>
       </div>
       <div class="row justify-content-center">
-        <a href="exams" class="btn btn-modern float-none">View all Exams<span><i
+        <a href="{{ url('exams') }}" class="btn btn-modern float-none">View all Exams<span><i
               class="ti-arrow-right"></i></span></a>
       </div>
     </div>
   </section>
 
-  <section class="new-testi">
+  <section class="new-testi hide-this">
     <div class="container">
       <div class="row">
         <div class="col-lg-12 col-sm-12 text-center">

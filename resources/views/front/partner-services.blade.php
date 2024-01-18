@@ -4,13 +4,13 @@
 @endpush
 @section('main-section')
   <div class="image-cover half_banner"
-    style="background:#0b2248 url(https://studyabroad.britannicaoverseas.com/front/assets/img/partner-banner.jpg) no-repeat;">
+    style="background:#0b2248 url(https://www.britannicaoverseas.com/front/assets/img/partner-banner.jpg) no-repeat;">
     <div class="container">
       <!-- Type -->
       <div class="row">
         <div class="col-lg-12 col-md-12 col-sm-12">
           <div class="banner-search-2 pt-heading">
-            <h1 class="cl_2 mb-0">Services for <b class="theme-cl"> Partners</b> </h1>
+            <h1 class="cl_2 mb-0">Services for <b class="theme-cl1"> Partners</b> </h1>
             <p>“Our mission is to empower you to thrive in the education sector and enjoy lucrative commissions”</p>
             <p>We're here to empower our business partners to succeed, leveraging technology, hard work, and a
               well-established network to help you reap generous commissions in the education industry.</p>
@@ -19,7 +19,18 @@
       </div>
     </div>
   </div>
-
+<div class="container-fluid pt-2 pb-1" data-overlay="9">
+  <div class="row align-items-center">
+    <div class="col-lg-12 col-md-12">
+      <div class="ed_detail_wrap light">
+        <ul class="cources_facts_list">
+          <li class="facts-1"><a href="{{ url('/') }}">Home</a></li>
+          <li class="facts-1">Services For Partners</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
   <!-- Content -->
   <section class=" pb-0 service-section">
     <div class="container">
@@ -30,7 +41,7 @@
               <div class="carousel-inner">
                 <div class="carousel-item active">
                   <div class="about-short">
-                    <h3>Substantial <b class="theme-cl">Earnings</b></h3>
+                    <h3>Substantial <b class="theme-cl1">Earnings</b></h3>
                     <hr>
                     <p class="mb-4">Maximize your commissions with our efficient, transparent payment system. We've
                       streamlined the process for swift, substantial earnings and a user-friendly experience.</p>
@@ -80,7 +91,7 @@
                 </div>
                 <div class="carousel-item">
                   <div class="about-short ">
-                    <h3>Tailored Technology <b class="theme-cl"> Solutions</b></h3>
+                    <h3>Tailored Technology <b class="theme-cl1"> Solutions</b></h3>
                     <hr>
                     <p class="mb-4">Our commitment to innovation is geared towards bolstering the success of your
                       consultancy enterprise. We provide an array of personalized technology solutions meticulously
@@ -136,7 +147,7 @@
                 </div>
                 <div class="carousel-item">
                   <div class="about-short">
-                    <h3>Igniting <b class="theme-cl">Empowerment</b></h3>
+                    <h3>Igniting <b class="theme-cl1">Empowerment</b></h3>
                     <hr>
                     <p class="mb-4">We empower our partners to reach new heights by authorizing their potential,
                       enabling their progress, and equipping them with the tools for success, because together, we amplify
@@ -196,7 +207,7 @@
                 </div>
                 <div class="carousel-item">
                   <div class="about-short">
-                    <h3>Your Needs Take <b class="theme-cl"> Priority</b></h3>
+                    <h3>Your Needs Take <b class="theme-cl1"> Priority</b></h3>
                     <hr>
                     <p class="mb-4">At our consultancy, we prioritize our partners' needs, fostering a mutually
                       beneficial relationship built on unwavering support.</p>
@@ -252,7 +263,7 @@
                 </div>
                 <div class="carousel-item">
                   <div class="about-short">
-                    <h3>Legal and Regulatory <b class="theme-cl">Compliance</b></h3>
+                    <h3>Legal and Regulatory <b class="theme-cl1">Compliance</b></h3>
                     <hr>
                     <p class="mb-4">In today's complex business landscape, staying compliant with ever-evolving legal
                       and regulatory requirements is a paramount concern for organizations. As business partners, it
@@ -321,7 +332,7 @@
           </div>
           <div class="col-lg-5">
             <div class="list_facts_wrap_img ser image-services"><img
-                data-src="https://studyabroad.britannicaoverseas.com/front/assets/img/partners-service.png"
+                data-src="https://www.britannicaoverseas.com/front/assets/img/partners-service.png"
                 class="img-fluid" alt="">
             </div>
           </div>
@@ -331,7 +342,7 @@
   </section>
 
   <section class="strengths core-section  "
-    style="background:url(https://studyabroad.britannicaoverseas.com/front/assets/img/testimonial.png)">
+    style="background:url(https://www.britannicaoverseas.com/front/assets/img/testimonial.png)">
     <div class="container">
       <div class="row">
         <div class="col-lg-12 col-sm-12 text-center">
@@ -370,7 +381,7 @@
 
       <div class="row mb-2">
         <div class="col-lg-12 col-sm-12 text-center service-heading-pb">
-          <h2>Britannica <span class="theme-cl">Services & </span> Offerings</h2>
+          <h2>Britannica <span class="theme-cl1">Services & </span> Offerings</h2>
         </div>
       </div>
 
@@ -378,7 +389,7 @@
         <div class="row align-items-center">
           <div class="col-lg-7">
             <div class="about-short">
-              <h3> Services For <b class="theme-cl">Students</b></h3>
+              <h3> Services For <b class="theme-cl1">Students</b></h3>
               <p class="mb-4">Our services are designed to be comprehensive, empowering you to navigate every step of
                 the
                 study abroad journey with confidence and success.</p>
@@ -412,7 +423,7 @@
 
           <div class="col-lg-5">
             <div class="list_facts_wrap_img"><img
-                data-src="https://studyabroad.britannicaoverseas.com/front/assets/img/student2.png" class="img-fluid"
+                data-src="https://www.britannicaoverseas.com/front/assets/img/student2.png" class="img-fluid"
                 alt="">
             </div>
           </div>
@@ -423,14 +434,14 @@
         <div class="row align-items-center">
           <div class="col-lg-5">
             <div class="list_facts_wrap_img"><img
-                data-src="https://studyabroad.britannicaoverseas.com/front/assets/img/franchise.png" class="img-fluid"
+                data-src="https://www.britannicaoverseas.com/front/assets/img/franchise.png" class="img-fluid"
                 alt="">
             </div>
           </div>
 
           <div class="col-lg-7">
             <div class="about-short">
-              <h3>Services For <b class="theme-cl">Franchisees</b></h3>
+              <h3>Services For <b class="theme-cl1">Franchisees</b></h3>
               <p class="mb-4">At Britannica Overseas Education, we understand the unique needs and challenges faced by
                 our franchisees. We are dedicated to providing comprehensive support and resources to ensure your success
                 as a franchise partner.</p>
@@ -470,7 +481,7 @@
 
           <div class="col-lg-7">
             <div class="about-short">
-              <h3>Services For <b class="theme-cl">Universities</b></h3>
+              <h3>Services For <b class="theme-cl1">Universities</b></h3>
               <p class="mb-4">At Britannica Overseas Education, we take pride in being a bridge between universities
                 and international students. Our dedication to facilitating academic pursuits has made us a reliable
                 partner for universities worldwide.</p>
@@ -503,7 +514,7 @@
           </div>
           <div class="col-lg-5">
             <div class="list_facts_wrap_img"><img
-                data-src="https://studyabroad.britannicaoverseas.com/front/assets/img/university2.png" class="img-fluid"
+                data-src="https://www.britannicaoverseas.com/front/assets/img/university2.png" class="img-fluid"
                 alt="">
             </div>
           </div>
@@ -512,140 +523,44 @@
       </div>
     </div>
   </section>
-  <section class="bg-light lets-helps">
+    <section class="bg-light lets-helps">
     <div class="container">
       <div class="row justify-content-center">
         <div class="col-lg-12 col-md-12 col-sm-12">
           <div class="sec-heading center">
-            <h2>Let’s <span class="theme-cl"> help you live</span> your dream</h2>
+            <h2>Let’s <span class="theme-cl1"> help you live</span> your dream</h2>
           </div>
         </div>
       </div>
-
-      <div class="row mt-3 arrow_slide five_slide arrow_middle _wrk_prc_wrap active bg-white">
-        <div class="singles_items">
-          <div class="card shadow-0 mb-0">
-            <img data-src="https://studyabroad.britannicaoverseas.com/uploads/destination/c1_1693905223.jpg"
-              class="img-fluid" alt="UK">
-            <div class="card-header bg-light border-0 pl-4 pr-4">
-              <h4 class="text-center" style="font-size:15px; font-weight:600;">Study in UK</h4>
-              <a href="https://studyabroad.britannicaoverseas.com/uk" class="btn btn_apply w-100"
-                style="height:40px">View Details</a>
+      @if ($destinations->count() > 0)
+        <div class="row mt-3 arrow_slide five_slide arrow_middle _wrk_prc_wrap active bg-white">
+          @foreach ($destinations as $row)
+            <div class="singles_items">
+              <div class="card shadow-0 mb-0">
+                <img data-src="{{ asset($row->thumbnail_path) }}" class="img-fluid" alt="{{ $row->destination_name }}">
+                <div class="card-header bg-light border-0 pl-4 pr-4">
+                  <h4 class="text-center" style="font-size:15px; font-weight:600;">Study in {{ $row->destination_name }}
+                  </h4>
+                  <a href="{{ url($row->destination_slug) }}" class="btn btn_apply w-100" style="height:40px">View
+                    Details</a>
+                </div>
+              </div>
             </div>
-          </div>
+          @endforeach
         </div>
-        <div class="singles_items">
-          <div class="card shadow-0 mb-0">
-            <img data-src="https://studyabroad.britannicaoverseas.com/uploads/destination/canada_1694003866.jpg"
-              class="img-fluid" alt="Canada">
-            <div class="card-header bg-light border-0 pl-4 pr-4">
-              <h4 class="text-center" style="font-size:15px; font-weight:600;">Study in Canada</h4>
-              <a href="https://studyabroad.britannicaoverseas.com/canada" class="btn btn_apply w-100"
-                style="height:40px">View Details</a>
-            </div>
-          </div>
-        </div>
-        <div class="singles_items">
-          <div class="card shadow-0 mb-0">
-            <img data-src="https://studyabroad.britannicaoverseas.com/uploads/destination/australia_1694003416.jpg"
-              class="img-fluid" alt="Australia">
-            <div class="card-header bg-light border-0 pl-4 pr-4">
-              <h4 class="text-center" style="font-size:15px; font-weight:600;">Study in Australia</h4>
-              <a href="https://studyabroad.britannicaoverseas.com/australia" class="btn btn_apply w-100"
-                style="height:40px">View Details</a>
-            </div>
-          </div>
-        </div>
-        <div class="singles_items">
-          <div class="card shadow-0 mb-0">
-            <img data-src="https://studyabroad.britannicaoverseas.com/uploads/destination/germany_1694003453.jpg"
-              class="img-fluid" alt="Germany">
-            <div class="card-header bg-light border-0 pl-4 pr-4">
-              <h4 class="text-center" style="font-size:15px; font-weight:600;">Study in Germany</h4>
-              <a href="https://studyabroad.britannicaoverseas.com/germany" class="btn btn_apply w-100"
-                style="height:40px">View Details</a>
-            </div>
-          </div>
-        </div>
-        <div class="singles_items">
-          <div class="card shadow-0 mb-0">
-            <img data-src="https://studyabroad.britannicaoverseas.com/uploads/destination/cyprus_1694003541.jpg"
-              class="img-fluid" alt="Cyprus">
-            <div class="card-header bg-light border-0 pl-4 pr-4">
-              <h4 class="text-center" style="font-size:15px; font-weight:600;">Study in Cyprus</h4>
-              <a href="https://studyabroad.britannicaoverseas.com/cyprus" class="btn btn_apply w-100"
-                style="height:40px">View Details</a>
-            </div>
-          </div>
-        </div>
-        <div class="singles_items">
-          <div class="card shadow-0 mb-0">
-            <img data-src="https://studyabroad.britannicaoverseas.com/uploads/destination/netherlands_1694003580.jpg"
-              class="img-fluid" alt="Netherlands">
-            <div class="card-header bg-light border-0 pl-4 pr-4">
-              <h4 class="text-center" style="font-size:15px; font-weight:600;">Study in Netherlands</h4>
-              <a href="https://studyabroad.britannicaoverseas.com/netherlands" class="btn btn_apply w-100"
-                style="height:40px">View Details</a>
-            </div>
-          </div>
-        </div>
-        <div class="singles_items">
-          <div class="card shadow-0 mb-0">
-            <img data-src="https://studyabroad.britannicaoverseas.com/uploads/destination/singapore_1694003784.jpg"
-              class="img-fluid" alt="Singapore">
-            <div class="card-header bg-light border-0 pl-4 pr-4">
-              <h4 class="text-center" style="font-size:15px; font-weight:600;">Study in Singapore</h4>
-              <a href="https://studyabroad.britannicaoverseas.com/singapore" class="btn btn_apply w-100"
-                style="height:40px">View Details</a>
-            </div>
-          </div>
-        </div>
-        <div class="singles_items">
-          <div class="card shadow-0 mb-0">
-            <img data-src="https://studyabroad.britannicaoverseas.com/uploads/destination/usa_1694003802.jpg"
-              class="img-fluid" alt="USA">
-            <div class="card-header bg-light border-0 pl-4 pr-4">
-              <h4 class="text-center" style="font-size:15px; font-weight:600;">Study in USA</h4>
-              <a href="https://studyabroad.britannicaoverseas.com/usa" class="btn btn_apply w-100"
-                style="height:40px">View Details</a>
-            </div>
-          </div>
-        </div>
-        <div class="singles_items">
-          <div class="card shadow-0 mb-0">
-            <img data-src="https://studyabroad.britannicaoverseas.com/uploads/destination/new-zealand_1694003819.jpg"
-              class="img-fluid" alt="New Zealand">
-            <div class="card-header bg-light border-0 pl-4 pr-4">
-              <h4 class="text-center" style="font-size:15px; font-weight:600;">Study in New Zealand</h4>
-              <a href="https://studyabroad.britannicaoverseas.com/new-zealand" class="btn btn_apply w-100"
-                style="height:40px">View Details</a>
-            </div>
-          </div>
-        </div>
-        <div class="singles_items">
-          <div class="card shadow-0 mb-0">
-            <img data-src="https://studyabroad.britannicaoverseas.com/uploads/destination/india_1694003915.jpg"
-              class="img-fluid" alt="India">
-            <div class="card-header bg-light border-0 pl-4 pr-4">
-              <h4 class="text-center" style="font-size:15px; font-weight:600;">Study in India</h4>
-              <a href="https://studyabroad.britannicaoverseas.com/india" class="btn btn_apply w-100"
-                style="height:40px">View Details</a>
-            </div>
-          </div>
-        </div>
-      </div>
+      @endif
 
       <div class="row justify-content-center mt-4">
-        <a href="universities" class="btn btn-modern float-none">View all Destinations<span><i
+        <a href="{{ url('cities') }}" class="btn btn-modern float-none">View all Destinations<span><i
               class="ti-arrow-right"></i></span></a>
       </div>
     </div>
   </section>
-  <section class="new-testi student-saying">
+  <section class="new-testi student-saying hide-this">
     <div class="container">
       <div class="row">
         <div class="col-lg-12 col-sm-12 text-center">
-          <h2>What our <span class="theme-cl">students</span> are saying</h2>
+          <h2>What our <span class="theme-cl1">students</span> are saying</h2>
         </div>
       </div>
 
@@ -745,14 +660,14 @@
                     <div class="singles_items">
                       <div class="education_block_grid style_2">
                         <div class="education_block_thumb n-shadow">
-                          <a href="https://studyabroad.britannicaoverseas.com/tips-to-get-9-bands-in-ielts"><img
-                              data-src="https://studyabroad.britannicaoverseas.com/uploads/blogs/benefits-of-ielts-test_1692258911.jpg"
+                          <a href="https://www.britannicaoverseas.com/tips-to-get-9-bands-in-ielts"><img
+                              data-src="https://www.britannicaoverseas.com/uploads/blogs/benefits-of-ielts-test_1692258911.jpg"
                               class="article-img" alt="Tips To Get 9 Bands In IELTS"></a>
                           <div class="cources_price">Exam</div>
                         </div>
                         <div class="education_block_body">
                           <h4 class="bl-title"><a
-                              href="https://studyabroad.britannicaoverseas.com/tips-to-get-9-bands-in-ielts">Tips To Get
+                              href="https://www.britannicaoverseas.com/tips-to-get-9-bands-in-ielts">Tips To Get
                               9 Bands In IELTS</a></h4>
                         </div>
                         <div class="cources_info_style3">
@@ -768,14 +683,14 @@
                     <div class="singles_items">
                       <div class="education_block_grid style_2">
                         <div class="education_block_thumb n-shadow">
-                          <a href="https://studyabroad.britannicaoverseas.com/benefits-of-studying-abroad"><img
-                              data-src="https://studyabroad.britannicaoverseas.com/uploads/blogs/benefits-of-study-in-abroad-1-1_1692260911.jpg"
+                          <a href="https://www.britannicaoverseas.com/benefits-of-studying-abroad"><img
+                              data-src="https://www.britannicaoverseas.com/uploads/blogs/benefits-of-study-in-abroad-1-1_1692260911.jpg"
                               class="article-img" alt="Benefits Of Studying Abroad"></a>
                           <div class="cources_price">Study Abroad</div>
                         </div>
                         <div class="education_block_body">
                           <h4 class="bl-title"><a
-                              href="https://studyabroad.britannicaoverseas.com/benefits-of-studying-abroad">Benefits Of
+                              href="https://www.britannicaoverseas.com/benefits-of-studying-abroad">Benefits Of
                               Studying Abroad</a></h4>
                         </div>
                         <div class="cources_info_style3">
@@ -791,14 +706,14 @@
                     <div class="singles_items">
                       <div class="education_block_grid style_2">
                         <div class="education_block_thumb n-shadow">
-                          <a href="https://studyabroad.britannicaoverseas.com/mba-in-marketing-in-canada"><img
-                              data-src="https://studyabroad.britannicaoverseas.com/uploads/blogs/mba-in-marketing-in-canada_1692266793.jpg"
+                          <a href="https://www.britannicaoverseas.com/mba-in-marketing-in-canada"><img
+                              data-src="https://www.britannicaoverseas.com/uploads/blogs/mba-in-marketing-in-canada_1692266793.jpg"
                               class="article-img" alt="MBA In Marketing In Canada"></a>
                           <div class="cources_price">MBA</div>
                         </div>
                         <div class="education_block_body">
                           <h4 class="bl-title"><a
-                              href="https://studyabroad.britannicaoverseas.com/mba-in-marketing-in-canada">MBA In
+                              href="https://www.britannicaoverseas.com/mba-in-marketing-in-canada">MBA In
                               Marketing In Canada</a></h4>
                         </div>
                         <div class="cources_info_style3">
@@ -814,14 +729,14 @@
                     <div class="singles_items">
                       <div class="education_block_grid style_2">
                         <div class="education_block_thumb n-shadow">
-                          <a href="https://studyabroad.britannicaoverseas.com/scholarships-to-study-in-usa"><img
-                              data-src="https://studyabroad.britannicaoverseas.com/uploads/blogs/scholarships-to-study-in-usa_1692274071.png"
+                          <a href="https://www.britannicaoverseas.com/scholarships-to-study-in-usa"><img
+                              data-src="https://www.britannicaoverseas.com/uploads/blogs/scholarships-to-study-in-usa_1692274071.png"
                               class="article-img" alt="Scholarships To Study In USA"></a>
                           <div class="cources_price">Scholarship</div>
                         </div>
                         <div class="education_block_body">
                           <h4 class="bl-title"><a
-                              href="https://studyabroad.britannicaoverseas.com/scholarships-to-study-in-usa">Scholarships
+                              href="https://www.britannicaoverseas.com/scholarships-to-study-in-usa">Scholarships
                               To Study In USA</a></h4>
                         </div>
                         <div class="cources_info_style3">
@@ -837,14 +752,14 @@
                     <div class="singles_items">
                       <div class="education_block_grid style_2">
                         <div class="education_block_thumb n-shadow">
-                          <a href="https://studyabroad.britannicaoverseas.com/reasons-to-study-abroad"><img
-                              data-src="https://studyabroad.britannicaoverseas.com/uploads/blogs/top-reasons-to-study-abroad_1692276553.jpg"
+                          <a href="https://www.britannicaoverseas.com/reasons-to-study-abroad"><img
+                              data-src="https://www.britannicaoverseas.com/uploads/blogs/top-reasons-to-study-abroad_1692276553.jpg"
                               class="article-img" alt="Reasons To Study Abroad"></a>
                           <div class="cources_price">Study Abroad</div>
                         </div>
                         <div class="education_block_body">
                           <h4 class="bl-title"><a
-                              href="https://studyabroad.britannicaoverseas.com/reasons-to-study-abroad">Reasons To Study
+                              href="https://www.britannicaoverseas.com/reasons-to-study-abroad">Reasons To Study
                               Abroad</a></h4>
                         </div>
                         <div class="cources_info_style3">
@@ -860,14 +775,14 @@
                     <div class="singles_items">
                       <div class="education_block_grid style_2">
                         <div class="education_block_thumb n-shadow">
-                          <a href="https://studyabroad.britannicaoverseas.com/international-students-study-in-india"><img
-                              data-src="https://studyabroad.britannicaoverseas.com/uploads/blogs/international-students-study-in-india_1692279091.jpg"
+                          <a href="https://www.britannicaoverseas.com/international-students-study-in-india"><img
+                              data-src="https://www.britannicaoverseas.com/uploads/blogs/international-students-study-in-india_1692279091.jpg"
                               class="article-img" alt="International Students Study In India"></a>
                           <div class="cources_price">Study Abroad</div>
                         </div>
                         <div class="education_block_body">
                           <h4 class="bl-title"><a
-                              href="https://studyabroad.britannicaoverseas.com/international-students-study-in-india">International
+                              href="https://www.britannicaoverseas.com/international-students-study-in-india">International
                               Students Study In India</a></h4>
                         </div>
                         <div class="cources_info_style3">
@@ -888,7 +803,7 @@
         </div>
       </div>
       <div class="row justify-content-center">
-        <a href="https://studyabroad.britannicaoverseas.com/articles" class="btn btn-modern float-none">View all
+        <a href="{{ url('articles') }}" class="btn btn-modern float-none">View all
           Articals<span><i class="ti-arrow-right"></i></span></a>
       </div>
     </div>
