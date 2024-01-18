@@ -4,7 +4,7 @@
 @endpush
 @section('main-section')
   <!-- Breadcrumb -->
-  <div class="image-cover ed_detail_head lg" style="background:url(assets/img/ub.jpg);" data-overlay="8">
+  <div class="image-cove ed_detail_head lg" data-overlay="8">
     <div class="container">
       <div class="row align-items-center justify-content-center">
         <div class="col-lg-2 col-md-2 col-6">

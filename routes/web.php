@@ -5,6 +5,7 @@ use App\Http\Controllers\admin\AdminLogin;
 use App\Http\Controllers\admin\AuthorC;
 use App\Http\Controllers\admin\BlogC;
 use App\Http\Controllers\admin\BlogCategoryC;
+use App\Http\Controllers\admin\CareerC;
 use App\Http\Controllers\admin\CourseCategoryC;
 use App\Http\Controllers\admin\CourseModeC;
 use App\Http\Controllers\admin\CourseSpecializationC;
@@ -553,6 +554,14 @@ Route::middleware(['adminLoggedIn'])->group(function () {
       Route::get('/{article_id}/update/{id}', [DestinationArticleContentC::class, 'index']);
       Route::post('/{article_id}/update/{id}', [DestinationArticleContentC::class, 'update']);
     });
+    Route::prefix('/career')->group(function () {
+      Route::get('/', [CareerC::class, 'index']);
+      Route::get('/get-data', [CareerC::class, 'getData']);
+      Route::post('/store-ajax', [CareerC::class, 'storeAjax']);
+      Route::get('/update/{id}', [CareerC::class, 'index']);
+      Route::post('/update/{id}', [CareerC::class, 'update']);
+      Route::get('/delete/{id}', [CareerC::class, 'delete']);
+    });
   });
   Route::prefix('common')->group(function () {
     Route::get('/change-status', [CommonController::class, 'changeStatus']);
@@ -568,15 +577,13 @@ Route::middleware(['adminLoggedIn'])->group(function () {
 Route::prefix('book-demo')->group(function () {
   Route::get('/', [BookDemoC::class, 'index']);
   Route::post('save-info', [BookDemoC::class, 'saveInfo']);
+  Route::get('verify-email', [BookDemoC::class, 'verifyEmail']);
+  Route::post('verify-email', [BookDemoC::class, 'submitOTP']);
+  Route::get('thank-you', [BookDemoC::class, 'thankYou']);
 });
 Route::prefix('book-slot')->group(function () {
   Route::get('/', [BookDemoC::class, 'bookSlot']);
   Route::post('save-slot', [BookDemoC::class, 'saveSlot']);
-});
-Route::prefix('book-demo')->group(function () {
-  Route::get('verify-email', [BookDemoC::class, 'verifyEmail']);
-  Route::post('verify-email', [BookDemoC::class, 'submitOTP']);
-  Route::get('thank-you', [BookDemoC::class, 'thankYou']);
 });
 
 /* FRONT ROUTES */

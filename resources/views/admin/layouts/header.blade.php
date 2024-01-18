@@ -335,6 +335,10 @@
                       id="topnav-auth" role="button">
                       <span data-key="t-authentication">Testimonials</span>
                     </a>
+                    <a class="dropdown-item dropdown-toggle arrow-none" href="{{ aurl('career') }}" id="topnav-auth"
+                      role="button">
+                      <span data-key="t-authentication">Career</span>
+                    </a>
                   </div>
                 </div>
               </li>
