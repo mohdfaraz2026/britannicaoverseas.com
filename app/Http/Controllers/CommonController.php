@@ -19,7 +19,8 @@ class CommonController extends Controller
   }
   public function changeStatus(Request $request)
   {
-    echo $result = DB::table($request->tbl)->where('id', $request->id)->update(['status' => $request->val]);
+    echo $result = DB::table($request->tbl)->where('id', $request->id)->update(['status' => DB::raw('1 - status')]);
+    //echo $result = DB::table($request->tbl)->where('id', $request->id)->update(['status' => $request->val]);
   }
   public function updateField(Request $request)
   {

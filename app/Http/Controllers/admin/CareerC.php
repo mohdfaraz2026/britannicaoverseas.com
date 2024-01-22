@@ -62,7 +62,7 @@ class CareerC extends Controller
     if ($rows->count() > 0) {
       foreach ($rows as $row) {
         $class = $row->status == 1 ? 'success' : 'danger';
-        $status = $row->status == 1 ? 'Avtive' : 'Inactive';
+        $status = $row->status == 1 ? 'Active' : 'Inactive';
         $output .= '<tr id="row' . $row->id . '">
       <td>' . $i . '</td>
       <td>' . $row->designation . '</td>
