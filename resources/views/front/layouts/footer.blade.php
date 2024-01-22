@@ -44,7 +44,7 @@
               <li><a href="{{ url('/') }}/exam/toefl/overview"><i class="ti-arrow-right"></i> TOEFL Exam</a></li>
               <li><a href="{{ url('/') }}/exam/gmat/overview"><i class="ti-arrow-right"></i> GMAT Exam</a></li>
               <li><a href="{{ url('/') }}/exam/nhs/overview"><i class="ti-arrow-right"></i> NHS UK</a></li>
-              <li><a href="{{ url('/') }}/exam/duolingo/overview"><i class="ti-arrow-right"></i> Duolingo Exam</a>
+              <li><a href="{{ url('/') }}/"><i class="ti-arrow-right"></i> Duolingo Exam</a>
               </li>
             </ul>
           </div>
@@ -57,7 +57,7 @@
               <li><a href="{{ url('/') }}/canada"><i class="ti-arrow-right"></i> CANADA</a></li>
               <li><a href="{{ url('/') }}/usa"><i class="ti-arrow-right"></i> USA</a></li>
               <li><a href="{{ url('/') }}/uk"><i class="ti-arrow-right"></i> UK</a></li>
-              <li><a href="{{ url('/') }}/uae"><i class="ti-arrow-right"></i> UAE</a></li>
+              <li><a href="{{ url('/') }}/"><i class="ti-arrow-right"></i> UAE</a></li>
               <li><a href="{{ url('/') }}/australia"><i class="ti-arrow-right"></i> AUSTRALIA</a></li>
               <li><a href="{{ url('/') }}/germany"><i class="ti-arrow-right"></i> GERMANY</a></li>
               <li><a href="{{ url('/') }}/cyprus"><i class="ti-arrow-right"></i> Cyprus</a></li>
@@ -71,7 +71,7 @@
             <ul class="footer-menu">
               <li><a href="{{ url('/') }}"><i class="ti-arrow-right"></i> IRELAND</a></li>
               <li><a href="{{ url('/') }}/new-zealand"><i class="ti-arrow-right"></i> NEW ZEALAND</a></li>
-              <li><a href="{{ url('/') }}/hong-kong"><i class="ti-arrow-right"></i> HONG KONG</a></li>
+              <li><a href="{{ url('/') }}/"><i class="ti-arrow-right"></i> HONG KONG</a></li>
               <li><a href="{{ url('/') }}/singapore"><i class="ti-arrow-right"></i> SINGAPORE</a></li>
               <li><a href="{{ url('/') }}/malaysia"><i class="ti-arrow-right"></i> MALAYSIA</a></li>
               <li><a href="{{ url('/') }}/netherlands"><i class="ti-arrow-right"></i> NETHERLANDS</a></li>
@@ -87,7 +87,7 @@
               <li><a href="{{ url('about') }}"><i class="ti-arrow-right"></i> ABOUT BRITANNICA</a></li>
               <li><a href="{{ url('contact') }}"><i class="ti-arrow-right"></i> CONTACT US</a></li>
               <li><a href="#"><i class="ti-arrow-right"></i> ADVERTISING</a></li>
-              <li><a href="{{ url('career') }}"><i class="ti-arrow-right"></i> CAREER</a></li>
+              <li><a href="{{ url('/') }}"><i class="ti-arrow-right"></i> CAREER</a></li>
               <li><a href="{{ url('terms-conditions') }}"><i class="ti-arrow-right"></i> TERMS & CONDITIONS</a></li>
               <li><a href="{{ url('privacy-policy') }}"><i class="ti-arrow-right"></i> PRIVACY POLICY</a></li>
               <li><a href="{{ url('faqs') }}"><i class="ti-arrow-right"></i> FAQS</a></li>

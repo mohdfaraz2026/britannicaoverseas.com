@@ -18,8 +18,32 @@ class UniversityCourseListFc extends Controller
   public function index($university_slug, Request $request)
   {
     $university_slug = $request->segment(1);
+    $filter = $request->segment(2);
     $university = University::where(['slug' => $university_slug])->firstOrFail();
     $rows = UniversityProgram::where(['university_id' => $university->id, 'status' => 1]);
+
+    if ($filter != 'courses') {
+      $filter_slug = str_replace('-courses', '', $filter);
+
+      // Find in levels table
+      $chkLevel = Level::where('slug', $filter_slug)->first();
+      // Find in course_categories table
+      $chkCategory = CourseCategory::where('category_slug', $filter_slug)->first();
+      // Find in course_specializations table
+      $chkSpecialization = CourseSpecialization::where('specialization_slug', $filter_slug)->first();
+
+      // Check if any match is found
+      if ($chkLevel !== null) {
+        session()->put('UCF_level', $chkLevel->id);
+      } elseif ($chkCategory !== null) {
+        session()->put('UCF_course_category', $chkCategory->id);
+      } elseif ($chkSpecialization !== null) {
+        session()->put('UCF_specialization', $chkSpecialization->id);
+      } else {
+        abort(404);
+      }
+    }
+
 
     if (session()->has('UCF_level')) {
       $rows = $rows->where(['level_id' => session()->get('UCF_level')]);

@@ -21,9 +21,12 @@ class UniversityReviewFc extends Controller
     $tcfr = UniversityReviews::where(['university_id' => $university->id, 'status' => 1])->sum('faculty_rating');
     $tcpr = UniversityReviews::where(['university_id' => $university->id, 'status' => 1])->sum('placement_rating');
     $tchr = UniversityReviews::where(['university_id' => $university->id, 'status' => 1])->sum('hostel_rating');
-    $rows = UniversityReviews::where(['university_id' => $university->id, 'status' => 1]);
 
+    $rows = UniversityReviews::where(['university_id' => $university->id, 'status' => 1]);
     $rows = $rows->paginate(10)->withQueryString();
+    if ($rows->count() == 0) {
+      abort(404);
+    }
 
     $total = $rows->total();
     $cp = $rows->currentPage();

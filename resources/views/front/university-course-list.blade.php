@@ -57,128 +57,6 @@
   <!-- Menu -->
   @include('front.university-profile-menu')
   <!-- Menu -->
-  <!-- Content -->
-  <section class="bg-light pt-4 pb-4" style="display:none">
-    <div class="container">
-      <div class="edu_wraper mb-0">
-        <div class="show-more-box-country">
-          <div class="text show-more-height">
-            <div class="author pt-0">
-              <div class="img-div"><img data-src="{{ url('front/') }}/assets/img/user-3.jpg" alt=""><i
-                  class="fa fa-check-circle"></i></div>
-              <div class="cont-div"><a href="author.html">Mohd Abdul Rafay</a><span>Updated on - Jan 5, 2023</span></div>
-            </div>
-            <p>International students from countries like India, China, and Korea contributing to a major part of the
-              international population planning to study in Canada. Amongst all the countries, the majority of
-              international students in Canada are Indian nationals, followed by Chinese. Indian students in Canada
-              secured from 52,645 study permits in 2016 to 115,000 permits in 2021.</p>
-            <p><strong>Know:</strong> <a href="#">Why Canada is preferred over USA?</a></p>
-            <p>Over the past decade, foreign students have been flocking to study in Canada, especially from Asian
-              countries like India and China. Currently, the number of students holding <a href="#">Canada student
-                visa</a> is around 650,000. As per IRCC reports, the number of applications to study in Canada in until
-              August 2021 is over 730,000, which is more than the enrollment in the entire 2020. In 2020, the number of
-              applications to study in Canada decreased to 530,540 as compared to 638,960 in 2019.</p>
-            <h5 class="mt-4 mb-0">Study in Canada: Top Colleges for Indian Students</h5>
-            <p>Some of the leading universities offering admission to the international students are as follows.</p>
-            <div class="table-responsive b-all">
-              <table class="style_table table table-striped mb-0">
-                <tbody>
-                  <tr class="bg-primary text-white">
-                    <th>Top Colleges</th>
-                    <th>Avg. Annual Fees in INR</th>
-                  </tr>
-                  <tr>
-                    <td><a href="">University of Toronto</a>&nbsp;</td>
-                    <td>34.55 lakhs</td>
-                  </tr>
-                  <tr>
-                    <td><a href="">University of British Columbia</a></td>
-                    <td>27.89 lakhs</td>
-                  </tr>
-                  <tr>
-                    <td><a href="">McGill University</a></td>
-                    <td>9.96 lakhs</td>
-                  </tr>
-                  <tr>
-                    <td><a href="">McMasters University</a></td>
-                    <td>17.81 lakhs</td>
-                  </tr>
-                  <tr>
-                    <td><a href="">University of Montreal</a></td>
-                    <td>14.38 lakhs</td>
-                  </tr>
-                  <tr>
-                    <td><a href="">University of Alberta</a></td>
-                    <td>14.67 lakhs</td>
-                  </tr>
-                  <tr>
-                    <td><a href="">University of Ottawa</a></td>
-                    <td>29.85 lakhs</td>
-                  </tr>
-                  <tr>
-                    <td><a href="">University of Calgary</a></td>
-                    <td>10.08 lakhs</td>
-                  </tr>
-                  <tr>
-                    <td><a href="">University of Waterloo</a></td>
-                    <td>20.86 lakhs</td>
-                  </tr>
-                  <tr>
-                    <td><a href="">Western University</a></td>
-                    <td>18.04 lakhs</td>
-                  </tr>
-                  <tr>
-                    <td><a href="">Queen’s University</a></td>
-                    <td>12.04 lakhs</td>
-                  </tr>
-                  <tr>
-                    <td>Calgary University</td>
-                    <td>12.09 lakhs</td>
-                  </tr>
-                  <tr>
-                    <td><a href="">University of Ottawa</a></td>
-                    <td>13.14 lakhs</td>
-                  </tr>
-                  <tr>
-                    <td><a href="">Dalhousie University</a></td>
-                    <td>11.40 lakhs</td>
-                  </tr>
-                  <tr>
-                    <td><a href="">Simon Fraser University</a></td>
-                    <td>16.01 lakhs</td>
-                  </tr>
-                  <tr>
-                    <td><a href="">University of Victoria</a></td>
-                    <td>13.58 lakhs</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <h5 class="mt-4">Requirements</h5>
-            <p>Apart from offering education excellence through top universities in Canada, the reasons driving
-              international student’s desire to study in Canada are manifold. Some of these are discussed in details as:
-            </p>
-            <ul class="lists-3 mb-3">
-              <li>Easy visa policy: Canada welcomes the international student population with open arms. The
-                immigration-friendly policies and multi-cultural cities make it easier for students to live abroad.</li>
-              <li>Cost-effective quality education: Considered a better study location as compared to the USA, Canada
-                ensures that its students receive a quality education at affordable prices. The cost of studying in Canada
-                is relatively lower and the scholarship opportunities available are relatively more.</li>
-              <li>Plenty of similar job opportunities for natives and immigrants: The job sector in Canada offers both
-                natives and immigrants with plenty of options.</li>
-              <li>Declining international acceptance rates in the US: The acceptance rate of US F1 visa has seen a decline
-                which opens doors for Canada as the next popular study destination.</li>
-              <li>Canada’s International Education Strategy (2019-2024) is aiming to promote global ties and diversify the
-                education sector.</li>
-            </ul>
-          </div>
-          <div class="show-more">(Show More)</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <br>
   <section class="bg-light pt-4 pb-4">
     <div class="container">
       <div class="row">
@@ -254,8 +132,8 @@
                     <ul class="no-ul-list mb-3">
                       @foreach ($specializations as $row)
                         <li>
-                          <input id="spc{{ $row->getSpecialization->id }}" class="checkbox-custom"
-                            name="institute_type" type="checkbox" onclick="<?php echo session()->get('UCF_specialization') == $row->getSpecialization->id ? "removeFilter('UCF_specialization')" : "ApplySpecializationFilter('" . $row->getSpecialization->id . "')";
+                          <input id="spc{{ $row->getSpecialization->id }}" class="checkbox-custom" name="institute_type"
+                            type="checkbox" onclick="<?php echo session()->get('UCF_specialization') == $row->getSpecialization->id ? "removeFilter('UCF_specialization')" : "ApplySpecializationFilter('" . $row->getSpecialization->id . "')";
                             ?>"
                             {{ session()->get('UCF_specialization') == $row->getSpecialization->id ? 'checked' : '' }}>
                           <label for="spc{{ $row->getSpecialization->id }}"
@@ -273,8 +151,7 @@
                     data-target="#collapseFour" aria-expanded="true" aria-controls="collapseFour"
                     class="d-block position-relative text-dark collapsible-link py-2">Intakes</a></h6>
               </div>
-              <div id="collapseFour" aria-labelledby="headingFour" data-parent="#accordionExample"
-                class="collapse show">
+              <div id="collapseFour" aria-labelledby="headingFour" data-parent="#accordionExample" class="collapse show">
                 <div class="scrlbar">
                   <div class="card-body pl-4 pr-4 pb-2">
                     <ul class="no-ul-list mb-3">

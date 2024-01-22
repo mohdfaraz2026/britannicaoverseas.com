@@ -19,7 +19,7 @@ class UniversityOtherTabFc extends Controller
     $slug = $request->segment(1);
     $university = University::where(['slug' => $slug])->firstOrFail();
     $tab_slug = $request->segment(2);
-    $universityTabContent = UniversityOtherContent::where(['university_id' => $university->id, 'tab_slug' => $tab_slug])->first();
+    $universityTabContent = UniversityOtherContent::where(['university_id' => $university->id, 'tab_slug' => $tab_slug])->firstOrFail();
     $overview = UniversityOverview::where(['university_id' => $university->id])->get();
     $gallery = UniversityGallery::where(['university_id' => $university->id])->get();
     $video = UniversityVideoGallery::where(['university_id' => $university->id])->get();

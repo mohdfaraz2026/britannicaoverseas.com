@@ -274,11 +274,15 @@
                             </div>
                           </div>
                           <div class="col-lg-5 col-md-5  mt-1">
-                            <a href="{{ url($row->getUniversity->slug . '/courses') }}" class="new-rbtn">
-                              <i class="fa fa-graduation-cap"></i> All Programs
-                            </a>
-                            <a href="{{ url($row->getUniversity->slug . '/reviews') }}" class="new-rbtn"><i
-                                class="fa fa-star"></i> Reviews</a>
+                            @if ($row->getUniversity->getPrograms->count() > 0)
+                              <a href="{{ url($row->getUniversity->slug . '/courses') }}" class="new-rbtn">
+                                <i class="fa fa-graduation-cap"></i> All Programs
+                              </a>
+                            @endif
+                            @if ($row->getUniversity->getReviews->count() > 0)
+                              <a href="{{ url($row->getUniversity->slug . '/reviews') }}" class="new-rbtn"><i
+                                  class="fa fa-star"></i> Reviews</a>
+                            @endif
                           </div>
 
                         </div>
