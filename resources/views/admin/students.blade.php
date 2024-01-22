@@ -1,9 +1,9 @@
 @php
   use App\Models\Country;
   use App\Models\Student;
-  
+
   $clt = Request::segment(3) ?? 'new';
-  
+
   unset($_GET['page']);
   $url_arr = array_filter($_GET);
   $qs = http_build_query($url_arr);
@@ -150,7 +150,7 @@
               @foreach ($lt as $lt)
                 @php
                   $ltc = Student::with('getLevel', 'getCourse', 'getLastFup', 'getAC');
-                  
+
                   if (isset($_GET['nationality']) && $_GET['nationality'] != '') {
                       $ltc = $ltc->where('nationality', $_GET['nationality']);
                   }
@@ -180,7 +180,7 @@
                   if (isset($_GET['lead_sub_status']) && $_GET['lead_sub_status'] != '') {
                       $ltc = $ltc->where('lead_sub_status', $_GET['lead_sub_status']);
                   }
-                  
+
                   $ltc = $ltc->where('lead_type', $lt->slug)->count();
                 @endphp
                 <a href="{{ url('admin/students/' . $lt->slug . '?' . $qs) }}"
@@ -212,7 +212,7 @@
                   @endphp
                   @foreach ($rows as $row)
                     @php
-                      
+
                     @endphp
                     <tr id="row{{ $row->id }}">
                       <td>

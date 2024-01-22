@@ -3,131 +3,156 @@
 @endphp
 @extends('admin.layouts.main')
 @push('title')
-<title>{{ $page_title }} - Invoice App</title>
-<meta name="csrf-token" content="{{ csrf_token() }}">
+  <title>{{ $page_title }}</title>
+  <meta name="csrf-token" content="{{ csrf_token() }}">
 @endpush
 @section('main-section')
-<div class="page-content">
-  <div class="container-fluid">
+  <div class="page-content">
+    <div class="container-fluid">
 
-    <!-- start page title -->
-    <div class="row">
-      <div class="col-12">
-        <div class="page-title-box d-sm-flex align-items-center justify-content-between">
-          <h4 class="mb-sm-0 font-size-18">{{ $page_title }}</h4>
+      <!-- start page title -->
+      <div class="row">
+        <div class="col-12">
+          <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+            <h4 class="mb-sm-0 font-size-18">{{ $page_title }}</h4>
 
-          <div class="page-title-right">
-            <ol class="breadcrumb m-0">
-              <li class="breadcrumb-item"><a href="{{ aurl() }}">Home</a></li>
-              <li class="breadcrumb-item active">{{ $page_title }}</li>
-            </ol>
+            <div class="page-title-right">
+              <ol class="breadcrumb m-0">
+                <li class="breadcrumb-item"><a href="{{ aurl() }}">Home</a></li>
+                <li class="breadcrumb-item active">{{ $page_title }}</li>
+              </ol>
+            </div>
+
           </div>
-
         </div>
       </div>
-    </div>
-    <div class="row">
-      <div class="col-xl-12">
-        <!-- NOTIFICATION FIELD START -->
-        <x-ResultNotificationField></x-ResultNotificationField>
-        <!-- NOTIFICATION FIELD END -->
+      <div class="row">
+        <div class="col-xl-12">
+          <!-- NOTIFICATION FIELD START -->
+          <x-ResultNotificationField></x-ResultNotificationField>
+          <!-- NOTIFICATION FIELD END -->
+        </div>
       </div>
-    </div>
-    <!-- end page title -->
-    <div class="row">
-      <div class="col-12">
-        <div class="card">
-          <div class="card-header">
-            <label>
-              Show
-              <select name="limit_per_page" id="limit_per_page" class="">
-                <option value="10" <?php echo $limit_per_page=='10' ? 'Selected' : '' ; ?>>10</option>
-                <option value="20" <?php echo $limit_per_page=='20' ? 'Selected' : '' ; ?>>20</option>
-                <option value="50" <?php echo $limit_per_page=='50' ? 'Selected' : '' ; ?>>50</option>
-                <option value="100" <?php echo $limit_per_page=='100' ? 'Selected' : '' ; ?>>100</option>
-              </select>
-              entries
-            </label>
-            <div style="float:right;" class="mb-0">
-              <input class="form-control" onkeyup="myNewF()" type="text" id="search" placeholder="Search">
+      <!-- end page title -->
+      <div class="row">
+        <div class="col-12">
+          <div class="card">
+            <div class="card-header">
+              <label>
+                Show
+                <select name="limit_per_page" id="limit_per_page" class="">
+                  <option value="10" <?php echo $limit_per_page == '10' ? 'Selected' : ''; ?>>10</option>
+                  <option value="20" <?php echo $limit_per_page == '20' ? 'Selected' : ''; ?>>20</option>
+                  <option value="50" <?php echo $limit_per_page == '50' ? 'Selected' : ''; ?>>50</option>
+                  <option value="100" <?php echo $limit_per_page == '100' ? 'Selected' : ''; ?>>100</option>
+                </select>
+                entries
+              </label>
+              <div style="float:right;" class="mb-0">
+                <input class="form-control" onkeyup="myNewF()" type="text" id="search" placeholder="Search">
+              </div>
             </div>
-          </div>
-          <div class="card-body">
-            <table id="datatabl" class="table table-bordered dt-responsive  nowrap w-100">
-              <thead>
-                <tr>
-                  <th><input type="checkbox" name="check_all" id="check_all" value="" /></th>
-                  <th>S.No.</th>
-                  <th>Action</th>
-                  <th>Date</th>
-                  <th>Contact</th>
-                  <th>Status</th>
-                </tr>
-              </thead>
-              <tbody>
-                @php
-                @endphp
-                @foreach ($rows as $row)
-                <tr id="row{{ $row->id }}">
-                  <td><input type="checkbox" name="selected_id[]" class="checkbox" value="{{ $row->id }}" /></td>
-                  <td>{{ $i }}</td>
-                  <td>
-                    <a href="{{ aurl('client/profile/' . $row->id) }}" type="button"
-                      class="btn btn-xs btn-info waves-effect waves-light" target="_blank" data-toggle="tooltip"
-                      title="Go to profile"><i data-feather="user"></i></a>
+            <div class="card-body">
+              <table id="datatabl" class="table table-bordered dt-responsive  nowrap w-100">
+                <thead>
+                  <tr>
+                    <th><input type="checkbox" name="check_all" id="check_all" value="" /></th>
+                    <th>S.No.</th>
+                    <th>Action</th>
+                    <th>Date</th>
+                    <th>Contact</th>
+                    <th>Qualification</th>
+                    <th>Intrest</th>
+                    <th>Other Details</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @php
+                  @endphp
+                  @foreach ($rows as $row)
+                    <tr id="row{{ $row->id }}">
+                      <td><input type="checkbox" name="selected_id[]" class="checkbox" value="{{ $row->id }}" /></td>
+                      <td>{{ $i }}</td>
+                      <td>
+                        <a href="{{ aurl('client/profile/' . $row->id) }}" type="button"
+                          class="btn btn-xs btn-info waves-effect waves-light" target="_blank" data-toggle="tooltip"
+                          title="Go to profile"><i data-feather="user"></i></a>
 
-                    <a href="javascript:void()" onclick="editInfoModelFunc('{{ $row->id }}')" data-bs-toggle="modal"
-                      data-target="#updateInfoModel" data-bs-target="#DesModalScrollable"
-                      class="btn btn-xs btn-primary waves-effect waves-light" title="Edit"><i
-                        data-feather="edit"></i></a>
-                  </td>
-                  <td>{{ getFormattedDate($row->created_at, 'd M Y') }}</td>
-                  <td id="contactTd{{ $row->id }}">
-                    <i class="fas fa-user text-danger"></i> : {{ $row->name }} <br>
-                    <i class="fas fa-mobile text-danger"></i> : {{ $row->mobile }} <br>
-                    <i class="fas fa-mail-bulk text-danger"></i> : {{ $row->email }}
-                  </td>
-                  <td>
-                    <?php if ($row->status == 1) { ?>
-                    <a id=" hvperon{{ $row->id }}" onclick="onOffAjax('{{ $row->id }}','0')" data-toggle="tooltip"
-                      title="Click to Change Status"><span class="badge bg-success">Active</span></a>
-                    <?php } ?>
-                    <?php if ($row->status == 0) { ?>
-                    <a id="hvperoff{{ $row->id }}" onclick="onOffAjax('{{ $row->id }}','1')" data-toggle="tooltip"
-                      title="Click to Change Status"><span class="badge bg-danger">Inactive</span></a>
-                    <?php } ?>
-                    <a id="hvtempon{{ $row->id }}" style="display:none;" onclick="onOffAjax('{{ $row->id }}','0')"
-                      data-toggle="tooltip" title="Click to Change Status"><span
-                        class="badge bg-success">Active</span></a>
-                    <a id="hvtempoff{{ $row->id }}" style="display:none;" onclick="onOffAjax('{{ $row->id }}','1')"
-                      data-toggle="tooltip" title="Click to Change Status"><span
-                        class="badge bg-danger">Inactive</span></a>
-                  </td>
-                </tr>
-                @php
-                $i++;
-                @endphp
-                @endforeach
-              </tbody>
-            </table>
+                        <a href="javascript:void()" onclick="editInfoModelFunc('{{ $row->id }}')"
+                          data-bs-toggle="modal" data-target="#updateInfoModel" data-bs-target="#DesModalScrollable"
+                          class="btn btn-xs btn-primary waves-effect waves-light" title="Edit"><i
+                            data-feather="edit"></i></a>
+                      </td>
+                      <td>{{ getFormattedDate($row->created_at, 'd M Y') }}</td>
+                      <td id="contactTd{{ $row->id }}">
+                        <i class="fas fa-user text-danger"></i> : {{ $row->name }} <br>
+                        <i class="fas fa-mobile text-danger"></i> : {{ $row->mobile }} <br>
+                        <i class="fas fa-mail-bulk text-danger"></i> : {{ $row->email }}
+                      </td>
+                      <td>
+                        <b>Level</b> : {{ $row->current_qualification_level }} <br>
+                      </td>
+                      <td>
+                        <b>Course Category</b> : {{ $row->intrested_course_category }} <br>
+                      </td>
+                      <td>
+                        <b>{{ colToStr('degree_planning_to_study') }}</b> : {{ $row->degree_planning_to_study }} <br>
+                        <b>{{ colToStr('year_planning_to_study') }}</b> : {{ $row->year_planning_to_study }} <br>
+                        <b>{{ colToStr('intrested_in_paid_counselling') }}</b> :
+                        {{ $row->intrested_in_paid_counselling }} <br>
+                        <b>{{ colToStr('preferred_counselling_date') }}</b> :
+                        {{ getFormattedDate($row->preferred_counselling_date, '(D), d M, Y') }}
+                        <br>
+                        <b>{{ colToStr('preferred_counselling_time') }}</b> :
+                        {{ getFormattedDate($row->preferred_counselling_time, 'h:i A') }}
+                        <br>
+                        <b>{{ colToStr('study_abroad_journey_status') }}</b> : {{ $row->study_abroad_journey_status }}
+                        <br>
+                      </td>
+                      <td>
+                        <?php if ($row->status == 1) { ?>
+                        <a id=" hvperon{{ $row->id }}" onclick="onOffAjax('{{ $row->id }}','0')"
+                          data-toggle="tooltip" title="Click to Change Status"><span
+                            class="badge bg-success">Active</span></a>
+                        <?php } ?>
+                        <?php if ($row->status == 0) { ?>
+                        <a id="hvperoff{{ $row->id }}" onclick="onOffAjax('{{ $row->id }}','1')"
+                          data-toggle="tooltip" title="Click to Change Status"><span
+                            class="badge bg-danger">Inactive</span></a>
+                        <?php } ?>
+                        <a id="hvtempon{{ $row->id }}" style="display:none;"
+                          onclick="onOffAjax('{{ $row->id }}','0')" data-toggle="tooltip"
+                          title="Click to Change Status"><span class="badge bg-success">Active</span></a>
+                        <a id="hvtempoff{{ $row->id }}" style="display:none;"
+                          onclick="onOffAjax('{{ $row->id }}','1')" data-toggle="tooltip"
+                          title="Click to Change Status"><span class="badge bg-danger">Inactive</span></a>
+                      </td>
+                    </tr>
+                    @php
+                      $i++;
+                    @endphp
+                  @endforeach
+                </tbody>
+              </table>
 
-            {!! $rows->links('pagination::bootstrap-5') !!}
-            {{-- <select name="c_pagenum" id="c_pagenum" onchange="myfunction(this.value)">
+              {!! $rows->links('pagination::bootstrap-5') !!}
+              {{-- <select name="c_pagenum" id="c_pagenum" onchange="myfunction(this.value)">
               <?php for ($i = 1; $i <= 10; $i++) { ?>
               <option value="<?php echo $i; ?>">
                 <?php echo $i; ?>
               </option>
               <?php } ?>
             </select> --}}
+            </div>
           </div>
         </div>
       </div>
     </div>
   </div>
-</div>
-@include('admin.update-student-info')
-<script>
-  $(document).ready(function() {
+  @include('admin.update-student-info')
+  <script>
+    $(document).ready(function() {
       $('#limit_per_page').change(function() {
         var sv = $('#limit_per_page').val();
         if (sv != '') {
@@ -470,5 +495,5 @@
       $('.manualDiv').show();
       $('.plus').show();
     }
-</script>
+  </script>
 @endsection

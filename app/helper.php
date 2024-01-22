@@ -174,6 +174,14 @@ if (!function_exists('json_to_string')) {
     return $output;
   }
 }
+if (!function_exists('colToStr')) {
+  function colToStr($value)
+  {
+    $output = str_replace('_', ' ', $value);
+    $output = ucwords($output);
+    return $output;
+  }
+}
 if (!function_exists('json_to_list')) {
   function json_to_list($value)
   {
