@@ -1,270 +1,210 @@
-<!-- Breadcrumb -->
-<div class="image-cover ed_detail_head lg" style="background:url({{ url('/front/') }}/assets/img/ub.jpg);"
-  data-overlay="8">
-  <div class="container">
-    <div class="row align-items-center">
-      <div class="col-lg-12 col-md-12">
-        <div class="ed_detail_wrap light">
-          <ul class="cources_facts_list">
-            <li class="facts-1"><a href="{{ url('/') }}">Home</a></li>
-            <li class="facts-1"><a href="#">Careeer</a></li>
-          </ul>
-          <div class="ed_header_caption mb-0">
-            <h1 class="ed_title mb-0">Careeer</h1>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-<!-- Breadcrumb -->
-
-<!-- Content -->
-<section class="bg-light">
-  <div class="container">
-
-    <div class="sec-heading center">
-      <h2>Job Openings in <span class="theme-cl">Britannica Overseas</span></h2>
-    </div>
-
-    <div class="row">
-      <div class="col-md-12">
-        <div id="accordionExample" class="accordion shadow circullum">
-
-          <div class="card mb-3">
-            <div id="headingOne" class="card-header bg-white shadow-sm border-0">
-              <h6 class="mb-0 accordion_title"><a href="#" data-toggle="collapse" data-target="#collapseOne"
-                  aria-expanded="false" aria-controls="collapseOne"
-                  class="d-block position-relative collapsed text-dark collapsible-link py-2">Junior UI/UX Designer</a>
-              </h6>
-            </div>
-            <div id="collapseOne" aria-labelledby="headingOne" data-parent="#accordionExample" class="collapse">
-              <div class="card-body pl-4 pr-4">
-                <div class="row">
-                  <div class="col-lg-12 col-md-12 col-sm-12 p-0">
-                    <div class="bg-light rounded p-4">
-                      <p><strong>No. of Position :</strong> 2 &nbsp; &nbsp; &nbsp; <strong>Experience :</strong> 2+ Year
-                      </p>
-                      <p><strong>Location :</strong> Gurgaon</p>
-
-                      <h4 class="mt-3 mb-0">Roles &amp; Responsibilities :</h4>
-                      <p><strong>Mandatory Skills :</strong>&nbsp;Expertise in Photoshop, Illustrator, or other visual
-                        design, HTML, CSS, JavaScript, and wire-framing tools.</p>
-
-                      <h4 class="mt-3 mb-0">Job Description:</h4>
-                      <div class="new-list mt-1 mb-3">
-                        <ul>
-                          <li>Perform all visual design phases from idea to finishing hand-off to engineering.</li>
-                          <li>Present and protect designs &amp; core deliverables to peers and administrative level
-                            stakeholders.</li>
-                          <li>Conceptualize original site design concepts that bring ease and user friendliness to
-                            difficult roadblocks.</li>
-                          <li>Make user flows, wireframes, process flows, site maps, and storyboards to converse
-                            communication and design notions.</li>
-                          <li>Set up and endorse design guidelines, standards, and best practices.</li>
-                        </ul>
-                      </div>
-
-                      <a href="#apply" class="btn btn-modern float-none">Apply Now <span><i
-                            class="ti-arrow-right"></i></span></a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="card mb-3">
-            <div id="headingTwo" class="card-header bg-white shadow-sm border-0">
-              <h6 class="mb-0 accordion_title"><a href="#" data-toggle="collapse" data-target="#collapseTwo"
-                  aria-expanded="false" aria-controls="collapseTwo"
-                  class="d-block position-relative collapsed text-dark collapsible-link py-2">Website Developer</a></h6>
-            </div>
-            <div id="collapseTwo" aria-labelledby="headingTwo" data-parent="#accordionExample" class="collapse">
-              <div class="card-body pl-4 pr-4">
-                <div class="row">
-                  <div class="col-lg-12 col-md-12 col-sm-12 p-0">
-                    <div class="bg-light rounded p-4">
-                      <p><strong>No. of Position :</strong> 2 &nbsp; &nbsp; &nbsp; <strong>Experience :</strong> 2+ Year
-                      </p>
-                      <p><strong>Location :</strong> Gurgaon</p>
-
-                      <h4 class="mt-3 mb-0">Roles &amp; Responsibilities :</h4>
-                      <p><strong>Mandatory Skills :</strong>&nbsp;Expertise in Photoshop, Illustrator, or other visual
-                        design, HTML, CSS, JavaScript, and wire-framing tools.</p>
-
-                      <h4 class="mt-3 mb-0">Job Description:</h4>
-                      <div class="new-list mt-1 mb-3">
-                        <ul>
-                          <li>Perform all visual design phases from idea to finishing hand-off to engineering.</li>
-                          <li>Present and protect designs &amp; core deliverables to peers and administrative level
-                            stakeholders.</li>
-                          <li>Conceptualize original site design concepts that bring ease and user friendliness to
-                            difficult roadblocks.</li>
-                          <li>Make user flows, wireframes, process flows, site maps, and storyboards to converse
-                            communication and design notions.</li>
-                          <li>Set up and endorse design guidelines, standards, and best practices.</li>
-                        </ul>
-                      </div>
-
-                      <a href="#apply" class="btn btn-modern float-none">Apply Now <span><i
-                            class="ti-arrow-right"></i></span></a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="card mb-0">
-            <div id="headingThree" class="card-header bg-white shadow-sm border-0">
-              <h6 class="mb-0 accordion_title"><a href="#" data-toggle="collapse" data-target="#collapseThree"
-                  aria-expanded="false" aria-controls="collapseThree"
-                  class="d-block position-relative collapsed text-dark collapsible-link py-2">Digital Marketing</a></h6>
-            </div>
-            <div id="collapseThree" aria-labelledby="headingThree" data-parent="#accordionExample" class="collapse">
-              <div class="card-body pl-4 pr-4">
-                <div class="row">
-                  <div class="col-lg-12 col-md-12 col-sm-12 p-0">
-                    <div class="bg-light rounded p-4">
-                      <p><strong>No. of Position :</strong> 2 &nbsp; &nbsp; &nbsp; <strong>Experience :</strong> 2+ Year
-                      </p>
-                      <p><strong>Location :</strong> Gurgaon</p>
-
-                      <h4 class="mt-3 mb-0">Roles &amp; Responsibilities :</h4>
-                      <p><strong>Mandatory Skills :</strong>&nbsp;Expertise in Photoshop, Illustrator, or other visual
-                        design, HTML, CSS, JavaScript, and wire-framing tools.</p>
-
-                      <h4 class="mt-3 mb-0">Job Description:</h4>
-                      <div class="new-list mt-1 mb-3">
-                        <ul>
-                          <li>Perform all visual design phases from idea to finishing hand-off to engineering.</li>
-                          <li>Present and protect designs &amp; core deliverables to peers and administrative level
-                            stakeholders.</li>
-                          <li>Conceptualize original site design concepts that bring ease and user friendliness to
-                            difficult roadblocks.</li>
-                          <li>Make user flows, wireframes, process flows, site maps, and storyboards to converse
-                            communication and design notions.</li>
-                          <li>Set up and endorse design guidelines, standards, and best practices.</li>
-                        </ul>
-                      </div>
-
-                      <a href="#apply" class="btn btn-modern float-none">Apply Now <span><i
-                            class="ti-arrow-right"></i></span></a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
 @extends('front.layouts.main')
 @push('seo_meta_tag')
   @include('front.layouts.static_page_meta_tag')
 @endpush
 @section('main-section')
-  <section id="apply">
+  <!-- Breadcrumb -->
+  <div class="image-cover ed_detail_head lg" style="background:url(assets/img/ub.jpg);" data-overlay="8">
     <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-12 col-md-12">
+          <div class="ed_detail_wrap light">
+            <ul class="cources_facts_list">
+              <li class="facts-1"><a href="{{ url('/') }}">Home</a></li>
+              <li class="facts-1">Career</li>
+            </ul>
+            <div class="ed_header_caption mb-0">
+              <h1 class="ed_title mb-0">Career</h1>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Breadcrumb -->
+
+  <!-- Content -->
+  <section class="bg-light">
+    <div class="container">
+      @if (session()->has('smsg'))
+        <div>
+          <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <span id="smsg">{{ session()->get('smsg') }}</span>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+        </div>
+      @endif
+      <div class="sec-heading center">
+        <h2>Job Openings in <span class="theme-cl">Britannica Overseas</span></h2>
+      </div>
 
       <div class="row">
-        <div class="col-lg-8 col-md-7">
-          <div class="prc_wrap bg-light">
-            <div class="prc_wrap-body">
-              <div class="row">
-                <div class="col-lg-6 col-md-6">
-                  <div class="form-group">
-                    <label>Your Name</label>
-                    <div class="input-group">
-                      <div class="input-icon"><span class="ti-user"></span></div>
-                      <input name="name" type="text" class="form-control b-0 pl-0" placeholder="Enter your name"
-                        value="" required="">
-                    </div>
-                  </div>
+        <div class="col-md-12">
+          <div id="accordionExample" class="accordion shadow circullum">
+
+            @foreach ($jobs as $row)
+              <div class="card mb-3">
+                <div id="headingOne{{ $row->id }}" class="card-header bg-white shadow-sm border-0">
+                  <h6 class="mb-0 accordion_title">
+                    <a href="#" data-toggle="collapse" data-target="#collapseOne{{ $row->id }}"
+                      aria-expanded="false" aria-controls="collapseOne{{ $row->id }}"
+                      class="d-block position-relative collapsed text-dark collapsible-link py-2">
+                      {{ $row->designation }}
+                    </a>
+                  </h6>
                 </div>
-                <div class="col-lg-6 col-md-6">
-                  <div class="form-group">
-                    <label>Your Email</label>
-                    <div class="input-group">
-                      <div class="input-icon"><span class="ti-email"></span></div>
-                      <input name="email" type="email" class="form-control b-0 pl-0"
-                        placeholder="Enter your email" value="" required="">
-                    </div>
-                  </div>
-                </div>
-                <div class="col-lg-6 col-md-6">
-                  <div class="form-group">
-                    <label>Contact No.</label>
-                    <div class="input-group">
-                      <div class="input-icon"><span class="ti-mobile"></span></div>
-                      <input name="mobile" type="number" class="form-control b-0 pl-0"
-                        placeholder="Enter your mobile no." value="" required="">
-                    </div>
-                  </div>
-                </div>
-                <div class="col-lg-6 col-md-6">
-                  <div class="form-group">
-                    <label>Experience</label>
-                    <div class="input-group">
-                      <div class="input-icon"><span class="ti-briefcase"></span></div>
-                      <select name="experience" id="experience" class="form-control b-0 pl-0 bg-white"
-                        style="color:#647b9c; height:48px">
-                        <option value="">Select your experience</option>
-                        <option value="Less than 1 year">Less than 1 year</option>
-                        <option value="1-2 year">1-2 year</option>
-                        <option value="2-3 year">2-3 year</option>
-                        <option value="3-4 year">3-4 year</option>
-                        <option value="More than 5">More than 5</option>
-                      </select>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-lg-6 col-md-6">
-                  <div class="form-group">
-                    <label>Apply for Position</label>
-                    <div class="input-group">
-                      <div class="input-icon"><span class="ti-vector"></span></div>
-                      <select name="position" class="form-control b-0 pl-0 bg-white"
-                        style="color:#647b9c; height:48px">
-                        <option value="">Select position</option>
-                        <option value="">Website Designer</option>
-                        <option value="">Website Developer</option>
-                        <option value="">Digital Marketing</option>
-                      </select>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-12 col-md-6">
-                  <div class="form-group">
-                    <label>Upload your CV/Resume</label>
-                    <div class="input-group input-group-merge">
-                      <div class="input-icon"><span class="ti-upload color-primary"></span></div>
-                      <input name="resume"type="file" class="form-control b-0 pl-0" style="padding-top:12px"
-                        placeholder="Upload you file max 2MB" required="">
-                    </div>
-                    <span class="text-danger"></span>
-                  </div>
-                </div>
-                <div class=" col-12 col-md-12">
-                  <div class="form-group">
-                    <label>Your Message</label>
-                    <div class="input-group input-group-merge">
-                      <div class="input-icon align-items-start pt-3"><span class="ti-pencil-alt color-primary"></span>
+                <div id="collapseOne{{ $row->id }}" aria-labelledby="headingOne{{ $row->id }}"
+                  data-parent="#accordionExample" class="collapse">
+                  <div class="card-body pl-4 pr-4">
+                    <div class="row">
+                      <div class="col-lg-12 col-md-12 col-sm-12 p-0">
+                        <div class="bg-light rounded p-4">
+                          <p>
+                            <strong>No. of Position :</strong> {{ $row->no_of_position }} &nbsp; &nbsp; &nbsp;
+                            <strong>Experience :</strong> {{ $row->experience }}
+                          </p>
+                          <p>
+                            <strong>Location :</strong> {{ $row->location }} &nbsp; &nbsp; &nbsp;
+                            <strong>Job Type :</strong> {{ $row->job_type }}
+                          </p>
+
+                          {!! $row->description !!}
+
+                          <a href="#apply" class="btn btn-modern float-none">Apply Now <span><i
+                                class="ti-arrow-right"></i></span></a>
+                        </div>
                       </div>
-                      <textarea name="msg" id="msg" type="text" class="form-control b-0 pl-0"
-                        placeholder="Enter your message here" style="height:100px; padding-top:17px"></textarea>
                     </div>
                   </div>
                 </div>
               </div>
-              <div class="form-group mb-0"><button class="btn btn-modern float-none" type="submit">Submit Request
-                  <span><i class="ti-arrow-right"></i></span></button></div>
+            @endforeach
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="apply">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-8 col-md-7">
+          <div class="prc_wrap bg-light">
+            <div class="prc_wrap-body">
+              <form action="{{ url('career/apply') }}" method="POST" enctype="multipart/form-data">
+                @csrf
+                <div class="row">
+                  <div class="col-lg-6 col-md-6">
+                    <div class="form-group">
+                      <label>Your Name</label>
+                      <div class="input-group">
+                        <div class="input-icon"><span class="ti-user"></span></div>
+                        <input type="text" class="form-control  b-0 pl-0" placeholder="Write your name" name="name"
+                          id="name" value="{{ old('name') }}">
+                        @error('name')
+                          <span class="text-danger">{{ $message }}</span>
+                        @enderror
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-lg-6 col-md-6">
+                    <div class="form-group">
+                      <label>Your Email</label>
+                      <div class="input-group">
+                        <div class="input-icon"><span class="ti-email"></span></div>
+                        <input type="email" class="form-control  b-0 pl-0" placeholder="example@gmail.com"
+                          name="email" id="email" value="{{ old('email') }}">
+                        @error('email')
+                          <span class="text-danger">{{ $message }}</span>
+                        @enderror
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-lg-6 col-md-6">
+                    <div class="form-group">
+                      <label>Contact No.</label>
+                      <div class="input-group">
+                        <div class="input-icon"><span class="ti-mobile"></span></div>
+                        <input type="text" class="form-control  b-0 pl-0" placeholder="+66 555 666 888 22"
+                          name="mobile" id="mobile" value="{{ old('mobile') }}">
+                        @error('mobile')
+                          <span class="text-danger">{{ $message }}</span>
+                        @enderror
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-lg-6 col-md-6">
+                    <div class="form-group">
+                      <label>Experience</label>
+                      <div class="input-group">
+                        <div class="input-icon"><span class="ti-briefcase"></span></div>
+                        <select name="experience" id="experience" class="form-control b-0 pl-0 bg-white"
+                          style="color:#647b9c; height:48px">
+                          <option value="">Select your experience</option>
+                          @foreach ($experienceList as $exp)
+                            <option value="{{ $exp }}" {{ old('experience') == $exp ? 'Selected' : '' }}>
+                              {{ $exp }}</option>
+                          @endforeach
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-lg-6 col-md-6">
+                    <div class="form-group">
+                      <label>Apply for Position</label>
+                      <div class="input-group">
+                        <div class="input-icon"><span class="ti-vector"></span></div>
+                        <select name="position" class="form-control b-0 pl-0 bg-white"
+                          style="color:#647b9c; height:48px">
+                          <option value="">Select position</option>
+                          @foreach ($jobs as $row)
+                            <option value="{{ $row->id }}" {{ old('position') == $row->id ? 'Selected' : '' }}>
+                              {{ $row->designation }}</option>
+                          @endforeach
+                        </select>
+                        @error('position')
+                          <span class="text-danger">{{ $message }}</span>
+                        @enderror
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <div class="form-group">
+                      <label>Upload your CV/Resume</label>
+                      <div class="input-group input-group-merge">
+                        <div class="input-icon"><span class="ti-upload color-primary"></span></div>
+                        <input name="resume" type="file" class="form-control  b-0 pl-0"
+                          placeholder="Upload you file max 1MB" style="padding-top:12px">
+                        @error('resume')
+                          <span class="text-danger">{{ $message }}</span>
+                        @enderror
+                      </div>
+                      <span class="text-danger"></span>
+                    </div>
+                  </div>
+                  <div class=" col-12 col-md-12">
+                    <div class="form-group">
+                      <label>Your Message</label>
+                      <div class="input-group input-group-merge">
+                        <div class="input-icon align-items-start pt-3"><span class="ti-pencil-alt color-primary"></span>
+                        </div>
+                        <textarea name="message" id="message" type="text" class="form-control  b-0 pl-0"
+                          placeholder="Enter your message here" style="height:100px; padding-top:17px">{{ old('message') }}</textarea>
+                        @error('message')
+                          <span class="text-danger">{{ $message }}</span>
+                        @enderror
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group mb-0">
+                  <button class="btn btn-modern float-none" type="submit">
+                    Submit Request <span><i class="ti-arrow-right"></i></span>
+                  </button>
+                </div>
+              </form>
             </div>
           </div>
         </div>
@@ -280,7 +220,8 @@
 
                 <div class="cn-info-detail">
                   <div class="cn-info-content">
-                    <h4 class="cn-info-title"><i class="ti-email mr-1 theme-cl"></i> career@britannicaoverseas.com</h4>
+                    <h4 class="cn-info-title"><i class="ti-email mr-1 theme-cl"></i> career@britannicaoverseas.com
+                    </h4>
                   </div>
                 </div>
 
@@ -411,25 +352,4 @@
     </div>
   </section>
   <!-- Content -->
-
-  <script>
-    $('a[href*="#"]')
-      .not('[href="#"]')
-      .not('[href="#0"]')
-      .click(function(event) {
-        if (
-          location.pathname.replace(/^\//, '') == this.pathname.replace(/^\//, '') &&
-          location.hostname == this.hostname
-        ) {
-          var target = $(this.hash);
-          target = target.length ? target : $('[name=' + this.hash.slice(1) + ']');
-          if (target.length) {
-            event.preventDefault();
-            $('html, body').animate({
-              scrollTop: target.offset().top - 60
-            }, 500, function() {});
-          }
-        }
-      });
-  </script>
 @endsection

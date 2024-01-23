@@ -44,6 +44,7 @@ use App\Http\Controllers\admin\UniversityScholarshipContentC;
 use App\Http\Controllers\admin\UniversityVideoGalleryC;
 use App\Http\Controllers\admin\UploadFilesC;
 use App\Http\Controllers\admin\UserC;
+use App\Http\Controllers\CareerFc;
 use App\Http\Controllers\CommonController;
 use App\Http\Controllers\front\AboutFc;
 use App\Http\Controllers\front\AuthorFc;
@@ -591,7 +592,9 @@ Route::prefix('book-slot')->group(function () {
 
 Route::get('/', [HomeFc::class, 'index']);
 Route::get('/home', [HomeFc::class, 'index']);
-//Route::get('/new-page', [HomeFc::class, 'newPage']);
+Route::get('/career', [CareerFc::class, 'index']);
+Route::post('/career/apply', [CareerFc::class, 'apply']);
+Route::get('career/thank-you', [BookDemoC::class, 'thankYou']);
 Route::get('/about', [AboutFc::class, 'index']);
 Route::get('/contact', [ContactFc::class, 'index']);
 Route::post('/contact', [ContactFc::class, 'submitInquiry']);
