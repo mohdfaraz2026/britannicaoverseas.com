@@ -22,6 +22,7 @@ use App\Http\Controllers\admin\ExamPageTabContentC;
 use App\Http\Controllers\admin\ExamTabFaqC;
 use App\Http\Controllers\admin\FeesAndDeadlineC;
 use App\Http\Controllers\admin\InstituteTypeC;
+use App\Http\Controllers\admin\JobApplicationC;
 use App\Http\Controllers\admin\JobPageC;
 use App\Http\Controllers\admin\JobPageTabC;
 use App\Http\Controllers\admin\JobPageTabContentC;
@@ -562,6 +563,14 @@ Route::middleware(['adminLoggedIn'])->group(function () {
       Route::get('/update/{id}', [CareerC::class, 'index']);
       Route::post('/update/{id}', [CareerC::class, 'update']);
       Route::get('/delete/{id}', [CareerC::class, 'delete']);
+    });
+    Route::prefix('/job-application')->group(function () {
+      Route::get('/', [JobApplicationC::class, 'index']);
+      Route::get('/get-data', [JobApplicationC::class, 'getData']);
+      Route::get('/delete/{id}', [JobApplicationC::class, 'delete']);
+      Route::post('/store-ajax', [JobApplicationC::class, 'storeAjax']);
+      Route::get('/update/{id}', [JobApplicationC::class, 'index']);
+      Route::post('/update/{id}', [JobApplicationC::class, 'update']);
     });
   });
   Route::prefix('common')->group(function () {

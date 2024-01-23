@@ -310,6 +310,17 @@
               <li class="nav-item dropdown">
                 <a class="nav-link dropdown-toggle arrow-none" href="#" id="topnav-more" role="button">
                   <i data-feather="file-text"></i>
+                  <span data-key="t-extra-pages">Career</span>
+                  <div class="arrow-down"></div>
+                </a>
+                <div class="dropdown-menu" aria-labelledby="topnav-more">
+                  <a href="{{ aurl('career') }}" class="dropdown-item">Job Vacancy</a>
+                  <a href="{{ aurl('job-application') }}" class="dropdown-item">Job Application</a>
+                </div>
+              </li>
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle arrow-none" href="#" id="topnav-more" role="button">
+                  <i data-feather="file-text"></i>
                   <span data-key="t-extra-pages">More</span>
                   <div class="arrow-down"></div>
                 </a>
@@ -335,10 +346,7 @@
                       id="topnav-auth" role="button">
                       <span data-key="t-authentication">Testimonials</span>
                     </a>
-                    <a class="dropdown-item dropdown-toggle arrow-none" href="{{ aurl('career') }}" id="topnav-auth"
-                      role="button">
-                      <span data-key="t-authentication">Career</span>
-                    </a>
+
                   </div>
                 </div>
               </li>
