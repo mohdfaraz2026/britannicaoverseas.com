@@ -121,19 +121,21 @@
 
           <div class="custom-tab customize-tab tabs_creative">
             <ul class="nav nav-tabs pb-2 b-0 vertically-scrollbar" id="myTab" role="tablist">
-              <li class="nav-item"><a class="nav-link active" id="admissions-tab" data-toggle="tab" href="#admissions"
+              <li class="nav-item"><a class="nav-link active" id="india-tab" data-toggle="tab" href="#india"
                   role="tab" aria-selected="true" aria-expanded="true">INDIA</a></li>
-              <li class="nav-item"><a class="nav-link" id="courses-tab" data-toggle="tab" href="#courses" role="tab"
+              <li class="nav-item"><a class="nav-link" id="malaysia-tab" data-toggle="tab" href="#malaysia" role="tab"
                   aria-selected="false" aria-expanded="false">MALAYSIA</a></li>
-              <li class="nav-item"><a class="nav-link" id="fees-tab" data-toggle="tab" href="#fees" role="tab"
+              <li class="nav-item"><a class="nav-link" id="bangladesh-tab" data-toggle="tab" href="#bangladesh" role="tab"
                   aria-selected="false" aria-expanded="false">BANGLADESH</a></li>
-              <li class="nav-item"><a class="nav-link" id="scholarship-tab" data-toggle="tab" href="#scholarship"
+              <li class="nav-item"><a class="nav-link" id="pakistan-tab" data-toggle="tab" href="#pakistan"
                   role="tab" aria-selected="false" aria-expanded="false">PAKISTAN</a></li>
+            <li class="nav-item"><a class="nav-link" id="singapore-tab" data-toggle="tab" href="#singapore"
+                  role="tab" aria-selected="false" aria-expanded="false">Singapore</a></li>
             </ul>
 
             <div class="tab-content" id="myTabContent">
-              <div class="tab-pane fade active show bg-light pt-4 pr-2 pb-4 pl-2" id="admissions" role="tabpanel"
-                aria-labelledby="admissions-tab" aria-expanded="true">
+              <div class="tab-pane fade active show bg-light pt-4 pr-2 pb-4 pl-2" id="india" role="tabpanel"
+                aria-labelledby="india-tab" aria-expanded="true">
                 <div class="container">
                   <div class="row">
                     <div class="col-lg-4 col-md-4 col-sm-6 mt-2">
@@ -195,8 +197,8 @@
                 </div>
               </div>
 
-              <div class="tab-pane fade bg-light pt-4 pr-2 pb-4 pl-2" id="courses" role="tabpanel"
-                aria-labelledby="courses-tab" aria-expanded="false">
+              <div class="tab-pane fade bg-light pt-4 pr-2 pb-4 pl-2" id="malaysia" role="tabpanel"
+                aria-labelledby="malaysia-tab" aria-expanded="false">
                 <div class="container">
                   <div class="row">
                     <div class="col-lg-4 col-md-4 col-sm-6 mt-2">
@@ -215,8 +217,8 @@
                 </div>
               </div>
 
-              <div class="tab-pane fade bg-light pt-4 pr-2 pb-4 pl-2" id="fees" role="tabpanel"
-                aria-labelledby="fees-tab" aria-expanded="false">
+              <div class="tab-pane fade bg-light pt-4 pr-2 pb-4 pl-2" id="bangladesh" role="tabpanel"
+                aria-labelledby="bangladesh-tab" aria-expanded="false">
                 <div class="container">
                   <div class="row">
                     <div class="col-lg-4 col-md-4 col-sm-6 mt-2">
@@ -234,8 +236,8 @@
                 </div>
               </div>
 
-              <div class="tab-pane fade bg-light pt-4 pr-2 pb-4 pl-2" id="scholarship" role="tabpanel"
-                aria-labelledby="scholarship-tab" aria-expanded="false">
+              <div class="tab-pane fade bg-light pt-4 pr-2 pb-4 pl-2" id="pakistan" role="tabpanel"
+                aria-labelledby="pakistan-tab" aria-expanded="false">
                 <div class="container">
                   <div class="row">
                     <div class="col-lg-4 col-md-4 col-sm-6 mt-2">
@@ -244,6 +246,25 @@
                           <h5>LAHORE</h5>
                           <h4 class="cn-info-title"><i class="ti-home mr-1 theme-cl"></i> Location:</h4>
                           <p class="card-text">#311, Garden Heights, Garden Town Lahore Pakistan 54000</p>
+                                <p class="cn-info-title theme-cl"><i class="ti-mobile mr-1 theme-cl"></i> Contact: <a href="tel:+60104306704">+60 10-4306-704</a></p>
+                            <p class="cn-info-title theme-cl"><i class="ti-email mr-1 theme-cl"></i> Email: <a href="mailto:info@britannicaoverseas.com">info@britannicaoverseas.com</a></p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="tab-pane fade bg-light pt-4 pr-2 pb-4 pl-2" id="singapore" role="tabpanel"
+                aria-labelledby="singapore-tab" aria-expanded="false">
+                <div class="container">
+                  <div class="row">
+                    <div class="col-lg-4 col-md-4 col-sm-6 mt-2">
+                      <div class="card mb-0">
+                        <div class="card-body">
+                          <h5>Singapore</h5>
+                          <h4 class="cn-info-title"><i class="ti-home mr-1 theme-cl"></i> Location:</h4>
+                          <p class="card-text">------</p>
                                 <p class="cn-info-title theme-cl"><i class="ti-mobile mr-1 theme-cl"></i> Contact: <a href="tel:+60104306704">+60 10-4306-704</a></p>
                             <p class="cn-info-title theme-cl"><i class="ti-email mr-1 theme-cl"></i> Email: <a href="mailto:info@britannicaoverseas.com">info@britannicaoverseas.com</a></p>
                         </div>

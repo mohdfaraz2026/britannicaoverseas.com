@@ -31,7 +31,7 @@
         <div class="col-lg-6 col-md-6 col-sm-12">
           <div class="about-short">
             <div class="sec-heading">
-              <h2>About <span class="theme-cl">Britannica Overseas</span> Education</h2>
+              <h2>About <span class="theme-cl1">Britannica Overseas</span> Education</h2>
             </div>
             <div class="font-size-16">
               <p>Britannica Overseas is the cutting edge of higher education’s Recruitment, Marketing, and student
@@ -108,7 +108,7 @@
         <div class="col-lg-6 col-md-6 col-sm-12">
           <div class="about-short">
             <div class="sec-heading">
-              <h2>Why <span class="theme-cl">Choose</span> Us</h2>
+              <h2>Why <span class="theme-cl1">Choose</span> Us</h2>
             </div>
             <h3>Some Reasons To Work Together</h3>
             <div class="font-size-16">
@@ -142,8 +142,7 @@
       <div class="row justify-content-center">
         <div class="col-lg-6 col-md-6 col-sm-12">
           <div class="sec-heading center">
-            <p>Get to Know</p>
-            <h2><span class="theme-cl">Get To</span> Know About LearnUp</h2>
+            <h2><span class="theme-cl1">Get To</span> Know About Britannica</h2>
 
           </div>
         </div>
@@ -172,7 +171,7 @@
         <div class="col-lg-3 col-md-6 col-sm-12">
           <div class="_get_know_wrap">
             <div class="_get_know_caption">
-              <h4><span class="counts">100</span>+</h4>
+              <h4><span class="counts">1800</span>+</h4>
               <p>Partners Universities</p>
             </div>
           </div>
@@ -181,7 +180,7 @@
         <div class="col-lg-3 col-md-6 col-sm-12">
           <div class="_get_know_wrap">
             <div class="_get_know_caption">
-              <h4><span class="counts">5</span>+</h4>
+              <h4><span class="counts">8</span>+</h4>
               <p>So far we have offices across 5 countries</p>
             </div>
           </div>

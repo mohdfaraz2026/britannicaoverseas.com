@@ -134,7 +134,7 @@
       <div class="sec-heading center">
         <h2>How <span class="theme-cl1">Do We</span> Work</h2>
       </div>
-      <div class="row three_slide-dots arrow_middle">
+      <div class="row three_slide-dots">
         <div class="item singles_item" style="height:400px;">
           <i class="fas fa-pen-fancy"></i>
           <h4>Register Yourself / Sign Up</h4>
@@ -446,7 +446,7 @@
         </div>
       </div>
       @if ($destinations->count() > 0)
-        <div class="row mt-3 arrow_slide five_slide arrow_middle _wrk_prc_wrap active">
+        <div class="row mt-3 five_slide _wrk_prc_wrap active">
           @foreach ($destinations as $row)
             <div class="singles_items">
               <div class="card shadow-0 mb-0">
@@ -693,7 +693,7 @@
                 <div class="tab-content" id="myTabContent" style="margin:0px -10px">
                   <div class="tab-pane fade active show pb-0" id="artical1" role="tabpanel"
                     aria-labelledby="artical1-tab" aria-expanded="true">
-                    <div class="arrow_slide three_slide arrow_middle">
+                    <div class="three_slide">
                       @foreach ($blogs as $row)
                         <!-- Single Slide -->
                         <div class="singles_items">
@@ -740,7 +740,7 @@
         <div class="col-lg-7 col-md-8 col-sm-12">
           <div class="text-center">
             <h2>Join Thousand of Happy Students!</h2>
-            <p>Subscribe our newsletter & get latest news and updation!</p>
+            <p class="text-center">Subscribe our newsletter & get latest news and updation!</p>
             <form class="sup-form">
               <input type="email" class="form-control sigmup-me" placeholder="Your Email Address"
                 required="required">
@@ -751,9 +751,8 @@
       </div>
     </div>
   </section>
-  <!-- ================================= End Newsletter =============================== -->
+  <!-- ============== End Newsletter ===================-->
   <!-- Content -->
-
   <script>
     function check() {
       var keyword = $("#search").val();

@@ -4,22 +4,22 @@
     <div class="container">
       <div class="row">
 
-        <div class="col-lg-2 col-md-3">
-          <div class="footer-widget">
-            <span class="widget-title">Top Colleges</span>
-            <ul class="footer-menu">
-              <li><a href="{{ url('/') }}"><i class="ti-arrow-right"></i> M.B.A</a></li>
-              <li><a href="{{ url('/') }}"><i class="ti-arrow-right"></i> B.TECH/B.E</a></li>
-              <li><a href="{{ url('/') }}"><i class="ti-arrow-right"></i> MCA</a></li>
-              <li><a href="{{ url('/') }}"><i class="ti-arrow-right"></i> BCA</a></li>
-              <li><a href="{{ url('/') }}"><i class="ti-arrow-right"></i> M.TECH</a></li>
-              <li><a href="{{ url('/') }}"><i class="ti-arrow-right"></i> MA</a></li>
-              <li><a href="{{ url('/') }}"><i class="ti-arrow-right"></i> BA</a></li>
-            </ul>
-          </div>
-        </div>
+        <!--<div class="col-lg-2 col-md-3">-->
+        <!--  <div class="footer-widget">-->
+        <!--    <span class="widget-title">Top Colleges</span>-->
+        <!--    <ul class="footer-menu">-->
+        <!--      <li><a href="{{ url('/') }}"><i class="ti-arrow-right"></i> M.B.A</a></li>-->
+        <!--      <li><a href="{{ url('/') }}"><i class="ti-arrow-right"></i> B.TECH/B.E</a></li>-->
+        <!--      <li><a href="{{ url('/') }}"><i class="ti-arrow-right"></i> MCA</a></li>-->
+        <!--      <li><a href="{{ url('/') }}"><i class="ti-arrow-right"></i> BCA</a></li>-->
+        <!--      <li><a href="{{ url('/') }}"><i class="ti-arrow-right"></i> M.TECH</a></li>-->
+        <!--      <li><a href="{{ url('/') }}"><i class="ti-arrow-right"></i> MA</a></li>-->
+        <!--      <li><a href="{{ url('/') }}"><i class="ti-arrow-right"></i> BA</a></li>-->
+        <!--    </ul>-->
+        <!--  </div>-->
+        <!--</div>-->
 
-        <div class="col-lg-2 col-md-3">
+        <div class="col-lg-3 col-md-3">
           <div class="footer-widget">
             <span class="widget-title">Top Universities</span>
             <ul class="footer-menu">
@@ -34,9 +34,9 @@
           </div>
         </div>
 
-        <div class="col-lg-2 col-md-3">
+        <div class="col-lg-3 col-md-3">
           <div class="footer-widget">
-            <span class="widget-title">Top Exam</span>
+            <span class="widget-title">English Exams</span>
             <ul class="footer-menu">
               <li><a href="{{ url('/') }}/exam/ielts/overview"><i class="ti-arrow-right"></i> IELTS Exam</a></li>
               <li><a href="{{ url('/') }}/exam/pte/overview"><i class="ti-arrow-right"></i> PTE Exam</a></li>
@@ -52,7 +52,7 @@
 
         <div class="col-lg-2 col-md-3">
           <div class="footer-widget">
-            <span class="widget-title">Study Abroad</span>
+            <span class="widget-title">Top Countries</span>
             <ul class="footer-menu">
               <li><a href="{{ url('/') }}/canada"><i class="ti-arrow-right"></i> CANADA</a></li>
               <li><a href="{{ url('/') }}/usa"><i class="ti-arrow-right"></i> USA</a></li>
@@ -67,7 +67,7 @@
 
         <div class="col-lg-2 col-md-3">
           <div class="footer-widget">
-            <span class="widget-title">&nbsp;</span>
+            <span class="widget-title">Study Abroad</span>
             <ul class="footer-menu">
               <li><a href="{{ url('/') }}"><i class="ti-arrow-right"></i> IRELAND</a></li>
               <li><a href="{{ url('/') }}/new-zealand"><i class="ti-arrow-right"></i> NEW ZEALAND</a></li>
@@ -87,7 +87,7 @@
               <li><a href="{{ url('about') }}"><i class="ti-arrow-right"></i> ABOUT BRITANNICA</a></li>
               <li><a href="{{ url('contact') }}"><i class="ti-arrow-right"></i> CONTACT US</a></li>
               <li><a href="#"><i class="ti-arrow-right"></i> ADVERTISING</a></li>
-              <li><a href="{{ url('/') }}"><i class="ti-arrow-right"></i> CAREER</a></li>
+              <li><a href="{{ url('/career') }}"><i class="ti-arrow-right"></i> CAREER</a></li>
               <li><a href="{{ url('terms-conditions') }}"><i class="ti-arrow-right"></i> TERMS & CONDITIONS</a></li>
               <li><a href="{{ url('privacy-policy') }}"><i class="ti-arrow-right"></i> PRIVACY POLICY</a></li>
               <li><a href="{{ url('faqs') }}"><i class="ti-arrow-right"></i> FAQS</a></li>
@@ -141,43 +141,24 @@
 </div>
 <!-- All Js -->
 <script src="{{ url('front/') }}/assets/js/jquery.min.js"></script>
-<script src="{{ url('front/') }}/assets/js/popper.min.js" async></script>
+<script src="{{ url('front/') }}/assets/js/popper.min.js"></script>
 <script src="{{ url('front/') }}/assets/js/bootstrap.min.js" async></script>
 <script src="{{ url('front/') }}/assets/js/select2.min.js" async></script>
-<script src="{{ url('front/') }}/assets/js/slick.js" async></script>
-<script src="{{ url('front/') }}/assets/js/jquery.counterup.min.js" async></script>
-<script src="{{ url('front/') }}/assets/js/counterup.min.js" async></script>
-<script src="{{ url('front/') }}/assets/js/custom.js" async></script>
+<script src="{{ url('front/') }}/assets/js/slick.js" defer></script>
+<script src="{{ url('front/') }}/assets/js/jquery.counterup.min.js" ></script>
+<script src="{{ url('front/') }}/assets/js/counterup.min.js" defer></script>
+<script src="{{ url('front/') }}/assets/js/custom.js"></script>
 <script>
   $('#side-menu').metisMenu();
 </script>
-<script src="{{ url('front/') }}/assets/js/metisMenu.min.js"></script>
+<script src="{{ url('front/') }}/assets/js/metisMenu.min.js" defer></script>
 
 <!-- Zoom -->
-<link rel="stylesheet" href="{{ url('front/') }}/assets/fancybox/jquery.fancybox.min.css" />
-<script src="{{ url('front/') }}/assets/fancybox/jquery.fancybox.min.js"></script>
+<link rel="preload" href="{{ url('front/') }}/assets/fancybox/jquery.fancybox.min.css" as="style"
+  onload="this.onload=null;this.rel='stylesheet'">
+<script src="{{ url('front/') }}/assets/fancybox/jquery.fancybox.min.js" defer></script>
 <script>
-  jQuery(document).ready(function($) {
-    $(function() {
-      $(".scrollTo a").click(function(e) {
-        var destination = $(this).attr('href');
-        $(".scrollTo li").removeClass('active');
-        $(this).parent().addClass('active');
-
-        $('html, body').animate({
-          scrollTop: $(destination).offset().top - 90
-        }, 500);
-      });
-    });
-    var totalHeight = $('#myHeader').height() + $('.proHead').height();
-    $(window).scroll(function() {
-      if ($(this).scrollTop() > totalHeight) {
-        $('.proHead').addClass('sticky');
-      } else {
-        $('.proHead').removeClass('sticky');
-      }
-    })
-  });
+jQuery(document).ready(function($) { $(function() { $(".scrollTo a").click(function(e) { var destination = $(this).attr('href'); $(".scrollTo li").removeClass('active'); $(this).parent().addClass('active'); $('html, body').animate({ scrollTop: $(destination).offset().top - 90 }, 500); }); }); var totalHeight = $('#myHeader').height() + $('.proHead').height(); $(window).scroll(function() { if ($(this).scrollTop() > totalHeight) { $('.proHead').addClass('sticky'); } else { $('.proHead').removeClass('sticky'); } }) });
 </script>
 
 <script>

@@ -271,10 +271,11 @@
               @endif
 
               @if ($destinations->count() > 0)
-                <div id="Popular-Study-Abroad-Destinations" class="mt-3">
+              <hr>
+                <div id="Popular-Study-Abroad-Destinations" class="mt-5">
                   <h3>Popular Study Abroad Destinations</h3>
 
-                  <div class="row mt-3 arrow_slide three_slide arrow_middle">
+                  <div class="row mt-3 three_slide">
                     @foreach ($destinations as $row)
                       <div class="singles_items">
                         <div class="card shadow-0 mb-0">

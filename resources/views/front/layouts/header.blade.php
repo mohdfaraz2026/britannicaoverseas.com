@@ -55,7 +55,7 @@
       <div class="container">
         <nav id="navigation" class="navigation navigation-landscape">
           <div class="nav-header">
-            <a class="nav-brand" href="{{ url('/') }}"><img src="{{ url('front/') }}/assets/img/logo.png"
+            <a class="nav-brand" href="{{ url('/') }}"><img src="{{ url('front/') }}/assets/img/logo.webp"
                 class="logo" alt="Britannica Overseas Education Logo" /></a>
             <div class="nav-toggle"></div>
           </div>
@@ -70,7 +70,7 @@
             </ul>
             <ul class="nav-menu align-to-right">
 
-              <li class="mega-dropdown"><a>Courses<span class="submenu-indicator"></span></a>
+              <li class="mega-dropdown"><a href="#">Courses<span class="submenu-indicator"></span></a>
                 <ul class="nav-dropdown nav-submenu mega-dropdown-menu">
                   <div class="row">
                     <div class="col-md-4">

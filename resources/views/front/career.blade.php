@@ -35,7 +35,7 @@
         </div>
       @endif
       <div class="sec-heading center">
-        <h2>Job Openings in <span class="theme-cl">Britannica Overseas</span></h2>
+        <h2>Job Openings in <span class="theme-cl1">Britannica Overseas</span></h2>
       </div>
 
       <div class="row">
@@ -212,7 +212,7 @@
         <div class="col-lg-4 col-md-5">
           <div class="prc_wrap">
             <div class="prc_wrap_header">
-              <h4 class="property_block_title theme-cl">We are Hiring!</h4>
+              <h4 class="property_block_title theme-cl1">We are Hiring!</h4>
             </div>
             <div class="prc_wrap-body">
               <div class="contact-info">
@@ -220,7 +220,7 @@
 
                 <div class="cn-info-detail">
                   <div class="cn-info-content">
-                    <h4 class="cn-info-title"><i class="ti-email mr-1 theme-cl"></i> career@britannicaoverseas.com
+                    <h4 class="cn-info-title"><i class="ti-email mr-1 theme-cl1"></i> career@britannicaoverseas.com
                     </h4>
                   </div>
                 </div>
