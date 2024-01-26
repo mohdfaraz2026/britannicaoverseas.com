@@ -15,7 +15,7 @@ class ServiceFc extends Controller
   {
     $destinations = Destination::where(['status' => 1])->limit(10)->get();
     $services = Service::where(['status' => 1])->get();
-    $data = compact('services','destinations');
+    $data = compact('services', 'destinations');
     return view('front.services')->with($data);
   }
   public function serviceDetail(Request $request)
@@ -24,6 +24,7 @@ class ServiceFc extends Controller
     $row = Service::where('slug', $slug)->first();
     $services = Service::where(['status' => 1])->where('slug', '!=', $slug)->get();
     $servicecontent = ServiceContent::where(['service_id' => $row->id])->get();
+    $destinations = Destination::where(['status' => 1])->limit(10)->get();
 
     $page_url = url()->current();
 
@@ -48,7 +49,7 @@ class ServiceFc extends Controller
 
     $og_image_path = asset($row->thumbnail_path);
 
-    $data = compact('services', 'servicecontent', 'row', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path');
+    $data = compact('services', 'servicecontent', 'row', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path', 'destinations');
     return view('front.service-detail')->with($data);
   }
 }

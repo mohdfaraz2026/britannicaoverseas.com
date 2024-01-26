@@ -16,6 +16,7 @@ use App\Models\UniversityProgram;
 use Illuminate\Http\Request;
 use App\Helpers\UniversityListFilters;
 use App\Helpers\UniversityList;
+use Illuminate\Support\Str;
 
 class UniversityProgramListFc extends Controller
 {
@@ -123,6 +124,9 @@ class UniversityProgramListFc extends Controller
   }
   public function filterUniversity(Request $request, $filter)
   {
+    if (!Str::contains($filter, '-universities')) {
+      abort(404);
+    }
     //return $filter;
     $destination_slug = $request->segment(1);
     $destination = Destination::where(['destination_slug' => $destination_slug])->firstOrFail();
@@ -146,8 +150,8 @@ class UniversityProgramListFc extends Controller
 
     $chkInstType = InstituteType::where('seo_title_slug', $filter_slug)->first();
 
-    $chkState = University::where('state_slug', $filter_slug)->first();
-    $chkCity = University::where('city_slug', $filter_slug)->first();
+    $chkState = University::where('destination_id', $destinationId)->where('state_slug', $filter_slug)->first();
+    $chkCity = University::where('destination_id', $destinationId)->where('city_slug', $filter_slug)->first();
 
     $headTitle = null;
     $headTail = null;

@@ -271,7 +271,7 @@
               @endif
 
               @if ($destinations->count() > 0)
-              <hr>
+                <hr>
                 <div id="Popular-Study-Abroad-Destinations" class="mt-5">
                   <h3>Popular Study Abroad Destinations</h3>
 

@@ -89,6 +89,29 @@
               </div>
             </div>
           @endforeach
+
+          @if ($destinations->count() > 0)
+            <hr>
+            <div id="Popular-Study-Abroad-Destinations" class="mt-5">
+              <h3>Popular Study Abroad Destinations</h3>
+
+              <div class="row mt-3 three_slide">
+                @foreach ($destinations as $row)
+                  <div class="singles_items">
+                    <div class="card shadow-0 mb-0">
+                      <img data-src="{{ asset($row->thumbnail_path) }}" class="img-fluid"
+                        alt="{{ $row->destination_name }}">
+                      <div class="card-header bg-light border-0 pl-4 pr-4">
+                        <h4 class="text-center" style="font-size:18px; font-weight:600;">Study in
+                          {{ $row->destination_name }}</h4>
+                        <a href="{{ url($row->destination_slug) }}" class="btn btn_apply w-100">View Details</a>
+                      </div>
+                    </div>
+                  </div>
+                @endforeach
+              </div>
+            </div>
+          @endif
         </div>
         <!-- Sidebar -->
         <div class="col-lg-4 col-md-4">
