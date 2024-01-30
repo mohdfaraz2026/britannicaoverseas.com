@@ -300,6 +300,10 @@ Route::middleware(['adminLoggedIn'])->group(function () {
       Route::post('/bulk-update-import', [UniversityC::class, 'bulkUpdateImport']);
       Route::get('/export', [UniversityC::class, 'export']);
     });
+
+    Route::get('/get-state-by-country', [UniversityC::class, 'getStateByCountry']);
+    Route::get('/get-city-by-state', [UniversityC::class, 'getCityByState']);
+
     Route::prefix('/university-overview')->group(function () {
       Route::get('/{university_id}', [UniversityOverviewC::class, 'index']);
       Route::post('/{university_id}/store', [UniversityOverviewC::class, 'store']);

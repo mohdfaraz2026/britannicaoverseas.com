@@ -49,9 +49,63 @@
                     <button class="btn btn-sm btn-primary setBtn" type="submit">Search</button>
                     <a href="{{ aurl('university') }}" class="btn btn-sm btn-warning setBtn"><i class="ti-trash"></i>
                       Reset</a>
+                    <a href="javascript:void(0)" class="btn btn-sm btn-info setBtn" id="advSearchBtn">
+                      <i class="ti-trash"></i> Advance Search
+                    </a>
                   </div>
                 </div>
               </form>
+              <div class="{{ $filterApplied == true ? '' : 'hide-this' }}" id="advSearchForm">
+                <hr>
+                <form class="needs-validation" method="get" enctype="multipart/form-data" novalidate>
+                  <div class="row">
+                    <div class="col-md-3 col-sm-12 mb-3">
+                      <div class="form-group">
+                        <label>Country</label>
+                        <select name="country" id="country" class="form-control js-example-basic-singl">
+                          <option value="">Select</option>
+                          @foreach ($filterCountries as $row)
+                            <option value="{{ $row->country }}"
+                              {{ isset($_GET['country']) && $_GET['country'] == $row->country ? 'selected' : '' }}>
+                              {{ $row->country }}</option>
+                          @endforeach
+                        </select>
+                      </div>
+                    </div>
+                    <div class="col-md-3 col-sm-12 mb-3">
+                      <div class="form-group">
+                        <label>State</label>
+                        <select name="state" id="state" class="form-control js-example-basic-singl">
+                          <option value="">Select</option>
+                          @foreach ($filterStates as $row)
+                            <option value="{{ $row->state }}"
+                              {{ isset($_GET['state']) && $_GET['state'] == $row->state ? 'selected' : '' }}>
+                              {{ $row->state }}</option>
+                          @endforeach
+                        </select>
+                      </div>
+                    </div>
+                    <div class="col-md-3 col-sm-12 mb-3">
+                      <div class="form-group">
+                        <label>City</label>
+                        <select name="city" id="city" class="form-control js-example-basic-singl">
+                          <option value="">Select</option>
+                          @foreach ($filterCities as $row)
+                            <option value="{{ $row->city }}"
+                              {{ isset($_GET['city']) && $_GET['city'] == $row->city ? 'selected' : '' }}>
+                              {{ $row->city }}</option>
+                          @endforeach
+                        </select>
+                      </div>
+                    </div>
+                    <div class="col-md-3 col-sm-12 mb-3">
+                      <button class="btn btn-sm btn-primary setBtn advSearchBtn" type="submit">Search</button>
+                      <a href="{{ aurl('university') }}" class="btn btn-sm btn-warning setBtn"><i class="ti-trash"></i>
+                        Reset</a>
+                    </div>
+                  </div>
+                </form>
+              </div>
             </div>
           </div>
           <div class="card">
@@ -165,7 +219,8 @@
                       <td>
                         @if ($row->meta_title != null)
                           <button type="button" class="btn btn-xs btn-outline-info waves-effect waves-light"
-                            data-bs-toggle="modal" data-bs-target="#SeoModalScrollable{{ $row->id }}">View</button>
+                            data-bs-toggle="modal"
+                            data-bs-target="#SeoModalScrollable{{ $row->id }}">View</button>
                           <div class="modal fade" id="SeoModalScrollable{{ $row->id }}" tabindex="-1"
                             role="dialog" aria-labelledby="SeoModalScrollableTitle{{ $row->id }}"
                             aria-hidden="true">
@@ -256,6 +311,17 @@
       }
     });
 
+    $(document).ready(function() {
+      $('.advSearchBtn').click(function() {
+        // Remove empty fields before form submission
+        $('select').each(function() {
+          if ($(this).val() == '') {
+            $(this).prop('disabled', true);
+          }
+        });
+      });
+    });
+
     // ORDER BY, LIMIT PER PAGE
     $(document).ready(function() {
       $('#limit_per_page').change(function() {
@@ -290,6 +356,9 @@
         currentUrl.search = searchParams.toString();
         // Reload the page with the updated URL
         window.location.href = currentUrl.href;
+      });
+      $('#advSearchBtn').click(function() {
+        $('#advSearchForm').toggle();
       });
     });
 
@@ -456,6 +525,46 @@
           },
           success: function(result) {
             $('#specialization_id').html(result);
+          }
+        })
+      });
+      $('#country').on('change', function(event) {
+        var country = $('#country').val();
+        //alert(country);
+        $.ajax({
+          url: "{{ aurl('get-state-by-country') }}",
+          method: "GET",
+          data: {
+            country: country
+          },
+          success: function(result) {
+            //alert(result);
+            $('#state').html(result);
+          }
+        })
+        $.ajax({
+          url: "{{ aurl('get-city-by-state') }}",
+          method: "GET",
+          data: {
+            country: country
+          },
+          success: function(result) {
+            $('#city').html(result);
+          }
+        })
+      });
+      $('#state').on('change', function(event) {
+        var state = $('#state').val();
+        var country = $('#country').val();
+        $.ajax({
+          url: "{{ aurl('get-city-by-state') }}",
+          method: "GET",
+          data: {
+            country: country,
+            state: state,
+          },
+          success: function(result) {
+            $('#city').html(result);
           }
         })
       });

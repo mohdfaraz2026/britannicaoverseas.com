@@ -24,8 +24,22 @@ class UniversityC extends Controller
     $order_by = $request->order_by ?? 'name';
     $order_in = $request->order_in ?? 'ASC';
     $rows = University::orderBy($order_by, $order_in);
+    $filterApplied = false;
     if ($request->has('search') && $request->search != '') {
       $rows = $rows->where('name', 'like', '%' . $request->search . '%')->orWhere('country', 'like', '%' . $request->search . '%')->orWhere('city', 'like', '%' . $request->search . '%')->orWhere('state', 'like', '%' . $request->search . '%');
+    } else {
+      if ($request->has('country') && $request->country != '') {
+        $rows = $rows->Where('country', $request->country);
+        $filterApplied = true;
+      }
+      if ($request->has('state') && $request->state != '') {
+        $rows = $rows->Where('state', $request->state);
+        $filterApplied = true;
+      }
+      if ($request->has('city') && $request->city != '') {
+        $rows = $rows->Where('city', $request->city);
+        $filterApplied = true;
+      }
     }
     $rows = $rows->paginate($limit_per_page)->withQueryString();
 
@@ -40,6 +54,26 @@ class UniversityC extends Controller
 
     $lpp = ['10', '20', '50'];
     $orderColumns = ['Name' => 'name', 'Date' => 'created_at', 'City' => 'city', 'State' => 'state', 'Country' => 'country'];
+
+    $filterCountries = University::select('country')->groupBy('country')->orderBy('country')->get();
+
+    $filterStates = University::select('state')->groupBy('state')->orderBy('state')->where('state', '!=', '');
+    if ($request->has('country') && $request->country != '') {
+      $filterStates = $filterStates->where('country', $request->country);
+    }
+    $filterStates = $filterStates->get();
+
+    $filterCities = University::select('city')->groupBy('city')->orderBy('city')->where('city', '!=', '');
+    if ($request->has('country') && $request->country != '') {
+      $filterCities = $filterCities->where('country', $request->country);
+    }
+    if ($request->has('state') && $request->state != '') {
+      $filterCities = $filterCities->where('state', $request->state);
+    }
+    $filterCities = $filterCities->get();
+
+    //printArray($filterStates->toArray());
+    //die;
 
     if ($id != null) {
       $sd = University::find($id);
@@ -58,7 +92,7 @@ class UniversityC extends Controller
     }
     $page_title = "University";
     $page_route = "university";
-    $data = compact('rows', 'sd', 'ft', 'url', 'title', 'page_title', 'page_route', 'instType', 'countries', 'states', 'i', 'destinations', 'limit_per_page', 'order_by', 'order_in', 'lpp', 'orderColumns');
+    $data = compact('rows', 'sd', 'ft', 'url', 'title', 'page_title', 'page_route', 'instType', 'countries', 'states', 'i', 'destinations', 'limit_per_page', 'order_by', 'order_in', 'lpp', 'orderColumns', 'filterCountries', 'filterApplied', 'filterStates', 'filterCities');
     return view('admin.university')->with($data);
   }
   public function store(Request $request)
@@ -244,7 +278,6 @@ class UniversityC extends Controller
     }
     return redirect('admin/university/add');
   }
-
   public function export()
   {
     //echo "faraz";
@@ -268,8 +301,6 @@ class UniversityC extends Controller
       }
     }
   }
-
-
   public function add(Request $request, $id = null)
   {
     $instType = InstituteType::all();
@@ -295,5 +326,33 @@ class UniversityC extends Controller
     $page_route = "university";
     $data = compact('sd', 'ft', 'url', 'title', 'page_title', 'page_route', 'instType', 'countries', 'states', 'destinations');
     return view('admin.add-university')->with($data);
+  }
+
+  public function getStateByCountry(Request $request)
+  {
+    //echo $id;
+    $field = University::select('state')->groupBy('state')->orderBy('state')->where('country', $request->country)->where('state', '!=', '')->get();
+    $output = '<option value="">Select</option>';
+    foreach ($field as $row) {
+      $output .= '<option value="' . $row->state . '">' . $row->state . '</option>';
+    }
+    echo $output;
+  }
+  public function getCityByState(Request $request)
+  {
+    //echo $id;
+    $field = University::select('city')->groupBy('city')->orderBy('city')->where('state', $request->state)->where('city', '!=', '');
+    if ($request->has('country') && $request->country != '') {
+      $field = $field->where('country', $request->country);
+    }
+    if ($request->has('state') && $request->state != '') {
+      $field = $field->where('state', $request->state);
+    }
+    $field = $field->get();
+    $output = '<option value="">Select</option>';
+    foreach ($field as $row) {
+      $output .= '<option value="' . $row->city . '">' . $row->city . '</option>';
+    }
+    echo $output;
   }
 }
