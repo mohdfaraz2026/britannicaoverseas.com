@@ -9,38 +9,38 @@ use Illuminate\Http\Request;
 
 class UniversityGalleryC extends Controller
 {
-  public function index($university_id,$id = null)
+  public function index($university_id, $id = null)
   {
     $university = University::find($university_id);
-    $rows = UniversityGallery::where('university_id',$university_id)->get();
+    $rows = UniversityGallery::where('university_id', $university_id)->get();
     if ($id != null) {
       $sd = UniversityGallery::find($id);
       if (!is_null($sd)) {
         $ft = 'edit';
-        $url = url('admin/university-gallery/'.$university_id.'/update/' . $id);
+        $url = url('admin/university-gallery/' . $university_id . '/update/' . $id);
         $title = 'Update';
       } else {
         return redirect('admin/university-gallery');
       }
     } else {
       $ft = 'add';
-      $url = url('admin/university-gallery/'.$university_id.'/store');
+      $url = url('admin/university-gallery/' . $university_id . '/store');
       $title = 'Add New';
       $sd = '';
     }
     $page_title = "University Gallery";
     $page_route = "university-gallery";
-    $data = compact('rows', 'sd', 'ft', 'url', 'title', 'page_title', 'page_route','university');
+    $data = compact('rows', 'sd', 'ft', 'url', 'title', 'page_title', 'page_route', 'university');
     return view('admin.university-gallery')->with($data);
   }
-  public function store($university_id,Request $request)
+  public function store($university_id, Request $request)
   {
     // printArray($request->all());
     // die;
     $request->validate(
       [
         'title' => 'required',
-        'photo.*' => 'required|max:5000|mimes:jpg,jpeg,png,gif',
+        'photo.*' => 'required|max:5000|mimes:jpg,jpeg,png,gif,webp',
       ],
       [
         'photo.*.required' => 'Please upload an image',
@@ -69,19 +69,19 @@ class UniversityGalleryC extends Controller
     }
 
     session()->flash('smsg', 'New record has been added successfully.');
-    return redirect('admin/university-gallery/'.$university_id);
+    return redirect('admin/university-gallery/' . $university_id);
   }
   public function delete($id)
   {
     //echo $id;
     echo $result = UniversityGallery::find($id)->delete();
   }
-  public function update($university_id,$id, Request $request)
+  public function update($university_id, $id, Request $request)
   {
     $request->validate(
       [
         'title' => 'required',
-        'photo' => 'nullable|max:5000|mimes:jpg,jpeg,png,gif',
+        'photo' => 'nullable|max:5000|mimes:jpg,jpeg,png,gif,webp',
       ]
     );
     $field = UniversityGallery::find($id);
@@ -102,6 +102,6 @@ class UniversityGalleryC extends Controller
     $field->title = $request['title'];
     $field->save();
     session()->flash('smsg', 'Record has been updated successfully.');
-    return redirect('admin/university-gallery/'.$university_id);
+    return redirect('admin/university-gallery/' . $university_id);
   }
 }

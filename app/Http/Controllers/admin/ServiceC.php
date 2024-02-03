@@ -38,7 +38,7 @@ class ServiceC extends Controller
     $request->validate(
       [
         'title' => 'required|unique:services,title',
-        'thumbnail' => 'required|max:5000|mimes:jpg,jpeg,png,gif',
+        'thumbnail' => 'required|max:5000|mimes:jpg,jpeg,png,gif,webp',
         'shortnote' => 'required',
       ]
     );
@@ -79,7 +79,7 @@ class ServiceC extends Controller
     $request->validate(
       [
         'title' => 'required|unique:services,title,' . $id,
-        'thumbnail' => 'nullable|max:5000|mimes:jpg,jpeg,png,gif',
+        'thumbnail' => 'nullable|max:5000|mimes:jpg,jpeg,png,gif,webp',
         'shortnote' => 'required',
       ]
     );

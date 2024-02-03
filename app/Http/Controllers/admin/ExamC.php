@@ -39,7 +39,7 @@ class ExamC extends Controller
       [
         'exam_name' => 'required|unique:exams,exam_name',
         // 'title' => 'required',
-        'thumbnail' => 'nullable|max:5000|mimes:jpg,jpeg,png,gif',
+        'thumbnail' => 'nullable|max:5000|mimes:jpg,jpeg,png,gif,webp',
         'shortnote' => 'required',
       ]
     );
@@ -83,7 +83,7 @@ class ExamC extends Controller
       [
         'exam_name' => 'required|unique:exams,exam_name,' . $id,
         // 'title' => 'required',
-        'thumbnail' => 'nullable|max:5000|mimes:jpg,jpeg,png,gif',
+        'thumbnail' => 'nullable|max:5000|mimes:jpg,jpeg,png,gif,webp',
         'shortnote' => 'required',
       ]
     );

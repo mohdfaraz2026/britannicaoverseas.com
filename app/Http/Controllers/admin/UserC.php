@@ -129,7 +129,7 @@ class UserC extends Controller
       'email' => 'nullable|unique:users,email',
       'mobile' => 'nullable|unique:users,mobile',
       'role' => 'required',
-      'profile_picture' => 'nullable|max:5000|mimes:jpg,jpeg,png,gif',
+      'profile_picture' => 'nullable|max:5000|mimes:jpg,jpeg,png,gif,webp',
     ]);
 
     if ($validator->fails()) {
@@ -172,7 +172,7 @@ class UserC extends Controller
         'name' => 'required',
         'email' => 'nullable|unique:users,email,' . $id,
         'mobile' => 'nullable|unique:users,mobile,' . $id,
-        'profile_picture' => 'nullable|max:5000|mimes:jpg,jpeg,png,gif',
+        'profile_picture' => 'nullable|max:5000|mimes:jpg,jpeg,png,gif,webp',
       ]
     );
 

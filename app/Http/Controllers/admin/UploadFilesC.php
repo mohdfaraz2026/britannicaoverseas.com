@@ -37,7 +37,7 @@ class UploadFilesC extends Controller
   public function storeAjax(Request $request)
   {
     $validator = Validator::make($request->all(), [
-      'file' => 'required|max:5000|mimes:jpg,jpeg,png,gif',
+      'file' => 'required|max:5000|mimes:jpg,jpeg,png,gif,webp',
     ]);
 
     if ($validator->fails()) {

@@ -38,7 +38,7 @@ class AuthorC extends Controller
   {
     $validator = Validator::make($request->all(), [
       'name' => 'required',
-      'profile_pic' => 'nullable|max:5000|mimes:jpg,jpeg,png,gif',
+      'profile_pic' => 'nullable|max:5000|mimes:jpg,jpeg,png,gif,webp',
     ]);
 
     if ($validator->fails()) {
@@ -167,7 +167,7 @@ class AuthorC extends Controller
     $request->validate(
       [
         'name' => 'required',
-        'profile_pic' => 'nullable|max:5000|mimes:jpg,jpeg,png,gif',
+        'profile_pic' => 'nullable|max:5000|mimes:jpg,jpeg,png,gif,webp',
       ]
     );
 

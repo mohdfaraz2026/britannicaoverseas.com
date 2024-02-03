@@ -83,7 +83,7 @@ class JobPageC extends Controller
     $request->validate(
       [
         'page_name' => 'required|unique:job_pages,page_name,' . $id,
-        'thumbnail' => 'nullable|max:5000|mimes:jpg,jpeg,png,gif'
+        'thumbnail' => 'nullable|max:5000|mimes:jpg,jpeg,png,gif,webp'
       ]
     );
     $field = JobPage::find($id);
