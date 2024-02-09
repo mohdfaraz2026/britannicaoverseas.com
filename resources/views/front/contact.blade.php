@@ -72,30 +72,57 @@
             <div class="prc_wrap_header">
               <h4 class="property_block_title">Get in Touch</h4>
             </div>
+            @if (session()->has('smsg'))
+              <div class="alert alert-success alert-dismissible fade show" role="alert">
+                <span id="smsg">{{ session()->get('smsg') }}</span>
+              </div>
+            @endif
+            @if (session()->has('emsg'))
+              <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                <span id="emsg">{{ session()->get('emsg') }}</span>
+              </div>
+            @endif
+            @error('g-recaptcha-response')
+              <span class="text-danger">{{ $message }}</span>
+            @enderror
             <div class="prc_wrap-body">
-              <div class="row">
-                <div class="col-lg-6 col-md-12">
-                  <div class="form-group">
-                    <label>Name</label>
-                    <input type="text" class="form-control simple">
+              <form action="{{ url('contact') }}" method="post">
+                @csrf
+                <input type="hidden" name="g-recaptcha-response" id="g-recaptcha-response">
+                <input type="hidden" name="source" value="contact-us">
+                <input type="hidden" name="source_path" value="{{ URL::full() }}">
+                <div class="row">
+                  <div class="col-lg-6 col-md-12">
+                    <div class="form-group">
+                      <label>Name</label>
+                      <input type="text" placeholder="Write your name" name="name" id="name"
+                        value="{{ old('name') }}" class="form-control simple">
+                      @error('name')
+                        <span class="text-danger">{{ $message }}</span>
+                      @enderror
+                    </div>
+                  </div>
+                  <div class="col-lg-6 col-md-12">
+                    <div class="form-group">
+                      <label>Email</label>
+                      <input type="email" placeholder="example@gmail.com" name="email" id="email"
+                        value="{{ old('email') }}" class="form-control simple">
+                      @error('email')
+                        <span class="text-danger">{{ $message }}</span>
+                      @enderror
+                    </div>
                   </div>
                 </div>
-                <div class="col-lg-6 col-md-12">
-                  <div class="form-group">
-                    <label>Email</label>
-                    <input type="email" class="form-control simple">
-                  </div>
+
+                <div class="form-group">
+                  <label>Message</label>
+                  <textarea id="message" name="message" placeholder="Write Your Message" id="message" class="form-control simple">{{ old('message') }}</textarea>
+                  @error('message')
+                    <span class="text-danger">{{ $message }}</span>
+                  @enderror
                 </div>
-              </div>
-              <div class="form-group">
-                <label>Subject</label>
-                <input type="text" class="form-control simple">
-              </div>
-              <div class="form-group">
-                <label>Message</label>
-                <textarea class="form-control simple"></textarea>
-              </div>
-              <div class="form-group mb-0"><button class="btn btn-theme" type="submit">Submit Request</button></div>
+                <div class="form-group mb-0"><button class="btn btn-theme" type="submit">Submit Request</button></div>
+              </form>
             </div>
           </div>
         </div>
@@ -326,4 +353,15 @@
     </div>
   </section>
   <!-- Content -->
+  <script>
+    grecaptcha.ready(function() {
+      grecaptcha.execute('{{ gr_site_key() }}', {
+          action: 'contact_us'
+        })
+        .then(function(token) {
+          // Set the reCAPTCHA token in the hidden input field
+          document.getElementById('g-recaptcha-response').value = token;
+        });
+    });
+  </script>
 @endsection
