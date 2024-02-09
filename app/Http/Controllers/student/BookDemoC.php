@@ -25,6 +25,7 @@ class BookDemoC extends Controller
     // die;
     $request->validate(
       [
+        'g-recaptcha-response' => 'required',
         'degree_planning_to_study' => 'required',
         'year_planning_to_study' => 'required',
         'intrested_in_paid_counselling' => 'required',

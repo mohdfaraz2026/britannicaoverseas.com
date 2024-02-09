@@ -44,8 +44,12 @@
               </div>
             @endif
             <div class="log_wraps booking">
+              @error('g-recaptcha-response')
+                <span class="text-danger">{{ $message }}</span>
+              @enderror
               <form action="{{ url('book-demo/save-info') }}" method="post">
                 @csrf
+                <input type="hidden" name="g-recaptcha-response" id="g-recaptcha-response">
                 <div class="row align-items-center">
 
                   <div class="col-lg-12">
@@ -185,4 +189,15 @@
       </div>
     </div>
   </section>
+  <script>
+    grecaptcha.ready(function() {
+      grecaptcha.execute('{{ gr_site_key() }}', {
+          action: 'contact_us'
+        })
+        .then(function(token) {
+          // Set the reCAPTCHA token in the hidden input field
+          document.getElementById('g-recaptcha-response').value = token;
+        });
+    });
+  </script>
 @endsection
