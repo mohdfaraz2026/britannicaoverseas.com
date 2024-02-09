@@ -93,8 +93,12 @@
         <div class="col-lg-8 col-md-7">
           <div class="prc_wrap bg-light">
             <div class="prc_wrap-body">
+              @error('g-recaptcha-response')
+                <span class="text-danger">{{ $message }}</span>
+              @enderror
               <form action="{{ url('career/apply') }}" method="POST" enctype="multipart/form-data">
                 @csrf
+                <input type="hidden" name="g-recaptcha-response" id="g-recaptcha-response">
                 <div class="row">
                   <div class="col-lg-6 col-md-6">
                     <div class="form-group">
@@ -351,5 +355,16 @@
       </div>
     </div>
   </section>
+  <script>
+    grecaptcha.ready(function() {
+      grecaptcha.execute('{{ gr_site_key() }}', {
+          action: 'contact_us'
+        })
+        .then(function(token) {
+          // Set the reCAPTCHA token in the hidden input field
+          document.getElementById('g-recaptcha-response').value = token;
+        });
+    });
+  </script>
   <!-- Content -->
 @endsection

@@ -22,6 +22,7 @@ class CareerFc extends Controller
     // die;
     $request->validate(
       [
+        'g-recaptcha-response' => 'required',
         'position' => 'required|numeric',
         'name' => [
           'required',
