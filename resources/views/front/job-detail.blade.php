@@ -190,9 +190,12 @@
           <div class=" booking-form  single_widgets form-heading widget_category">
             <h5 class="title mb-3 text-center"><span>Get Free </span> Demo</h5>
             <div class="row align-items-center booking p-0">
+              @error('g-recaptcha-response')
+                <span class="text-danger">{{ $message }}</span>
+              @enderror
               <form id="dataForm" method="post" action="{{ url('inquiry/job-page') }}">
                 @csrf
-
+                <input type="hidden" name="g-recaptcha-response" id="g-recaptcha-response">
                 <div class="col-lg-12">
                   <div class="form-group">
                     <div class="input-group form-input">
@@ -691,5 +694,16 @@
     function closeForm() {
       document.getElementById("myForm").style.display = "none";
     }
+  </script>
+  <script>
+    grecaptcha.ready(function() {
+      grecaptcha.execute('{{ gr_site_key() }}', {
+          action: 'contact_us'
+        })
+        .then(function(token) {
+          // Set the reCAPTCHA token in the hidden input field
+          document.getElementById('g-recaptcha-response').value = token;
+        });
+    });
   </script>
 @endsection

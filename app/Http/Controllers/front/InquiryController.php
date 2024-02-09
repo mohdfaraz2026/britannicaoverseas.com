@@ -91,6 +91,7 @@ class InquiryController extends Controller
     // die;
     $request->validate(
       [
+        'g-recaptcha-response' => 'required',
         'name' => 'required',
         'mobile' => 'required',
         'email' => 'required|email',
