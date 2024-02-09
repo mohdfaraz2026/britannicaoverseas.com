@@ -25,6 +25,9 @@
 <link href="{{ url('front/') }}/assets/css/styles.css" rel="stylesheet">
 <link rel="preload" href="{{ url('front/') }}/assets/css/colors.css" as="style"
   onload="this.onload=null;this.rel='stylesheet'">
+
+<script src="https://www.google.com/recaptcha/api.js?render={{ gr_site_key() }}"></script>
+
 <style>
   .hide-this {
     display: none;

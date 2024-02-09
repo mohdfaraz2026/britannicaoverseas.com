@@ -84,7 +84,7 @@
                           class="btn btn-xs btn-primary waves-effect waves-light" title="Edit"><i
                             data-feather="edit"></i></a>
                       </td>
-                      <td>{{ getFormattedDate($row->created_at, 'd M Y') }}</td>
+                      <td>{{ getFormattedDate($row->created_at, 'd M Y h:i A') }}</td>
                       <td id="contactTd{{ $row->id }}">
                         <i class="fas fa-user text-danger"></i> : {{ $row->name }} <br>
                         <i class="fas fa-mobile text-danger"></i> : {{ $row->mobile }} <br>

@@ -340,9 +340,15 @@
           <div class="single_widgets widget_category">
             <h5 class="title mb-3">Get in touch</h5>
             <div class="row align-items-center booking p-0">
-
+              @error('g-recaptcha-response')
+                <span class="text-danger">{{ $message }}</span>
+              @enderror
               <form action="{{ url('inquiry/exam-page') }}" method="post">
                 @csrf
+                <input type="hidden" name="g-recaptcha-response" id="g-recaptcha-response">
+                <input type="hidden" name="source" value="Exam Detail Page">
+                <input type="hidden" name="source_path" value="{{ URL::full() }}">
+
                 <input type="hidden" name="retpath"
                   value="{{ 'exam/' . $exam->exam_slug . '/' . $examtab->tab_slug }}">
                 <input type="hidden" name="intrest" value="{{ $exam->exam_name }}">
@@ -455,5 +461,16 @@
           }
         }
       });
+  </script>
+  <script>
+    grecaptcha.ready(function() {
+      grecaptcha.execute('{{ gr_site_key() }}', {
+          action: 'contact_us'
+        })
+        .then(function(token) {
+          // Set the reCAPTCHA token in the hidden input field
+          document.getElementById('g-recaptcha-response').value = token;
+        });
+    });
   </script>
 @endsection

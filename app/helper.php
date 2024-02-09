@@ -202,3 +202,15 @@ if (!function_exists('json_to_list')) {
     return $output;
   }
 }
+if (!function_exists('gr_site_key')) {
+  function gr_site_key()
+  {
+    return "6Lf6t2wpAAAAACTIO7byB8-ucDBfIssDXcxD3PAr";
+  }
+}
+if (!function_exists('gr_secret_key')) {
+  function gr_secret_key()
+  {
+    return "6Lf6t2wpAAAAAO39ZjeGK4-APTubxFFWR5Thi1ZD";
+  }
+}
