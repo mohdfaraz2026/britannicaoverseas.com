@@ -41,4 +41,12 @@ class University extends Model
   {
     return $query->where('status', 1);
   }
+  public function scopeHead($query)
+  {
+    return $query->where('parent_university_id', null);
+  }
+  public function headUniversity()
+  {
+    return $this->hasOne(University::class, 'id', 'parent_university_id');
+  }
 }

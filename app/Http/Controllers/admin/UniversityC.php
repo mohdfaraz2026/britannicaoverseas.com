@@ -151,6 +151,7 @@ class UniversityC extends Controller
     $field->university_rank = $request['university_rank'];
     $field->qs_rank = $request['qs_rank'];
     $field->us_world_rank = $request['us_world_rank'];
+    $field->parent_university_id = $request['parent_university_id'];
     $field->meta_title = $request['meta_title'];
     $field->meta_keyword = $request['meta_keyword'];
     $field->meta_description = $request['meta_description'];
@@ -219,6 +220,7 @@ class UniversityC extends Controller
     $field->university_rank = $request['university_rank'];
     $field->qs_rank = $request['qs_rank'];
     $field->us_world_rank = $request['us_world_rank'];
+    $field->parent_university_id = $request['parent_university_id'];
     $field->meta_title = $request['meta_title'];
     $field->meta_keyword = $request['meta_keyword'];
     $field->meta_description = $request['meta_description'];
@@ -260,6 +262,7 @@ class UniversityC extends Controller
           'us_world_rank' => $row['us_world_rank'],
           'institute_type_id' => $row['institute_type_id'],
           'destination_id' => $row['destination_id'],
+          'parent_university_id' => $row['parent_university_id'],
           'status' => $status,
         ]);
         $totalInsertedRows++;
@@ -280,7 +283,6 @@ class UniversityC extends Controller
   }
   public function export()
   {
-    //echo "faraz";
     return Excel::download(new UniversityListExport, 'university-list-' . date('Ymd-his') . '.xlsx');
   }
   public function bulkUpdateImport(Request $request)
@@ -307,6 +309,9 @@ class UniversityC extends Controller
     $destinations = Destination::all();
     $countries = Country::all();
     $states = State::all();
+
+    $headUniversities = University::head()->get();
+
     if ($id != null) {
       $sd = University::find($id);
       if (!is_null($sd)) {
@@ -324,7 +329,7 @@ class UniversityC extends Controller
     }
     $page_title = "Add University";
     $page_route = "university";
-    $data = compact('sd', 'ft', 'url', 'title', 'page_title', 'page_route', 'instType', 'countries', 'states', 'destinations');
+    $data = compact('sd', 'ft', 'url', 'title', 'page_title', 'page_route', 'instType', 'countries', 'states', 'destinations', 'headUniversities');
     return view('admin.add-university')->with($data);
   }
 

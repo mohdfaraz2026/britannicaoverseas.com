@@ -4,6 +4,7 @@
       <th>id</th>
       <th>name</th>
       <th>destination_id</th>
+      <th>parent_university_id</th>
       <th>address</th>
       <th>city</th>
       <th>state</th>
@@ -21,6 +22,7 @@
         <td>{{ $row->id }}</td>
         <td>{{ $row->name }}</td>
         <td>{{ $row->destination_id }}</td>
+        <td>{{ $row->parent_university_id }}</td>
         <td>{{ $row->address }}</td>
         <td>{{ $row->city }}</td>
         <td>{{ $row->state }}</td>

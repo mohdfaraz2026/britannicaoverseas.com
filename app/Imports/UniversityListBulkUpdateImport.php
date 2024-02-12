@@ -29,6 +29,7 @@ class UniversityListBulkUpdateImport implements ToCollection, WithHeadingRow, Wi
       $field->name = $row['name'];
       $field->slug = slugify($row['name']);
       $field->destination_id = $row['destination_id'];
+      $field->parent_university_id = $row['parent_university_id'];
       $field->address = $row['address'];
       $field->city = $row['city'];
       $field->city_slug = slugify($row['city']);

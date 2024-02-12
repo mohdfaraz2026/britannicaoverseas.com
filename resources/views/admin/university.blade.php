@@ -164,10 +164,12 @@
                       </td>
                       <td>{{ $i }}</td>
                       <td>
+                        <b>Id</b> : {{ $row->id }} <br>
                         <b>Name</b> : {{ $row->name }} <br>
                         <b>Destination</b> : {{ $row->getDestination->destination_name ?? 'N/A' }} <br>
                         <b>Founded</b> : {{ $row->founded }} <br>
-                        <b>Inst Type</b> : {{ $row->getInstType->type ?? 'N/A' }}
+                        <b>Inst Type</b> : {{ $row->getInstType->type ?? 'N/A' }} <br>
+                        <b>Head University</b> : {{ $row->headUniversity->name ?? 'N/A' }} <br>
                       </td>
                       <td>
                         <b>Address</b> : {{ $row->address ?? 'N/A' }} <br>

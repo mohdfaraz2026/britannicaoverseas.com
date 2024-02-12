@@ -46,6 +46,10 @@
                 novalidate>
                 @csrf
                 <div class="row">
+                  <div class="col-md-4 col-sm-12 mb-3">
+                    <x-SelectField name="parent_university_id" id="parent_university_id" label="Select Head University"
+                      :ft="$ft" :sd="$sd" :list="$headUniversities" showv="name" savev="id"></x-SelectField>
+                  </div>
                   <div class="col-md-3 col-sm-12 mb-3">
                     <x-InputField type="text" label="Name" name="name" id="name" :ft="$ft"
                       :sd="$sd" required="required">
@@ -150,7 +154,6 @@
                   </div>
                 </div>
               </form>
-
             </div>
           </div>
         </div>
