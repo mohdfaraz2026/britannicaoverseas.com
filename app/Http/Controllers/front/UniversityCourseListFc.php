@@ -68,7 +68,15 @@ class UniversityCourseListFc extends Controller
       $rows = $rows->whereJsonContains('study_mode', session()->get('UCF_study_mode'));
     }
 
-    $rows = $rows->paginate(5)->withQueryString();
+    $rows = $rows->paginate(10)->withQueryString();
+
+    $npu = $rows->nextPageUrl() ?? null;
+    if ($rows->currentPage() == 2) {
+      $firstPageUrl = url()->current();
+      $ppu = $firstPageUrl ?? null;
+    } else {
+      $ppu = $rows->previousPageUrl() ?? null;
+    }
 
     $total = $rows->total();
     $cp = $rows->currentPage();
@@ -125,7 +133,7 @@ class UniversityCourseListFc extends Controller
 
     $breadcrumbCurrent = '<li class="facts-1">Courses</li>';
 
-    $data = compact('university', 'rows', 'i', 'levels', 'categories', 'specializations', 'study_modes', 'total', 'filter_level', 'filter_category', 'filter_specialization', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path', 'breadcrumbCurrent');
+    $data = compact('university', 'rows', 'i', 'levels', 'categories', 'specializations', 'study_modes', 'total', 'filter_level', 'filter_category', 'filter_specialization', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path', 'breadcrumbCurrent', 'npu', 'ppu');
     return view('front.university-course-list')->with($data);
   }
   public function applyLevelFilter(Request $request)

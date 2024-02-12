@@ -2,6 +2,14 @@
 @push('seo_meta_tag')
   @include('front.layouts.dynamic_page_meta_tag')
 @endpush
+@push('pagination_tag')
+  @if ($npu)
+    <link rel="next" href="{{ $npu }}" />
+  @endif
+  @if ($ppu)
+    <link rel="prev" href="{{ $ppu }}" />
+  @endif
+@endpush
 @push('breadcrumb_schema')
   <!-- breadcrumb schema Code -->
   <script type="application/ld+json">

@@ -50,6 +50,14 @@
     }
   </script>
 @endpush
+@push('pagination_tag')
+  @if ($npu)
+    <link rel="next" href="{{ $npu }}" />
+  @endif
+  @if ($ppu)
+    <link rel="prev" href="{{ $ppu }}" />
+  @endif
+@endpush
 @section('main-section')
   <!-- Top header-->
   @include('front.university-profile')
@@ -151,7 +159,8 @@
                     data-target="#collapseFour" aria-expanded="true" aria-controls="collapseFour"
                     class="d-block position-relative text-dark collapsible-link py-2">Intakes</a></h6>
               </div>
-              <div id="collapseFour" aria-labelledby="headingFour" data-parent="#accordionExample" class="collapse show">
+              <div id="collapseFour" aria-labelledby="headingFour" data-parent="#accordionExample"
+                class="collapse show">
                 <div class="scrlbar">
                   <div class="card-body pl-4 pr-4 pb-2">
                     <ul class="no-ul-list mb-3">

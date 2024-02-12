@@ -4,6 +4,23 @@
 <head>
   <!--Meta Tag Seo-->
   @stack('seo_meta_tag')
+  @stack('pagination_tag')
+  <!-- CSS -->
+  <link href="{{ url('front/') }}/assets/css/styles.css" rel="stylesheet">
+  <link rel="preload" href="{{ url('front/') }}/assets/css/colors.css" as="style"
+    onload="this.onload=null;this.rel='stylesheet'">
+
+  <script src="https://www.google.com/recaptcha/api.js?render={{ gr_site_key() }}"></script>
+
+  <style>
+    .hide-this {
+      display: none;
+    }
+  </style>
+  <!-- organization schema code -->
+  <script type="application/ld+json"> {"@context":"https://schema.org","@type":"Organization","@id":"https://www.britannicaoverseas.com/#organization","name":"Britannica Overseas Education","url":"https://www.britannicaoverseas.com/","logo":"https://www.britannicaoverseas.com/front/assets/img/logo.png","address":{"@type":"PostalAddress","streetAddress":"B-16 Ground Floor, Mayfield Garden, Sector 50","addressLocality":"Gurugram","addressRegion":"Haryana","postalCode":"122002","addressCountry":"India"},"contactPoint":{"@type":"ContactPoint","contactType":"contact","telephone":"+919818560331","email":"info.britannicaoverseas.com"},"sameAs":["https://www.facebook.com/britannicaoverseasedu","https://twitter.com/BritannicaOEdu","https://www.youtube.com/channel/UCK2eeC1CkS3YkYrGnnzBUEQ","https://in.pinterest.com/Britannicaoverseas/","https://www.linkedin.com/company/britannicaoverseas/","https://www.instagram.com/britannicaoverseas/","https://www.tumblr.com/britannicaoverseas/"]}
+</script>
+
   <!-- Favicons-->
   @stack('breadcrumb_schema')
   <style>
@@ -142,7 +159,8 @@
                     <div class="col-md-4">
                       <ul>
                         <li><a href="{{ url('/') }}/new-zealand"><img
-                              src="{{ url('front/') }}/assets/img/flags/newzealandflag.svg" alt="Newzealand flag">Study
+                              src="{{ url('front/') }}/assets/img/flags/newzealandflag.svg"
+                              alt="Newzealand flag">Study
                             in New Zealand</a></li>
                         <li><a href="{{ url('/') }}/india"><img
                               src="{{ url('front/') }}/assets/img/flags/indiaflag.png" alt="India flag">Study in

@@ -61,7 +61,16 @@ class UniversityProgramListFc extends Controller
 
     $request = new Request();
     $rows = UniversityList::universities($request, $destination);
+    $npu = $rows->nextPageUrl() ?? null;
+    if ($rows->currentPage() == 2) {
+      $firstPageUrl = url()->current();
+      $ppu = $firstPageUrl ?? null;
+    } else {
+      $ppu = $rows->previousPageUrl() ?? null;
+    }
 
+    // printArray($rows->toArray());
+    // die;
     $total = $rows->total();
     $cp = $rows->currentPage();
     $pp = $rows->perPage();
@@ -119,7 +128,7 @@ class UniversityProgramListFc extends Controller
     $headTail = $headTail == null ? $destination->destination_name : $headTail;
     $pageHeading = "Top Universities/Colleges in " . $headTail;
 
-    $data = compact('destination', 'rows', 'i', 'instTYpe', 'seg2', 'states', 'total', 'cities', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path', 'destinations', 'levelListForFilter', 'categoryListForFilter', 'spcListForFilter', 'studyModes', 'curInstType', 'curLevel', 'curCat', 'curSpc', 'intakes', 'pageHeading', 'headTitle', 'headTail');
+    $data = compact('destination', 'rows', 'i', 'instTYpe', 'seg2', 'states', 'total', 'cities', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path', 'destinations', 'levelListForFilter', 'categoryListForFilter', 'spcListForFilter', 'studyModes', 'curInstType', 'curLevel', 'curCat', 'curSpc', 'intakes', 'pageHeading', 'headTitle', 'headTail', 'npu', 'ppu');
     return view('front.universities')->with($data);
   }
   public function filterUniversity(Request $request, $filter)
@@ -199,6 +208,14 @@ class UniversityProgramListFc extends Controller
     $request = new Request();
     $rows = UniversityList::universities($request, $destination);
 
+    $npu = $rows->nextPageUrl() ?? null;
+    if ($rows->currentPage() == 2) {
+      $firstPageUrl = url()->current();
+      $ppu = $firstPageUrl ?? null;
+    } else {
+      $ppu = $rows->previousPageUrl() ?? null;
+    }
+
     $total = $rows->total();
     $cp = $rows->currentPage();
     $pp = $rows->perPage();
@@ -255,7 +272,7 @@ class UniversityProgramListFc extends Controller
 
     $pageHeading = "Top $headTitle Universities/Colleges in " . $headTail ?? $destination->destination_name;
 
-    $data = compact('destination', 'rows', 'i', 'instTYpe', 'states', 'total', 'cities', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path', 'destinations', 'levelListForFilter', 'categoryListForFilter', 'spcListForFilter', 'studyModes', 'curInstType', 'curLevel', 'curCat', 'curSpc', 'intakes', 'pageHeading', 'headTitle');
+    $data = compact('destination', 'rows', 'i', 'instTYpe', 'states', 'total', 'cities', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path', 'destinations', 'levelListForFilter', 'categoryListForFilter', 'spcListForFilter', 'studyModes', 'curInstType', 'curLevel', 'curCat', 'curSpc', 'intakes', 'pageHeading', 'headTitle', 'npu', 'ppu');
     return view('front.universities')->with($data);
   }
 

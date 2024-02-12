@@ -64,7 +64,7 @@ class UniversityList
       $query->whereJsonContains('intake', $request->intake);
     }
 
-    $rows = $query->paginate(20);
+    $rows = $query->paginate(10);
     return $rows;
   }
 }

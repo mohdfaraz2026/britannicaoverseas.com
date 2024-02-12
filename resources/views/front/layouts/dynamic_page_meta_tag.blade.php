@@ -21,18 +21,3 @@
 <meta name="twitter:image" content="<?php echo asset($og_image_path); ?>" />
 <meta property="twitter:image:type" content="image/jpg" />
 <meta property="og:image" content="<?php echo asset($og_image_path); ?>" />
-<!-- CSS -->
-<link href="{{ url('front/') }}/assets/css/styles.css" rel="stylesheet">
-<link rel="preload" href="{{ url('front/') }}/assets/css/colors.css" as="style"
-  onload="this.onload=null;this.rel='stylesheet'">
-
-<script src="https://www.google.com/recaptcha/api.js?render={{ gr_site_key() }}"></script>
-
-<style>
-  .hide-this {
-    display: none;
-  }
-</style>
-<!-- organization schema code -->
-<script type="application/ld+json"> {"@context":"https://schema.org","@type":"Organization","@id":"https://www.britannicaoverseas.com/#organization","name":"Britannica Overseas Education","url":"https://www.britannicaoverseas.com/","logo":"https://www.britannicaoverseas.com/front/assets/img/logo.png","address":{"@type":"PostalAddress","streetAddress":"B-16 Ground Floor, Mayfield Garden, Sector 50","addressLocality":"Gurugram","addressRegion":"Haryana","postalCode":"122002","addressCountry":"India"},"contactPoint":{"@type":"ContactPoint","contactType":"contact","telephone":"+919818560331","email":"info.britannicaoverseas.com"},"sameAs":["https://www.facebook.com/britannicaoverseasedu","https://twitter.com/BritannicaOEdu","https://www.youtube.com/channel/UCK2eeC1CkS3YkYrGnnzBUEQ","https://in.pinterest.com/Britannicaoverseas/","https://www.linkedin.com/company/britannicaoverseas/","https://www.instagram.com/britannicaoverseas/","https://www.tumblr.com/britannicaoverseas/"]}
-</script>
