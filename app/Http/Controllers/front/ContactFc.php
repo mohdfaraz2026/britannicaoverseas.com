@@ -21,6 +21,8 @@ class ContactFc extends Controller
       [
         'g-recaptcha-response' => 'required',
         'name' => 'required',
+        'source' => 'required',
+        'source_path' => 'required',
         'email' => 'required|email',
         'message' => [
           'required',
@@ -35,6 +37,7 @@ class ContactFc extends Controller
     $field->email = $request['email'];
     $field->message = $request['message'];
     $field->source =  $request['source'];
+    $field->source_path =  $request['source_path'];
     $field->save();
     session()->flash('smsg', 'Your inquiry has been submitted succesfully. We will contact you soon.');
     return redirect($request->source_path);

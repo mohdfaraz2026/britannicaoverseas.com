@@ -19,6 +19,8 @@ class InquiryController extends Controller
       [
         'g-recaptcha-response' => 'required',
         'name' => 'required',
+        'source' => 'required',
+        'source_path' => 'required',
         'c_code' => 'required|numeric',
         'mobile' => 'required|numeric',
         'email' => 'required|email',
@@ -29,7 +31,8 @@ class InquiryController extends Controller
     $field->c_code = $request['c_code'];
     $field->mobile = $request['mobile'];
     $field->email = $request['email'];
-    $field->source = 'Exam Page Inquiry';
+    $field->source =  $request['source'];
+    $field->source_path =  $request['source_path'];
     $field->save();
     session()->flash('smsg', 'Your inquiry has been submitted succesfully. We will contact you soon.');
 
@@ -93,6 +96,8 @@ class InquiryController extends Controller
       [
         'g-recaptcha-response' => 'required',
         'name' => 'required',
+        'source' => 'required',
+        'source_path' => 'required',
         'mobile' => 'required',
         'email' => 'required|email',
         'intrested_program' => 'required',
@@ -106,7 +111,8 @@ class InquiryController extends Controller
     $field->mobile = $request['mobile'];
     $field->state = $request['state'];
     $field->intrested_program = $request['intrested_program'];
-    $field->source = 'Job Page Inquiry';
+    $field->source =  $request['source'];
+    $field->source_path =  $request['source_path'];
     $field->save();
 
     session()->flash('smsg', 'Your inquiry has been submitted succesfully. We will contact you soon.');

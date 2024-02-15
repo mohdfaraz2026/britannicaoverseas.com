@@ -195,6 +195,8 @@
               @enderror
               <form id="dataForm" method="post" action="{{ url('inquiry/job-page') }}">
                 @csrf
+                <input type="hidden" name="source" value="Job Detail Page">
+                <input type="hidden" name="source_path" value="{{ URL::full() }}">
                 <input type="hidden" name="g-recaptcha-response" id="g-recaptcha-response">
                 <div class="col-lg-12">
                   <div class="form-group">

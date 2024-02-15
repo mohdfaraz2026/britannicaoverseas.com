@@ -628,6 +628,9 @@ Route::get('/author/{author_slug}', [AuthorFc::class, 'index']);
 
 Route::get('search-university-and-program', [HomeFc::class, 'searchUniversity']);
 
+Route::get('team', [HomeFc::class, 'team']);
+Route::get('team/user-name', [HomeFc::class, 'userDetail']);
+
 Route::prefix('/inquiry')->group(function () {
   Route::post('/exam-page', [InquiryController::class, 'examPage']);
   Route::post('/job-page', [InquiryController::class, 'jobPage']);
