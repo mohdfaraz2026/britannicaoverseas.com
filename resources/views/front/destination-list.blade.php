@@ -44,17 +44,19 @@
               <div id="accordionExample" class="accordion shadow circullum">
                 @foreach ($destinations as $row)
                   <div class="card mb-3">
-                    <div id="headingOne" class="card-header bg-white shadow-sm border-0 b-b pl-4 pr-4">
+                    <div id="heading{{ $row->destination_id }}"
+                      class="card-header bg-white shadow-sm border-0 b-b pl-4 pr-4">
                       <h6 class="mb-0 accordion_title">
                         <a href="javascript:void(0);" onclick="myFunction();" data-toggle="collapse"
-                          data-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne"
+                          data-target="#collapse{{ $row->destination_id }}" aria-expanded="true"
+                          aria-controls="collapse{{ $row->destination_id }}"
                           class="d-block position-relative collapsible-link py-2 theme-cl1">
                           Universities in {{ $row->getDestination->destination_name }}
                         </a>
                       </h6>
                     </div>
-                    <div id="collapseOne" aria-labelledby="headingOne" data-parent="#accordionExample"
-                      class="collapse show pbm-20">
+                    <div id="collapse{{ $row->destination_id }}" aria-labelledby="heading{{ $row->destination_id }}"
+                      data-parent="#accordionExample" class="collapse show pbm-20">
                       <div class="card-body p-0">
                         <div class="dashboard_single_course align-items-start b-0 pl-1 pr-1">
                           <div class="col-md-9">
