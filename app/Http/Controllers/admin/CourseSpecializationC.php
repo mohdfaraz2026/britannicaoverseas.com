@@ -20,7 +20,7 @@ class CourseSpecializationC extends Controller
     if ($request->has('keyword') && $request->keyword != '') {
       $rows = $rows->where('specialization_name', 'like', '%' . $request->keyword . '%')->orWhere('id', 'like', '%' . $request->keyword)->orWhere('course_category_id', $request->keyword);
     }
-    $rows = $rows->paginate(20);
+    $rows = $rows->paginate(20)->withQueryString();
 
     $cp = $rows->currentPage();
     $pp = $rows->perPage();

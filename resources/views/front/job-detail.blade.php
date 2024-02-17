@@ -4,14 +4,11 @@
 @endpush
 @section('main-section')
   <!-- Breadcrumb -->
-  <div class="image-cover ed_detail_head lg" style="background:#f4f4f4 url(front/assets/img/new-page-img.jpg);"
-    data-overlay="8">
+<div class="image-cove" data-overlay="8">
     <div class="container">
       <div class="row">
-
         <div class="col-lg-7 col-md-9">
           <div class="ed_detail_wrap light">
-
             <div class="ed_header_caption job-heading">
               <ul class="cources_facts_list">
                 <li class="facts-1"><a href="{{ url('/') }}">Home</a></li>
@@ -19,7 +16,6 @@
                 </li>
                 <li class="facts-1">{{ $row->page_name }}</li>
               </ul>
-              <h2 class="ed_title">{{ $row->page_name }}</h2>
             </div>
           </div>
         </div>
@@ -32,7 +28,6 @@
   <section class="bg-light pt-40 pb-40">
     <div class="container">
       <div class="row">
-
         <div class="col-lg-8 col-md-8">
           <div class="nursing-image">
             <div class="thumb">
@@ -77,8 +72,7 @@
             </div>
           </div>
           <div class="enquiry-sec">
-            <a href="#" class="big-center-btn enquiry-width open-button btn btn-modern dark"
-              onclick="openForm()">Enquire
+            <a href="#visit_form" class="big-center-btn enquiry-width open-button btn btn-modern dark">Enquire
               Now<span><i class="ti-arrow-right"></i></span></a>
           </div>
 
@@ -187,8 +181,8 @@
               <span id="emsg">{{ session()->get('emsg') }}</span>
             </div>
           @endif
-          <div class=" booking-form  single_widgets form-heading widget_category">
-            <h5 class="title mb-3 text-center"><span>Get Free </span> Demo</h5>
+          <div class=" booking-form  single_widgets form-heading widget_category" id="visit_form">
+            <h5 class="title mb-3 text-center"><span>TALK TO </span> US</h5>
             <div class="row align-items-center booking p-0">
               @error('g-recaptcha-response')
                 <span class="text-danger">{{ $message }}</span>
