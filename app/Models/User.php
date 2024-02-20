@@ -8,4 +8,12 @@ use Illuminate\Database\Eloquent\Model;
 class User extends Model
 {
   use HasFactory;
+  public function scopeEmployees($query)
+  {
+    $query->where('role', 'employee');
+  }
+  public function scopeAuthor($query)
+  {
+    $query->where('role', 'author');
+  }
 }

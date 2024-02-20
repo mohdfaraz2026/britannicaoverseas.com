@@ -38,12 +38,7 @@ class UserC extends Controller
   }
   public function getData(Request $request)
   {
-    // return $request;
-    // die;
-
-    //$rows = User::where('status', $status);
-    $roles = ['admin'];
-    $rows = User::whereNotIn('role', $roles)->paginate(10)->withPath('/admin/users/');
+    $rows = User::author()->paginate(10)->withQueryString();
     $i = 1;
     $output = '<table id="datatable" class="table table-bordered dt-responsive nowrap w-100">
     <thead>

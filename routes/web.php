@@ -14,6 +14,7 @@ use App\Http\Controllers\admin\DestinationArticleContentC;
 use App\Http\Controllers\admin\DestinationC;
 use App\Http\Controllers\admin\DestinationFaqC;
 use App\Http\Controllers\admin\DynamicPageSeoC;
+use App\Http\Controllers\admin\EmployeeC;
 use App\Http\Controllers\admin\ExamC;
 use App\Http\Controllers\admin\ExamContentC;
 use App\Http\Controllers\admin\ExamFaqC;
@@ -457,6 +458,14 @@ Route::middleware(['adminLoggedIn'])->group(function () {
       Route::get('/delete/{id}', [UserC::class, 'delete']);
       Route::get('/update/{id}', [UserC::class, 'index']);
       Route::post('/update/{id}', [UserC::class, 'update']);
+    });
+    Route::prefix('/employees')->group(function () {
+      Route::get('', [EmployeeC::class, 'index']);
+      Route::post('/store', [EmployeeC::class, 'store']);
+      Route::get('/get-data', [EmployeeC::class, 'getData']);
+      Route::get('/delete/{id}', [EmployeeC::class, 'delete']);
+      Route::get('/update/{id}', [EmployeeC::class, 'index']);
+      Route::post('/update/{id}', [EmployeeC::class, 'update']);
     });
 
     Route::prefix('/seos')->group(function () {

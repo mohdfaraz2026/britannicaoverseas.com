@@ -302,12 +302,6 @@
                 </div>
               </li>
               <li class="nav-item dropdown">
-                <a class="nav-link dropdown-toggle arrow-none" href="{{ aurl('upload-files') }}"
-                  id="topnav-dashboard" role="button" title="Dashboard">
-                  Upload Files
-                </a>
-              </li>
-              <li class="nav-item dropdown">
                 <a class="nav-link dropdown-toggle arrow-none" href="#" id="topnav-more" role="button">
                   <i data-feather="file-text"></i>
                   <span data-key="t-extra-pages">Career</span>
@@ -340,11 +334,19 @@
                     </a>
                     <a class="dropdown-item dropdown-toggle arrow-none" href="{{ aurl('users') }}" id="topnav-auth"
                       role="button">
-                      <span data-key="t-authentication">Users</span>
+                      <span data-key="t-authentication">Authors</span>
+                    </a>
+                    <a class="dropdown-item dropdown-toggle arrow-none" href="{{ aurl('employees') }}"
+                      id="topnav-auth" role="button">
+                      <span data-key="t-authentication">Employees</span>
                     </a>
                     <a class="dropdown-item dropdown-toggle arrow-none" href="{{ aurl('testimonials') }}"
                       id="topnav-auth" role="button">
                       <span data-key="t-authentication">Testimonials</span>
+                    </a>
+                    <a class="dropdown-item dropdown-toggle arrow-none" href="{{ aurl('upload-files') }}"
+                      id="topnav-auth" role="button">
+                      <span data-key="t-authentication">Upload Files</span>
                     </a>
 
                   </div>
