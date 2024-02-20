@@ -61,6 +61,7 @@ use App\Http\Controllers\front\InquiryController;
 use App\Http\Controllers\front\JobPageFc;
 use App\Http\Controllers\front\ServiceFc;
 use App\Http\Controllers\front\StudentServiceFc;
+use App\Http\Controllers\front\TeamFc;
 use App\Http\Controllers\front\UniversityCourseListFc;
 use App\Http\Controllers\front\UniversityProgramListFc;
 use App\Http\Controllers\front\UniversityFc;
@@ -637,8 +638,8 @@ Route::get('/author/{author_slug}', [AuthorFc::class, 'index']);
 
 Route::get('search-university-and-program', [HomeFc::class, 'searchUniversity']);
 
-Route::get('team', [HomeFc::class, 'team']);
-Route::get('team/user-name', [HomeFc::class, 'userDetail']);
+Route::get('team', [TeamFc::class, 'team']);
+Route::get('team/{slug}', [TeamFc::class, 'userDetail']);
 
 Route::prefix('/inquiry')->group(function () {
   Route::post('/exam-page', [InquiryController::class, 'examPage']);

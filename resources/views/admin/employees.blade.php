@@ -77,6 +77,10 @@
                     <x-InputField type="text" label="Experience" name="experience_short" id="experience_short"
                       :ft="$ft" :sd="$sd"></x-InputField>
                   </div>
+                  <div class="col-md-6 col-sm-12 mb-3">
+                    <x-InputField type="text" label="Language (Ex: Hindi,English,Franch)" name="languages"
+                      id="languages" :ft="$ft" :sd="$sd"></x-InputField>
+                  </div>
                   <div class="col-md-12 col-sm-12 mb-3">
                     <x-TextareaField label="Shortnote" name="shortnote" id="shortnote" :ft="$ft"
                       :sd="$sd">

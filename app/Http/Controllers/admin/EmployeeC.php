@@ -94,6 +94,10 @@ class EmployeeC extends Controller
                 <h4>Experiance</h4>
                 ' . $row->experience_description . '
                 <hr>
+                <hr>
+                <h4>Languages</h4>
+                ' . $row->languages . '
+                <hr>
               </div>
               <div class="modal-footer">
                 <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
@@ -166,6 +170,7 @@ class EmployeeC extends Controller
     $field->highlights = $request['highlights'];
     $field->experience_description = $request['experience_description'];
     $field->education = $request['education'];
+    $field->languages = $request['languages'];
     $field->save();
     return response()->json(['success' => 'Record hase been added succesfully.']);
   }
@@ -209,6 +214,7 @@ class EmployeeC extends Controller
     $field->highlights = $request['highlights'];
     $field->experience_description = $request['experience_description'];
     $field->education = $request['education'];
+    $field->languages = $request['languages'];
     $field->save();
     session()->flash('smsg', 'Record has been updated successfully.');
     return redirect('admin/employees');

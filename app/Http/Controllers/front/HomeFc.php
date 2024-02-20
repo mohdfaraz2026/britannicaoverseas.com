@@ -48,12 +48,4 @@ class HomeFc extends Controller
   {
     return view('front.new-page');
   }
-  public function team(Request $request)
-  {
-    return view('front.team');
-  }
-  public function userDetail(Request $request)
-  {
-    return view('front.team-member-detail');
-  }
 }

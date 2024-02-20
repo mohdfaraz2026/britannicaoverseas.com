@@ -16,4 +16,8 @@ class User extends Model
   {
     $query->where('role', 'author');
   }
+  public function empByDepartment()
+  {
+    return $this->hasMany(User::class, 'department', 'department');
+  }
 }
