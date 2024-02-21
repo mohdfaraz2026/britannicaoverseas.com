@@ -41,11 +41,11 @@
                               <div class="viewer_status">Active</div>
                             </div>
                             <div class="caption">
-                              <div class="viewer_package_status">{{ $user->experience_short }}</div>
+                              <div class="viewer_package_status"><strong>Experience : {{ $user->experience_short }}</strong></div>
                               <div class="viewer_header">
                                 <h4>{{ $user->name }}</h4>
-                                <span class="viewer_location">Designation : {{ $user->designation }}</span>
-                                <span class="viewer_location">Branch Name : {{ $user->branch }}</span>
+                                <span class="viewer_location"><strong>Designation :</strong> {{ $user->designation }}</span>
+                                <span class="viewer_location"><strong>Branch Name : </strong> {{ $user->branch }}</span>
 
                               </div>
 
