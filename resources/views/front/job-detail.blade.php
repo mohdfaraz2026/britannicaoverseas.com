@@ -4,7 +4,7 @@
 @endpush
 @section('main-section')
   <!-- Breadcrumb -->
-<div class="image-cove" data-overlay="8">
+  <div class="image-cove" data-overlay="8">
     <div class="container">
       <div class="row">
         <div class="col-lg-7 col-md-9">
@@ -149,7 +149,7 @@
               <ul>
                 @foreach ($exams as $row)
                   <li>
-                    <a href="{{ url($row->exam_slug) }}">
+                    <a href="{{ url('exam/' . $row->exam_slug . '/overview') }}">
                       {{ $row->exam_name }}<span><i class="ti-arrow-right"></i></span>
                     </a>
                   </li>

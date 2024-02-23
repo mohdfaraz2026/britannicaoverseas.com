@@ -138,6 +138,7 @@
   </section>
 
   <style type="text/css">
+    .list-btn {padding: 0px;}
     .list-btn li {
       padding: 0px 10px 0px;
       margin: 15px 0px 15px;
@@ -178,5 +179,17 @@
       margin-right: 0.5rem;
       padding: 8px 30px 8px;
     }
+    .viewer_detail_thumb {
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    position: relative;
+    margin-right: 1rem;
+    display: flex;
+}
+
+
+
+
   </style>
 @endsection
