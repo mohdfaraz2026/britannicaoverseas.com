@@ -34,7 +34,7 @@
     $('#updinfo_student_id').val(id);
     //alert(id);
     $.ajax({
-      url: "{{ aurl('client/get-quick-info') }}",
+      url: "{{ aurl('leads/get-quick-info') }}",
       method: "GET",
       data: {
         id: id
@@ -54,13 +54,13 @@
       var mobile = $('#mobile').val();
       //alert(id + name + email + mobile);
       $.ajax({
-        url: "{{ aurl('client/update-quick-info/') }}/",
+        url: "{{ aurl('leads/update-quick-info/') }}/",
         method: "get",
         data: {
-          id:id,
-          name:name,
-          email:email,
-          mobile:mobile,
+          id: id,
+          name: name,
+          email: email,
+          mobile: mobile,
         },
         success: function(result) {
           //alert(result);
@@ -88,7 +88,7 @@
     //alert(id);
     if (id != '') {
       $.ajax({
-        url: "{{ aurl('client/fetch-last-updated-record') }}/"+id,
+        url: "{{ aurl('leads/fetch-last-updated-record') }}/" + id,
         method: "get",
         success: function(data) {
           //alert(data);

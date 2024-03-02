@@ -15,70 +15,85 @@ class StudentC extends Controller
 {
   public function index(Request $request)
   {
-    $limit_per_page = $request['lpp'] ?? '10';
-    if ($request->segment(3) == '') {
-      $clt = 'new';
+    $limit_per_page = $request->limit_per_page ?? 10;
+    $order_by = $request->order_by ?? 'name';
+    $order_in = $request->order_in ?? 'ASC';
+    $rows = Student::orderBy($order_by, $order_in);
+    $filterApplied = false;
+    if ($request->has('search') && $request->search != '') {
+      $rows = $rows->where('name', 'like', '%' . $request->search . '%')->orWhere('email', 'like', '%' . $request->search . '%')->orWhere('mobile', 'like', '%' . $request->search . '%')->orWhere('nationality', 'like', '%' . $request->search . '%');
     } else {
-      $clt = $request->segment(3);
+      if ($request->has('nationality') && $request->nationality != '') {
+        $rows = $rows->Where('nationality', $request->nationality);
+        $filterApplied = true;
+      }
+      if ($request->has('intrested_course_category') && $request->intrested_course_category != '') {
+        $rows = $rows->Where('intrested_course_category', $request->intrested_course_category);
+        $filterApplied = true;
+      }
+      if ($request->has('current_qualification_level') && $request->current_qualification_level != '') {
+        $rows = $rows->Where('current_qualification_level', $request->current_qualification_level);
+        $filterApplied = true;
+      }
     }
-
-    $rows = Student::with('getLevel', 'getCourse');
-
-    if ($request->has('nationality') && $request->nationality != '') {
-      $rows = $rows->where('nationality', $request->nationality);
-    }
-    if ($request->has('level') && $request->level != '') {
-      $rows = $rows->where('current_qualification_level', $request->level);
-    }
-    if ($request->has('course') && $request->course != '') {
-      $rows = $rows->where('intrested_course_category', $request->course);
-    }
-    if ($request->has('asign') && $request->asign != '') {
-      $rows = $rows->whereHas('getAC', function ($query) use ($request) {
-        $query->where('user_id', $request->asign);
-      });
-    }
-    if ($request->has('from') && $request->from != '') {
-      $from = date('Y-m-d', strtotime($request->from . '-1 days'));
-      $rows = $rows->whereDate('created_at', '>', $from);
-    }
-    if ($request->has('to') && $request->to != '') {
-      $to = date('Y-m-d', strtotime($request->to . '+1 days'));
-      $rows = $rows->whereDate('created_at', '<', $to);
-    }
-    if ($request->has('lead_status') && $request->lead_status != '') {
-      $rows = $rows->where('lead_status', $request->lead_status);
-    }
-    if ($request->has('lead_sub_status') && $request->lead_sub_status != '') {
-      $rows = $rows->where('lead_sub_status', $request->lead_sub_status);
-    }
-
-    $rows = $rows->where('lead_type', $clt);
-
-    $rows = $rows->orderBy('id', 'desc')->paginate($limit_per_page)->withQueryString();
+    $rows = $rows->paginate($limit_per_page)->withQueryString();
 
     $cp = $rows->currentPage();
     $pp = $rows->perPage();
     $i = ($cp - 1) * $pp + 1;
 
-    // printArray($rows->toArray());
+    $lpp = ['10', '20', '50'];
+    $orderColumns = ['Name' => 'name', 'Date' => 'created_at'];
+
+    $filterNationality = Student::select('nationality')->where('nationality', '!=', '')->groupBy('nationality')->orderBy('nationality')->get();
+    $filterCC = Student::select('intrested_course_category')->where('intrested_course_category', '!=', '')->groupBy('intrested_course_category')->orderBy('intrested_course_category')->get();
+    $filterLevel = Student::select('current_qualification_level')->where('current_qualification_level', '!=', '')->groupBy('current_qualification_level')->orderBy('current_qualification_level')->get();
+
+    // printArray($filterCC->toArray());
     // die;
 
     $page_title = 'Leads';
-    $data = compact('rows', 'page_title', 'limit_per_page', 'i');
+    $data = compact('rows', 'page_title', 'i', 'limit_per_page', 'order_by', 'order_in', 'lpp', 'orderColumns', 'filterNationality', 'filterLevel', 'filterCC', 'filterApplied');
     return view('admin.leads')->with($data);
   }
-  public function add($id = null)
+  public function add(Request $request, $id = null)
+  {
+    $country = Country::all();
+    $levels = Level::all();
+    $cc = CourseCategory::all();
+
+    if ($id != null) {
+      $sd = Student::find($id);
+      if (!is_null($sd)) {
+        $ft = 'edit';
+        $url = url('admin/leads/update/' . $id);
+        $title = 'Update';
+      } else {
+        return redirect('admin/leads');
+      }
+    } else {
+      $ft = 'add';
+      $url = url('admin/leads/store');
+      $title = 'Add New';
+      $sd = '';
+    }
+    $page_title = "Add Student";
+    $page_route = "leads/add";
+    $data = compact('sd', 'ft', 'url', 'title', 'page_title', 'page_route', 'country',  'levels', 'cc');
+    return view('admin.add-leads')->with($data);
+  }
+
+  public function addOld($id = null)
   {
     $country = Country::all();
     $levels = Level::all();
     $cc = CourseCategory::all();
     $ft = 'add';
-    $url = url('admin/client/store');
+    $url = url('admin/leads/store');
     $title = 'Add New';
     $sd = '';
     $page_title = 'Add Student';
-    $page_route = 'client/add';
+    $page_route = 'leads/add';
     $data = compact('sd', 'ft', 'url', 'title', 'page_title', 'page_route', 'country', 'levels', 'cc');
     return view('admin.add-leads')->with($data);
   }
@@ -89,18 +104,26 @@ class StudentC extends Controller
     $request->validate(
       [
         'name' => 'required',
-        'email' => 'required|unique:clients,email',
-        'mobile' => 'required|unique:clients,mobile',
+        'email' => 'required',
+        'c_code' => 'nullable|numeric',
+        'mobile' => 'required|numeric',
       ]
     );
     $field = new Student;
     $field->name = $request['name'];
     $field->email = $request['email'];
+    $field->c_code = $request['c_code'];
     $field->mobile = $request['mobile'];
+    $field->gender = $request['gender'];
+    $field->nationality = $request['nationality'];
+    $field->source = $request['source'];
+    $field->dob = $request['dob'];
+    $field->current_qualification_level = $request['current_qualification_level'];
+    $field->intrested_course_category = $request['intrested_course_category'];
     $field->status = 1;
     $field->save();
     session()->flash('smsg', 'New record has been added successfully.');
-    return redirect('admin/client/add');
+    return redirect('admin/leads/add');
   }
   public function delete($id)
   {
@@ -112,17 +135,26 @@ class StudentC extends Controller
     $request->validate(
       [
         'name' => 'required',
-        'email' => 'required|unique:client,email,' . $id,
-        'mobile' => 'required|unique:client,mobile,' . $id,
+        'email' => 'required',
+        'c_code' => 'nullable|numeric',
+        'mobile' => 'required|numeric',
       ]
     );
     $field = Student::find($id);
     $field->name = $request['name'];
     $field->email = $request['email'];
+    $field->c_code = $request['c_code'];
     $field->mobile = $request['mobile'];
+    $field->gender = $request['gender'];
+    $field->nationality = $request['nationality'];
+    $field->source = $request['source'];
+    $field->dob = $request['dob'];
+    $field->current_qualification_level = $request['current_qualification_level'];
+    $field->intrested_course_category = $request['intrested_course_category'];
+    $field->status = 1;
     $field->save();
     session()->flash('smsg', 'Record has been updated successfully.');
-    return redirect('admin/client/add');
+    return redirect('admin/leads');
   }
   public function getQuickInfo(Request $request)
   {
@@ -141,21 +173,14 @@ class StudentC extends Controller
     <div class="form-group col-md-12">
         <label>Mobile</label>
         <input type="text" class="form-control" name="mobile" id="mobile" placeholder="Enter Mobile" value="' . $student->mobile . '">
-    </div>';
+    </div>
+    ';
 
       echo $output;
     }
   }
   public function updateQuickInfo(Request $request)
   {
-    //return "Hello";
-    // $request->validate(
-    //   [
-    //     'name' => 'required',
-    //     'email' => 'required|unique:client,email,' . $request['id'],
-    //     'mobile' => 'required|unique:client,mobile,' . $request['id'],
-    //   ]
-    // );
     $field = Student::find($request['id']);
     $field->name = $request['name'];
     $field->email = $request['email'];
@@ -168,7 +193,7 @@ class StudentC extends Controller
       return "failed";
     }
     //session()->flash('smsg', 'Record has been updated successfully.');
-    //return redirect('admin/client/');
+    //return redirect('admin/leads/');
   }
   public function fetchLastRecord($id)
   {

@@ -504,6 +504,8 @@ Route::middleware(['adminLoggedIn'])->group(function () {
     Route::prefix('leads')->group(function () {
       Route::get('', [StudentC::class, 'index']);
       Route::get('/add', [StudentC::class, 'add']);
+      Route::get('/update/{id}', [StudentC::class, 'add']);
+      Route::post('/update/{id}', [StudentC::class, 'update']);
       Route::post('/store', [StudentC::class, 'store']);
       Route::get('get-quick-info', [StudentC::class, 'getQuickInfo']);
       Route::get('/update-quick-info/', [StudentC::class, 'updateQuickInfo']);
