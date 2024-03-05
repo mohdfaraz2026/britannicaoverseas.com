@@ -35,6 +35,7 @@ class StudentLoginFc extends Controller
     $otp_expire_at = date("YmdHis", strtotime("+5 minutes"));
     $request->validate(
       [
+        'g-recaptcha-response' => 'required',
         'name' => 'required|regex:/^[a-zA-Z ]*$/',
         'email' => 'required|email|unique:students,email',
         'c_code' => 'required|numeric',
