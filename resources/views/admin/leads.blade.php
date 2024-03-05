@@ -55,7 +55,7 @@
                   </div>
                   <div class="col-md-3 col-sm-12 mb-3">
                     <button class="btn btn-sm btn-primary setBtn" type="submit">Search</button>
-                    <a href="{{ aurl('university') }}" class="btn btn-sm btn-warning setBtn"><i class="ti-trash"></i>
+                    <a href="{{ aurl('leads') }}" class="btn btn-sm btn-warning setBtn"><i class="ti-trash"></i>
                       Reset</a>
                     <a href="javascript:void(0)" class="btn btn-sm btn-info setBtn" id="advSearchBtn">
                       <i class="ti-trash"></i> Advance Search
@@ -427,6 +427,29 @@
           },
           success: function(response) {
             location.reload(true);
+          }
+        });
+      }
+    }
+
+    function DeleteAjax(id) {
+      //alert(id);
+      var cd = confirm("Are you sure ?");
+      if (cd == true) {
+        $.ajax({
+          url: "{{ url('admin/leads/delete') }}" + "/" + id,
+          success: function(data) {
+            if (data == '1') {
+              getData();
+              getTabs();
+              var h = 'Success';
+              var msg = 'Record deleted successfully';
+              var type = 'success';
+              //$('#row' + id).remove();
+              $('#toastMsg').text(msg);
+              $('#liveToast').show();
+              showToastr(h, msg, type);
+            }
           }
         });
       }
