@@ -282,7 +282,32 @@ class UniversityProgramListFc extends Controller
     if ($request->value == 'FilterCategory') {
       session()->forget('FilterSpecialization');
     }
+
     session()->forget($request->value);
+
+    if (session()->has('FilterSpecialization')) {
+      $curSpc = CourseSpecialization::find(session()->get('FilterSpecialization'));
+      $main = $curSpc->specialization_slug . '-universities';
+    } else if (session()->has('FilterCategory')) {
+      $curCat = CourseCategory::find(session()->get('FilterCategory'));
+      $main = $curCat->category_slug . '-universities';
+    } else if (session()->has('FilterLevel')) {
+      $curLevel = Level::find(session()->get('FilterLevel'));
+      $main = $curLevel->slug . '-universities';
+    } else if (session()->has('FilterInstituteType')) {
+      $curInstType = InstituteType::find(session()->get('FilterInstituteType'));
+      $main = $curInstType->seo_title_slug . '-universities';
+    } else if (session()->has('FilterCity')) {
+      $city = slugify(session()->get('FilterCity'));
+      $main = $city . '-universities';
+    } else if (session()->has('FilterState')) {
+      $city = slugify(session()->get('FilterState'));
+      $main = $city . '-universities';
+    } else {
+      $main = $request->destination_slug . '-universities';
+    }
+    $url = $request->destination_slug . '/' . $main;
+    return url($url);
   }
   public function removeAllFilter(Request $request)
   {

@@ -365,25 +365,31 @@
       $('#filter_country').change(function() {
         //alert('hello');
         var selectedCountry = $(this).val();
-
         var baseUrl = "{{ url('/') }}";
-
         if (selectedCountry) {
-          var redirectUrl = baseUrl + '/' + selectedCountry + '/' + selectedCountry + '-universities';
-
-          window.location.href = redirectUrl;
+          $.ajax({
+            url: "{{ url('course-list/remove-all-filter') }}",
+            method: "GET",
+            success: function(b) {
+              var redirectUrl = baseUrl + '/' + selectedCountry + '/' + selectedCountry + '-universities';
+              window.location.href = redirectUrl;
+            }
+          });
         }
       });
       $('#mbl_filter_country').change(function() {
         //alert('hello');
         var selectedCountry = $(this).val();
-
         var baseUrl = "{{ url('/') }}";
-
         if (selectedCountry) {
-          var redirectUrl = baseUrl + '/' + selectedCountry + '/' + selectedCountry + '-universities';
-
-          window.location.href = redirectUrl;
+          $.ajax({
+            url: "{{ url('course-list/remove-all-filter') }}",
+            method: "GET",
+            success: function(b) {
+              var redirectUrl = baseUrl + '/' + selectedCountry + '/' + selectedCountry + '-universities';
+              window.location.href = redirectUrl;
+            }
+          });
         }
       });
     });
@@ -417,19 +423,19 @@
       window.location.href = decodeURIComponent(url); // Redirect to the modified URL
     }
 
-    function removeFilter(a) {
-      //alert(a);
-      if (a != "") {
+    function removeFilter(value) {
+      var destination_slug = '{{ $destination->destination_slug }}';
+      //alert(destination_slug);
+      if (value != "") {
         $.ajax({
           url: "{{ url('course-list/remove-filter') }}",
           method: "GET",
           data: {
-            value: a
+            value: value,
+            destination_slug: destination_slug,
           },
           success: function(b) {
-            window.open(
-              "{{ url($destination->destination_slug . '/' . $destination->destination_slug . '-universities/') }}",
-              '_SELF');
+            window.location.replace(b);
           }
         })
       }
