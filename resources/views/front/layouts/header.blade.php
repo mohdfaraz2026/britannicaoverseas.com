@@ -138,6 +138,9 @@
                         <li><a href="{{ url('/') }}/germany"><img
                               src="{{ url('front/') }}/assets/img/flags/germanyflag.png" alt="Germany flag">Study in
                             Germany</a></li>
+                          <li><a href="{{ url('/') }}/south-korea"><img
+                        src="{{ url('front/') }}/assets/img/flags/South-Korea.svg" alt="Korea flag">Study in South Korea</a>
+                        </li>
                       </ul>
                     </div>
                     <div class="col-md-4">

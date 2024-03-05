@@ -68,8 +68,7 @@
 @endpush
 @section('main-section')
   <!-- Breadcrumb -->
-  <div class="image-cover ed_detail_head lg" style="background:url({{ url('/front/') }}/assets/img/ub.jpg);"
-    data-overlay="8">
+  <div class="ed_detail_head" data-overlay="10">
     <div class="container">
       <div class="row align-items-center">
         <div class="col-lg-12 col-md-12">

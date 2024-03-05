@@ -11,11 +11,11 @@
           <div class="ed_detail_wrap light">
             <ul class="cources_facts_list">
               <li class="facts-1"><a href="{{ url('/') }}">Home</a></li>
-              <li class="facts-1"><a href="{{ url($university->slug) }}">{{ $university->name }}</a></li>
+              <li class="facts-1"><a href="{{ url($university->slug) }}">Reviwe {{ $university->name }}</a></li>
               <li class="facts-1">Write a Review</li>
             </ul>
             <div class="ed_header_caption mb-0">
-              <h1 class="ed_title mb-0">Write a Review</h1>
+              <h1 class="ed_title mb-0">{{ $university->name }} Reviews</h1>
             </div>
           </div>
         </div>
@@ -44,13 +44,13 @@
 
           <div class="prc_wrap">
             <div class="prc_wrap_header">
-              <h4 class="property_block_title theme-cl">Your Review of Your Institution Experience Can Help Others
+              <h4 class="property_block_title theme-cl1">Your Review of Your Institution Experience Can Help Others
               </h4>
             </div>
             <div class="prc_wrap-body">
               <div class="contact-info">
-                <p>Thank you for writing a review of your experience at University Name. Your honest feedback can help
-                  future students make the right decision about their choice of institution and course.</p>
+                <p>Thank you for writing a review of your experience at {{ $university->name }}. Your honest feedback can help
+                  future students make the right decision about their choice of institution and course.</p> <a href="{{ url($university->slug) }}">View Full Details of {{ $university->name }}</a>
               </div>
             </div>
           </div>
@@ -58,8 +58,8 @@
           <div class="prc_wrap bg-light">
             <div class="prc_wrap-body">
 
-              <h4 class="mt-2">Rate the University - <span class="theme-cl">SUBMIT YOUR REVIEW</span></h4>
-              <p>Your email address will not be published. Required fields are marked<span class="theme-cl">*</span>
+              <h4 class="mt-2">Rate the {{ $university->name }} - <span class="theme-cl1">SUBMIT YOUR REVIEW</span></h4>
+              <p>Your email address will not be published. Required fields are marked<span class="theme-cl1">*</span>
               </p>
               <form action="{{ url('university/write-review') }}" method="post">
                 @csrf
@@ -146,8 +146,8 @@
 
                   <div class="col-lg-12 col-md-12">
                     <div class="form-group">
-                      <label>Review Title* <i class="fa fa-info-circle theme-cl" data-toggle="tooltip"
-                          title="Give your review title"></i> <span class="pl-2 theme-cl font-size-13">(Title cannot be
+                      <label>Review Title* <i class="fa fa-info-circle theme-cl1" data-toggle="tooltip"
+                          title="Give your review title"></i> <span class="pl-2 theme-cl1 font-size-13">(Title cannot be
                           less than 20 and more than 100 characters.)</span></label>
                       <div class="input-group">
                         <div class="input-icon"><span class="ti-briefcase"></span></div>
@@ -165,8 +165,8 @@
 
                   <div class="col-lg-12 col-md-12">
                     <div class="form-group mb-2">
-                      <label>Write a Review* <i class="fa fa-info-circle theme-cl" data-toggle="tooltip"
-                          title="Give your review"></i> <span class="pl-2 theme-cl font-size-13">(Description cannot be
+                      <label>Write a Review* <i class="fa fa-info-circle theme-cl1" data-toggle="tooltip"
+                          title="Give your review"></i> <span class="pl-2 theme-cl1 font-size-13">(Description cannot be
                           less than 150 characters.)</span></label>
                       <div class="input-group input-group-merge">
                         <div class="input-icon align-items-start pt-3"><span class="ti-pencil-alt color-primary"></span>
@@ -209,8 +209,8 @@
 
                   <div class="col-lg-6 col-md-6">
                     <div class="form-group mb-2">
-                      <label>Infrastructure* <i class="fa fa-info-circle theme-cl" data-toggle="tooltip"
-                          title="Give your review"></i> <span class="pl-2 theme-cl font-size-13">(Description cannot be
+                      <label>Infrastructure* <i class="fa fa-info-circle theme-cl1" data-toggle="tooltip"
+                          title="Give your review"></i> <span class="pl-2 theme-cl1 font-size-13">(Description cannot be
                           less than 150 characters.)</span></label>
                       <textarea name="infrastructure_review" id="infrastructure_review" type="text" class="form-control b-0"
                         placeholder="" style="height:80px;"></textarea>
@@ -248,8 +248,8 @@
 
                   <div class="col-lg-6 col-md-6">
                     <div class="form-group mb-2">
-                      <label>Faculty* <i class="fa fa-info-circle theme-cl" data-toggle="tooltip"
-                          title="Give your review"></i> <span class="pl-2 theme-cl font-size-13">(Description cannot be
+                      <label>Faculty* <i class="fa fa-info-circle theme-cl1" data-toggle="tooltip"
+                          title="Give your review"></i> <span class="pl-2 theme-cl1 font-size-13">(Description cannot be
                           less than 150 characters.)</span></label>
                       <textarea name="faculty_review" id="faculty_review" type="text" class="form-control b-0" placeholder=""
                         style="height:80px;"></textarea>
@@ -287,8 +287,8 @@
 
                   <div class="col-lg-6 col-md-6">
                     <div class="form-group mb-2">
-                      <label>Placement* <i class="fa fa-info-circle theme-cl" data-toggle="tooltip"
-                          title="Give your review"></i> <span class="pl-2 theme-cl font-size-13">(Description cannot be
+                      <label>Placement* <i class="fa fa-info-circle theme-cl1" data-toggle="tooltip"
+                          title="Give your review"></i> <span class="pl-2 theme-cl1 font-size-13">(Description cannot be
                           less than 150 characters.)</span></label>
                       <textarea name="placement_review" id="placement_review" type="text" class="form-control b-0" placeholder=""
                         style="height:80px;"></textarea>
@@ -326,8 +326,8 @@
 
                   <div class="col-lg-6 col-md-6">
                     <div class="form-group mb-2">
-                      <label>Hostel Life* <i class="fa fa-info-circle theme-cl" data-toggle="tooltip"
-                          title="Give your review"></i> <span class="pl-2 theme-cl font-size-13">(Description cannot be
+                      <label>Hostel Life* <i class="fa fa-info-circle theme-cl1" data-toggle="tooltip"
+                          title="Give your review"></i> <span class="pl-2 theme-cl1 font-size-13">(Description cannot be
                           less than 150 characters.)</span></label>
                       <textarea name="hostel_review" id="hostel_review" type="text" class="form-control b-0" placeholder=""
                         style="height:80px;"></textarea>

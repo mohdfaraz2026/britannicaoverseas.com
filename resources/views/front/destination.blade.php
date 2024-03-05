@@ -3,8 +3,24 @@
   @include('front.layouts.dynamic_page_meta_tag')
 @endpush
 @section('main-section')
+ <!-- Breadcrumb -->
+  <div class="ed_detail_head" data-overlay="10">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-12 col-md-12">
+          <div class="ed_detail_wrap light">
+            <ul class="cources_facts_list">
+              <li class="facts-1"><a href="{{ url('/') }}">Home</a></li>
+              <li class="facts-1">Study in {{ $destination->country }}</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Breadcrumb -->
   <!-- Content -->
-  <div class="image-cover hero_banner" data-overlay="7">
+  <div class="hero_banner" data-overlay="7" style="height: 280px;">
     <div id="main-banner">
       <div class="singles_items"> </div>
     </div>
@@ -52,7 +68,7 @@
       </div>
     </div>
   </div>
-  <!-- ============================ Hero Banner End ================================== -->
+  <!-- === Hero Banner End ===-->
   <section class="bg-light">
     @if ($destination->description != null)
       <div class="container">
@@ -250,13 +266,12 @@
                 <div class="singles_items">
                   <div class="image-cover ed_detail_head lg p-3 mb-3"  data-overlay="8">
                     <div class="row align-items-center justify-content-center">
-                      <div class="col-lg-3 col-md-3 col-sm-4 col-4"><img
-                          data-src="{{ universityLogo($row->logo_path) }}" class="img-fluid circle"
-                          alt="{{ $row->name }} Logo"></div>
-                      <div class="col-lg-9 col-md-9 col-sm-12 col-12">
+                      <div class="col-lg-2 col-md-2 col-sm-4 col-4">
+                      <img data-src="{{ universityLogo($row->logo_path) }}" class="img-fluid circle" style="width: 60px; height: 60px; border: 2px solid #e3ecf5; border-radius: 100%;" alt="{{ $row->name }} Logo"></div>
+                      <div class="col-lg-10 col-md-10 col-sm-12 col-12">
                         <div class="ed_detail_wrap light">
                           <div class="ed_header_caption mt-0 mb-0">
-                            <h4 class="ed_title">{{ $row->name }}</h4>
+                            <h5 class="ed_title">{{ $row->name }}</h5>
                             <ul class="mb-2">
                               <li><i class="fa fa-globe"></i>Ranked : {{ $row->university_rank }}</li>
                             </ul>

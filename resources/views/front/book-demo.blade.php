@@ -20,12 +20,12 @@
                       <h4>Good Services</h4>
                     </div>
                     <div class="_loh_r93">
-                      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
-                        labore et dolore magna aliqua.</p>
+                      <!--<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut-->
+                      <!--  labore et dolore magna aliqua.</p>-->
                     </div>
                     <div class="_loh_foot_r93">
-                      <h4>Adam Wilsom</h4>
-                      <span>Mak Founder</span>
+                      <h4>Britanncia Overseas Education</h4>
+                      <span>Study Abroad Consultant</span>
                     </div>
                   </div>
 
@@ -77,7 +77,7 @@
                       <label>When are you going to study abroad?</label>
                       <div class="input-group">
                         <div class="input-icon"><span class="ti-calendar"></span></div>
-                        <select name="year_planning_to_study" class="form-control b-0 pl-0 bg-white">
+                        <select name="year_planning_to_study" class="form-control b-0 pl-0 bg-white" required>
                           <option value="">Select year</option>
                           @php
                             $years = [date('Y'), date('Y', strtotime('+1 year')), date('Y', strtotime('+2 year'))];
@@ -99,7 +99,7 @@
                       <label>Are you Interested in Paid Counselling?</label>
                       <div class="input-group">
                         <div class="input-icon"><span class="ti-user"></span></div>
-                        <select name="intrested_in_paid_counselling" class="form-control b-0 pl-0 bg-white">
+                        <select name="intrested_in_paid_counselling" class="form-control b-0 pl-0 bg-white" required>
                           <option value="">Select type of counselling</option>
                           <option value="Yes" {{ old('intrested_in_paid_counselling') == 'Yes' ? 'selected' : '' }}>
                             Yes
@@ -150,7 +150,7 @@
                     <label>Enter your mobile number</label>
                     <div class="row">
                       <div class="col-3 pr-0">
-                        <select name="c_code" class="form-control bg-white p-2">
+                        <select name="c_code" class="form-control bg-white p-2" required>
                           @foreach ($countries as $row)
                             <option value="{{ $row->phonecode }}"
                               {{ $row->phonecode == 91 || old('c_code') == $row->phonecode ? 'Selected' : '' }}>

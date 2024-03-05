@@ -44,8 +44,7 @@
 @endpush
 @section('main-section')
   <!-- Breadcrumb -->
-  <!-- Breadcrumb -->
-  <div class="image-cove ed_detail_head lg" data-overlay="8">
+  <div class="ed_detail_head" data-overlay="8">
     <div class="container">
       <div class="row align-items-center">
         <div class="col-lg-12 col-md-12">
@@ -59,9 +58,6 @@
               </li>
               <li class="facts-1">{{ $article->title }}</li>
             </ul>
-            <div class="ed_header_caption mb-0">
-              <h1 class="ed_title mb-0">{{ $article->title }}</h1>
-            </div>
           </div>
         </div>
       </div>
