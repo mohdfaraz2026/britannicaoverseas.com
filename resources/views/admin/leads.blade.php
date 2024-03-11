@@ -445,7 +445,7 @@
               var h = 'Success';
               var msg = 'Record deleted successfully';
               var type = 'success';
-              //$('#row' + id).remove();
+              $('#row' + id).remove();
               $('#toastMsg').text(msg);
               $('#liveToast').show();
               showToastr(h, msg, type);
