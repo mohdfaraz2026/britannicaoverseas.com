@@ -32,6 +32,7 @@ class UniversityProgramImport implements ToCollection, WithHeadingRow, WithChunk
   {
     $rowsInserted = 0;
     $totalRows = 0;
+    $spcArr = [];
     foreach ($rows as $row) {
       $where = [
         'university_id' => $this->university_id,
@@ -50,35 +51,41 @@ class UniversityProgramImport implements ToCollection, WithHeadingRow, WithChunk
         $exam_accepted = json_encode($exam_accepted);
         $intake = explode(',', $row['intake']);
         $intake = json_encode($intake);
-        UniversityProgram::create([
-          'university_id' => $this->university_id,
-          'course_category_id' => $spc->course_category_id,
-          'specialization_id' => $row['specialization_id'],
-          'level_id' => $row['level_id'],
-          'program_name' => $row['program_name'],
-          'program_slug' => slugify($row['program_name']),
-          'duration' => $row['duration'],
-          'study_mode' => $study_mode,
-          'course_mode' => $course_mode,
-          'exam_accepted' => $exam_accepted,
-          'intake' => $intake,
-          'tution_fees' => $row['tution_fees'] ?? null,
-          'overview' => $row['overview'],
-          'entry_requirement' => $row['entry_requirement'],
-          'ielts' => $row['ielts'],
-          'toefl' => $row['toefl'],
-          'pte' => $row['pte'],
-          'duolingo' => $row['duolingo'],
-          'gre' => $row['gre'],
-          'gmat' => $row['gmat'],
-          'sat' => $row['sat'],
-        ]);
-        $rowsInserted++;
+        if ($spc != false) {
+          UniversityProgram::create([
+            'university_id' => $this->university_id,
+            'course_category_id' => $spc->course_category_id,
+            'specialization_id' => $row['specialization_id'],
+            'level_id' => $row['level_id'],
+            'program_name' => $row['program_name'],
+            'program_slug' => slugify($row['program_name']),
+            'duration' => $row['duration'],
+            'study_mode' => $study_mode,
+            'course_mode' => $course_mode,
+            'exam_accepted' => $exam_accepted,
+            'intake' => $intake,
+            'tution_fees' => $row['tution_fees'] ?? null,
+            'overview' => $row['overview'],
+            'entry_requirement' => $row['entry_requirement'],
+            'ielts' => $row['ielts'],
+            'toefl' => $row['toefl'],
+            'pte' => $row['pte'],
+            'duolingo' => $row['duolingo'],
+            'gre' => $row['gre'],
+            'gmat' => $row['gmat'],
+            'sat' => $row['sat'],
+          ]);
+          $rowsInserted++;
+        } else {
+          $spcArr[] = $row['specialization_id'];
+        }
       }
       $totalRows++;
     }
+    $spcjson = json_encode($spcArr);
     if ($rowsInserted > 0) {
       session()->flash('smsg', $rowsInserted . ' out of ' . $totalRows . ' rows imported succesfully.');
+      session()->flash('emsg', $spcjson . ' specializations ids not exist.');
     } else {
       session()->flash('emsg', 'Data not imported. Duplicate rows found.');
     }
