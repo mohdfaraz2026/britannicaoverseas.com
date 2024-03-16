@@ -90,6 +90,7 @@
                     <th>Title</th>
                     <th>Description</th>
                     <th>Thumbnail</th>
+                    <th>Date</th>
                     <th>Action</th>
                   </tr>
                 </thead>
@@ -136,6 +137,10 @@
                         @else
                           N/A
                         @endif
+                      </td>
+                      <td>
+                        Created at : <b>{{ getFormattedDate($row->created_at, 'h:i A - d-m-Y') }}</b> <br>
+                        Updated at : <b>{{ getFormattedDate($row->updated_at, 'h:i A - d-m-Y') }}</b> <br>
                       </td>
                       <td>
                         <a href="javascript:void()" onclick="DeleteAjax('{{ $row->id }}')"

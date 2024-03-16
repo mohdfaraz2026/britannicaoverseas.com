@@ -151,6 +151,7 @@
                     <th>Permission</th>
                     <th>SEO</th>
                     <th>Programs</th>
+                    <th>Date</th>
                     <th>Action</th>
                   </tr>
                 </thead>
@@ -259,6 +260,10 @@
                         @else
                           <a href="{{ url('admin/university-programs/' . $row->id) }}" class="badge bg-danger">Null</a>
                         @endif
+                      </td>
+                      <td>
+                        Created at : <b>{{ getFormattedDate($row->created_at, 'h:i A - d-m-Y') }}</b> <br>
+                        Updated at : <b>{{ getFormattedDate($row->updated_at, 'h:i A - d-m-Y') }}</b> <br>
                       </td>
                       <td>
                         <a title="Profile" href="{{ aurl('university-overview/' . $row->id) }}"
