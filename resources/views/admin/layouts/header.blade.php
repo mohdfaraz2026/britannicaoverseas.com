@@ -298,6 +298,10 @@
                       id="topnav-auth" role="button">
                       <span data-key="t-authentication">Dynamic Page Seo</span>
                     </a>
+                    <a class="dropdown-item dropdown-toggle arrow-none" href="{{ aurl('default-og-image') }}"
+                      id="topnav-auth" role="button">
+                      <span data-key="t-authentication">Default OG Image</span>
+                    </a>
                   </div>
                 </div>
               </li>

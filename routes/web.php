@@ -9,6 +9,7 @@ use App\Http\Controllers\admin\CareerC;
 use App\Http\Controllers\admin\CourseCategoryC;
 use App\Http\Controllers\admin\CourseModeC;
 use App\Http\Controllers\admin\CourseSpecializationC;
+use App\Http\Controllers\admin\DefaultOgImageC;
 use App\Http\Controllers\admin\DestinationArticleC;
 use App\Http\Controllers\admin\DestinationArticleContentC;
 use App\Http\Controllers\admin\DestinationC;
@@ -483,6 +484,14 @@ Route::middleware(['adminLoggedIn'])->group(function () {
       Route::get('/delete/{id}/', [DynamicPageSeoC::class, 'delete']);
       Route::get('/update/{id}/', [DynamicPageSeoC::class, 'index']);
       Route::post('/update/{id}/', [DynamicPageSeoC::class, 'update']);
+    });
+    Route::prefix('/default-og-image')->group(function () {
+      Route::get('/', [DefaultOgImageC::class, 'index']);
+      Route::get('add/', [DefaultOgImageC::class, 'index']);
+      Route::post('/store/', [DefaultOgImageC::class, 'store']);
+      Route::get('/delete/{id}/', [DefaultOgImageC::class, 'delete']);
+      Route::get('/update/{id}/', [DefaultOgImageC::class, 'index']);
+      Route::post('/update/{id}/', [DefaultOgImageC::class, 'update']);
     });
 
     Route::prefix('/university-scholarships/')->group(function () {
