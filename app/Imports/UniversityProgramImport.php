@@ -32,6 +32,7 @@ class UniversityProgramImport implements ToCollection, WithHeadingRow, WithChunk
   {
     $rowsInserted = 0;
     $totalRows = 0;
+    $exist = 0;
     $spcArr = [];
     foreach ($rows as $row) {
       $where = [
@@ -79,19 +80,22 @@ class UniversityProgramImport implements ToCollection, WithHeadingRow, WithChunk
         } else {
           $spcArr[] = $row['specialization_id'];
         }
+      } else {
+        $exist++;
       }
       $totalRows++;
     }
     $spcjson = json_encode($spcArr);
     $nir = $totalRows - $rowsInserted;
+    $emsg = '';
     if ($rowsInserted > 0) {
       session()->flash('smsg', $rowsInserted . ' out of ' . $totalRows . ' rows imported succesfully.');
       if (count($spcArr) > 0) {
-        session()->flash('emsg', $spcjson . ' specializations ids not exist.');
-      } else {
-        if ($nir > 0) {
-          session()->flash('emsg', $nir . ' rows with same data already exist.');
-        }
+        $emsg .= 'There are ' . count($spcArr) . ' entry with wrong specialization id. List of wrong id : ' . $spcjson . '. ';
+      }
+      if ($exist > 0) {
+        $emsg .= $exist . ' rows with same data already exist.';
+        session()->flash('emsg', $emsg);
       }
     } else {
       session()->flash('emsg', 'Data not imported. Duplicate rows found.');
