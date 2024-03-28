@@ -4,6 +4,7 @@ namespace App\Http\Controllers\front;
 
 use App\Http\Controllers\Controller;
 use App\Models\Blog;
+use App\Models\DefaultOgImage;
 use App\Models\Destination;
 use App\Models\DestinationArticle;
 use App\Models\DestinationFaq;
@@ -43,6 +44,7 @@ class DestinationFc extends Controller
 
     $wrdseo = ['url' => 'destination-single-page'];
     $dseo = DynamicPageSeo::where($wrdseo)->first();
+    $dogimg = DefaultOgImage::default()->first();
 
     $title = $destination->destination_name;
     $site =  'studyabroad.britannicaoverseas.com';
@@ -60,7 +62,7 @@ class DestinationFc extends Controller
     $meta_description = $destination->meta_description == '' ? $dseo->meta_description : $destination->meta_description;
     $meta_description = replaceTag($meta_description, $tagArray);
 
-    $og_image_path = $destination->thumbnail_path;
+    $og_image_path = $destination->og_img_path ?? $dogimg->file_path;
 
     $blogs = Blog::limit(9)->orderBy('id', 'desc')->get();
 

@@ -7,5 +7,9 @@ use Illuminate\Database\Eloquent\Model;
 
 class DefaultOgImage extends Model
 {
-    use HasFactory;
+  use HasFactory;
+  public function scopeDefault($query)
+  {
+    return $query->where('page', 'all');
+  }
 }
