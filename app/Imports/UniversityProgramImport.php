@@ -83,9 +83,16 @@ class UniversityProgramImport implements ToCollection, WithHeadingRow, WithChunk
       $totalRows++;
     }
     $spcjson = json_encode($spcArr);
+    $nir = $totalRows - $rowsInserted;
     if ($rowsInserted > 0) {
       session()->flash('smsg', $rowsInserted . ' out of ' . $totalRows . ' rows imported succesfully.');
-      session()->flash('emsg', $spcjson . ' specializations ids not exist.');
+      if (count($spcArr) > 0) {
+        session()->flash('emsg', $spcjson . ' specializations ids not exist.');
+      } else {
+        if ($nir > 0) {
+          session()->flash('emsg', $nir . ' rows with same data already exist.');
+        }
+      }
     } else {
       session()->flash('emsg', 'Data not imported. Duplicate rows found.');
     }
