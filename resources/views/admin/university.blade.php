@@ -150,7 +150,7 @@
                     <th>Logo/Banner</th>
                     <th>Permission</th>
                     <th>SEO</th>
-                    <th>Programs</th>
+                    <th>Profile</th>
                     <th>Date</th>
                     <th>Action</th>
                   </tr>
@@ -254,12 +254,21 @@
                         @endif
                       </td>
                       <td>
-                        @if ($row->getPrograms->count() > 0)
+                        Programs : @if ($row->getPrograms->count() > 0)
                           <a href="{{ url('admin/university-programs/' . $row->id) }}"
                             class="badge bg-success">{{ $row->getPrograms->count() }} Programs</a>
                         @else
                           <a href="{{ url('admin/university-programs/' . $row->id) }}" class="badge bg-danger">Null</a>
                         @endif
+                        <br>
+                        Overview : @if ($row->overviews->count() > 0)
+                          <a href="{{ url('admin/university-overview/' . $row->id) }}"
+                            class="badge bg-success">{{ $row->overviews->count() }} Entry</a>
+                        @else
+                          <a href="{{ url('admin/university-overview/' . $row->id) }}" class="badge bg-danger">Null</a>
+                        @endif
+                        <br>
+
                       </td>
                       <td>
                         Created at : <b>{{ getFormattedDate($row->created_at, 'h:i A - d-m-Y') }}</b> <br>
