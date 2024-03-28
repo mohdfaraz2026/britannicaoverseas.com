@@ -6,7 +6,7 @@
         value="{{ $ft == 'edit' ? $sd->meta_title : old('meta_title') }}">
       <span class="text-danger">
         @error('meta_title')
-        {{ $message }}
+          {{ $message }}
         @enderror
       </span>
     </div>
@@ -18,7 +18,7 @@
         value="{{ $ft == 'edit' ? $sd->meta_keyword : old('meta_keyword') }}">
       <span class="text-danger">
         @error('meta_keyword')
-        {{ $message }}
+          {{ $message }}
         @enderror
       </span>
     </div>
@@ -26,11 +26,10 @@
   <div class="col-md-12 col-sm-12">
     <div class="form-group mb-3">
       <label>Meta Description</label>
-      <textarea name="meta_description" id="meta_description" class="form-control" cols="30"
-        rows="5">{{ $ft == 'edit' ? $sd->meta_description : old('meta_description') }}</textarea>
+      <textarea name="meta_description" id="meta_description" class="form-control" cols="30" rows="5">{{ $ft == 'edit' ? $sd->meta_description : old('meta_description') }}</textarea>
       <span class="text-danger">
         @error('meta_description')
-        {{ $message }}
+          {{ $message }}
         @enderror
       </span>
     </div>
@@ -42,7 +41,7 @@
         value="{{ $ft == 'edit' ? $sd->page_content : old('page_content') }}">
       <span class="text-danger">
         @error('page_content')
-        {{ $message }}
+          {{ $message }}
         @enderror
       </span>
     </div>
@@ -54,7 +53,18 @@
         value="{{ $ft == 'edit' ? $sd->seo_rating : old('seo_rating') }}">
       <span class="text-danger">
         @error('seo_rating')
-        {{ $message }}
+          {{ $message }}
+        @enderror
+      </span>
+    </div>
+  </div>
+  <div class="col-md-4 col-sm-12">
+    <div class="form-group mb-3">
+      <label>Og Image</label>
+      <input name="og_img" type="file" class="form-control" placeholder="OG Image">
+      <span class="text-danger">
+        @error('og_img')
+          {{ $message }}
         @enderror
       </span>
     </div>

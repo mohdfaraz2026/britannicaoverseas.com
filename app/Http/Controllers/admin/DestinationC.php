@@ -61,6 +61,20 @@ class DestinationC extends Controller
         session()->flash('emsg', 'Some problem occured. File not uploaded.');
       }
     }
+    if ($request->hasFile('og_img')) {
+      $fileOriginalName = $request->file('og_img')->getClientOriginalName();
+      $fileNameWithoutExtention = pathinfo($fileOriginalName, PATHINFO_FILENAME);
+      $file_name_slug = slugify($fileNameWithoutExtention);
+      $fileExtention = $request->file('og_img')->getClientOriginalExtension();
+      $file_name = $file_name_slug . '_' . time() . '.' . $fileExtention;
+      $move = $request->file('og_img')->move('uploads/seo/', $file_name);
+      if ($move) {
+        $field->og_img_name = $file_name;
+        $field->og_img_path = 'uploads/seo/' . $file_name;
+      } else {
+        session()->flash('emsg', 'Some problem occured. File not uploaded.');
+      }
+    }
     $field->destination_name = $request['destination_name'];
     $field->destination_slug = slugify($request['destination_name']);
     $field->country = $request['country'];
@@ -101,6 +115,20 @@ class DestinationC extends Controller
       if ($move) {
         $field->thumbnail_name = $file_name;
         $field->thumbnail_path = 'uploads/destination/' . $file_name;
+      } else {
+        session()->flash('emsg', 'Some problem occured. File not uploaded.');
+      }
+    }
+    if ($request->hasFile('og_img')) {
+      $fileOriginalName = $request->file('og_img')->getClientOriginalName();
+      $fileNameWithoutExtention = pathinfo($fileOriginalName, PATHINFO_FILENAME);
+      $file_name_slug = slugify($fileNameWithoutExtention);
+      $fileExtention = $request->file('og_img')->getClientOriginalExtension();
+      $file_name = $file_name_slug . '_' . time() . '.' . $fileExtention;
+      $move = $request->file('og_img')->move('uploads/seo/', $file_name);
+      if ($move) {
+        $field->og_img_name = $file_name;
+        $field->og_img_path = 'uploads/seo/' . $file_name;
       } else {
         session()->flash('emsg', 'Some problem occured. File not uploaded.');
       }
