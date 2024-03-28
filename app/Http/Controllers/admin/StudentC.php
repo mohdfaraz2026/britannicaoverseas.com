@@ -23,6 +23,14 @@ class StudentC extends Controller
     if ($request->has('search') && $request->search != '') {
       $rows = $rows->where('name', 'like', '%' . $request->search . '%')->orWhere('email', 'like', '%' . $request->search . '%')->orWhere('mobile', 'like', '%' . $request->search . '%')->orWhere('nationality', 'like', '%' . $request->search . '%');
     } else {
+      if ($request->has('from') && $request->from != '') {
+        $rows = $rows->Where('created_at', '>=', $request->from);
+        $filterApplied = true;
+      }
+      if ($request->has('to') && $request->to != '') {
+        $rows = $rows->Where('created_at', '<=', $request->to);
+        $filterApplied = true;
+      }
       if ($request->has('nationality') && $request->nationality != '') {
         $rows = $rows->Where('nationality', $request->nationality);
         $filterApplied = true;
@@ -33,6 +41,10 @@ class StudentC extends Controller
       }
       if ($request->has('current_qualification_level') && $request->current_qualification_level != '') {
         $rows = $rows->Where('current_qualification_level', $request->current_qualification_level);
+        $filterApplied = true;
+      }
+      if ($request->has('source') && $request->source != '') {
+        $rows = $rows->Where('source', $request->source);
         $filterApplied = true;
       }
     }
@@ -48,12 +60,13 @@ class StudentC extends Controller
     $filterNationality = Student::select('nationality')->where('nationality', '!=', '')->groupBy('nationality')->orderBy('nationality')->get();
     $filterCC = Student::select('intrested_course_category')->where('intrested_course_category', '!=', '')->groupBy('intrested_course_category')->orderBy('intrested_course_category')->get();
     $filterLevel = Student::select('current_qualification_level')->where('current_qualification_level', '!=', '')->groupBy('current_qualification_level')->orderBy('current_qualification_level')->get();
+    $filterSources = Student::select('source')->where('source', '!=', '')->groupBy('source')->orderBy('source')->get();
 
     // printArray($filterCC->toArray());
     // die;
 
     $page_title = 'Leads';
-    $data = compact('rows', 'page_title', 'i', 'limit_per_page', 'order_by', 'order_in', 'lpp', 'orderColumns', 'filterNationality', 'filterLevel', 'filterCC', 'filterApplied');
+    $data = compact('rows', 'page_title', 'i', 'limit_per_page', 'order_by', 'order_in', 'lpp', 'orderColumns', 'filterNationality', 'filterLevel', 'filterCC', 'filterApplied', 'filterSources');
     return view('admin.leads')->with($data);
   }
   public function add(Request $request, $id = null)

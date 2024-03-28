@@ -69,6 +69,20 @@
                   <div class="row">
                     <div class="col-md-3 col-sm-12 mb-3">
                       <div class="form-group">
+                        <label>From</label>
+                        <input type="date" name="from" id="from"
+                          value="{{ isset($_GET['from']) && $_GET['from'] ? $_GET['from'] : '' }}" class="form-control">
+                      </div>
+                    </div>
+                    <div class="col-md-3 col-sm-12 mb-3">
+                      <div class="form-group">
+                        <label>To</label>
+                        <input type="date" name="to" id="to"
+                          value="{{ isset($_GET['to']) && $_GET['to'] ? $_GET['to'] : '' }}" class="form-control">
+                      </div>
+                    </div>
+                    <div class="col-md-3 col-sm-12 mb-3">
+                      <div class="form-group">
                         <label>Nationality</label>
                         <select name="nationality" id="nationality" class="form-control js-example-basic-singl">
                           <option value="">Select</option>
@@ -104,6 +118,19 @@
                             <option value="{{ $row->current_qualification_level }}"
                               {{ isset($_GET['current_qualification_level']) && $_GET['current_qualification_level'] == $row->current_qualification_level ? 'selected' : '' }}>
                               {{ $row->current_qualification_level }}</option>
+                          @endforeach
+                        </select>
+                      </div>
+                    </div>
+                    <div class="col-md-3 col-sm-12 mb-3">
+                      <div class="form-group">
+                        <label>Source</label>
+                        <select name="source" id="source" class="form-control js-example-basic-singl">
+                          <option value="">Select</option>
+                          @foreach ($filterSources as $row)
+                            <option value="{{ $row->source }}"
+                              {{ isset($_GET['source']) && $_GET['source'] == $row->source ? 'selected' : '' }}>
+                              {{ $row->source }}</option>
                           @endforeach
                         </select>
                       </div>
@@ -157,7 +184,7 @@
                     <th>Qualification</th>
                     <th>Intrest</th>
                     <th>Other Details</th>
-                    <th></th>
+                    <th>Source</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -216,7 +243,7 @@
                         <br>
                       </td>
                       <td>
-
+                        <span class="badge bg-success">{{ $row->source }}</span>
                       </td>
                     </tr>
                     @php
