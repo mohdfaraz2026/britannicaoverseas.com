@@ -60,7 +60,7 @@
               <li class="facts-1"><a href="{{ url('exams') }}">Exams</a></li>
               <li class="facts-1"><a href="{{ url('exam/' . $exam->exam_slug . '/overview') }}">{{ $exam->exam_name }}</a>
               </li>
-              <li class="facts-1">{{ $examtab->heading }}</li>
+              <li class="facts-1">{{ $examtab->tab_slug == 'overview' ? 'overview' : $examtab->tab_name }}</li>
             </ul>
             <div class="ed_header_caption mb-0">
               <h1 class="ed_title mb-0">{{ $examtab->heading }}</h1>
