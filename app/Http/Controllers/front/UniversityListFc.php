@@ -5,6 +5,7 @@ namespace App\Http\Controllers\front;
 use App\Http\Controllers\Controller;
 use App\Models\CourseCategory;
 use App\Models\CourseSpecialization;
+use App\Models\DefaultOgImage;
 use App\Models\Destination;
 use App\Models\DynamicPageSeo;
 use App\Models\InstituteType;
@@ -128,6 +129,8 @@ class UniversityListFc extends Controller
     $page_url = url()->current();
     $wrdseo = ['url' => 'university-list'];
     $dseo = DynamicPageSeo::where($wrdseo)->first();
+    $dogimg = DefaultOgImage::default()->first();
+
     $title = 'universities';
     $d_name = $destination->destination_name;
     $site =  'studyabroad.britannicaoverseas.com';
@@ -142,7 +145,7 @@ class UniversityListFc extends Controller
     $meta_keyword = replaceTag($dseo->meta_keyword, $tagArray);
     $page_content = replaceTag($dseo->page_content, $tagArray);
     $meta_description = replaceTag($dseo->meta_description, $tagArray);
-    $og_image_path = null;
+    $og_image_path = $dogimg->file_path;
 
     $data = compact('destination', 'rows', 'i', 'instTYpe', 'seg2', 'states', 'total', 'cities', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path', 'destinations', 'levelListForFilter', 'categoryListForFilter', 'spcListForFilter', 'studyModes', 'curInstType', 'curLevel', 'curCat', 'curSpc', 'intakes');
     return view('front.universities')->with($data);
@@ -298,6 +301,8 @@ class UniversityListFc extends Controller
     $page_url = url()->current();
     $wrdseo = ['url' => 'university-list'];
     $dseo = DynamicPageSeo::where($wrdseo)->first();
+    $dogimg = DefaultOgImage::default()->first();
+
     $title = 'universities';
     $d_name = $destination->destination_name;
     $site =  'studyabroad.britannicaoverseas.com';
@@ -313,7 +318,7 @@ class UniversityListFc extends Controller
     $meta_keyword = replaceTag($dseo->meta_keyword, $tagArray);
     $page_content = replaceTag($dseo->page_content, $tagArray);
     $meta_description = replaceTag($dseo->meta_description, $tagArray);
-    $og_image_path = null;
+    $og_image_path = $dogimg->file_path;
 
     $data = compact('destination', 'rows', 'i', 'instTYpe', 'states', 'total', 'cities', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path', 'destinations', 'levelListForFilter', 'categoryListForFilter', 'spcListForFilter', 'studyModes', 'curInstType', 'curLevel', 'curCat', 'curSpc', 'intakes');
     return view('front.universities')->with($data);

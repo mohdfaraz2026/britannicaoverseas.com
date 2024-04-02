@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\front;
 
 use App\Http\Controllers\Controller;
+use App\Models\DefaultOgImage;
 use App\Models\DynamicPageSeo;
 use App\Models\University;
 use App\Models\UniversityProgram;
@@ -37,6 +38,7 @@ class UniversityReviewFc extends Controller
 
     $wrdseo = ['url' => 'university-reviews'];
     $dseo = DynamicPageSeo::where($wrdseo)->first();
+    $dogimg = DefaultOgImage::default()->first();
 
     $title = $university->name;
     $site =  'studyabroad.britannicaoverseas.com';
@@ -54,7 +56,7 @@ class UniversityReviewFc extends Controller
     $meta_description = $university->meta_description == '' ? $dseo->meta_description : $university->meta_description;
     $meta_description = replaceTag($meta_description, $tagArray);
 
-    $og_image_path = null;
+    $og_image_path = $dogimg->file_path;
 
     $avrgRating = $totalrating / $total;
     $avrgRating = sprintf("%.1f", $avrgRating);
@@ -76,7 +78,7 @@ class UniversityReviewFc extends Controller
 
     $wrdseo = ['url' => 'university-write-review'];
     $dseo = DynamicPageSeo::where($wrdseo)->first();
-
+    $dogimg = DefaultOgImage::default()->first();
     $title = $university->name;
     $site =  'studyabroad.britannicaoverseas.com';
     $tagArray = ['title' => $title, 'currentmonth' => date('M'), 'currentyear' => date('Y'), 'site' => $site];
@@ -93,7 +95,7 @@ class UniversityReviewFc extends Controller
     $meta_description = $university->meta_description == '' ? $dseo->meta_description : $university->meta_description;
     $meta_description = replaceTag($meta_description, $tagArray);
 
-    $og_image_path = null;
+    $og_image_path = $dogimg->file_path;
 
     $data = compact('university', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path', 'programs');
     return view('front.university-write-review')->with($data);

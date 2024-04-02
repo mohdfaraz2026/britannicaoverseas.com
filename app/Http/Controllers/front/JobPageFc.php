@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\front;
 
 use App\Http\Controllers\Controller;
+use App\Models\DefaultOgImage;
 use App\Models\DynamicPageSeo;
 use App\Models\Exam;
 use App\Models\JobPage;
@@ -32,6 +33,7 @@ class JobPageFc extends Controller
 
     $wrdseo = ['url' => 'job-detail-page'];
     $dseo = DynamicPageSeo::where($wrdseo)->first();
+    $dogimg = DefaultOgImage::default()->first();
 
     $title = $row->title;
     $site =  'studyabroad.britannicaoverseas.com';
@@ -49,7 +51,7 @@ class JobPageFc extends Controller
     $meta_description = $row->meta_description == '' ? $dseo->meta_description : $row->meta_description;
     $meta_description = replaceTag($meta_description, $tagArray);
 
-    $og_image_path = asset($row->thumbnail_path);
+    $og_image_path = $row->thumbnail_path ?? $dogimg->file_path;
 
     $data = compact('jobs', 'row', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path', 'exams', 'testimonials', 'alljobs', 'curJob');
     return view('front.job-detail')->with($data);

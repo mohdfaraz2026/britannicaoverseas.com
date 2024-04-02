@@ -16,6 +16,7 @@ use App\Models\UniversityProgram;
 use Illuminate\Http\Request;
 use App\Helpers\UniversityListFilters;
 use App\Helpers\UniversityList;
+use App\Models\DefaultOgImage;
 use Illuminate\Support\Str;
 
 class UniversityProgramListFc extends Controller
@@ -106,6 +107,7 @@ class UniversityProgramListFc extends Controller
     $page_url = url()->current();
     $wrdseo = ['url' => 'university-list'];
     $dseo = DynamicPageSeo::where($wrdseo)->first();
+    $dogimg = DefaultOgImage::default()->first();
     $title = 'universities';
     $d_name = $destination->destination_name;
     $site =  'studyabroad.britannicaoverseas.com';
@@ -123,7 +125,7 @@ class UniversityProgramListFc extends Controller
     $meta_keyword = replaceTag($dseo->meta_keyword, $tagArray);
     $page_content = replaceTag($dseo->page_content, $tagArray);
     $meta_description = replaceTag($dseo->meta_description, $tagArray);
-    $og_image_path = null;
+    $og_image_path = $dogimg->file_path;
 
     $headTail = $headTail == null ? $destination->destination_name : $headTail;
     $pageHeading = "Top Universities/Colleges in " . $headTail;
@@ -251,6 +253,7 @@ class UniversityProgramListFc extends Controller
     $page_url = url()->current();
     $wrdseo = ['url' => 'university-list'];
     $dseo = DynamicPageSeo::where($wrdseo)->first();
+    $dogimg = DefaultOgImage::default()->first();
     $title = 'universities';
     $d_name = $destination->destination_name;
     $site =  'studyabroad.britannicaoverseas.com';
@@ -268,7 +271,7 @@ class UniversityProgramListFc extends Controller
     $meta_keyword = replaceTag($dseo->meta_keyword, $tagArray);
     $page_content = replaceTag($dseo->page_content, $tagArray);
     $meta_description = replaceTag($dseo->meta_description, $tagArray);
-    $og_image_path = null;
+    $og_image_path = $dogimg->file_path;
 
     $pageHeading = "Top $headTitle Universities/Colleges in " . $headTail ?? $destination->destination_name;
 

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\front;
 
 use App\Http\Controllers\Controller;
+use App\Models\DefaultOgImage;
 use App\Models\Destination;
 use App\Models\DynamicPageSeo;
 use App\Models\Service;
@@ -30,7 +31,7 @@ class ServiceFc extends Controller
 
     $wrdseo = ['url' => 'service-single-page'];
     $dseo = DynamicPageSeo::where($wrdseo)->first();
-
+    $dogimg = DefaultOgImage::default()->first();
     $title = $row->title;
     $site =  'studyabroad.britannicaoverseas.com';
     $tagArray = ['title' => $title, 'currentmonth' => date('M'), 'currentyear' => date('Y'), 'site' => $site];
@@ -47,7 +48,7 @@ class ServiceFc extends Controller
     $meta_description = $row->meta_description == '' ? $dseo->meta_description : $row->meta_description;
     $meta_description = replaceTag($meta_description, $tagArray);
 
-    $og_image_path = asset($row->thumbnail_path);
+    $og_image_path = $row->thumbnail_path ?? $dogimg->file_path;
 
     $data = compact('services', 'servicecontent', 'row', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path', 'destinations');
     return view('front.service-detail')->with($data);

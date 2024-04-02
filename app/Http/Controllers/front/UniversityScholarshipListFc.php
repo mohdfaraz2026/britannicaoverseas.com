@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\front;
 
 use App\Http\Controllers\Controller;
+use App\Models\DefaultOgImage;
 use App\Models\DynamicPageSeo;
 use App\Models\Level;
 use App\Models\University;
@@ -38,6 +39,7 @@ class UniversityScholarshipListFc extends Controller
 
     $wrdseo = ['url' => 'university-scholarship-list'];
     $dseo = DynamicPageSeo::where($wrdseo)->first();
+    $dogimg = DefaultOgImage::default()->first();
 
     $title = $university->name;
     $site =  'studyabroad.britannicaoverseas.com';
@@ -55,7 +57,7 @@ class UniversityScholarshipListFc extends Controller
     $meta_description = $university->meta_description == '' ? $dseo->meta_description : $university->meta_description;
     $meta_description = replaceTag($meta_description, $tagArray);
 
-    $og_image_path = null;
+    $og_image_path = $dogimg->file_path;
 
     $data = compact('university', 'rows', 'i', 'levels', 'total', 'filter_level', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path');
     return view('front.university-scholarship-list')->with($data);
@@ -98,7 +100,7 @@ class UniversityScholarshipListFc extends Controller
 
     $wrdseo = ['url' => 'university-scholarship-detail'];
     $dseo = DynamicPageSeo::where($wrdseo)->first();
-
+    $dogimg = DefaultOgImage::default()->first();
     $title = $scholarship->program_name;
     $site =  'studyabroad.britannicaoverseas.com';
     $tagArray = ['title' => $title, 'university' => $university->name, 'currentmonth' => date('M'), 'currentyear' => date('Y'), 'site' => $site];
@@ -115,7 +117,7 @@ class UniversityScholarshipListFc extends Controller
     $meta_description = $scholarship->meta_description == '' ? $dseo->meta_description : $scholarship->meta_description;
     $meta_description = replaceTag($meta_description, $tagArray);
 
-    $og_image_path = null;
+    $og_image_path = $dogimg->file_path;
 
     $topRatedScholarships = UniversityScholarship::where('university_id', $university->id)->where('id', '!=', $scholarship->id)->get();
 

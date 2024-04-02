@@ -4,6 +4,7 @@ namespace App\Http\Controllers\front;
 
 use App\Http\Controllers\Controller;
 use App\Models\Country;
+use App\Models\DefaultOgImage;
 use App\Models\Destination;
 use App\Models\DynamicPageSeo;
 use App\Models\Exam;
@@ -38,7 +39,7 @@ class ExamFc extends Controller
 
     $wrdseo = ['url' => 'exam-single-page'];
     $dseo = DynamicPageSeo::where($wrdseo)->first();
-
+    $dogimg = DefaultOgImage::default()->first();
     $title = $examtab->heading;
     $site =  'studyabroad.britannicaoverseas.com';
     $tagArray = ['title' => $title, 'currentmonth' => date('M'), 'currentyear' => date('Y'), 'site' => $site, 'examname' => $exam->exam_name, 'tabname' => $examtab->tab_name];
@@ -55,7 +56,7 @@ class ExamFc extends Controller
     $meta_description = $examtab->meta_description == '' ? $dseo->meta_description : $examtab->meta_description;
     $meta_description = replaceTag($meta_description, $tagArray);
 
-    $og_image_path = $examtab->image_path;
+    $og_image_path = $examtab->image_path ?? $dogimg->file_path;
 
     $data = compact('exam', 'examtab', 'exams', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path', 'faqs', 'destinations', 'tab_slug', 'active_tab', 'countries');
     return view('front.exam-detail')->with($data);

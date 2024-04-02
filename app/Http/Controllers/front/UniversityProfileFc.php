@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\front;
 
 use App\Http\Controllers\Controller;
+use App\Models\DefaultOgImage;
 use App\Models\DynamicPageSeo;
 use App\Models\FeesAndDeadline;
 use App\Models\University;
@@ -29,6 +30,8 @@ class UniversityProfileFc extends Controller
     $page_url = url()->current();
     $wrdseo = ['url' => 'university-overview'];
     $dseo = DynamicPageSeo::where($wrdseo)->first();
+    $dogimg = DefaultOgImage::default()->first();
+
     $title = $university->name;
     $destination = $university->getDestination->destination_name;
     $site =  'studyabroad.britannicaoverseas.com';
@@ -41,7 +44,7 @@ class UniversityProfileFc extends Controller
     $page_content = replaceTag($page_content, $tagArray);
     $meta_description = $university->meta_description == '' ? $dseo->meta_description : $university->meta_description;
     $meta_description = replaceTag($meta_description, $tagArray);
-    $og_image_path = null;
+    $og_image_path = $dogimg->file_path;
 
     $data = compact('university', 'overview', 'gallery', 'video', 'trendingUniversity', 'feesandapp', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path', 'categories');
     return view('front.university-overview')->with($data);

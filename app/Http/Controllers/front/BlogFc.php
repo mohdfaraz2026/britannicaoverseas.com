@@ -5,6 +5,7 @@ namespace App\Http\Controllers\front;
 use App\Http\Controllers\Controller;
 use App\Models\Blog;
 use App\Models\BlogCategory;
+use App\Models\DefaultOgImage;
 use App\Models\DynamicPageSeo;
 use Illuminate\Http\Request;
 
@@ -26,6 +27,7 @@ class BlogFc extends Controller
 
     $wrdseo = ['url' => 'blog-by-category'];
     $dseo = DynamicPageSeo::where($wrdseo)->first();
+    $dogimg = DefaultOgImage::default()->first();
 
     $title = $category->category_name;
     $site =  'studyabroad.britannicaoverseas.com';
@@ -43,7 +45,7 @@ class BlogFc extends Controller
     $meta_description = $category->meta_description == '' ? $dseo->meta_description : $category->meta_description;
     $meta_description = replaceTag($meta_description, $tagArray);
 
-    $og_image_path = null;
+    $og_image_path = $category->og_img_path ?? $dogimg->file_path;
 
     $data = compact('category', 'blogs', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path');
     return view('front.blog-by-category')->with($data);
@@ -59,6 +61,7 @@ class BlogFc extends Controller
 
     $wrdseo = ['url' => 'blog-details'];
     $dseo = DynamicPageSeo::where($wrdseo)->first();
+    $dogimg = DefaultOgImage::default()->first();
 
     $sub_slug = $blog->title;
     $category = str_replace('-', ' ', $blog->cate_slug);
@@ -78,7 +81,7 @@ class BlogFc extends Controller
     $meta_description = $blog->meta_description == '' ? $dseo->meta_description : $blog->meta_description;
     $meta_description = replaceTag($meta_description, $tagArray);
 
-    $og_image_path = $blog->thumbnail_path == '' ? $dseo->og_image_path : $blog->thumbnail_path;
+    $og_image_path = $blog->thumbnail_path == '' ? $dogimg->file_path : $blog->thumbnail_path;
 
     $data = compact('categories', 'blogs', 'blog', 'page_url', 'dseo', 'sub_slug', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path');
     return view('front.blog-detail')->with($data);

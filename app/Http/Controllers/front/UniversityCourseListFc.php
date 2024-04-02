@@ -5,6 +5,7 @@ namespace App\Http\Controllers\front;
 use App\Http\Controllers\Controller;
 use App\Models\CourseCategory;
 use App\Models\CourseSpecialization;
+use App\Models\DefaultOgImage;
 use App\Models\DynamicPageSeo;
 use App\Models\Level;
 use App\Models\Month;
@@ -106,6 +107,7 @@ class UniversityCourseListFc extends Controller
 
     $wrdseo = ['url' => 'university-course-list'];
     $dseo = DynamicPageSeo::where($wrdseo)->first();
+    $dogimg = DefaultOgImage::default()->first();
 
     $category = $filter_category == null ? '' : $filter_category->category_name;
     $specialization = $filter_specialization == '' ? '' : $filter_specialization->specialization_name;
@@ -129,7 +131,7 @@ class UniversityCourseListFc extends Controller
     $meta_description = $university->meta_description == '' ? $dseo->meta_description : $university->meta_description;
     $meta_description = replaceTag($meta_description, $tagArray);
 
-    $og_image_path = null;
+    $og_image_path = $dogimg->file_path;
 
     $breadcrumbCurrent = '<li class="facts-1">Courses</li>';
 
@@ -192,6 +194,7 @@ class UniversityCourseListFc extends Controller
 
     $wrdseo = ['url' => 'university-course-detail'];
     $dseo = DynamicPageSeo::where($wrdseo)->first();
+    $dogimg = DefaultOgImage::default()->first();
 
     $breadcrumbCurrent = '<li class="facts-1">' . $program->program_name . '</li>';
     $title = $program->program_name;
@@ -210,7 +213,7 @@ class UniversityCourseListFc extends Controller
     $meta_description = $program->meta_description == '' ? $dseo->meta_description : $program->meta_description;
     $meta_description = replaceTag($meta_description, $tagArray);
 
-    $og_image_path = null;
+    $og_image_path = $dogimg->file_path;
 
     $months = Month::orderBy('month_number', 'ASC')->get();
 
