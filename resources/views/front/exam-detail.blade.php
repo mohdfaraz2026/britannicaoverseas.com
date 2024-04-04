@@ -116,7 +116,9 @@
                         alt="{{ $examtab->getUser->name }}"><i class="fa fa-check-circle"></i>
                     </div>
                     <div class="cont-div">
-                      <a href="#">{{ $examtab->getUser->name }} </a><span> Updated on -
+                      <a href="{{ url('author/' . $examtab->getUser->id . '-' . $examtab->getUser->slug) }}">{{ $examtab->getUser->name }}
+                      </a><span>
+                        Updated on -
                         {{ getFormattedDate($examtab->updated_at, 'M d, Y') }}</span>
                     </div>
                   </div>
