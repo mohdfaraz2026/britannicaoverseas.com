@@ -163,7 +163,7 @@
           <div class="sec-heading mb-4">
             <h2>Top Places To <span class="theme-cl1">Study In {{ $destination->country }}</span></h2>
           </div>
-          <div class="row five_slide">
+          <div class="row four_slide">
 
             @foreach ($states as $row)
               <div class="item singles_item">
@@ -252,7 +252,7 @@
           <div class="col-lg-12 col-md-12 col-sm-12">
             <div class="sec-heading">
               <div class="sec-heading">
-                <h2>Top <span class="theme-cl1">Universities</span> In {{ $destination->country }}</h2>
+                <h2>Top <span class="theme-cl1">Universities</span> In {{ $destination->country }} for International Students</h2>
               </div>
             </div>
           </div>
@@ -345,7 +345,7 @@
         <div class="row">
           <div class="col-lg-12 col-md-12 col-sm-12">
             <div class="sec-heading">
-              <h2>Colleges <span class="theme-cl1">Ranking</span> 2024</h2>
+              <h2>{{ $destination->country }}'s Best Colleges <span class="theme-cl1">Ranking</span> 2024</h2>
             </div>
           </div>
         </div>
