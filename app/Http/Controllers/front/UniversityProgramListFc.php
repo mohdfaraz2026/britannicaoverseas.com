@@ -151,18 +151,20 @@ class UniversityProgramListFc extends Controller
     $curCity = '';
 
     $filter_slug = str_replace('-universities', '', $filter);
-
+    if ($filter_slug == '') {
+      abort(404);
+    }
     // Find in levels table
-    $chkLevel = Level::where('slug', $filter_slug)->first();
+    $chkLevel = Level::where('slug', $filter_slug)->firstOrFail();
     // Find in course_categories table
-    $chkCategory = CourseCategory::where('category_slug', $filter_slug)->first();
+    $chkCategory = CourseCategory::where('category_slug', $filter_slug)->firstOrFail();
     // Find in course_specializations table
-    $chkSpecialization = CourseSpecialization::where('specialization_slug', $filter_slug)->first();
+    $chkSpecialization = CourseSpecialization::where('specialization_slug', $filter_slug)->firstOrFail();
 
-    $chkInstType = InstituteType::where('seo_title_slug', $filter_slug)->first();
+    $chkInstType = InstituteType::where('seo_title_slug', $filter_slug)->firstOrFail();
 
-    $chkState = University::where('destination_id', $destinationId)->where('state_slug', $filter_slug)->first();
-    $chkCity = University::where('destination_id', $destinationId)->where('city_slug', $filter_slug)->first();
+    $chkState = University::where('destination_id', $destinationId)->where('state_slug', $filter_slug)->firstOrFail();
+    $chkCity = University::where('destination_id', $destinationId)->where('city_slug', $filter_slug)->firstOrFail();
 
     $headTitle = null;
     $headTail = null;
