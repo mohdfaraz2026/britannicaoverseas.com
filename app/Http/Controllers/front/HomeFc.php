@@ -5,6 +5,7 @@ namespace App\Http\Controllers\front;
 use App\Http\Controllers\Controller;
 use App\Models\Blog;
 use App\Models\Destination;
+use App\Models\University;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -13,7 +14,12 @@ class HomeFc extends Controller
   public function index(Request $request)
   {
     $blogs = Blog::limit(10)->get();
-    $destinations = Destination::where(['status' => 1])->limit(10)->get();
+    $destinations = Destination::where(['status' => 1])->inRandomOrder()->limit(10)->get();
+    // $destinations = University::whereHas('getPrograms', function ($query) {
+    //   $query->whereExists(function ($subQuery) {
+    //     $subQuery->select('id')->from('university_programs')->whereColumn('university_id', 'universities.id');
+    //   });
+    // })->where('status', 1)->select('destination_id')->groupBy('destination_id')->get();
     $data = compact('destinations', 'blogs');
     return view('front.index')->with($data);
   }

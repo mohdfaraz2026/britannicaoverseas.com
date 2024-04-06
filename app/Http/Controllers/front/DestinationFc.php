@@ -16,6 +16,13 @@ use Illuminate\Http\Request;
 
 class DestinationFc extends Controller
 {
+  public function destinationList(Request $request)
+  {
+    $destinations = University::select('destination_id')->where(['status' => 1])->where('destination_id', '!=', null)->groupBy('destination_id')->inRandomOrder()->limit(10)->get();
+    //printArray($destinations->toArray());
+    $data = compact('destinations');
+    return view('front.destination-list')->with($data);
+  }
   public function index(Request $request)
   {
     $destination_slug = $request->segment(1);
@@ -25,7 +32,11 @@ class DestinationFc extends Controller
     $destinationArticles = DestinationArticle::orderBy('id', 'desc')->where(['destination_id' => $destination->id])->limit(20)->get();
 
     $faqs = DestinationFaq::where('destination_id', $destination->id)->get();
-    $states = University::where('destination_id', $destination->id)->where('state', '!=', '')->groupBy('state')->get();
+
+    $states = University::where('destination_id', $destination->id)->where('status', 1)->where('state', '!=', '')->groupBy('state')->get();
+
+
+
     $universities = University::inRandomOrder()->where('destination_id', $destination->id)->where('status', 1)->limit(12)->get();
 
     $query = UniversityProgram::query();
@@ -68,12 +79,5 @@ class DestinationFc extends Controller
 
     $data = compact('destination', 'destinations', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path', 'faqs', 'states', 'universities', 'blogs', 'destinationArticles', 'categories', 'counsellors');
     return view('front.destination')->with($data);
-  }
-  public function destinationList(Request $request)
-  {
-    $destinations = University::select('destination_id')->where(['status' => 1])->where('destination_id', '!=', null)->groupBy('destination_id')->get();
-    //printArray($destinations->toArray());
-    $data = compact('destinations');
-    return view('front.destination-list')->with($data);
   }
 }

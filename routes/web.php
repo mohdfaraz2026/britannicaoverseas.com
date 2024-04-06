@@ -661,10 +661,19 @@ Route::prefix('/inquiry')->group(function () {
 $destinations = Destination::where(['status' => 1])->get();
 foreach ($destinations as $row) {
   Route::get('/' . $row->destination_slug, [DestinationFc::class, 'index']);
-  Route::get('/' . $row->destination_slug . '/universities/', [UniversityProgramListFc::class, 'index']);
-  Route::get('/' . $row->destination_slug . '/' . $row->destination_slug . '-universities/', [UniversityProgramListFc::class, 'index']);
+}
 
-  Route::get('/' . $row->destination_slug . '/{filter}', [UniversityProgramListFc::class, 'filterUniversity']);
+$destinationsUniversities = University::whereHas('getPrograms', function ($query) {
+  $query->whereExists(function ($subQuery) {
+    $subQuery->select('id')->from('university_programs')->whereColumn('university_id', 'universities.id');
+  });
+})->where('status', 1)->select('destination_id')->groupBy('destination_id')->get();
+
+foreach ($destinationsUniversities as $row) {
+  Route::get('/' . $row->getDestination->destination_slug . '/universities/', [UniversityProgramListFc::class, 'index']);
+  Route::get('/' . $row->getDestination->destination_slug . '/' . $row->getDestination->destination_slug . '-universities/', [UniversityProgramListFc::class, 'index']);
+
+  Route::get('/' . $row->getDestination->destination_slug . '/{filter}', [UniversityProgramListFc::class, 'filterUniversity']);
 }
 Route::prefix('/course-list')->group(function () {
   Route::get('/remove-filter', [UniversityProgramListFc::class, 'removeFilter']);
