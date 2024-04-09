@@ -5,6 +5,7 @@ namespace App\Http\Controllers\student;
 use App\Http\Controllers\Controller;
 use App\Models\Country;
 use App\Models\CourseCategory;
+use App\Models\Destination;
 use App\Models\Level;
 use App\Models\Student;
 use Illuminate\Http\Request;
@@ -15,8 +16,9 @@ class BookDemoC extends Controller
   public function index(Request $request)
   {
     $levels = Level::all();
+    $destinations = Destination::all();
     $countries = Country::where('phonecode', '!=', '0')->orderBy('phonecode')->get();
-    $data = compact('levels', 'countries');
+    $data = compact('levels', 'countries', 'destinations');
     return view('front.book-demo')->with($data);
   }
   public function saveInfo(Request $request)
@@ -27,6 +29,7 @@ class BookDemoC extends Controller
       [
         'g-recaptcha-response' => 'required',
         'degree_planning_to_study' => 'required',
+        'preferred_destination' => 'required',
         'year_planning_to_study' => 'required',
         'intrested_in_paid_counselling' => 'required',
         'name' => 'required|string|max:255',
@@ -36,6 +39,7 @@ class BookDemoC extends Controller
       ]
     );
     $field = new Student();
+    $field->preferred_destination = $request['preferred_destination'];
     $field->degree_planning_to_study = $request['degree_planning_to_study'];
     $field->year_planning_to_study = $request['year_planning_to_study'];
     $field->intrested_in_paid_counselling = $request['intrested_in_paid_counselling'];

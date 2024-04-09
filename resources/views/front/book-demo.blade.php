@@ -54,6 +54,26 @@
 
                   <div class="col-lg-12">
                     <div class="form-group">
+                      <label>Destination</label>
+                      <div class="input-group">
+                        <div class="input-icon"><span class="ti-book"></span></div>
+                        <select name="preferred_destination" class="form-control b-0 pl-0 bg-white" required>
+                          <option value="">Select Preferred Destination</option>
+                          @foreach ($destinations as $row)
+                            <option value="{{ $row->destination_name }}"
+                              {{ $row->destination_name == old('preferred_destination') ? 'selected' : '' }}>
+                              {{ $row->destination_name }}
+                            </option>
+                          @endforeach
+                        </select>
+                        @error('preferred_destination')
+                          <span class="text-danger">{{ $message }}</span>
+                        @enderror
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-lg-12">
+                    <div class="form-group">
                       <label>Degree you’re planning to study</label>
                       <div class="input-group">
                         <div class="input-icon"><span class="ti-book"></span></div>
@@ -84,7 +104,8 @@
                           @endphp
                           @foreach ($years as $year)
                             <option value="{{ $year }}"
-                              {{ $year == old('year_planning_to_study') ? 'selected' : '' }}>{{ $year }}</option>
+                              {{ $year == old('year_planning_to_study') ? 'selected' : '' }}>{{ $year }}
+                            </option>
                           @endforeach
                         </select>
                         @error('year_planning_to_study')
