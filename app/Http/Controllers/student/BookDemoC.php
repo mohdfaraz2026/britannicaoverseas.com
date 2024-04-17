@@ -10,6 +10,7 @@ use App\Models\Level;
 use App\Models\Student;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
+use App\Rules\MathCaptchaValidationRule;
 
 class BookDemoC extends Controller
 {
@@ -18,7 +19,12 @@ class BookDemoC extends Controller
     $levels = Level::all();
     $destinations = Destination::all();
     $countries = Country::where('phonecode', '!=', '0')->orderBy('phonecode')->get();
-    $data = compact('levels', 'countries', 'destinations');
+
+    $question = generateMathQuestion();
+    //printArray($question);
+    session(['captcha_answer' => $question['answer']]);
+
+    $data = compact('levels', 'countries', 'destinations', 'question');
     return view('front.book-demo')->with($data);
   }
   public function saveInfo(Request $request)
@@ -27,7 +33,7 @@ class BookDemoC extends Controller
     // die;
     $request->validate(
       [
-        'g-recaptcha-response' => 'required',
+        'captcha_answer' => ['required', 'numeric', new MathCaptchaValidationRule()],
         'degree_planning_to_study' => 'required',
         'preferred_destination' => 'required',
         'year_planning_to_study' => 'required',
@@ -38,6 +44,7 @@ class BookDemoC extends Controller
         'mobile' => 'required|string|regex:/^\d{6,15}$/'
       ]
     );
+
     $field = new Student();
     $field->preferred_destination = $request['preferred_destination'];
     $field->degree_planning_to_study = $request['degree_planning_to_study'];

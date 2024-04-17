@@ -214,3 +214,19 @@ if (!function_exists('gr_secret_key')) {
     return "6Lf6t2wpAAAAAO39ZjeGK4-APTubxFFWR5Thi1ZD";
   }
 }
+if (!function_exists('generateMathQuestion')) {
+  function generateMathQuestion()
+  {
+    $num1 = rand(1, 10);
+    $num2 = rand(1, 10);
+    $operator = ['+', '-', '*'][rand(0, 2)];
+
+    $questionText = "$num1 $operator $num2";
+    $answer = eval("return $num1 $operator $num2;");
+
+    return [
+      'text' => $questionText,
+      'answer' => $answer,
+    ];
+  }
+}
