@@ -155,16 +155,16 @@ class UniversityProgramListFc extends Controller
       abort(404);
     }
     // Find in levels table
-    $chkLevel = Level::where('slug', $filter_slug)->firstOrFail();
+    $chkLevel = Level::where('slug', $filter_slug)->first();
     // Find in course_categories table
-    $chkCategory = CourseCategory::where('category_slug', $filter_slug)->firstOrFail();
+    $chkCategory = CourseCategory::where('category_slug', $filter_slug)->first();
     // Find in course_specializations table
-    $chkSpecialization = CourseSpecialization::where('specialization_slug', $filter_slug)->firstOrFail();
+    $chkSpecialization = CourseSpecialization::where('specialization_slug', $filter_slug)->first();
 
-    $chkInstType = InstituteType::where('seo_title_slug', $filter_slug)->firstOrFail();
+    $chkInstType = InstituteType::where('seo_title_slug', $filter_slug)->first();
 
-    $chkState = University::where('destination_id', $destinationId)->where('state_slug', $filter_slug)->firstOrFail();
-    $chkCity = University::where('destination_id', $destinationId)->where('city_slug', $filter_slug)->firstOrFail();
+    $chkState = University::where('destination_id', $destinationId)->where('state_slug', $filter_slug)->first();
+    $chkCity = University::where('destination_id', $destinationId)->where('city_slug', $filter_slug)->first();
 
     $headTitle = null;
     $headTail = null;
@@ -275,12 +275,12 @@ class UniversityProgramListFc extends Controller
     $meta_description = replaceTag($dseo->meta_description, $tagArray);
     $og_image_path = $dogimg->file_path;
 
-    $pageHeading = "Top $headTitle Universities/Colleges in " . $headTail ?? $destination->destination_name;
+    $finalTail = $headTail ?? $destination->destination_name;
+    $pageHeading = "Top $headTitle Universities/Colleges in " . $finalTail;
 
     $data = compact('destination', 'rows', 'i', 'instTYpe', 'states', 'total', 'cities', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path', 'destinations', 'levelListForFilter', 'categoryListForFilter', 'spcListForFilter', 'studyModes', 'curInstType', 'curLevel', 'curCat', 'curSpc', 'intakes', 'pageHeading', 'headTitle', 'npu', 'ppu');
     return view('front.universities')->with($data);
   }
-
 
   public function removeFilter(Request $request)
   {
