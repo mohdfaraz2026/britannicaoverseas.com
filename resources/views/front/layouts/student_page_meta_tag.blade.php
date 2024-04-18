@@ -45,7 +45,6 @@
 <meta name="twitter:description" content="{{ $meta_description }}" />
 <meta name="twitter:image" content="{{ url('front/assets/img/banner-2.jpg') }}" />
 <meta property="twitter:image:type" content="image/jpeg" />
-<script src="https://www.google.com/recaptcha/api.js?render={{ gr_site_key() }}"></script>
 <meta name="google-site-verification" content="SokbVdHyUAjOFBjbYT24LZso--Gh5GaYXY2TKUldJIY" />
 <!-- CSS -->
 <link href="{{ url('front/') }}/assets/css/styles.css" rel="stylesheet">
