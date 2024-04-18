@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Career;
 use App\Models\JobApplication;
+use App\Rules\MathCaptchaValidationRule;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
 
@@ -13,7 +14,11 @@ class CareerFc extends Controller
   {
     $jobs = Career::active()->get();
     $experienceList = ['Less than 1 year', '1-2 Year', '2-3 Year', '3-4 Year', 'More than 5'];
-    $data = compact('jobs', 'experienceList');
+
+    $question = generateMathQuestion();
+    session(['captcha_answer' => $question['answer']]);
+
+    $data = compact('jobs', 'experienceList', 'question');
     return view('front.career')->with($data);
   }
   public function apply(Request $request)
@@ -22,7 +27,7 @@ class CareerFc extends Controller
     // die;
     $request->validate(
       [
-        'g-recaptcha-response' => 'required',
+        'captcha_answer' => ['required', 'numeric', new MathCaptchaValidationRule()],
         'position' => 'required|numeric',
         'name' => [
           'required',

@@ -366,15 +366,6 @@
                   </div>
                 </div>
 
-                {{-- <div class="col-lg-12">
-                <div class="form-group">
-                  <div class="input-group">
-                    <input name="lname" type="text" class="form-control b-0" placeholder="Last name*" value=""
-                      required="">
-                  </div>
-                </div>
-              </div> --}}
-
                 <div class="col-12">
                   <div class="row">
                     <div class="col-4 pr-0">
@@ -427,6 +418,20 @@
                         </a>
                       </li>
                     </ul>
+                  </div>
+                </div>
+
+                <div class="col-lg-12">
+                  <div class="form-group">
+                    <label for="captcha_question">{{ $question['text'] }}</label>
+                    <div class="input-group">
+                      <div class="input-icon"><span class="ti-captcha_answer"></span></div>
+                      <input type="number" name="captcha_answer" class="form-control b-0 pl-0"
+                        placeholder="Enter Captcha Value" required="">
+                    </div>
+                    @error('captcha_answer')
+                      <span class="text-danger">{{ $message }}</span>
+                    @enderror
                   </div>
                 </div>
 

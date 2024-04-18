@@ -53,7 +53,10 @@ class JobPageFc extends Controller
 
     $og_image_path = $row->thumbnail_path ?? $dogimg->file_path;
 
-    $data = compact('jobs', 'row', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path', 'exams', 'testimonials', 'alljobs', 'curJob');
+    $question = generateMathQuestion();
+    session(['captcha_answer' => $question['answer']]);
+
+    $data = compact('jobs', 'row', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path', 'exams', 'testimonials', 'alljobs', 'curJob', 'question');
     return view('front.job-detail')->with($data);
   }
 }

@@ -121,6 +121,17 @@
                     <span class="text-danger">{{ $message }}</span>
                   @enderror
                 </div>
+                <div class="form-group">
+                  <label for="captcha_question">{{ $question['text'] }}</label>
+                  <div class="input-group">
+                    <div class="input-icon"><span class="ti-captcha_answer"></span></div>
+                    <input type="number" name="captcha_answer" class="form-control b-0 pl-0"
+                      placeholder="Enter Captcha Value" required="">
+                  </div>
+                  @error('captcha_answer')
+                    <span class="text-danger">{{ $message }}</span>
+                  @enderror
+                </div>
                 <div class="form-group mb-0"><button class="btn btn-theme" type="submit">Submit Request</button></div>
               </form>
             </div>

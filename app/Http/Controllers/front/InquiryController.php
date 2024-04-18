@@ -4,6 +4,7 @@ namespace App\Http\Controllers\front;
 
 use App\Http\Controllers\Controller;
 use App\Models\Student;
+use App\Rules\MathCaptchaValidationRule;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Validator;
@@ -17,7 +18,7 @@ class InquiryController extends Controller
     // die;
     $request->validate(
       [
-        'g-recaptcha-response' => 'required',
+        'captcha_answer' => ['required', 'numeric', new MathCaptchaValidationRule()],
         'name' => 'required',
         'source' => 'required',
         'source_path' => 'required',
@@ -94,7 +95,7 @@ class InquiryController extends Controller
     // die;
     $request->validate(
       [
-        'g-recaptcha-response' => 'required',
+        'captcha_answer' => ['required', 'numeric', new MathCaptchaValidationRule()],
         'name' => 'required',
         'source' => 'required',
         'source_path' => 'required',

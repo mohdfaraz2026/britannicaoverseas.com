@@ -9,6 +9,7 @@ use App\Models\CourseCategory;
 use App\Models\Level;
 use App\Models\Student;
 use App\Models\UniversityProgram;
+use App\Rules\MathCaptchaValidationRule;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
@@ -22,7 +23,11 @@ class StudentLoginFc extends Controller
     $phonecodes = Country::orderBy('phonecode', 'ASC')->where('phonecode', '!=', 0)->get();
     $levels = Level::groupBy('level')->orderBy('level', 'ASC')->get();
     $course_categories = CourseCategory::orderBy('category_name', 'asc')->get();
-    $data = compact('url', 'phonecodes', 'levels', 'course_categories');
+
+    $question = generateMathQuestion();
+    session(['captcha_answer' => $question['answer']]);
+
+    $data = compact('url', 'phonecodes', 'levels', 'course_categories', 'question');
     return view('front.student.sign-up')->with($data);
   }
   public function register(Request $request)
@@ -35,7 +40,7 @@ class StudentLoginFc extends Controller
     $otp_expire_at = date("YmdHis", strtotime("+5 minutes"));
     $request->validate(
       [
-        'g-recaptcha-response' => 'required',
+        'captcha_answer' => ['required', 'numeric', new MathCaptchaValidationRule()],
         'name' => 'required|regex:/^[a-zA-Z ]*$/',
         'email' => 'required|email|unique:students,email',
         'c_code' => 'required|numeric',

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\front;
 
 use App\Http\Controllers\Controller;
 use App\Models\Student;
+use App\Rules\MathCaptchaValidationRule;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
 
@@ -11,7 +12,11 @@ class ContactFc extends Controller
 {
   public function index(Request $request)
   {
-    return view('front.contact');
+    $question = generateMathQuestion();
+    //printArray($question);
+    session(['captcha_answer' => $question['answer']]);
+    $data = compact('question');
+    return view('front.contact')->with($data);
   }
   public function submitInquiry(Request $request)
   {
@@ -19,7 +24,7 @@ class ContactFc extends Controller
     // die;
     $request->validate(
       [
-        'g-recaptcha-response' => 'required',
+        'captcha_answer' => ['required', 'numeric', new MathCaptchaValidationRule()],
         'name' => 'required',
         'source' => 'required',
         'source_path' => 'required',
