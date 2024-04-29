@@ -185,100 +185,56 @@
 
         <!-- Sidebar -->
         <div class="col-lg-4 col-md-4">
-
-          @if (session()->has('smsg'))
-            <div class="alert alert-success alert-dismissible fade show" role="alert">
-              <span id="smsg">{{ session()->get('smsg') }}</span>
+          <div class="ed_view_box style_2">
+            <div class="ed_author">
+              <div class="ed_author_box">
+                <h4>Top Universities in {{ $destination->destination_name }}</h4>
+              </div>
             </div>
-          @endif
-          @if (session()->has('emsg'))
-            <div class="alert alert-danger alert-dismissible fade show" role="alert">
-              <span id="emsg">{{ session()->get('emsg') }}</span>
-            </div>
-          @endif
-
-          <div class="single_widgets widget_category">
-            <h5 class="title mb-3">Get in touch</h5>
-            <div class="row align-items-center booking p-0">
-
-              <form action="{{ url('inquiry/exam-page') }}" method="post">
-                @csrf
-                <input type="hidden" name="retpath" value="{{ url()->current() }}">
-                <input type="hidden" name="intrest" value="{{ $article->title }}">
-                <div class="col-lg-12">
-                  <div class="form-group">
-                    <div class="input-group">
-                      <input name="name" type="text" class="form-control b-0" placeholder="Full Name*"
-                        value="{{ old('name') }}" required="">
-                    </div>
-                    @error('name')
-                      <span class="text-danger">{{ $message }}</span>
-                    @enderror
+            @foreach ($trendingUniversity as $uni)
+              <div class="learnup-list">
+                <div class="learnup-list-thumb">
+                  <a href="{{ url($uni->slug) }}">
+                    <img data-src="{{ asset($uni->logo_path) }}" class="img-fluid" alt="{{ $uni->name }}">
+                  </a>
+                </div>
+                <div class="learnup-list-caption">
+                  <h6><a href="{{ url($uni->slug) }}">{{ $uni->name }}</a></h6>
+                  <p class="mb-0"><i class="ti-location-pin"></i> {{ $uni->city }}, {{ $uni->state }}</p>
+                  <div class="learnup-info">
+                    <span class="mr-3">
+                      <a href="{{ url($uni->slug) }}"><i class="fa fa-edit"></i> Admission</a>
+                    </span>
+                    <span>
+                      <a href="{{ url($uni->slug . '/courses') }}"><i class="fa fa-graduation-cap"></i> Programme</a>
+                    </span>
                   </div>
                 </div>
-
-                <div class="col-12">
-                  <div class="row">
-                    <div class="col-4 pr-0">
-                      <select name="c_code" class="form-control bg-white p-2" style="height:50px" required>
-                        <option value="">Select</option>
-                        @foreach ($countries as $row)
-                          <option value="{{ $row->phonecode }}" {{ $row->phonecode == 91 ? 'selected' : '' }}>
-                            {{ $row->iso3 }}
-                            +({{ $row->phonecode }})</option>
-                        @endforeach
-                      </select>
-                      @error('c_code')
-                        <span class="text-danger">{{ $message }}</span>
-                      @enderror
-                    </div>
-                    <div class="col-8 pl-1">
-                      <div class="form-group">
-                        <div class="input-group">
-                          <input name="mobile" type="text" class="form-control b-0 bg-white"
-                            placeholder="Mobile/WhatsApp No*" value="{{ old('mobile') }}" required="">
-                        </div>
-                        @error('mobile')
-                          <span class="text-danger">{{ $message }}</span>
-                        @enderror
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="col-lg-12">
-                  <div class="form-group">
-                    <div class="input-group">
-                      <input name="email" type="email" class="form-control b-0" placeholder="Email ID"
-                        value="{{ old('email') }}" required="">
-                    </div>
-                    @error('email')
-                      <span class="text-danger">{{ $message }}</span>
-                    @enderror
-                  </div>
-                </div>
-
-                <div class="col-lg-12">
-                  <div class="social-login mb-3 d-flex align-items-center">
-                    <ul>
-                      <li class="b-0 p-0" style="width:auto">
-                        <input id="reg" class="checkbox-custom m-0" name="reg" type="checkbox" required>
-                        <label for="reg" class="checkbox-custom-label m-0 float-left">I accept the</label>
-                        <a href="{{ url('terms-conditions') }}" class="theme-cl font-size-13 m-0">
-                          <u class="ml-2">Terms & Conditions</u>
-                        </a>
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-
-                <div class="col-lg-12">
-                  <div class="form-group"><button class="slot-btn" type="submit">Submit</button></div>
-                </div>
-              </form>
-
-            </div>
+              </div>
+            @endforeach
           </div>
+
+          <!-- Trending Posts -->
+          <div class="single_widgets widget_thumb_post">
+            <h4 class="title mb-3">Trending Posts</h4>
+            <ul>
+
+              @foreach ($articles as $row)
+                <li>
+                  <span class="left"><img data-src="{{ asset($row->image_path) }}" alt="{{ $row->title }}"
+                      class=""></span>
+                  <span class="right">
+                    <a class="feed-title"
+                      href="{{ url($row->getDestination->destination_slug . '/articles/' . $row->page_url) }}">{{ $row->title }}</a>
+                    <span class="post-date"><i
+                        class="ti-calendar"></i>{{ getFormattedDate($row->created_at, 'd M, Y') }}</span>
+                  </span>
+                </li>
+              @endforeach
+
+            </ul>
+          </div>
+          <!-- Tags Cloud -->
         </div>
 
       </div>

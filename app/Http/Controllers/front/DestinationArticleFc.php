@@ -5,8 +5,10 @@ namespace App\Http\Controllers\front;
 use App\Http\Controllers\Controller;
 use App\Models\Country;
 use App\Models\DefaultOgImage;
+use App\Models\Destination;
 use App\Models\DestinationArticle;
 use App\Models\DynamicPageSeo;
+use App\Models\University;
 use Illuminate\Http\Request;
 
 class DestinationArticleFc extends Controller
@@ -19,9 +21,13 @@ class DestinationArticleFc extends Controller
   }
   public function detailPage($destination_slug, $page_url, Request $request)
   {
+    $destination = Destination::where('destination_slug', $destination_slug)->firstOrFail();
     $countries = Country::orderBy('phonecode', 'asc')->where('phonecode', '!=', '0')->get();
     $article = DestinationArticle::where('page_url', $page_url)->firstOrFail();
     $articles = DestinationArticle::where('id', '!=', $article->id)->limit(10)->get();
+    // printArray($articles);
+    // die;
+    $trendingUniversity = University::active()->where(['destination_id' => $destination->id])->limit(10)->get();
     //$categories = BlogCategory::all();
 
     $page_url = url()->current();
@@ -50,7 +56,7 @@ class DestinationArticleFc extends Controller
 
     $og_image_path = $article->image_path == '' ? $dogimg->file_path : $article->image_path;
 
-    $data = compact('articles', 'article', 'page_url', 'dseo', 'sub_slug', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path', 'countries');
+    $data = compact('articles', 'article', 'page_url', 'dseo', 'sub_slug', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path', 'countries', 'trendingUniversity', 'destination');
     return view('front.article-detail')->with($data);
   }
 }
