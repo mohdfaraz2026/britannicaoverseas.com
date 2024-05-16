@@ -246,7 +246,7 @@
                 @push('breadcrumb_schema')
                   <!-- FAQ SCHEMA START -->
                   <script type="application/ld+json">
-              {
+                    {
                     "@context": "https:\/\/schema.org",
                     "@type": "FAQPage",
                     "mainEntity": [
@@ -266,8 +266,8 @@
                       <?php $i++;
                     } ?>
                     ]
-                  }
-            </script>
+                    }
+                  </script>
                   <!-- FAQ SCHEMA END -->
                 @endpush
               @endif

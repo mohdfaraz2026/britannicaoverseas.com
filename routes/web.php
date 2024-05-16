@@ -12,6 +12,7 @@ use App\Http\Controllers\admin\CourseSpecializationC;
 use App\Http\Controllers\admin\DefaultOgImageC;
 use App\Http\Controllers\admin\DestinationArticleC;
 use App\Http\Controllers\admin\DestinationArticleContentC;
+use App\Http\Controllers\admin\DestinationArticleFaqsC;
 use App\Http\Controllers\admin\DestinationC;
 use App\Http\Controllers\admin\DestinationFaqC;
 use App\Http\Controllers\admin\DynamicPageSeoC;
@@ -581,6 +582,14 @@ Route::middleware(['adminLoggedIn'])->group(function () {
       Route::get('/{article_id}/', [DestinationArticleContentC::class, 'index']);
       Route::get('/{article_id}/update/{id}', [DestinationArticleContentC::class, 'index']);
       Route::post('/{article_id}/update/{id}', [DestinationArticleContentC::class, 'update']);
+    });
+    Route::prefix('/destination-article-faqs')->group(function () {
+      Route::get('/get-data', [DestinationArticleFaqsC::class, 'getData']);
+      Route::get('/delete/{id}', [DestinationArticleFaqsC::class, 'delete']);
+      Route::post('/store-ajax', [DestinationArticleFaqsC::class, 'storeAjax']);
+      Route::get('/{destination_article_id}/', [DestinationArticleFaqsC::class, 'index']);
+      Route::get('/{destination_article_id}/update/{id}', [DestinationArticleFaqsC::class, 'index']);
+      Route::post('/{destination_article_id}/update/{id}', [DestinationArticleFaqsC::class, 'update']);
     });
     Route::prefix('/career')->group(function () {
       Route::get('/', [CareerC::class, 'index']);

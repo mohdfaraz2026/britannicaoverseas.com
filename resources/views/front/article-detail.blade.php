@@ -179,6 +179,65 @@
                 @endif
               @endforeach
 
+              @if ($article->faqs->count() > 0)
+                <div id="Frequently-Asked-Questions" class="mt-3 card shadow-0 bg-light pt-4 pb-4 pr-4 pl-4">
+                  <h3>Frequently Asked Questions</h3>
+                  <div class="row mt-3">
+                    <div class="col-lg-12 col-md-12 col-sm-12 p-0">
+                      <div class="container">
+                        <div id="accordionExample" class="accordion circullum">
+                          @foreach ($article->faqs as $row)
+                            <div class="card mb-0 shadow-0">
+                              <div id="faqheadingOne{{ $row->id }}" class="card-header bg-white border-0 b-b pr-4">
+                                <div class="mb-0 accordion_title"><a href="#" data-toggle="collapse"
+                                    data-target="#faqcollapseOne{{ $row->id }}" aria-expanded="false"
+                                    aria-controls="faqcollapseOne{{ $row->id }}"
+                                    class="d-block position-relative collapsible-link py-1"><strong>Q:</strong>
+                                    {{ $row->question }}</a></div>
+                              </div>
+                              <div id="faqcollapseOne{{ $row->id }}"
+                                aria-labelledby="faqheadingOne{{ $row->id }}" data-parent="#accordionExample"
+                                class="collapse">
+                                <div class="card-body pt-3"><strong>Ans:</strong>
+                                  {{ $row->answer }}
+                                </div>
+                              </div>
+                            </div>
+                          @endforeach
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                @push('breadcrumb_schema')
+                  <!-- FAQ SCHEMA START -->
+                  <script type="application/ld+json">
+                    {
+                    "@context": "https:\/\/schema.org",
+                    "@type": "FAQPage",
+                    "mainEntity": [
+                      <?php
+                    $i = 1;
+                    $tfaq = count($article->faqs);
+                    foreach ($article->faqs as $faq) {
+                    ?> {
+                          "@type": "Question",
+                          "name": "{{ $faq->question }}",
+                          "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "{{ str_replace('/', '\/', str_replace('"', '\"', $faq->answer)) }}"
+                          }
+                        }
+                        <?php if ($i < $tfaq) { ?>, <?php } ?>
+                      <?php $i++;
+                    } ?>
+                    ]
+                    }
+                  </script>
+                  <!-- FAQ SCHEMA END -->
+                @endpush
+              @endif
+
             </div>
           </div>
         </div>

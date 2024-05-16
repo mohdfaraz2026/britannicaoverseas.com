@@ -24,4 +24,8 @@ class DestinationArticle extends Model
   {
     return $this->hasMany(DestinationArticleContents::class, 'article_id', 'id')->where('parent_id', null);
   }
+  public function faqs()
+  {
+    return $this->hasMany(DestinationArticleFaq::class, 'destination_article_id', 'id');
+  }
 }
