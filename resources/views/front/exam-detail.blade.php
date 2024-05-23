@@ -46,6 +46,26 @@
       "keywords": ["{{ $meta_keyword }}"]
     }
   </script>
+  <script type="application/ld+json">
+    {
+      "@context": "http://schema.org",
+      "@type": "Article",
+      "inLanguage": "en",
+      "headline": "<?= $meta_title ?>",
+      "description": "<?= $meta_description ?>",
+      "keywords": "<?= $meta_keyword ?>",
+      "dateModified": "<?= getISOFormatTime($examtab->updated_at) ?>",
+      "datePublished": "<?= getISOFormatTime($examtab->created_at) ?>",
+      "mainEntityOfPage": { "id": "<?= $page_url ?>", "@type": "WebPage" },
+      "author": { "@type": "Person", "name": "Britannica Team", "url": "https://www.britannicaoverseas.com/author/6-britannica-team" },
+      "publisher": {
+          "@type": "Organization",
+          "name": "Britannica Overseas Education",
+          "logo": { "@type": "ImageObject", "name": "Britannica Overseas Education", "url": "https://www.britannicaoverseas.com/front/assets/img/logo.webp", "height": "65", "width": "258" }
+      },
+      "image": { "@type": "ImageObject", "url": "<?= asset($og_image_path) ?>" }
+    }
+  </script>
 @endpush
 @section('main-section')
   <!-- Breadcrumb -->

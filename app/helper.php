@@ -1,16 +1,20 @@
 <?php
 
-// define('TO_EMAIL', 'studytutelage@gmail.com');
-// define('TO_NAME', 'Team tutelage Study');
-// define('CC_EMAIL', 'amanahlawat1918@gmail.com');
-// define('CC_NAME', 'Aman Ahlawat');
+use Carbon\Carbon;
 
-define('TO_EMAIL', 'farazahmad280@gmail.com');
-define('TO_NAME', 'Mohd Faraz');
+define('TO_EMAIL', 'studytutelage@gmail.com');
+define('TO_NAME', 'Team tutelage Study');
+define('CC_EMAIL', 'amanahlawat1918@gmail.com');
+define('CC_NAME', 'Aman Ahlawat');
+
+// define('TO_EMAIL', 'farazahmad280@gmail.com');
+// define('TO_NAME', 'Mohd Faraz');
+// define('CC_EMAIL', '4hm3df4r42@gmail.com');
+// define('CC_NAME', 'Britannica Overseas Education');
+
+
 define('BCC_EMAIL', 'farazahmad280@gmail.com');
 define('BCC_NAME', 'Mohd Faraz');
-define('CC_EMAIL', '4hm3df4r42@gmail.com');
-define('CC_NAME', 'Tutelage Study');
 
 
 if (!function_exists('printArray')) {
@@ -228,5 +232,18 @@ if (!function_exists('generateMathQuestion')) {
       'text' => $questionText,
       'answer' => $answer,
     ];
+  }
+}
+if (!function_exists('getISOFormatTime')) {
+  /**
+   * Get the ISO 8601 formatted time.
+   *
+   * @param  string  $time
+   * @return string
+   */
+  function getISOFormatTime($time)
+  {
+    $time = Carbon::parse($time);
+    return $time->format('Y-m-d\TH:i:sP');
   }
 }

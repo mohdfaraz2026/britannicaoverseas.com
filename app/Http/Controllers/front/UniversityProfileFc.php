@@ -20,6 +20,7 @@ class UniversityProfileFc extends Controller
     $slug = $request->segment(1);
     $university = University::where(['slug' => $slug])->where('status', '1')->firstOrFail();
     $overview = UniversityOverview::where(['university_id' => $university->id])->get();
+    $schema = UniversityOverview::where(['university_id' => $university->id])->get()->last();
     $gallery = UniversityGallery::where(['university_id' => $university->id])->get();
     $video = UniversityVideoGallery::where(['university_id' => $university->id])->get();
     $feesandapp = FeesAndDeadline::where(['university_id' => $university->id])->get();
@@ -46,7 +47,7 @@ class UniversityProfileFc extends Controller
     $meta_description = replaceTag($meta_description, $tagArray);
     $og_image_path = $dogimg->file_path;
 
-    $data = compact('university', 'overview', 'gallery', 'video', 'trendingUniversity', 'feesandapp', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path', 'categories');
+    $data = compact('university', 'overview', 'gallery', 'video', 'trendingUniversity', 'feesandapp', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path', 'categories', 'schema');
     return view('front.university-overview')->with($data);
   }
 }

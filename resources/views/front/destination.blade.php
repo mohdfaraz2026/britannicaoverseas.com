@@ -2,8 +2,30 @@
 @push('seo_meta_tag')
   @include('front.layouts.dynamic_page_meta_tag')
 @endpush
+@push('breadcrumb_schema')
+  <script type="application/ld+json">
+    {
+      "@context": "http://schema.org",
+      "@type": "Article",
+      "inLanguage": "en",
+      "headline": "<?= $meta_title ?>",
+      "description": "<?= $meta_description ?>",
+      "keywords": "<?= $meta_keyword ?>",
+      "dateModified": "<?= getISOFormatTime($destination->updated_at) ?>",
+      "datePublished": "<?= getISOFormatTime($destination->created_at) ?>",
+      "mainEntityOfPage": { "id": "<?= $page_url ?>", "@type": "WebPage" },
+      "author": { "@type": "Person", "name": "Britannica Team", "url": "https://www.britannicaoverseas.com/author/6-britannica-team" },
+      "publisher": {
+          "@type": "Organization",
+          "name": "Britannica Overseas Education",
+          "logo": { "@type": "ImageObject", "name": "Britannica Overseas Education", "url": "https://www.britannicaoverseas.com/front/assets/img/logo.webp", "height": "65", "width": "258" }
+      },
+      "image": { "@type": "ImageObject", "url": "<?= asset($og_image_path) ?>" }
+    }
+  </script>
+@endpush
 @section('main-section')
- <!-- Breadcrumb -->
+  <!-- Breadcrumb -->
   <div class="ed_detail_head" data-overlay="10">
     <div class="container">
       <div class="row align-items-center">
@@ -87,7 +109,7 @@
                   </a><span> Updated on - {{ getFormattedDate($destination->updated_at, 'M d, Y') }}</span>
                 </div>
               </div>
-                            <div class="sec-heading mb-2">
+              <div class="sec-heading mb-2">
                 <h1>Study in {{ $destination->country }}: {{ $destination->title }}</h1>
               </div>
               {!! $destination->description !!}
@@ -183,7 +205,14 @@
   </section>
 
   @if ($destinationArticles->count() > 0)
-<section> <div class="container"> <div class="row"> <div class="col-lg-12 col-md-12 col-sm-12"> <div class="sec-heading"> <div class="sec-heading"> <h2>Study in <span class="theme-cl1">{{ $destination->destination_name }} </span> Guides & Resources</h2>
+    <section>
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-12 col-md-12 col-sm-12">
+            <div class="sec-heading">
+              <div class="sec-heading">
+                <h2>Study in <span class="theme-cl1">{{ $destination->destination_name }} </span> Guides & Resources
+                </h2>
               </div>
             </div>
           </div>
@@ -244,7 +273,89 @@
     </section>
   @endif
 
-<section> <div class="container"> <div class="row align-items-center"> <div class="col-lg-8 col-md-8 col-sm-12"> <div class="about-short"> <div class="sec-heading"> <h2>How Our <span class="theme-cl1">Academic Counsellor</span> Can Help You Get Admission</h2> </div> <div class="row card-items"> <div class="col-lg-4 col-md-4 col-sm-6"> <div class="card"> <div class="card-body pt-3 pr-3 pb-3 pl-4"> <i class="fas fa-pen-fancy"></i> <h5 class="card-title mt-2 mb-0">Register<br><span>Yourself</span></h5> </div> </div> </div> <div class="col-lg-4 col-md-4 col-sm-6"> <div class="card"> <div class="card-body pt-3 pr-3 pb-3 pl-4"> <i class="fas fa-comments"></i> <h5 class="card-title mt-2 mb-0">Document<br><span>Counselling</span></h5> </div> </div> </div> <div class="col-lg-4 col-md-4 col-sm-6"> <div class="card"> <div class="card-body pt-3 pr-3 pb-3 pl-4"> <i class="fas fa-file-alt"></i> <h5 class="card-title mt-2 mb-0">Entrance<br><span>Test</span></h5> </div> </div> </div> <div class="col-lg-4 col-md-4 col-sm-6"> <div class="card"> <div class="card-body pt-3 pr-3 pb-3 pl-4"> <i class="fas fa-building"></i> <h5 class="card-title mt-2 mb-0">University<br><span>Shortlist</span></h5> </div> </div> </div> <div class="col-lg-4 col-md-4 col-sm-6"> <div class="card"> <div class="card-body pt-3 pr-3 pb-3 pl-4"> <i class="fas fa-folder-open"></i> <h5 class="card-title mt-2 mb-0">Preparing<br><span>Documentation</span></h5> </div> </div> </div> <div class="col-lg-4 col-md-4 col-sm-6"> <div class="card"> <div class="card-body pt-3 pr-3 pb-3 pl-4"> <i class="fas fa-address-card"></i> <h5 class="card-title mt-2 mb-0">Application<br><span>Guidance</span></h5> </div> </div> </div> <div class="col-lg-4 col-md-4 col-sm-6"> <div class="card"> <div class="card-body pt-3 pr-3 pb-3 pl-4"> <i class="fas fa-wallet"></i> <h5 class="card-title mt-2 mb-0">Financial<br><span>Documentation</span></h5> </div> </div> </div> <div class="col-lg-4 col-md-4 col-sm-6"> <div class="card"> <div class="card-body pt-3 pr-3 pb-3 pl-4"> <i class="fas fa-passport"></i> <h5 class="card-title mt-2 mb-0">VISA<br><span>Application</span></h5> </div> </div> </div> <div class="col-lg-4 col-md-4 col-sm-6"> <div class="card"> <div class="card-body pt-3 pr-3 pb-3 pl-4"> <i class="fas fa-plane-departure"></i> <h5 class="card-title mt-2 mb-0">Post<br><span>Visa</span></h5> </div> </div> </div> </div> <a href="sign-in" class="btn btn-modern float-none">Talk to Counsellor<span><i class="ti-arrow-right"></i></span></a> </div> </div> <div class="col-lg-4 col-md-4 col-sm-12"> <div class="list_facts_wrap_img"><img data-src="{{ url('front/') }}/assets/img/online.jpg" class="img-fluid" alt="Talk to Counsellor"> </div> </div> </div> </div> </section>
+  <section>
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-8 col-md-8 col-sm-12">
+          <div class="about-short">
+            <div class="sec-heading">
+              <h2>How Our <span class="theme-cl1">Academic Counsellor</span> Can Help You Get Admission</h2>
+            </div>
+            <div class="row card-items">
+              <div class="col-lg-4 col-md-4 col-sm-6">
+                <div class="card">
+                  <div class="card-body pt-3 pr-3 pb-3 pl-4"> <i class="fas fa-pen-fancy"></i>
+                    <h5 class="card-title mt-2 mb-0">Register<br><span>Yourself</span></h5>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-4 col-md-4 col-sm-6">
+                <div class="card">
+                  <div class="card-body pt-3 pr-3 pb-3 pl-4"> <i class="fas fa-comments"></i>
+                    <h5 class="card-title mt-2 mb-0">Document<br><span>Counselling</span></h5>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-4 col-md-4 col-sm-6">
+                <div class="card">
+                  <div class="card-body pt-3 pr-3 pb-3 pl-4"> <i class="fas fa-file-alt"></i>
+                    <h5 class="card-title mt-2 mb-0">Entrance<br><span>Test</span></h5>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-4 col-md-4 col-sm-6">
+                <div class="card">
+                  <div class="card-body pt-3 pr-3 pb-3 pl-4"> <i class="fas fa-building"></i>
+                    <h5 class="card-title mt-2 mb-0">University<br><span>Shortlist</span></h5>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-4 col-md-4 col-sm-6">
+                <div class="card">
+                  <div class="card-body pt-3 pr-3 pb-3 pl-4"> <i class="fas fa-folder-open"></i>
+                    <h5 class="card-title mt-2 mb-0">Preparing<br><span>Documentation</span></h5>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-4 col-md-4 col-sm-6">
+                <div class="card">
+                  <div class="card-body pt-3 pr-3 pb-3 pl-4"> <i class="fas fa-address-card"></i>
+                    <h5 class="card-title mt-2 mb-0">Application<br><span>Guidance</span></h5>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-4 col-md-4 col-sm-6">
+                <div class="card">
+                  <div class="card-body pt-3 pr-3 pb-3 pl-4"> <i class="fas fa-wallet"></i>
+                    <h5 class="card-title mt-2 mb-0">Financial<br><span>Documentation</span></h5>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-4 col-md-4 col-sm-6">
+                <div class="card">
+                  <div class="card-body pt-3 pr-3 pb-3 pl-4"> <i class="fas fa-passport"></i>
+                    <h5 class="card-title mt-2 mb-0">VISA<br><span>Application</span></h5>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-4 col-md-4 col-sm-6">
+                <div class="card">
+                  <div class="card-body pt-3 pr-3 pb-3 pl-4"> <i class="fas fa-plane-departure"></i>
+                    <h5 class="card-title mt-2 mb-0">Post<br><span>Visa</span></h5>
+                  </div>
+                </div>
+              </div>
+            </div> <a href="sign-in" class="btn btn-modern float-none">Talk to Counsellor<span><i
+                  class="ti-arrow-right"></i></span></a>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-4 col-sm-12">
+          <div class="list_facts_wrap_img"><img data-src="{{ url('front/') }}/assets/img/online.jpg" class="img-fluid"
+              alt="Talk to Counsellor"> </div>
+        </div>
+      </div>
+    </div>
+  </section>
   @if ($universities->count() > 0)
     <section class="bg-light">
       <div class="container">
@@ -252,7 +363,8 @@
           <div class="col-lg-12 col-md-12 col-sm-12">
             <div class="sec-heading">
               <div class="sec-heading">
-                <h2>Top <span class="theme-cl1">Universities</span> In {{ $destination->country }} for International Students</h2>
+                <h2>Top <span class="theme-cl1">Universities</span> In {{ $destination->country }} for International
+                  Students</h2>
               </div>
             </div>
           </div>
@@ -264,10 +376,13 @@
               @foreach ($universities as $row)
                 <!-- Single Slide -->
                 <div class="singles_items">
-                  <div class="image-cover ed_detail_head lg p-3 mb-3"  data-overlay="8">
+                  <div class="image-cover ed_detail_head lg p-3 mb-3" data-overlay="8">
                     <div class="row align-items-center justify-content-center">
                       <div class="col-lg-2 col-md-2 col-sm-4 col-4">
-                      <img data-src="{{ universityLogo($row->logo_path) }}" class="img-fluid circle" style="width: 60px; height: 60px; border: 2px solid #e3ecf5; border-radius: 100%;" alt="{{ $row->name }} Logo"></div>
+                        <img data-src="{{ universityLogo($row->logo_path) }}" class="img-fluid circle"
+                          style="width: 60px; height: 60px; border: 2px solid #e3ecf5; border-radius: 100%;"
+                          alt="{{ $row->name }} Logo">
+                      </div>
                       <div class="col-lg-10 col-md-10 col-sm-12 col-12">
                         <div class="ed_detail_wrap light">
                           <div class="ed_header_caption mt-0 mb-0">
@@ -403,7 +518,23 @@
   @endif
 
   @if ($blogs->count() > 0)
-<section class="min-sec bg-light"> <div class="container"> <div class="row justify-content-center"> <div class="col-lg-12 col-md-12"> <div class="sec-heading"> <h2>Recent Articles</h2> </div> </div> </div> <div class="row"> <div class="col-lg-12 col-md-12 col-sm-12 p-0"> <div class="container"> <div class="custom-tab customize-tab tabs_creative mb-0"> <div class="tab-content" id="myTabContent" style="margin:0px -10px"> <div class="tab-pane fade active show pb-0" id="artical1" role="tabpanel" aria-labelledby="artical1-tab" aria-expanded="true"> <div class="three_slide">
+    <section class="min-sec bg-light">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-12 col-md-12">
+            <div class="sec-heading">
+              <h2>Recent Articles</h2>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-lg-12 col-md-12 col-sm-12 p-0">
+            <div class="container">
+              <div class="custom-tab customize-tab tabs_creative mb-0">
+                <div class="tab-content" id="myTabContent" style="margin:0px -10px">
+                  <div class="tab-pane fade active show pb-0" id="artical1" role="tabpanel"
+                    aria-labelledby="artical1-tab" aria-expanded="true">
+                    <div class="three_slide">
                       @foreach ($blogs as $row)
                         <div class="singles_items">
                           <div class="education_block_grid style_2">
@@ -436,12 +567,27 @@
             </div>
           </div>
         </div>
-<div class="row justify-content-center"> <a href="{{ url('articles') }}" class="btn btn-modern float-none"> View all Articals<span><i class="ti-arrow-right"></i></span> </a> </div>
+        <div class="row justify-content-center"> <a href="{{ url('articles') }}" class="btn btn-modern float-none">
+            View all Articals<span><i class="ti-arrow-right"></i></span> </a> </div>
       </div>
     </section>
   @endif
 
-<section class="bg-cover newsletter inverse-theme" data-overlay="8"> <div class="container"> <div class="row justify-content-center"> <div class="col-lg-7 col-md-8 col-sm-12"> <div class="text-center"> <h2>Join Thousand of Happy Students!</h2> <p>Subscribe our newsletter & get latest news and updation!</p> <form class="sup-form"> <input type="email" class="form-control sigmup-me" placeholder="Your Email Address" required="required"> <input type="submit" class="btn btn-theme" value="Get Started"> </form> </div> </div> </div> </div> </section>
+  <section class="bg-cover newsletter inverse-theme" data-overlay="8">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-7 col-md-8 col-sm-12">
+          <div class="text-center">
+            <h2>Join Thousand of Happy Students!</h2>
+            <p>Subscribe our newsletter & get latest news and updation!</p>
+            <form class="sup-form"> <input type="email" class="form-control sigmup-me"
+                placeholder="Your Email Address" required="required"> <input type="submit" class="btn btn-theme"
+                value="Get Started"> </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
   <!-- Content -->
   <!-- Show more -->
   <script>
