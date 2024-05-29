@@ -88,7 +88,7 @@
                     <div class="row">
                       <div class="col-lg-3 col-2 course-icon-new"><i class="ti-flag-alt"></i></div>
                       <div class="col-lg-9 col-10"><span class="theme-cl">Study Mode:</span><br><span
-                          class="course-new-sc">{{ j2s($program->study_mode) }}</span></div>
+                          class="course-new-sc">{{ j2s($program->study_mode ?? null) }}</span></div>
                     </div>
                   </div>
                   <div class="col-md-4 col-12 mt-2 mb-2">
@@ -110,14 +110,14 @@
                     <div class="row">
                       <div class="col-lg-3 col-2 course-icon-new"><i class="ti-medall-alt"></i></div>
                       <div class="col-lg-9 col-10"><span class="theme-cl">Exam Accepted:</span><br><span
-                          class="course-new-sc">{{ j2s($program->exam_accepted) }}</span></div>
+                          class="course-new-sc">{{ j2s($program->exam_accepted ?? null) }}</span></div>
                     </div>
                   </div>
                   <div class="col-md-4 col-12 mt-2 mb-2">
                     <div class="row">
                       <div class="col-lg-3 col-2 course-icon-new"><i class="ti-calendar"></i></div>
                       <div class="col-lg-9 col-10"><span class="theme-cl">Intake:</span><br><span
-                          class="course-new-sc">{{ j2s($program->intake) }}</span></div>
+                          class="course-new-sc">{{ j2s($program->intake ?? null) }}</span></div>
                     </div>
                   </div>
                   <div class="col-md-4 col-12 mt-2 mb-2">

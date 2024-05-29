@@ -92,15 +92,20 @@ if (!function_exists('uurl')) {
 if (!function_exists('j2s')) {
   function j2s($data)
   {
-    if ($data != null) {
-      $arr = json_decode($data);
-      $output = implode(', ', $arr);
+    if (!empty($data)) {
+      $arr = json_decode($data, true);
+      if (is_array($arr)) {
+        $output = implode(', ', $arr);
+      } else {
+        $output = 'N/A';
+      }
     } else {
       $output = 'N/A';
     }
     return $output;
   }
 }
+
 if (!function_exists('jsonToTextByLimit')) {
   function jsonToTextByLimit($data, $limit)
   {

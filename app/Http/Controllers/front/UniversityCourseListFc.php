@@ -188,6 +188,8 @@ class UniversityCourseListFc extends Controller
 
     $program_slug = $program_slug;
     $program = UniversityProgram::where(['university_id' => $university->id, 'program_slug' => $program_slug])->firstOrFail();
+    // printArray($program);
+    // die;
     $path = implode('/', $request->segments());
 
     $page_url = url()->current();
