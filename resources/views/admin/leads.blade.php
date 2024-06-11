@@ -241,6 +241,10 @@
                         <br>
                         <b>{{ colToStr('study_abroad_journey_status') }}</b> : {{ $row->study_abroad_journey_status }}
                         <br>
+                        <b>{{ colToStr('preferred_destination') }}</b> : {{ $row->preferred_destination }}
+                        <br>
+                        <b>{{ colToStr('source_path') }}</b> : {{ $row->source_path }}
+                        <br>
                       </td>
                       <td>
                         <span class="badge bg-success">{{ $row->source }}</span>

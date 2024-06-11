@@ -140,7 +140,7 @@
             <div class="edu_wraper">
               <h2>{{ $article->heading }}</h2>
               {!! $article->description !!}
-              <a href="https://www.britannicaoverseas.com/book-demo" class="big-center-btn btn-theme text-white rounded">
+              <a href="{{ url('book-demo') }}" class="big-center-btn btn-theme text-white rounded">
                 Enquiry Now</a>
 
               <div id="accordionExample" class="accordion circullum">

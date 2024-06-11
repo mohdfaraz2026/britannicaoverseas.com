@@ -174,7 +174,7 @@
             <div class="edu_wraper">
 
               {!! $examtab->description !!}
-              <a href="https://www.britannicaoverseas.com/book-demo" class="big-center-btn btn-theme text-white rounded">
+              <a href="{{ url('book-demo') }}" class="big-center-btn btn-theme text-white rounded">
                 Enquiry Now</a>
 
               <div id="accordionExample" class="accordion circullum">
@@ -335,17 +335,13 @@
               </ul>
             </div>
             <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7656139191073608"
-     crossorigin="anonymous"></script>
-<!-- ads-1 -->
-<ins class="adsbygoogle"
-     style="display:block"
-     data-ad-client="ca-pub-7656139191073608"
-     data-ad-slot="2084450086"
-     data-ad-format="auto"
-     data-full-width-responsive="true"></ins>
-<script>
-     (adsbygoogle = window.adsbygoogle || []).push({});
-</script><br>
+              crossorigin="anonymous"></script>
+            <!-- ads-1 -->
+            <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7656139191073608"
+              data-ad-slot="2084450086" data-ad-format="auto" data-full-width-responsive="true"></ins>
+            <script>
+              (adsbygoogle = window.adsbygoogle || []).push({});
+            </script><br>
           @endif
           @if ($exam->getAllTabsForSide->count() > 0)
             <div class="single_widgets widget_category">

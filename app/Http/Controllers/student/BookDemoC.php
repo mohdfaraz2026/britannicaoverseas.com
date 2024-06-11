@@ -55,6 +55,7 @@ class BookDemoC extends Controller
     $field->c_code = $request['c_code'];
     $field->mobile = $request['mobile'];
     $field->status = 0;
+    $field->source_path = $request->source_path;
     $field->save();
     $last_id = $field->id;
     session()->put('last_id', $last_id);
@@ -182,6 +183,11 @@ class BookDemoC extends Controller
       'mobile' => $student->mobile,
       'preferred_counselling_date' => $student->preferred_counselling_date,
       'preferred_counselling_time' => $student->preferred_counselling_time,
+      'preferred_destination' => $student->preferred_destination,
+      'degree_planning_to_study' => $student->degree_planning_to_study,
+      'year_planning_to_study' => $student->year_planning_to_study,
+      'intrested_in_paid_counselling' => $student->intrested_in_paid_counselling,
+      'source_path' => $student->source_path,
     ];
 
     $dd2 = ['to' => TO_EMAIL, 'cc' => CC_EMAIL, 'to_name' => TO_NAME, 'cc_name' => CC_NAME, 'subject' => 'New Inquiry'];

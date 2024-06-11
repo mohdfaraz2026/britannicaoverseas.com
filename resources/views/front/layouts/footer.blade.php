@@ -127,7 +127,7 @@
 </footer>
 <div class="jsx-66a23b37ae4ff4a1 bottomLeadTickerContainer  bottom-btn">
   <button class="jsx-66a23b37ae4ff4a1 bottomLeadTickerBtn">
-    <span class="jsx-66a23b37ae4ff4a1"><a href="https://www.britannicaoverseas.com/book-demo" target="blank">Get a
+    <span class="jsx-66a23b37ae4ff4a1"><a href="{{ url('book-demo') }}" target="blank">Get a
         Free Expert Advice</a></span>
     <div id="mouse-scroll" class="jsx-66a23b37ae4ff4a1">
       <span class="jsx-66a23b37ae4ff4a1 down-arrow-1"></span>
@@ -145,7 +145,7 @@
 <script src="{{ url('front/') }}/assets/js/bootstrap.min.js"></script>
 <script src="{{ url('front/') }}/assets/js/select2.min.js"></script>
 <script src="{{ url('front/') }}/assets/js/slick.js"></script>
-<script src="{{ url('front/') }}/assets/js/jquery.counterup.min.js" ></script>
+<script src="{{ url('front/') }}/assets/js/jquery.counterup.min.js"></script>
 <script src="{{ url('front/') }}/assets/js/counterup.min.js"></script>
 <script src="{{ url('front/') }}/assets/js/custom.js"></script>
 <script>
@@ -158,7 +158,26 @@
   onload="this.onload=null;this.rel='stylesheet'">
 <script src="{{ url('front/') }}/assets/fancybox/jquery.fancybox.min.js" defer></script>
 <script>
-jQuery(document).ready(function($) { $(function() { $(".scrollTo a").click(function(e) { var destination = $(this).attr('href'); $(".scrollTo li").removeClass('active'); $(this).parent().addClass('active'); $('html, body').animate({ scrollTop: $(destination).offset().top - 90 }, 500); }); }); var totalHeight = $('#myHeader').height() + $('.proHead').height(); $(window).scroll(function() { if ($(this).scrollTop() > totalHeight) { $('.proHead').addClass('sticky'); } else { $('.proHead').removeClass('sticky'); } }) });
+  jQuery(document).ready(function($) {
+    $(function() {
+      $(".scrollTo a").click(function(e) {
+        var destination = $(this).attr('href');
+        $(".scrollTo li").removeClass('active');
+        $(this).parent().addClass('active');
+        $('html, body').animate({
+          scrollTop: $(destination).offset().top - 90
+        }, 500);
+      });
+    });
+    var totalHeight = $('#myHeader').height() + $('.proHead').height();
+    $(window).scroll(function() {
+      if ($(this).scrollTop() > totalHeight) {
+        $('.proHead').addClass('sticky');
+      } else {
+        $('.proHead').removeClass('sticky');
+      }
+    })
+  });
 </script>
 
 <script>

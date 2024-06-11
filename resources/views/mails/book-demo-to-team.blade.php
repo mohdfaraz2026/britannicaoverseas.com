@@ -73,6 +73,11 @@
                 <li>Email : {{ $email }}</li>
                 <li>Mobile : {{ $c_code ?? '' }} {{ $mobile }}</li>
                 <li>Preferred Date & Time : {{ $preferred_counselling_date }} , {{ $preferred_counselling_time }}</li>
+                <li>Preferred Destination : {{ $preferred_destination }}</li>
+                <li>Deegre Planing to Study : {{ $degree_planning_to_study }}</li>
+                <li>Year Planing to Study : {{ $year_planning_to_study }}</li>
+                <li>Intrested in paid counselling : {{ $intrested_in_paid_counselling }}</li>
+                <li>Source Path : {{ $source_path }}</li>
               </ul>
               </p>
             </td>

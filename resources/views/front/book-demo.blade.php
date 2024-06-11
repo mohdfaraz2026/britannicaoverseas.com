@@ -49,6 +49,7 @@
               @enderror
               <form action="{{ url('book-demo/save-info') }}" method="post">
                 @csrf
+                <input type="hidden" name="source_path" value="{{ url()->previous() }}">
                 <input type="hidden" name="g-recaptcha-response" id="g-recaptcha-response">
                 <div class="row align-items-center">
 
