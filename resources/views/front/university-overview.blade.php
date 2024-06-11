@@ -55,8 +55,8 @@
       "author": { "@type": "Person", "name": "Britannica Team", "url": "https://www.britannicaoverseas.com/author/6-britannica-team" },
       "publisher": {
           "@type": "Organization",
-          "name": "Britannica Overseas Education",
-          "logo": { "@type": "ImageObject", "name": "Britannica Overseas Education", "url": "https://www.britannicaoverseas.com/front/assets/img/logo.webp", "height": "65", "width": "258" }
+          "name": "Tutelage Study",
+          "logo": { "@type": "ImageObject", "name": "Tutelage Study", "url": "https://www.britannicaoverseas.com/front/assets/img/logo.webp", "height": "65", "width": "258" }
       },
       "image": { "@type": "ImageObject", "url": "<?= asset($og_image_path) ?>" }
     }
@@ -227,6 +227,18 @@
                   </div>
                 </div>
               </div>
+              <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7656139191073608"
+     crossorigin="anonymous"></script>
+<ins class="adsbygoogle"
+     style="display:block; text-align:center;"
+     data-ad-layout="in-article"
+     data-ad-format="fluid"
+     data-ad-client="ca-pub-7656139191073608"
+     data-ad-slot="6382306212"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script><br>
+              
             @endif
             <!-- Top Trending Universities -->
             @if ($trendingUniversity->count() > 0)
@@ -316,7 +328,19 @@
                   </div>
                 </div>
               </div>
-            @endforeach
+            @endforeach<br>
+            <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7656139191073608"
+     crossorigin="anonymous"></script>
+<!-- ads-1 -->
+<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-7656139191073608"
+     data-ad-slot="2084450086"
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
           </div>
         </div>
       </div>

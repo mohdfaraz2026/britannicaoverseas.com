@@ -9,7 +9,7 @@
   <link href="{{ url('front/') }}/assets/css/styles.css" rel="stylesheet">
   <link rel="preload" href="{{ url('front/') }}/assets/css/colors.css" as="style"
     onload="this.onload=null;this.rel='stylesheet'">
-
+<meta name="google-adsense-account" content="ca-pub-7656139191073608">
   <style>
     .hide-this {
       display: none;
@@ -168,25 +168,25 @@
                     </div>
                     <div class="col-md-2">
                       <ul>
-                        <li><a href="{{ url('/') }}/new-zealand"><img
-                              src="{{ url('front/') }}/assets/img/flags/newzealandflag.svg"
-                              alt="Study in Newzealand flag">Study
-                            in NewZealand</a></li>
-                        <li><a href="{{ url('/') }}/india"><img
-                              src="{{ url('front/') }}/assets/img/flags/indiaflag.png"
-                              alt="Study in India flag">Study in
-                            India</a></li>
-                        <li><a href="{{ url('/') }}/malaysia"><img
-                              src="{{ url('front/') }}/assets/img/flags/malaysia.svg"
-                              alt=" Study in Malaysia flag">Study in
-                            Malaysia</a></li>
-                        <li><a href="{{ url('/') }}/hungary"><img
-                              src="{{ url('front/') }}/assets/img/flags/hungary.svg"
-                              alt="Study in hungary flag">Study in
-                            Hungary</a></li>
-                        <!--<li><a href="{{ url('/') }}/hong-kong"><img-->
-                        <!--      src="{{ url('front/') }}/assets/img/flags/hong-kong-flag-icon.svg" alt="Study in Hong Kong flag">Study in-->
-                        <!--    HongKong</a></li>                            -->
+                <li><a href="{{ url('/') }}/new-zealand"><img
+                      src="{{ url('front/') }}/assets/img/flags/newzealandflag.svg"
+                      alt="Study in Newzealand flag">Study
+                    in NewZealand</a></li>
+                <li><a href="{{ url('/') }}/india"><img
+                      src="{{ url('front/') }}/assets/img/flags/indiaflag.png"
+                      alt="Study in India flag">Study in
+                    India</a></li>
+                <li><a href="{{ url('/') }}/malaysia"><img
+                      src="{{ url('front/') }}/assets/img/flags/malaysia.svg"
+                      alt=" Study in Malaysia flag">Study in
+                    Malaysia</a></li>
+                <li><a href="{{ url('/') }}/hungary"><img
+                      src="{{ url('front/') }}/assets/img/flags/hungary.svg"
+                      alt="Study in hungary flag">Study in
+                    Hungary</a></li>
+                <li><a href="{{ url('/') }}/uzbekistan"><img
+                      src="{{ url('front/') }}/assets/img/flags/uzbekistan.svg" alt="Study in Uzbekistan">Study in
+                    Uzbekistan</a></li>                            
                       </ul>
                     </div>
                     <!--<div class="col-md-2">-->
