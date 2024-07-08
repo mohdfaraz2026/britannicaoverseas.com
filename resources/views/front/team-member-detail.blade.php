@@ -37,7 +37,8 @@
                         <div class="dashboard_container_body p-4 bg-light">
                           <div class="viewer_detail_wraps">
                             <div class="viewer_detail_thumb">
-                              <img src="{{ asset($user->profile_picture) }}" class="img-fluid" alt="">
+                              <img src="{{ asset($user->profile_picture) }}" class="img-fluid w-100 circle"
+                                alt="">
                               @if ($user->working_status != null)
                                 <div class="viewer_status badge bg-{{ $user->ws->class }}">{{ $user->ws->status }}</div>
                               @endif
