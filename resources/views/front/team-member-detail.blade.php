@@ -38,13 +38,17 @@
                           <div class="viewer_detail_wraps">
                             <div class="viewer_detail_thumb">
                               <img src="{{ asset($user->profile_picture) }}" class="img-fluid" alt="">
-                              <div class="viewer_status">Active</div>
+                              @if ($user->working_status != null)
+                                <div class="viewer_status badge bg-{{ $user->ws->class }}">{{ $user->ws->status }}</div>
+                              @endif
                             </div>
                             <div class="caption">
-                              <div class="viewer_package_status"><strong>Experience : {{ $user->experience_short }}</strong></div>
+                              <div class="viewer_package_status"><strong>Experience :
+                                  {{ $user->experience_short }}</strong></div>
                               <div class="viewer_header">
                                 <h4>{{ $user->name }}</h4>
-                                <span class="viewer_location"><strong>Designation :</strong> {{ $user->designation }}</span>
+                                <span class="viewer_location"><strong>Designation :</strong>
+                                  {{ $user->designation }}</span>
                                 <span class="viewer_location"><strong>Branch Name : </strong> {{ $user->branch }}</span>
 
                               </div>
@@ -138,7 +142,10 @@
   </section>
 
   <style type="text/css">
-    .list-btn {padding: 0px;}
+    .list-btn {
+      padding: 0px;
+    }
+
     .list-btn li {
       padding: 0px 10px 0px;
       margin: 15px 0px 15px;
@@ -179,17 +186,14 @@
       margin-right: 0.5rem;
       padding: 8px 30px 8px;
     }
+
     .viewer_detail_thumb {
-    width: 170px;
-    height: 170px;
-    border-radius: 50%;
-    position: relative;
-    margin-right: 1rem;
-    display: flex;
-}
-
-
-
-
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      position: relative;
+      margin-right: 1rem;
+      display: flex;
+    }
   </style>
 @endsection
