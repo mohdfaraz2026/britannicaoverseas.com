@@ -344,6 +344,10 @@
                       id="topnav-auth" role="button">
                       <span data-key="t-authentication">Employees</span>
                     </a>
+                    <a class="dropdown-item dropdown-toggle arrow-none" href="{{ aurl('employee-statuses') }}"
+                      id="topnav-auth" role="button">
+                      <span data-key="t-authentication">Employees Status</span>
+                    </a>
                     <a class="dropdown-item dropdown-toggle arrow-none" href="{{ aurl('testimonials') }}"
                       id="topnav-auth" role="button">
                       <span data-key="t-authentication">Testimonials</span>
