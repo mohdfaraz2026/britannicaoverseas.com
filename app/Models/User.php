@@ -20,4 +20,8 @@ class User extends Model
   {
     return $this->hasMany(User::class, 'department', 'department');
   }
+  public function ws()
+  {
+    return $this->hasOne(EmployeeStatus::class, 'id', 'working_status');
+  }
 }

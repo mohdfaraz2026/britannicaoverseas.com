@@ -66,6 +66,10 @@
                       :sd="$sd"></x-InputField>
                   </div>
                   <div class="col-md-3 col-sm-12 mb-3">
+                    <x-SelectField label="Working Status" name="working_status" id="working_status" :ft="$ft"
+                      :sd="$sd" :list="$ws" savev="id" showv="status"></x-SelectField>
+                  </div>
+                  <div class="col-md-3 col-sm-12 mb-3">
                     <x-InputField type="text" label="Department" name="department" id="department" :ft="$ft"
                       :sd="$sd"></x-InputField>
                   </div>

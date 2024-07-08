@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\EmployeeStatus;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
@@ -12,6 +13,7 @@ class EmployeeC extends Controller
 {
   public function index($id = null)
   {
+    $ws = EmployeeStatus::all();
     $page_no = $_GET['page'] ?? 1;
     //$roles = Role::all();
     if ($id != null) {
@@ -31,7 +33,7 @@ class EmployeeC extends Controller
     }
     $page_title = "Employees";
     $page_route = "employees";
-    $data = compact('sd', 'ft', 'title', 'page_title', 'page_route', 'page_no', 'url');
+    $data = compact('sd', 'ft', 'title', 'page_title', 'page_route', 'page_no', 'url', 'ws');
     return view('admin.employees')->with($data);
   }
   public function getData(Request $request)
@@ -46,6 +48,7 @@ class EmployeeC extends Controller
       <th>Company Detail</th>
       <th>Pic</th>
       <th>More</th>
+      <th>Status</th>
       <th>Action</th>
       </tr>
     </thead>
@@ -105,6 +108,13 @@ class EmployeeC extends Controller
             </div>
           </div>
         </div>';
+      } else {
+        $output .= 'N/A';
+      }
+      $output .= '</td>
+      <td>';
+      if ($row->working_status != null) {
+        $output .= '<span class="badge bg-' . $row->ws->class . '">' . $row->ws->status . '</span>';
       } else {
         $output .= 'N/A';
       }
@@ -171,6 +181,7 @@ class EmployeeC extends Controller
     $field->experience_description = $request['experience_description'];
     $field->education = $request['education'];
     $field->languages = $request['languages'];
+    $field->working_status = $request['working_status'];
     $field->save();
     return response()->json(['success' => 'Record hase been added succesfully.']);
   }
@@ -215,6 +226,7 @@ class EmployeeC extends Controller
     $field->experience_description = $request['experience_description'];
     $field->education = $request['education'];
     $field->languages = $request['languages'];
+    $field->working_status = $request['working_status'];
     $field->save();
     session()->flash('smsg', 'Record has been updated successfully.');
     return redirect('admin/employees');
