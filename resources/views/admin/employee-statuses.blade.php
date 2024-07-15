@@ -50,24 +50,31 @@
                     <x-InputField type="text" label="Status" name="status" id="statu" :ft="$ft"
                       :sd="$sd"></x-InputField>
                   </div>
-                  <div class="col-md-3 col-sm-12 mb-3">
+                  <div class="col-md-9 col-sm-12 mb-3">
                     <div class="form-group">
                       <label>Select Color Class :
+                        @foreach ($classes as $class)
+                          <span class="badge bg-{{ $class }}">{{ ucwords($class) }}</span>
+                        @endforeach
                       </label>
                       <select name="class" id="class" class="form-control select2">
                         <option value="">Select</option>
                         @foreach ($classes as $item)
                           <option value="{{ $item }}"
-                            {{ ($ft == 'edit' && $sd->status == $item) || old('status') == $item ? 'selected' : '' }}>
+                            {{ ($ft == 'edit' && $sd->class == $item) || old('class') == $item ? 'selected' : '' }}>
                             {{ $item }}</option>
                         @endforeach
                       </select>
                       <span class="text-danger">
-                        @error('status')
+                        @error('class')
                           {{ $message }}
                         @enderror
                       </span>
                     </div>
+                  </div>
+                  <div class="col-md-12 col-sm-12 mb-3">
+                    <x-TextareaField label="Shortnote/Explanation" name="shortnote" id="shortnote" :ft="$ft"
+                      :sd="$sd"></x-TextareaField>
                   </div>
                 </div>
 
@@ -139,10 +146,6 @@
                 var type = 'danger';
               }
               $('#dataForm')[0].reset();
-              CKEDITOR.instances.shortnote.setData('');
-              CKEDITOR.instances.education.setData('');
-              CKEDITOR.instances.experience_description.setData('');
-              CKEDITOR.instances.highlights.setData('');
             } else {
               //alert(data.error);
               printErrorMsg(data.error);
@@ -213,28 +216,5 @@
         });
       }
     }
-
-    $(function() {
-      var $shortnote = CKEDITOR.replace('shortnote');
-      $shortnote.on('change', function() {
-        $shortnote.updateElement();
-      });
-
-      var $highlights = CKEDITOR.replace('highlights');
-      $highlights.on('change', function() {
-        $highlights.updateElement();
-      });
-
-      var $experience_description = CKEDITOR.replace('experience_description');
-      $experience_description.on('change', function() {
-        $experience_description.updateElement();
-      });
-
-      var $education = CKEDITOR.replace('education');
-      $education.on('change', function() {
-        $education.updateElement();
-      });
-
-    });
   </script>
 @endsection

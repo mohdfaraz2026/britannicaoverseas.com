@@ -43,6 +43,7 @@ class EmployeeStatusC extends Controller
       <tr>
       <th>S.No.</th>
       <th>Status</th>
+      <th>Shortnote</th>
       <th>Action</th>
       </tr>
     </thead>
@@ -52,7 +53,7 @@ class EmployeeStatusC extends Controller
       <td>' . $i . '</td>
       <td>
         <span class="badge bg-' . $row->class . '">' . $row->status . '</span>
-      </td>';
+      </td><td>' . $row->shortnote . '</td>';
       $output .= '<td>
         <a href="javascript:void()" onclick="DeleteAjax(`' . $row->id . '`)"
           class="waves-effect waves-light btn btn-xs btn-outline btn-danger">
@@ -86,6 +87,7 @@ class EmployeeStatusC extends Controller
     $field = new EmployeeStatus();
     $field->status = $request['status'];
     $field->class = $request['class'];
+    $field->shortnote = $request['shortnote'];
     $field->save();
     return response()->json(['success' => 'Record hase been added succesfully.']);
   }
@@ -101,6 +103,7 @@ class EmployeeStatusC extends Controller
     $field = EmployeeStatus::find($id);
     $field->status = $request['status'];
     $field->class = $request['class'];
+    $field->shortnote = $request['shortnote'];
     $field->save();
     session()->flash('smsg', 'Record has been updated successfully.');
     return redirect('admin/employee-statuses');
