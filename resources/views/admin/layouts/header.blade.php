@@ -319,6 +319,17 @@
               <li class="nav-item dropdown">
                 <a class="nav-link dropdown-toggle arrow-none" href="#" id="topnav-more" role="button">
                   <i data-feather="file-text"></i>
+                  <span data-key="t-extra-pages">Faqs</span>
+                  <div class="arrow-down"></div>
+                </a>
+                <div class="dropdown-menu" aria-labelledby="topnav-more">
+                  <a href="{{ aurl('faq-categories') }}" class="dropdown-item">Category</a>
+                  <a href="{{ aurl('faqs') }}" class="dropdown-item">Faqs</a>
+                </div>
+              </li>
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle arrow-none" href="#" id="topnav-more" role="button">
+                  <i data-feather="file-text"></i>
                   <span data-key="t-extra-pages">More</span>
                   <div class="arrow-down"></div>
                 </a>

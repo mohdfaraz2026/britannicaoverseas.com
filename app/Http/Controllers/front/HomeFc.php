@@ -5,6 +5,7 @@ namespace App\Http\Controllers\front;
 use App\Http\Controllers\Controller;
 use App\Models\Blog;
 use App\Models\Destination;
+use App\Models\FaqCategory;
 use App\Models\University;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -33,7 +34,9 @@ class HomeFc extends Controller
   }
   public function faqs(Request $request)
   {
-    return view('front.faqs');
+    $categories = FaqCategory::whereHas('faqs')->get();
+    $data = compact('categories');
+    return view('front.faqs')->with($data);
   }
   public function searchUniversity(Request $request)
   {

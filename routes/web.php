@@ -24,6 +24,8 @@ use App\Http\Controllers\admin\ExamFaqC;
 use App\Http\Controllers\admin\ExamPageTabC;
 use App\Http\Controllers\admin\ExamPageTabContentC;
 use App\Http\Controllers\admin\ExamTabFaqC;
+use App\Http\Controllers\admin\FaqC;
+use App\Http\Controllers\admin\FaqCategoryC;
 use App\Http\Controllers\admin\FeesAndDeadlineC;
 use App\Http\Controllers\admin\InstituteTypeC;
 use App\Http\Controllers\admin\JobApplicationC;
@@ -615,6 +617,22 @@ Route::middleware(['adminLoggedIn'])->group(function () {
       Route::post('/store-ajax', [JobApplicationC::class, 'storeAjax']);
       Route::get('/update/{id}', [JobApplicationC::class, 'index']);
       Route::post('/update/{id}', [JobApplicationC::class, 'update']);
+    });
+    Route::prefix('/faq-categories')->group(function () {
+      Route::get('/', [FaqCategoryC::class, 'index']);
+      Route::get('/get-data', [FaqCategoryC::class, 'getData']);
+      Route::post('/store-ajax', [FaqCategoryC::class, 'storeAjax']);
+      Route::get('/update/{id}', [FaqCategoryC::class, 'index']);
+      Route::post('/update/{id}', [FaqCategoryC::class, 'update']);
+      Route::get('/delete/{id}', [FaqCategoryC::class, 'delete']);
+    });
+    Route::prefix('/faqs')->group(function () {
+      Route::get('/', [FaqC::class, 'index']);
+      Route::get('/get-data', [FaqC::class, 'getData']);
+      Route::post('/store-ajax', [FaqC::class, 'storeAjax']);
+      Route::get('/update/{id}', [FaqC::class, 'index']);
+      Route::post('/update/{id}', [FaqC::class, 'update']);
+      Route::get('/delete/{id}', [FaqC::class, 'delete']);
     });
   });
   Route::prefix('common')->group(function () {
