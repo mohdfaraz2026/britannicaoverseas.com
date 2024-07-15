@@ -51,8 +51,14 @@
                                 <span class="viewer_location"><strong>Designation :</strong>
                                   {{ $user->designation }}</span>
                                 <span class="viewer_location"><strong>Branch Name : </strong> {{ $user->branch }}</span>
-
                               </div>
+
+                              @if ($user->ws->status != null)
+                                <div class="alert alert-{{ $user->ws->class }} alert-dismissible fade show"
+                                  role="alert">
+                                  {{ $user->ws->status }} : <span id="smsg">{{ $user->ws->shortnote }}</span>
+                                </div>
+                              @endif
 
                             </div>
                           </div>
