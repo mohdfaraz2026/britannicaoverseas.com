@@ -85,6 +85,9 @@
                             </div>
                             <div class="instructor_caption">
                               <h4>{{ $row->name }}</h4>
+                              @if ($row->working_status != null)
+                                <span class="badge bg-{{ $row->ws->class }}">{{ $row->ws->status }}</span>
+                              @endif
                               <ul class="instructor_info">
                                 <li><i class="ti-tag"></i> {{ $row->designation }}</li>
                                 <li><i class="ti-user"></i> {{ $row->experience_short }}</li>
