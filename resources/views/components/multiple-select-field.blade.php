@@ -5,7 +5,7 @@
     <option value="">Select</option>
     @foreach ($list as $row)
       <option value="{{ $row->$savev }}"
-        {{ $ft == 'edit' && $sd->$name != null && in_array($row->$savev, json_decode($sd->$name)) ? 'selected' : '' }}>
+        {{ $ft == 'edit' && $sd->$name != null && in_array($row->$savev, json_decode($sd->$name) ?? []) ? 'selected' : '' }}>
         {{ $row->$showv }}</option>
     @endforeach
   </select>

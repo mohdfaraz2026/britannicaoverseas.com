@@ -86,25 +86,25 @@
                       :sd="$sd" required="required"></x-InputField>
                   </div>
                   <div class="col-md-3 col-sm-12 mb-3">
-                    <x-MultipleSelectField label="Study Mode" name="study_mode" id="study_mode" :ft="$ft"
+                    <x-multiple-select-field label="Study Mode" name="study_mode" id="study_mode" :ft="$ft"
                       :sd="$sd" :list="$studymodes" savev="study_mode" showv="study_mode" required="required">
-                    </x-MultipleSelectField>
+                    </x-multiple-select-field>
                   </div>
                   <div class="col-md-3 col-sm-12 mb-3">
-                    <x-MultipleSelectField label="Course Mode" name="course_mode" id="course_mode" :ft="$ft"
+                    <x-multiple-select-field label="Course Mode" name="course_mode" id="course_mode" :ft="$ft"
                       :sd="$sd" :list="$coursemodes" savev="course_mode" showv="course_mode">
-                    </x-MultipleSelectField>
+                    </x-multiple-select-field>
                   </div>
                   <div class="col-md-3 col-sm-12 mb-3">
-                    <x-MultipleSelectField label="Exam Accepted" name="exam_accepted" id="exam_accepted"
+                    <x-multiple-select-field label="Exam Accepted" name="exam_accepted" id="exam_accepted"
                       :ft="$ft" :sd="$sd" :list="$exams" savev="exam_name" showv="exam_name">
-                    </x-MultipleSelectField>
+                    </x-multiple-select-field>
                   </div>
                   <div class="col-md-3 col-sm-12 mb-3">
-                    <x-MultipleSelectField label="Intake" name="intake" id="intake" :ft="$ft"
+                    <x-multiple-select-field label="Intake" name="intake" id="intake" :ft="$ft"
                       :sd="$sd" :list="$months" savev="month_short_name" showv="month_short_name"
                       required="required">
-                    </x-MultipleSelectField>
+                    </x-multiple-select-field>
                   </div>
                   <div class="col-md-3 col-sm-12 mb-3">
                     <x-InputField type="number" label="Tution Fees" name="tution_fees" id="tution_fees"
