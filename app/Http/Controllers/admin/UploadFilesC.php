@@ -13,7 +13,7 @@ class UploadFilesC extends Controller
   {
     $page_no = $_GET['page'] ?? 1;
 
-    $rows = UploadFiles::all();
+    $rows = UploadFiles::orderBy('id', 'desc')->get();
     if ($id != null) {
       $sd = UploadFiles::find($id);
       if (!is_null($sd)) {
@@ -75,7 +75,7 @@ class UploadFilesC extends Controller
 
     //$rows = UploadFiles::where('status', $status);
 
-    $rows = UploadFiles::paginate(10)->withPath('/admin/upload-files/');
+    $rows = UploadFiles::orderBy('id', 'desc')->paginate(10)->withPath('/admin/upload-files/');
     $i = 1;
     $output = '<table id="datatable" class="table table-bordered dt-responsive nowrap w-100">
     <thead>

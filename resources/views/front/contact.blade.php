@@ -42,7 +42,7 @@
                 <div class="cn-info-detail">
                   <div class="cn-info-content">
                     <h4 class="cn-info-title"><i class="ti-home mr-1 theme-cl"></i> Location:</h4>
-                    B16 ground floor Gurugram, Mayfield Garden<br>Sector 50, Gurugram
+                    B-16 Ground Floor, Mayfield Garden, Sector 50, Gurugram, Haryana, India 122002
                   </div>
                 </div>
 
