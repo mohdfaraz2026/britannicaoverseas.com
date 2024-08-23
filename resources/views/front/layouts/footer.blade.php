@@ -4,21 +4,6 @@
     <div class="container">
       <div class="row">
 
-        <!--<div class="col-lg-2 col-md-3">-->
-        <!--  <div class="footer-widget">-->
-        <!--    <span class="widget-title">Top Colleges</span>-->
-        <!--    <ul class="footer-menu">-->
-        <!--      <li><a href="{{ url('/') }}"><i class="ti-arrow-right"></i> M.B.A</a></li>-->
-        <!--      <li><a href="{{ url('/') }}"><i class="ti-arrow-right"></i> B.TECH/B.E</a></li>-->
-        <!--      <li><a href="{{ url('/') }}"><i class="ti-arrow-right"></i> MCA</a></li>-->
-        <!--      <li><a href="{{ url('/') }}"><i class="ti-arrow-right"></i> BCA</a></li>-->
-        <!--      <li><a href="{{ url('/') }}"><i class="ti-arrow-right"></i> M.TECH</a></li>-->
-        <!--      <li><a href="{{ url('/') }}"><i class="ti-arrow-right"></i> MA</a></li>-->
-        <!--      <li><a href="{{ url('/') }}"><i class="ti-arrow-right"></i> BA</a></li>-->
-        <!--    </ul>-->
-        <!--  </div>-->
-        <!--</div>-->
-
         <div class="col-lg-3 col-md-3">
           <div class="footer-widget">
             <span class="widget-title">Top Universities</span>

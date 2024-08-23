@@ -227,18 +227,6 @@
                   </div>
                 </div>
               </div>
-              <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7656139191073608"
-     crossorigin="anonymous"></script>
-<ins class="adsbygoogle"
-     style="display:block; text-align:center;"
-     data-ad-layout="in-article"
-     data-ad-format="fluid"
-     data-ad-client="ca-pub-7656139191073608"
-     data-ad-slot="6382306212"></ins>
-<script>
-     (adsbygoogle = window.adsbygoogle || []).push({});
-</script><br>
-              
             @endif
             <!-- Top Trending Universities -->
             @if ($trendingUniversity->count() > 0)
@@ -328,19 +316,8 @@
                   </div>
                 </div>
               </div>
-            @endforeach<br>
-            <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7656139191073608"
-     crossorigin="anonymous"></script>
-<!-- ads-1 -->
-<ins class="adsbygoogle"
-     style="display:block"
-     data-ad-client="ca-pub-7656139191073608"
-     data-ad-slot="2084450086"
-     data-ad-format="auto"
-     data-full-width-responsive="true"></ins>
-<script>
-     (adsbygoogle = window.adsbygoogle || []).push({});
-</script>
+            @endforeach
+
           </div>
         </div>
       </div>

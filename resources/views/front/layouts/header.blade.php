@@ -9,16 +9,34 @@
   <link href="{{ url('front/') }}/assets/css/styles.css" rel="stylesheet">
   <link rel="preload" href="{{ url('front/') }}/assets/css/colors.css" as="style"
     onload="this.onload=null;this.rel='stylesheet'">
-<meta name="google-adsense-account" content="ca-pub-7656139191073608">
+  <meta name="google-adsense-account" content="ca-pub-7656139191073608">
   <style>
     .hide-this {
       display: none;
     }
   </style>
+
   <!-- organization schema code -->
   <script type="application/ld+json"> {"@context":"https://schema.org","@type":"Organization","@id":"https://www.britannicaoverseas.com/#organization","name":"Britannica Overseas Education","url":"https://www.britannicaoverseas.com/","logo":"https://www.britannicaoverseas.com/front/assets/img/logo.png","address":{"@type":"PostalAddress","streetAddress":"B-16 Ground Floor, Mayfield Garden, Sector 50","addressLocality":"Gurugram","addressRegion":"Haryana","postalCode":"122002","addressCountry":"India"},"contactPoint":{"@type":"ContactPoint","contactType":"contact","telephone":"+919818560331","email":"info.britannicaoverseas.com"},"sameAs":["https://www.facebook.com/britannicaoverseasedu","https://twitter.com/BritannicaOEdu","https://www.youtube.com/channel/UCK2eeC1CkS3YkYrGnnzBUEQ","https://in.pinterest.com/Britannicaoverseas/","https://www.linkedin.com/company/britannicaoverseas/","https://www.instagram.com/britannicaoverseas/","https://www.tumblr.com/britannicaoverseas/"]}
 </script>
-
+  <!-- Google Tag Manager -->
+  <script>
+    (function(w, d, s, l, i) {
+      w[l] = w[l] || [];
+      w[l].push({
+        'gtm.start': new Date().getTime(),
+        event: 'gtm.js'
+      });
+      var f = d.getElementsByTagName(s)[0],
+        j = d.createElement(s),
+        dl = l != 'dataLayer' ? '&l=' + l : '';
+      j.async = true;
+      j.src =
+        'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+      f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', 'GTM-PXNZKF7');
+  </script>
+  <!-- End Google Tag Manager -->
   <!-- Favicons-->
   @stack('breadcrumb_schema')
   <style>
@@ -61,6 +79,10 @@
 </head>
 
 <body class="red-skin">
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PXNZKF7" height="0" width="0"
+      style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
   <div id="main-wrapper">
     <!-- Top header-->
     <div class="header header-light head-shadow">
@@ -168,25 +190,26 @@
                     </div>
                     <div class="col-md-2">
                       <ul>
-                <li><a href="{{ url('/') }}/new-zealand"><img
-                      src="{{ url('front/') }}/assets/img/flags/newzealandflag.svg"
-                      alt="Study in Newzealand flag">Study
-                    in NewZealand</a></li>
-                <li><a href="{{ url('/') }}/india"><img
-                      src="{{ url('front/') }}/assets/img/flags/indiaflag.png"
-                      alt="Study in India flag">Study in
-                    India</a></li>
-                <li><a href="{{ url('/') }}/malaysia"><img
-                      src="{{ url('front/') }}/assets/img/flags/malaysia.svg"
-                      alt=" Study in Malaysia flag">Study in
-                    Malaysia</a></li>
-                <li><a href="{{ url('/') }}/hungary"><img
-                      src="{{ url('front/') }}/assets/img/flags/hungary.svg"
-                      alt="Study in hungary flag">Study in
-                    Hungary</a></li>
-                <li><a href="{{ url('/') }}/uzbekistan"><img
-                      src="{{ url('front/') }}/assets/img/flags/uzbekistan.svg" alt="Study in Uzbekistan">Study in
-                    Uzbekistan</a></li>                            
+                        <li><a href="{{ url('/') }}/new-zealand"><img
+                              src="{{ url('front/') }}/assets/img/flags/newzealandflag.svg"
+                              alt="Study in Newzealand flag">Study
+                            in NewZealand</a></li>
+                        <li><a href="{{ url('/') }}/india"><img
+                              src="{{ url('front/') }}/assets/img/flags/indiaflag.png"
+                              alt="Study in India flag">Study in
+                            India</a></li>
+                        <li><a href="{{ url('/') }}/malaysia"><img
+                              src="{{ url('front/') }}/assets/img/flags/malaysia.svg"
+                              alt=" Study in Malaysia flag">Study in
+                            Malaysia</a></li>
+                        <li><a href="{{ url('/') }}/hungary"><img
+                              src="{{ url('front/') }}/assets/img/flags/hungary.svg"
+                              alt="Study in hungary flag">Study in
+                            Hungary</a></li>
+                        <li><a href="{{ url('/') }}/uzbekistan"><img
+                              src="{{ url('front/') }}/assets/img/flags/uzbekistan.svg"
+                              alt="Study in Uzbekistan">Study in
+                            Uzbekistan</a></li>
                       </ul>
                     </div>
                     <!--<div class="col-md-2">-->
