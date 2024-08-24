@@ -63,33 +63,17 @@
                             <div class="dashboard_single_course_caption pl-0">
                               <div class="universities">
                                 <ul>
-                                  @php
-                                    $states = University::select('state', 'state_slug')
-                                        ->where(['status' => 1, 'destination_id' => $row->destination_id])
-                                        ->where('state', '!=', null)
-                                        ->groupBy('state')
-                                        ->limit(20)
-                                        ->get();
-                                  @endphp
-                                  @foreach ($states as $state)
+                                  @foreach ($statesAndCities[$row->destination_id]['states'] as $state)
                                     <li><a
                                         href="{{ url($row->getDestination->destination_slug . '/' . $state->state_slug . '-universities') }}">{{ $state->state }}</a>
                                     </li>
                                   @endforeach
 
-                                  @php
-                                    $cities = University::select('city', 'city_slug')
-                                        ->where(['status' => 1, 'destination_id' => $row->destination_id])
-                                        ->where('city', '!=', null)
-                                        ->groupBy('city')
-                                        ->limit(20)
-                                        ->get();
-                                  @endphp
-                                  @foreach ($cities as $city)
+                                  {{-- @foreach ($statesAndCities[$row->destination_id]['cities'] as $city)
                                     <li><a
                                         href="{{ url($row->getDestination->destination_slug . '/' . $city->city_slug . '-universities') }}">{{ $city->city }}</a>
                                     </li>
-                                  @endforeach
+                                  @endforeach --}}
                                 </ul>
                               </div>
                               <a href="{{ url($row->getDestination->destination_slug . '/universities') }}"

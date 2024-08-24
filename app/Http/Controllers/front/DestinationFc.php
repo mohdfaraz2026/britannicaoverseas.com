@@ -13,14 +13,40 @@ use App\Models\University;
 use App\Models\UniversityProgram;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class DestinationFc extends Controller
 {
   public function destinationList(Request $request)
   {
-    $destinations = University::select('destination_id')->where(['status' => 1])->where('destination_id', '!=', null)->groupBy('destination_id')->inRandomOrder()->limit(10)->get();
-    //printArray($destinations->toArray());
-    $data = compact('destinations');
+    DB::enableQueryLog();
+
+    $destinations = University::select('destination_id')->whereHas('getPrograms')->active()->where('destination_id', '!=', null)->where('state', '!=', null)->where('city', '!=', null)->groupBy('destination_id')->limit(20)->get();
+
+    $statesAndCities = [];
+
+    foreach ($destinations as $destination) {
+      $states = University::select('state', 'state_slug')
+        ->whereHas('getPrograms')
+        ->where(['status' => 1, 'destination_id' => $destination->destination_id])
+        ->where('state', '!=', null)
+        ->groupBy('state')
+        ->get();
+
+      $cities = University::select('city', 'city_slug')
+        ->whereHas('getPrograms')
+        ->where(['status' => 1, 'destination_id' => $destination->destination_id])
+        ->where('city', '!=', null)
+        ->groupBy('city')
+        ->get();
+
+      $statesAndCities[$destination->destination_id] = [
+        'states' => $states,
+        'cities' => $cities
+      ];
+    }
+
+    $data = compact('destinations', 'statesAndCities');
     return view('front.destination-list')->with($data);
   }
   public function index(Request $request)

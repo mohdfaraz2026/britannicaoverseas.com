@@ -164,7 +164,7 @@ class UniversityProgramListFc extends Controller
     $chkInstType = InstituteType::where('seo_title_slug', $filter_slug)->first();
 
     $chkState = University::where('destination_id', $destinationId)->where('state_slug', $filter_slug)->first();
-    $chkCity = University::where('destination_id', $destinationId)->where('city_slug', $filter_slug)->first();
+    // $chkCity = University::where('destination_id', $destinationId)->where('city_slug', $filter_slug)->first();
 
     $headTitle = null;
     $headTail = null;
@@ -180,9 +180,11 @@ class UniversityProgramListFc extends Controller
       $headTitle = $chkSpecialization->specialization_name;
     } elseif ($chkState !== null) {
       session()->put('FilterState', $filter_slug);
-    } elseif ($chkCity !== null) {
-      session()->put('FilterCity', $filter_slug);
-    } elseif ($chkInstType !== null) {
+    }
+    // elseif ($chkCity !== null) {
+    //   session()->put('FilterCity', $filter_slug);
+    // }
+    elseif ($chkInstType !== null) {
       session()->put('FilterInstituteType', $chkInstType->id);
       $headTitle = $chkInstType->seo_title;
     } else {
@@ -192,9 +194,9 @@ class UniversityProgramListFc extends Controller
     if (session()->has('FilterState')) {
       $headTail = unslugify(session()->get('FilterState'));
     }
-    if (session()->has('FilterCity')) {
-      $headTail = unslugify(session()->get('FilterCity'));
-    }
+    // if (session()->has('FilterCity')) {
+    //   $headTail = unslugify(session()->get('FilterCity'));
+    // }
     if (session()->has('FilterInstituteType')) {
       $curInstType = InstituteType::find(session()->get('FilterInstituteType'));
     }
