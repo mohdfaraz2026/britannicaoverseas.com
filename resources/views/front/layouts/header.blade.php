@@ -104,7 +104,7 @@
             </ul>
             <ul class="nav-menu align-to-right">
 
-              <li class="mega-dropdown"><a href="#">Courses<span class="submenu-indicator"></span></a>
+              {{-- <li class="mega-dropdown"><a href="#">Courses<span class="submenu-indicator"></span></a>
                 <ul class="nav-dropdown nav-submenu mega-dropdown-menu">
                   <div class="row">
                     <div class="col-md-4">
@@ -136,7 +136,7 @@
                     </div>
                   </div>
                 </ul>
-              </li>
+              </li> --}}
 
               <li class="mega-dropdown"><a href="#">Study Destination<span class="submenu-indicator"></span></a>
                 <ul class="nav-dropdown nav-submenu mega-dropdown-menu">
@@ -195,20 +195,20 @@
                               alt="Study in Newzealand flag">Study
                             in NewZealand</a></li>
                         <li><a href="{{ url('/') }}/india"><img
-                              src="{{ url('front/') }}/assets/img/flags/indiaflag.png"
-                              alt="Study in India flag">Study in
+                              src="{{ url('front/') }}/assets/img/flags/indiaflag.png" alt="Study in India flag">Study
+                            in
                             India</a></li>
                         <li><a href="{{ url('/') }}/malaysia"><img
                               src="{{ url('front/') }}/assets/img/flags/malaysia.svg"
                               alt=" Study in Malaysia flag">Study in
                             Malaysia</a></li>
                         <li><a href="{{ url('/') }}/hungary"><img
-                              src="{{ url('front/') }}/assets/img/flags/hungary.svg"
-                              alt="Study in hungary flag">Study in
+                              src="{{ url('front/') }}/assets/img/flags/hungary.svg" alt="Study in hungary flag">Study
+                            in
                             Hungary</a></li>
                         <li><a href="{{ url('/') }}/uzbekistan"><img
-                              src="{{ url('front/') }}/assets/img/flags/uzbekistan.svg"
-                              alt="Study in Uzbekistan">Study in
+                              src="{{ url('front/') }}/assets/img/flags/uzbekistan.svg" alt="Study in Uzbekistan">Study
+                            in
                             Uzbekistan</a></li>
                       </ul>
                     </div>
