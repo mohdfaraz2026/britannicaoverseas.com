@@ -252,3 +252,31 @@ if (!function_exists('getISOFormatTime')) {
     return $time->format('Y-m-d\TH:i:sP');
   }
 }
+if (!function_exists('formatLocation')) {
+  /**
+   * Format location string based on city, state, and country values.
+   *
+   * @param string|null $city
+   * @param string|null $state
+   * @param string|null $country
+   * @return string
+   */
+  function formatLocation(?string $city, ?string $state, ?string $country): string
+  {
+    $locationParts = [];
+
+    if (!empty($city)) {
+      $locationParts[] = $city;
+    }
+
+    if (!empty($state)) {
+      $locationParts[] = $state;
+    }
+
+    if (!empty($country)) {
+      $locationParts[] = $country;
+    }
+
+    return implode(', ', $locationParts);
+  }
+}

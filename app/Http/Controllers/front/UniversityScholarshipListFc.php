@@ -27,7 +27,9 @@ class UniversityScholarshipListFc extends Controller
     }
 
     $rows = $rows->paginate(10)->withQueryString();
-
+    if ($rows->count() == 0) {
+      abort(404);
+    }
     $total = $rows->total();
     $cp = $rows->currentPage();
     $pp = $rows->perPage();
