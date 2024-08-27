@@ -21,6 +21,10 @@ class UniversityCourseListFc extends Controller
     $university_slug = $request->segment(1);
     $filter = $request->segment(2);
     $university = University::where(['slug' => $university_slug])->firstOrFail();
+    $checkPrograms = UniversityProgram::where(['university_id' => $university->id, 'status' => 1])->count();
+    if ($checkPrograms == 0) {
+      abort(404);
+    }
     $rows = UniversityProgram::where(['university_id' => $university->id, 'status' => 1]);
 
     if ($filter != 'courses') {

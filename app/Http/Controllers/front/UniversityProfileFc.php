@@ -20,7 +20,12 @@ class UniversityProfileFc extends Controller
     $slug = $request->segment(1);
     $university = University::where(['slug' => $slug])->where('status', '1')->firstOrFail();
     $overview = UniversityOverview::where(['university_id' => $university->id])->get();
+    // if ($overview->count() == 0) {
+    //   abort(404);
+    // }
     $schema = UniversityOverview::where(['university_id' => $university->id])->get()->last();
+    // printArray($overview);
+    // die;
     $gallery = UniversityGallery::where(['university_id' => $university->id])->get();
     $video = UniversityVideoGallery::where(['university_id' => $university->id])->get();
     $feesandapp = FeesAndDeadline::where(['university_id' => $university->id])->get();

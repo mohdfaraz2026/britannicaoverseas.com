@@ -41,7 +41,8 @@
       "keywords": ["{{ $meta_keyword }}"]
     }
   </script>
-  <script type="application/ld+json">
+  @if ($schema)
+    <script type="application/ld+json">
     {
       "@context": "http://schema.org",
       "@type": "Article",
@@ -61,6 +62,7 @@
       "image": { "@type": "ImageObject", "url": "<?= asset($og_image_path) ?>" }
     }
   </script>
+  @endif
 @endpush
 @section('main-section')
   <!-- Breadcrumb -->

@@ -356,6 +356,7 @@
       </div>
     </div>
   </section>
+
   @if ($universities->count() > 0)
     <section class="bg-light">
       <div class="container">
@@ -412,6 +413,7 @@
       </div>
     </section>
   @endif
+
   @if ($counsellors->count() > 0)
     <section class="edu_cat_2 cat-3">
       <div class="container">
@@ -454,6 +456,7 @@
       </div>
     </section>
   @endif
+
   @if ($universities->count() > 0)
     <section>
       <div class="container">
