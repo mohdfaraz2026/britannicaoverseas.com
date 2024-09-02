@@ -20,7 +20,7 @@ class AdminLogin extends Controller
   {
     //printArray($request->all());
     //die;
-    $field = User::where('role', 'admin')->where('email', $request['username'])->orWhere('username', $request['username'])->first();
+    $field = User::where('role', 'admin')->where('email', $request['username'])->first();
     // printArray($field->toArray());
     // die;
     if (is_null($field)) {
@@ -37,7 +37,7 @@ class AdminLogin extends Controller
           $request->session()->put('adminLoggedIn', ['user_id' => $field->id, 'user_name' => $field->name, 'username' => $request['username']]);
           return redirect('admin/dashboard');
         } else {
-          session()->flash('emsg', 'You dont have permission to login. PLease contact admin.');
+          session()->flash('emsg', 'You dont have permission to login. Please contact admin.');
           return redirect('admin/login');
         }
       } else {
