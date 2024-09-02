@@ -9,7 +9,6 @@
   <link href="{{ url('front/') }}/assets/css/styles.css" rel="stylesheet">
   <link rel="preload" href="{{ url('front/') }}/assets/css/colors.css" as="style"
     onload="this.onload=null;this.rel='stylesheet'">
-  <meta name="google-adsense-account" content="ca-pub-7656139191073608">
   <style>
     .hide-this {
       display: none;
