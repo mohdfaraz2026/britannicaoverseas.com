@@ -81,6 +81,27 @@ class StudentLoginFc extends Controller
       return redirect($return_url);
     } else {
       $field->save();
+
+      $form_data = [
+        'website' => 'BRI',
+        'name' => $request['name'],
+        'email' => $request['email'],
+        'c_code' => $request['c_code'],
+        'mobile' => $request['mobile'],
+        'highest_qualification' => $request['current_qualification_level'],
+        'intrested_subject' => $request['intrested_course_category'],
+        'source' => 'Britannica Overseas Sign-up',
+      ];
+
+
+      $api_url = "https://www.crm.britannicaoverseas.com/api/lead-from-britannica-overseas-book-demo";
+      $client = curl_init($api_url);
+      curl_setopt($client, CURLOPT_POST, true);
+      curl_setopt($client, CURLOPT_POSTFIELDS, $form_data);
+      curl_setopt($client, CURLOPT_RETURNTRANSFER, true);
+      $response = curl_exec($client);
+      curl_close($client);
+
       session()->flash('smsg', 'An OTP has been send to your registered email address.');
       $request->session()->put('last_id', $field->id);
       if ($request['program_id'] != null) {

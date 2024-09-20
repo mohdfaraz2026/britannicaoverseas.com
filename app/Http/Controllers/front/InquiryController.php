@@ -37,6 +37,24 @@ class InquiryController extends Controller
     $field->save();
     session()->flash('smsg', 'Your inquiry has been submitted succesfully. We will contact you soon.');
 
+    $form_data = [
+      'website' => 'BRI',
+      'name' => $request['name'],
+      'email' => $request['email'],
+      'c_code' => $request['c_code'],
+      'mobile' => $request['mobile'],
+      'source' => 'Britannica Overseas Exam Page Enquiry',
+    ];
+
+
+    $api_url = "https://www.crm.britannicaoverseas.com/api/lead-from-britannica-overseas-book-demo";
+    $client = curl_init($api_url);
+    curl_setopt($client, CURLOPT_POST, true);
+    curl_setopt($client, CURLOPT_POSTFIELDS, $form_data);
+    curl_setopt($client, CURLOPT_RETURNTRANSFER, true);
+    $response = curl_exec($client);
+    curl_close($client);
+
     $emaildata = [
       'name' => $request['name'],
       'email' => $request['email'],
