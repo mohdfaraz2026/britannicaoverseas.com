@@ -225,7 +225,7 @@
                             <p class="card-text">Office No. 35, PP Chamber, Fathe Ali Road, Dombivli East, Thane,
                               Maharashtra, 421201</p>
                             <p class="cn-info-title theme-cl"><i class="ti-mobile mr-1 theme-cl"></i> Contact: <a
-                                href="tel:+918448788675">+91-8448-788-675</a></p>
+                                href="tel:+918448788675">+91-84484-36700</a></p>
                             <p class="cn-info-title theme-cl"><i class="ti-email mr-1 theme-cl"></i> Email: <a
                                 href="mailto:info@britannicaoverseas.com">info@britannicaoverseas.com</a></p>
                           </div>
@@ -239,7 +239,7 @@
                             <p class="card-text">Flat No - 116, Jamuna Towers, Opp Yashoda Hospital, Malakpet, Hyderabad
                               500036,
                             <p class="cn-info-title theme-cl"><i class="ti-mobile mr-1 theme-cl"></i> Contact: <a
-                                href="tel:+918448587456">+91-8448-587-456</a></p>
+                                href="tel:+918448587456">+91-84484-36700</a></p>
                             <p class="cn-info-title theme-cl"><i class="ti-email mr-1 theme-cl"></i> Email: <a
                                 href="mailto:info@britannicaoverseas.com">info@britannicaoverseas.com</a></p>
                           </div>

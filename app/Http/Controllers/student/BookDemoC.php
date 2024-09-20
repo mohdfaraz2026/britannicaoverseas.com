@@ -39,7 +39,7 @@ class BookDemoC extends Controller
         'year_planning_to_study' => 'required',
         'intrested_in_paid_counselling' => 'required',
         'name' => 'required|string|max:255',
-        'email' => 'required',
+        'email' => 'required|email',
         'c_code' => 'required|string|max:10',
         'mobile' => 'required|string|regex:/^\d{6,15}$/'
       ]
@@ -57,6 +57,27 @@ class BookDemoC extends Controller
     $field->status = 0;
     $field->source_path = $request->source_path;
     $field->save();
+
+    $form_data = [
+      'website' => 'BRI',
+      'name' => $request['name'],
+      'email' => $request['email'],
+      'c_code' => $request['c_code'],
+      'mobile' => $request['mobile'],
+      'preferred_destination' => $request['preferred_destination'],
+      'intrested_subject' => $request['degree_planning_to_study'],
+      'source' => 'Britannica Overseas Book Demo',
+    ];
+
+
+    $api_url = "https://www.crm.britannicaoverseas.com/api/lead-from-britannica-overseas-book-demo";
+    $client = curl_init($api_url);
+    curl_setopt($client, CURLOPT_POST, true);
+    curl_setopt($client, CURLOPT_POSTFIELDS, $form_data);
+    curl_setopt($client, CURLOPT_RETURNTRANSFER, true);
+    $response = curl_exec($client);
+    curl_close($client);
+
     $last_id = $field->id;
     session()->put('last_id', $last_id);
     session()->flash('smsg', 'New record has been added successfully.');
