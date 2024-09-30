@@ -4,8 +4,8 @@ use Carbon\Carbon;
 
 define('TO_EMAIL', 'studytutelage@gmail.com');
 define('TO_NAME', 'Team tutelage Study');
-define('CC_EMAIL', 'amanahlawat1918@gmail.com');
-define('CC_NAME', 'Aman Ahlawat');
+define('CC_EMAIL', 'vandana@britannicaoverseas.com');
+define('CC_NAME', 'Vandana Sarswat');
 
 // define('TO_EMAIL', 'farazahmad280@gmail.com');
 // define('TO_NAME', 'Mohd Faraz');
