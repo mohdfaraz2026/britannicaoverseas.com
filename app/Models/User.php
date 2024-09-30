@@ -63,7 +63,7 @@ class User extends Authenticatable
   }
   public function empByDepartment()
   {
-    return $this->hasMany(User::class, 'department', 'department');
+    return $this->hasMany(User::class, 'department', 'department')->orderBy('priority');
   }
   public function ws()
   {

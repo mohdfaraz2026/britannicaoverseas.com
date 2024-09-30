@@ -12,7 +12,7 @@ class TeamFc extends Controller
   public function team(Request $request)
   {
     $rows = User::employees()->select('department', 'id')->groupBy('department')->get();
-    $all = User::employees()->get();
+    $all = User::orderBy('priority')->employees()->get();
     $data = compact('rows', 'all');
     return view('front.team')->with($data);
   }

@@ -61,7 +61,7 @@ class EmployeeC extends Controller
     foreach ($rows as $row) {
       $output .= '<tr id="row' . $row->id . '">
       <td>' . $i . '</td>
-      <td><input type="number" onchange="updateField(`' . $row->id . '`,this.value)" value="' . $row->priority . '" class="form-control" /></td>
+      <td><input type="number" onchange="updateField(`' . $row->id . '`,this.value)" value="' . $row->priority . '" class="form-control" style="width:45%" /></td>
       <td>
         <span>' . $row->name . '</span><br>
         <span>' . $row->email . '</span><br>
