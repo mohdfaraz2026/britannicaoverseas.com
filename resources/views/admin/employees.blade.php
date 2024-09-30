@@ -46,44 +46,46 @@
                 @csrf
                 <div class="row">
                   <div class="col-md-3 col-sm-12 mb-3">
-                    <x-InputField type="text" label="Name" name="name" id="name" :ft="$ft"
-                      :sd="$sd"></x-InputField>
+                    <x-input-field type="text" label="Name" name="name" id="name" :ft="$ft"
+                      :sd="$sd"></x-input-field>
                   </div>
                   <div class="col-md-3 col-sm-12 mb-3">
-                    <x-InputField type="email" label="Email" name="email" id="email" :ft="$ft"
-                      :sd="$sd"></x-InputField>
+                    <x-input-field type="email" label="Email" name="email" id="email" :ft="$ft"
+                      :sd="$sd"></x-input-field>
                   </div>
                   <div class="col-md-3 col-sm-12 mb-3">
-                    <x-InputField type="text" label="Mobile" name="mobile" id="mobile" :ft="$ft"
-                      :sd="$sd"></x-InputField>
+                    <x-input-field type="text" label="Mobile" name="mobile" id="mobile" :ft="$ft"
+                      :sd="$sd"></x-input-field>
                   </div>
                   <div class="col-md-3 col-sm-12 mb-3">
-                    <x-InputField type="file" label="Profile Pic" name="profile_picture" id="profile_picture"
-                      :ft="$ft" :sd="$sd"></x-InputField>
+                    <x-input-field type="file" label="Profile Pic" name="profile_picture" id="profile_picture"
+                      :ft="$ft" :sd="$sd"></x-input-field>
                   </div>
                   <div class="col-md-3 col-sm-12 mb-3">
-                    <x-InputField type="text" label="Designation" name="designation" id="designation" :ft="$ft"
-                      :sd="$sd"></x-InputField>
+                    <x-datalist-field type="text" label="Designation" name="designation" id="designation"
+                      :ft="$ft" :sd="$sd" :list="$designations" showv="designation"
+                      savev="designation"></x-datalist-field>
                   </div>
                   <div class="col-md-3 col-sm-12 mb-3">
                     <x-SelectField label="Working Status" name="working_status" id="working_status" :ft="$ft"
                       :sd="$sd" :list="$ws" savev="id" showv="status"></x-SelectField>
                   </div>
                   <div class="col-md-3 col-sm-12 mb-3">
-                    <x-InputField type="text" label="Department" name="department" id="department" :ft="$ft"
-                      :sd="$sd"></x-InputField>
+                    <x-datalist-field type="text" label="Department" name="department" id="department"
+                      :ft="$ft" :sd="$sd" :list="$departments" showv="department"
+                      savev="department"></x-datalist-field>
                   </div>
                   <div class="col-md-3 col-sm-12 mb-3">
-                    <x-InputField type="text" label="Branch" name="branch" id="branch" :ft="$ft"
-                      :sd="$sd"></x-InputField>
+                    <x-datalist-field type="text" label="Branch" name="branch" id="branch" :ft="$ft"
+                      :sd="$sd" :list="$branches" showv="branch" savev="branch"></x-datalist-field>
                   </div>
                   <div class="col-md-3 col-sm-12 mb-3">
-                    <x-InputField type="text" label="Experience" name="experience_short" id="experience_short"
-                      :ft="$ft" :sd="$sd"></x-InputField>
+                    <x-input-field type="text" label="Experience" name="experience_short" id="experience_short"
+                      :ft="$ft" :sd="$sd"></x-input-field>
                   </div>
                   <div class="col-md-6 col-sm-12 mb-3">
-                    <x-InputField type="text" label="Language (Ex: Hindi,English,Franch)" name="languages"
-                      id="languages" :ft="$ft" :sd="$sd"></x-InputField>
+                    <x-input-field type="text" label="Language (Ex: Hindi,English,Franch)" name="languages"
+                      id="languages" :ft="$ft" :sd="$sd"></x-input-field>
                   </div>
                   <div class="col-md-12 col-sm-12 mb-3">
                     <x-TextareaField label="Shortnote" name="shortnote" id="shortnote" :ft="$ft"
@@ -249,6 +251,45 @@
         });
       }
     }
+
+    function updateField(id, val) {
+      var col = 'priority';
+      var tbl = 'users';
+      //alert(id + ' , ' + val);
+
+      $.ajax({
+        url: "{{ url('common/update-field/') }}",
+        method: 'get',
+        data: {
+          'id': id,
+          'col': col,
+          'val': val,
+          'tbl': tbl
+        },
+        success: function(data) {
+          if (data == '1') {
+            // getData();
+            var h = 'Success';
+            var msg = 'Record updated successfully';
+            var type = 'success';
+            $('#toastMsg').text(msg);
+            $('#liveToast').show();
+            showToastr(h, msg, type);
+          }
+        },
+        error: function(xhr, status, error) {
+          console.error("Error occurred: " + error);
+          var h = 'Error';
+          var msg = 'Failed to update record';
+          var type = 'error';
+          $('#toastMsg').text(msg);
+          $('#liveToast').show();
+          showToastr(h, msg, type);
+        }
+      });
+
+    }
+
 
     $(function() {
       var $shortnote = CKEDITOR.replace('shortnote');

@@ -15,7 +15,11 @@ class EmployeeC extends Controller
   {
     $ws = EmployeeStatus::all();
     $page_no = $_GET['page'] ?? 1;
-    //$roles = Role::all();
+
+    $designations = User::select('designation')->groupBy('designation')->get();
+    $departments = User::select('department')->groupBy('department')->get();
+    $branches = User::select('branch')->groupBy('branch')->get();
+
     if ($id != null) {
       $sd = User::find($id);
       if (!is_null($sd)) {
@@ -33,7 +37,7 @@ class EmployeeC extends Controller
     }
     $page_title = "Employees";
     $page_route = "employees";
-    $data = compact('sd', 'ft', 'title', 'page_title', 'page_route', 'page_no', 'url', 'ws');
+    $data = compact('sd', 'ft', 'title', 'page_title', 'page_route', 'page_no', 'url', 'ws', 'designations', 'departments', 'branches');
     return view('admin.employees')->with($data);
   }
   public function getData(Request $request)
@@ -44,6 +48,7 @@ class EmployeeC extends Controller
     <thead>
       <tr>
       <th>S.No.</th>
+      <th></th>
       <th>Contact</th>
       <th>Company Detail</th>
       <th>Pic</th>
@@ -56,6 +61,7 @@ class EmployeeC extends Controller
     foreach ($rows as $row) {
       $output .= '<tr id="row' . $row->id . '">
       <td>' . $i . '</td>
+      <td><input type="number" onchange="updateField(`' . $row->id . '`,this.value)" value="' . $row->priority . '" class="form-control" /></td>
       <td>
         <span>' . $row->name . '</span><br>
         <span>' . $row->email . '</span><br>

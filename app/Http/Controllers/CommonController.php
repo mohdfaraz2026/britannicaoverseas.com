@@ -28,7 +28,7 @@ class CommonController extends Controller
   }
   public function updateFieldById(Request $request)
   {
-    echo $result = DB::table($request->tbl)->where('id', $request->id)->update([$request->col => $request->val]);
+    return $result = DB::table($request->tbl)->where('id', $request->id)->update([$request->col => $request->val]);
   }
   public function updateBulkField(Request $request)
   {
