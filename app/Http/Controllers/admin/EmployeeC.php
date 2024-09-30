@@ -42,7 +42,7 @@ class EmployeeC extends Controller
   }
   public function getData(Request $request)
   {
-    $rows = User::employees()->paginate(10)->withQueryString();
+    $rows = User::orderBy('priority', 'asc')->employees()->paginate(10)->withQueryString();
     $i = 1;
     $output = '<table id="datatable" class="table table-bordered dt-responsive nowrap w-100">
     <thead>
