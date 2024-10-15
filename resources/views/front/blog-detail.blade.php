@@ -270,7 +270,8 @@
                   <span class="left"><img data-src="{{ asset($row->thumbnail_path) }}" alt="{{ $row->title }}"
                       class=""></span>
                   <span class="right">
-                    <a class="feed-title" href="{{ url($row->slug) }}">{{ $row->title }}</a>
+                    <a class="feed-title"
+                      href="{{ url($row->getCategory->category_slug . '/' . $row->slug) }}">{{ $row->title }}</a>
                     <span class="post-date"><i
                         class="ti-calendar"></i>{{ getFormattedDate($row->created_at, 'd M, Y') }}</span>
                   </span>

@@ -40,7 +40,7 @@
                 </div>
                 <div class="education_block_body">
                   <h4 class="bl-title">
-                    <a href="{{ url($row->slug) }}">{{ $row->title }}</a>
+                    <a href="{{ url($row->getCategory->category_slug . '/' . $row->slug) }}">{{ $row->title }}</a>
                   </h4>
                 </div>
                 <div class="cources_info_style3">

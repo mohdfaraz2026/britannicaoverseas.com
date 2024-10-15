@@ -75,6 +75,7 @@ use App\Http\Controllers\front\UniversityOtherTabFc;
 use App\Http\Controllers\front\UniversityProfileFc;
 use App\Http\Controllers\front\UniversityReviewFc;
 use App\Http\Controllers\front\UniversityScholarshipListFc;
+use App\Http\Controllers\sitemap\SitemapController;
 use App\Http\Controllers\student\ApplyProgramFc;
 use App\Http\Controllers\student\BookDemoC;
 use App\Http\Controllers\student\StudentFc;
@@ -654,6 +655,12 @@ Route::middleware(['adminLoggedIn'])->group(function () {
   });
 });
 
+
+// SITE MAP
+Route::get('sitemap.xml', [SitemapController::class, 'sitemap']);
+Route::get('sitemap-home.xml', [SitemapController::class, 'home']);
+Route::get('sitemap-articles.xml', [SitemapController::class, 'article']);
+
 /* BOOK DEMO FORM */
 Route::prefix('book-demo')->group(function () {
   Route::get('/', [BookDemoC::class, 'index']);
@@ -666,6 +673,8 @@ Route::prefix('book-slot')->group(function () {
   Route::get('/', [BookDemoC::class, 'bookSlot']);
   Route::post('save-slot', [BookDemoC::class, 'saveSlot']);
 });
+
+
 
 /* FRONT ROUTES */
 //Route::get('add-program', [TestController::class, 'index']);
@@ -744,7 +753,7 @@ Route::get('/articles', [BlogFc::class, 'index']);
 Route::get('/articles/{slug}', [BlogFc::class, 'blogByCategory']);
 $blogs = Blog::all();
 foreach ($blogs as $row) {
-  Route::get('/' . $row->slug, [BlogFc::class, 'blogdetail']);
+  Route::get('{category}/' . $row->slug, [BlogFc::class, 'blogdetail']);
 }
 
 // OLD CODE PLACE HERE

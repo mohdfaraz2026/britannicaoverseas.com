@@ -120,7 +120,7 @@ class UniversityCourseListFc extends Controller
     $destination = $university->getDestination->destination_name;
 
     $title = $university->name;
-    $site =  'studyabroad.britannicaoverseas.com';
+    $site =  'britannicaoverseas.com';
     $tagArray = ['title' => $title, 'currentmonth' => date('M'), 'currentyear' => date('Y'), 'site' => $site, 'category' => $category, 'specialization' => $specialization, 'level' => $level, 'university' => $university_name, 'destination' => $destination, 'noc' => $total];
 
     $meta_title = $university->meta_title == '' ? $dseo->meta_title : $university->meta_title;
@@ -204,7 +204,7 @@ class UniversityCourseListFc extends Controller
 
     $breadcrumbCurrent = '<li class="facts-1">' . $program->program_name . '</li>';
     $title = $program->program_name;
-    $site =  'studyabroad.britannicaoverseas.com';
+    $site =  'britannicaoverseas.com';
     $tagArray = ['title' => $title, 'university' => $university->name, 'currentmonth' => date('M'), 'currentyear' => date('Y'), 'site' => $site];
 
     $meta_title = $program->meta_title == '' ? $dseo->meta_title : $program->meta_title;

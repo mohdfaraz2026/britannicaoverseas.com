@@ -40,7 +40,7 @@ class UniversityProfileFc extends Controller
 
     $title = $university->name;
     $destination = $university->getDestination->destination_name;
-    $site =  'studyabroad.britannicaoverseas.com';
+    $site =  'britannicaoverseas.com';
     $tagArray = ['title' => $title, 'currentmonth' => date('M'), 'currentyear' => date('Y'), 'site' => $site, 'destination' => $destination];
     $meta_title = $university->meta_title == '' ? $dseo->meta_title : $university->meta_title;
     $meta_title = replaceTag($meta_title, $tagArray);

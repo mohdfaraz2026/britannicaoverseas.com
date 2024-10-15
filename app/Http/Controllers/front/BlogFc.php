@@ -30,7 +30,7 @@ class BlogFc extends Controller
     $dogimg = DefaultOgImage::default()->first();
 
     $title = $category->category_name;
-    $site =  'studyabroad.britannicaoverseas.com';
+    $site =  'britannicaoverseas.com';
     $tagArray = ['title' => $title, 'currentmonth' => date('M'), 'currentyear' => date('Y'), 'site' => $site];
 
     $meta_title = $category->meta_title == '' ? $dseo->meta_title : $category->meta_title;
@@ -50,9 +50,10 @@ class BlogFc extends Controller
     $data = compact('category', 'blogs', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path');
     return view('front.blog-by-category')->with($data);
   }
-  public function blogdetail(Request $request)
+  public function blogdetail($category, Request $request)
   {
-    $slug = $request->segment(1);
+    $category = BlogCategory::where('category_slug', $category)->firstOrFail();
+    $slug = $request->segment(2);
     $blog = Blog::where('slug', $slug)->firstOrFail();
     $blogs = Blog::where('id', '!=', $blog->id)->limit(10)->get();
     $categories = BlogCategory::all();
@@ -65,7 +66,7 @@ class BlogFc extends Controller
 
     $sub_slug = $blog->title;
     $category = str_replace('-', ' ', $blog->cate_slug);
-    $site = 'studyabroad.britannicaoverseas.com';
+    $site = 'britannicaoverseas.com';
 
     $tagArray = ['title' => $sub_slug, 'category' => $category, 'currentmonth' => date('M'), 'currentyear' => date('Y'), 'site' => $site];
 

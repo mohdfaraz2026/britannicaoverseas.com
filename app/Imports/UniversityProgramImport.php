@@ -20,6 +20,7 @@ class UniversityProgramImport implements ToCollection, WithHeadingRow, WithChunk
   //   $this->group_id = $data['group_id'];
   //   $this->question_type = $data['question_type'];
   // }
+  protected $university_id;
   public function __construct(array $data)
   {
     $this->university_id = $data['university_id'];

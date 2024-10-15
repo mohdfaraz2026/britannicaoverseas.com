@@ -8,30 +8,26 @@
 @section('main-section')
   <!-- Content -->
   <link rel='stylesheet' id='wb-table-grid-public-css-css'
-    href='https://studyabroad.britannicaoverseas.com/front/assets/compare/wb-table-grid-public.css' type='text/css'
-    media='all' />
+    href='https://britannicaoverseas.com/front/assets/compare/wb-table-grid-public.css' type='text/css' media='all' />
   <link rel='stylesheet' id='style-responsive-css'
-    href='https://studyabroad.britannicaoverseas.com/front/assets/compare/style-responsive.css' type='text/css'
-    media='all' />
-  <link rel='stylesheet' id='style-custom-css'
-    href='https://studyabroad.britannicaoverseas.com/front/assets/compare/style-custom.css' type='text/css'
-    media='all' />
+    href='https://britannicaoverseas.com/front/assets/compare/style-responsive.css' type='text/css' media='all' />
+  <link rel='stylesheet' id='style-custom-css' href='https://britannicaoverseas.com/front/assets/compare/style-custom.css'
+    type='text/css' media='all' />
 
   <link rel='stylesheet' id='searchwp-live-search-css'
-    href='https://studyabroad.britannicaoverseas.com/front/assets/compare/style.css' type='text/css' media='all' />
+    href='https://britannicaoverseas.com/front/assets/compare/style.css' type='text/css' media='all' />
   <link rel='stylesheet' id='tablepress-default-css'
-    href='https://studyabroad.britannicaoverseas.com/front/assets/compare/tablepress-combined.min.css' type='text/css'
+    href='https://britannicaoverseas.com/front/assets/compare/tablepress-combined.min.css' type='text/css'
     media='all' />
-  <script type='text/javascript' src='https://studyabroad.britannicaoverseas.com/front/assets/compare/jquery.js'></script>
-  <script type='text/javascript'
-    src='https://studyabroad.britannicaoverseas.com/front/assets/compare/jquery-migrate.min.js'></script>
-  <script type='text/javascript'
-    src='https://studyabroad.britannicaoverseas.com/front/assets/compare/wb-table-grid-public.js'></script>
+  <script type='text/javascript' src='https://britannicaoverseas.com/front/assets/compare/jquery.js'></script>
+  <script type='text/javascript' src='https://britannicaoverseas.com/front/assets/compare/jquery-migrate.min.js'></script>
+  <script type='text/javascript' src='https://britannicaoverseas.com/front/assets/compare/wb-table-grid-public.js'>
+  </script>
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
 
   <div class="gdlr-content">
     <div class="image-cover ed_detail_head lg"
-      style="background:url(https://studyabroad.britannicaoverseas.com/front/assets/img/ub.jpg);" data-overlay="8">
+      style="background:url(https://britannicaoverseas.com/front/assets/img/ub.jpg);" data-overlay="8">
       <div class="container">
         <div class="row align-items-center">
           <div class="col-lg-12 col-md-12">

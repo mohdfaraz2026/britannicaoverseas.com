@@ -41,7 +41,7 @@ class ExamFc extends Controller
     $dseo = DynamicPageSeo::where($wrdseo)->first();
     $dogimg = DefaultOgImage::default()->first();
     $title = $examtab->heading;
-    $site =  'studyabroad.britannicaoverseas.com';
+    $site =  'britannicaoverseas.com';
     $tagArray = ['title' => $title, 'currentmonth' => date('M'), 'currentyear' => date('Y'), 'site' => $site, 'examname' => $exam->exam_name, 'tabname' => $examtab->tab_name];
 
     $meta_title = $examtab->meta_title == '' ? $dseo->meta_title : $examtab->meta_title;
