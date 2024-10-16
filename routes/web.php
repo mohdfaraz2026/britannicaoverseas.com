@@ -660,6 +660,14 @@ Route::middleware(['adminLoggedIn'])->group(function () {
 Route::get('sitemap.xml', [SitemapController::class, 'sitemap']);
 Route::get('sitemap-home.xml', [SitemapController::class, 'home']);
 Route::get('sitemap-articles.xml', [SitemapController::class, 'article']);
+Route::get('sitemap-destinations.xml', [SitemapController::class, 'destination']);
+Route::get('sitemap-universities.xml', [SitemapController::class, 'university']);
+Route::get('sitemap-exams.xml', [SitemapController::class, 'exam']);
+Route::get('sitemap-services.xml', [SitemapController::class, 'services']);
+Route::get('sitemap-jobs.xml', [SitemapController::class, 'jobs']);
+Route::get('sitemap-teams.xml', [SitemapController::class, 'teams']);
+Route::get('sitemap-university-courses.xml', [SitemapController::class, 'universityCourses']);
+Route::get('sitemap-university-scholarships.xml', [SitemapController::class, 'universityScholarships']);
 
 /* BOOK DEMO FORM */
 Route::prefix('book-demo')->group(function () {
@@ -677,7 +685,6 @@ Route::prefix('book-slot')->group(function () {
 
 
 /* FRONT ROUTES */
-//Route::get('add-program', [TestController::class, 'index']);
 
 Route::get('/', [HomeFc::class, 'index']);
 Route::get('/home', [HomeFc::class, 'index']);

@@ -9,4 +9,25 @@
   <sitemap>
     <loc>{{ url('/') }}/sitemap-articles.xml</loc>
   </sitemap>
+  <sitemap>
+    <loc>{{ url('/') }}/sitemap-destinations.xml</loc>
+  </sitemap>
+  <sitemap>
+    <loc>{{ url('/') }}/sitemap-universities.xml</loc>
+  </sitemap>
+  <sitemap>
+    <loc>{{ url('/') }}/sitemap-exams.xml</loc>
+  </sitemap>
+  <sitemap>
+    <loc>{{ url('/') }}/sitemap-services.xml</loc>
+  </sitemap>
+  <sitemap>
+    <loc>{{ url('/') }}/sitemap-jobs.xml</loc>
+  </sitemap>
+  <sitemap>
+    <loc>{{ url('/') }}/sitemap-teams.xml</loc>
+  </sitemap>
+  <sitemap>
+    <loc>{{ url('/') }}/sitemap-university-courses.xml</loc>
+  </sitemap>
 </sitemapindex>

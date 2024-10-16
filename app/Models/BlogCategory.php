@@ -7,5 +7,9 @@ use Illuminate\Database\Eloquent\Model;
 
 class BlogCategory extends Model
 {
-    use HasFactory;
+  use HasFactory;
+  public function blogs()
+  {
+    return $this->hasMany(Blog::class, 'category_id', 'id');
+  }
 }

@@ -9,37 +9,49 @@
     <priority>1</priority>
   </url>
   <url>
-    <loc>{{ url('about-us') }}</loc>
+    <loc>{{ url('about') }}</loc>
     <lastmod>{{ date('Y-m-d') }}</lastmod>
     <changefreq>always</changefreq>
     <priority>1</priority>
   </url>
   <url>
-    <loc>{{ url('what-make-us-different') }}</loc>
+    <loc>{{ url('contact') }}</loc>
     <lastmod>{{ date('Y-m-d') }}</lastmod>
     <changefreq>always</changefreq>
     <priority>1</priority>
   </url>
   <url>
-    <loc>{{ url('testimonials') }}</loc>
+    <loc>{{ url('terms-conditions') }}</loc>
     <lastmod>{{ date('Y-m-d') }}</lastmod>
     <changefreq>always</changefreq>
     <priority>1</priority>
   </url>
   <url>
-    <loc>{{ url('videos') }}</loc>
+    <loc>{{ url('privacy-policy') }}</loc>
     <lastmod>{{ date('Y-m-d') }}</lastmod>
     <changefreq>always</changefreq>
     <priority>1</priority>
   </url>
   <url>
-    <loc>{{ url('patient-videos') }}</loc>
+    <loc>{{ url('faqs') }}</loc>
     <lastmod>{{ date('Y-m-d') }}</lastmod>
     <changefreq>always</changefreq>
     <priority>1</priority>
   </url>
   <url>
-    <loc>{{ url('product-videos') }}</loc>
+    <loc>{{ url('cities') }}</loc>
+    <lastmod>{{ date('Y-m-d') }}</lastmod>
+    <changefreq>always</changefreq>
+    <priority>1</priority>
+  </url>
+  <url>
+    <loc>{{ url('compare') }}</loc>
+    <lastmod>{{ date('Y-m-d') }}</lastmod>
+    <changefreq>always</changefreq>
+    <priority>1</priority>
+  </url>
+  <url>
+    <loc>{{ url('team') }}</loc>
     <lastmod>{{ date('Y-m-d') }}</lastmod>
     <changefreq>always</changefreq>
     <priority>1</priority>
@@ -51,13 +63,25 @@
     <priority>1</priority>
   </url>
   <url>
-    <loc>{{ url('enquiry') }}</loc>
+    <loc>{{ url('student-services') }}</loc>
     <lastmod>{{ date('Y-m-d') }}</lastmod>
     <changefreq>always</changefreq>
     <priority>1</priority>
   </url>
   <url>
-    <loc>{{ url('contact-us') }}</loc>
+    <loc>{{ url('franchise-services') }}</loc>
+    <lastmod>{{ date('Y-m-d') }}</lastmod>
+    <changefreq>always</changefreq>
+    <priority>1</priority>
+  </url>
+  <url>
+    <loc>{{ url('partner-services') }}</loc>
+    <lastmod>{{ date('Y-m-d') }}</lastmod>
+    <changefreq>always</changefreq>
+    <priority>1</priority>
+  </url>
+  <url>
+    <loc>{{ url('universities-services') }}</loc>
     <lastmod>{{ date('Y-m-d') }}</lastmod>
     <changefreq>always</changefreq>
     <priority>1</priority>
