@@ -7,6 +7,7 @@ use App\Models\Blog;
 use App\Models\BlogCategory;
 use App\Models\Destination;
 use App\Models\Exam;
+use App\Models\ExamTab;
 use App\Models\JobPage;
 use App\Models\Service;
 use App\Models\University;
@@ -58,8 +59,8 @@ class SitemapController extends Controller
   public function exam(Request $request)
   {
     $utf = '<?xml version="1.0" encoding="UTF-8"?>';
-    $exams = Exam::where('status', 1)->get();
-    $data = compact('utf', 'exams');
+    $rows = ExamTab::all();
+    $data = compact('utf', 'rows');
     return response()->view('sm.exam', $data)->header('Content-Type', 'application/xml; charset=utf-8');
   }
 
