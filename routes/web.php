@@ -667,6 +667,7 @@ Route::get('sitemap-services.xml', [SitemapController::class, 'services']);
 Route::get('sitemap-jobs.xml', [SitemapController::class, 'jobs']);
 Route::get('sitemap-teams.xml', [SitemapController::class, 'teams']);
 Route::get('sitemap-university-courses.xml', [SitemapController::class, 'universityCourses']);
+Route::get('sitemap-university-list.xml', [SitemapController::class, 'universityList']);
 Route::get('sitemap-university-scholarships.xml', [SitemapController::class, 'universityScholarships']);
 
 /* BOOK DEMO FORM */
@@ -733,7 +734,6 @@ $destinationsUniversities = University::whereHas('getPrograms', function ($query
 foreach ($destinationsUniversities as $row) {
   Route::get('/' . $row->getDestination->destination_slug . '/universities/', [UniversityProgramListFc::class, 'index']);
   Route::get('/' . $row->getDestination->destination_slug . '/' . $row->getDestination->destination_slug . '-universities/', [UniversityProgramListFc::class, 'index']);
-
   Route::get('/' . $row->getDestination->destination_slug . '/{filter}', [UniversityProgramListFc::class, 'filterUniversity']);
 }
 Route::prefix('/course-list')->group(function () {

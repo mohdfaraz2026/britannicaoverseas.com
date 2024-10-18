@@ -106,6 +106,17 @@ class SitemapController extends Controller
     $data = compact('utf', 'programs', 'universities');
     return response()->view('sm.universityCourses', $data)->header('Content-Type', 'application/xml; charset=utf-8');
   }
+  public function universityList()
+  {
+    $utf = '<?xml version="1.0" encoding="UTF-8"?>';
+    $destinationsUniversities = University::whereHas('getPrograms', function ($query) {
+      $query->whereExists(function ($subQuery) {
+        $subQuery->select('id')->from('university_programs')->whereColumn('university_id', 'universities.id');
+      });
+    })->where('status', 1)->select('destination_id')->groupBy('destination_id')->get();
+    $data = compact('utf', 'destinationsUniversities');
+    return response()->view('sm.university-list', $data)->header('Content-Type', 'application/xml; charset=utf-8');
+  }
 
   // public function universityScholarships()
   // {

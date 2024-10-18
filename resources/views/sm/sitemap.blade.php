@@ -30,4 +30,7 @@
   <sitemap>
     <loc>{{ url('/') }}/sitemap-university-courses.xml</loc>
   </sitemap>
+  <sitemap>
+    <loc>{{ url('/') }}/sitemap-university-list.xml</loc>
+  </sitemap>
 </sitemapindex>
