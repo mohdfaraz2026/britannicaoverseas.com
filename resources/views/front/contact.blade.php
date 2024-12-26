@@ -198,7 +198,7 @@
                             <p class="card-text">#1 H, first floor, Vantage Plaza, L.B.Road & MG Road Junction,
                               Thiruvanmiyur-600 041</p>
                             <p class="cn-info-title theme-cl"><i class="ti-mobile mr-1 theme-cl"></i> Contact: <a
-                                href="tel:+919342914452">+91-9342-914-452</a></p>
+                                href="tel:+919818560331">+91-9818-560-331</a></p>
                             <p class="cn-info-title theme-cl"><i class="ti-email mr-1 theme-cl"></i> Email: <a
                                 href="mailto:info@britannicaoverseas.com">info@britannicaoverseas.com</a></p>
                           </div>
@@ -211,7 +211,7 @@
                             <h4 class="cn-info-title"><i class="ti-home mr-1 theme-cl"></i> Location:</h4>
                             <p class="card-text">2nd floor, opp. to Indian Bank, Bairagi Patteda, Tirupati 517501</p>
                             <p class="cn-info-title theme-cl"><i class="ti-mobile mr-1 theme-cl"></i> Contact: <a
-                                href="tel:+919342914454">+91-9342-914-454</a></p>
+                                href="tel:+919818560331">+91-9818-560-331</a></p>
                             <p class="cn-info-title theme-cl"><i class="ti-email mr-1 theme-cl"></i> Email: <a
                                 href="mailto:info@britannicaoverseas.com">info@britannicaoverseas.com</a></p>
                           </div>
