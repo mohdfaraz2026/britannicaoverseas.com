@@ -58,7 +58,7 @@
                   <div class="cn-info-content">
                     <h4 class="cn-info-title"><i class="ti-mobile mr-1 theme-cl"></i> Call Us</h4>
                     (+91) 9818560331<br>
-                    (+91) 9342914452
+                    (+91) 8448436700
                   </div>
                 </div>
 
@@ -261,7 +261,7 @@
                             <p class="card-text">8, Jalan Tun Sambanthan, Wilayah Persekutuan Kuala Lumpur Malaysia 50470
                             </p>
                             <p class="cn-info-title theme-cl"><i class="ti-mobile mr-1 theme-cl"></i> Contact: <a
-                                href="tel:+60104306704">+60 10-4306-704</a></p>
+                                href="tel:+601117784424">+60 111-77-844-24</a></p>
                             <p class="cn-info-title theme-cl"><i class="ti-email mr-1 theme-cl"></i> Email: <a
                                 href="mailto:info@britannicaoverseas.com">info@britannicaoverseas.com</a></p>
                           </div>
@@ -283,7 +283,7 @@
                             <p class="card-text">H-16, Road-09, Sector-01, (Flat-A5/B), Uttara, Dhaka, Bangladesh 1230
                             </p>
                             <p class="cn-info-title theme-cl"><i class="ti-mobile mr-1 theme-cl"></i> Contact: <a
-                                href="tel:+60104306704">+60 10-4306-704</a></p>
+                                href="tel:+601117784424">+60 111-77-844-24</a></p>
                             <p class="cn-info-title theme-cl"><i class="ti-email mr-1 theme-cl"></i> Email: <a
                                 href="mailto:info@britannicaoverseas.com">info@britannicaoverseas.com</a></p>
                           </div>
@@ -304,7 +304,7 @@
                             <h4 class="cn-info-title"><i class="ti-home mr-1 theme-cl"></i> Location:</h4>
                             <p class="card-text">#311, Garden Heights, Garden Town Lahore Pakistan 54000</p>
                             <p class="cn-info-title theme-cl"><i class="ti-mobile mr-1 theme-cl"></i> Contact: <a
-                                href="tel:+60104306704">+60 10-4306-704</a></p>
+                                href="tel:+601117784424">+60 111-77-844-24</a></p>
                             <p class="cn-info-title theme-cl"><i class="ti-email mr-1 theme-cl"></i> Email: <a
                                 href="mailto:info@britannicaoverseas.com">info@britannicaoverseas.com</a></p>
                           </div>
@@ -325,7 +325,7 @@
                             <h4 class="cn-info-title"><i class="ti-home mr-1 theme-cl"></i> Location:</h4>
                             <p class="card-text">------</p>
                             <p class="cn-info-title theme-cl"><i class="ti-mobile mr-1 theme-cl"></i> Contact: <a
-                                href="tel:+60104306704">+60 10-4306-704</a></p>
+                                href="tel:+601117784424">+60 111-77-844-24</a></p>
                             <p class="cn-info-title theme-cl"><i class="ti-email mr-1 theme-cl"></i> Email: <a
                                 href="mailto:info@britannicaoverseas.com">info@britannicaoverseas.com</a></p>
                           </div>
