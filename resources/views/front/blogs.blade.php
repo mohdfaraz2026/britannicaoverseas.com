@@ -45,8 +45,6 @@
                 <div class="cources_info_style3">
                   <ul>
                     <li><i class="ti-calendar mr-2"></i>{{ getFormattedDate($row->updated_at, 'd M, Y') }}</li>
-                    {{-- <li><i class="ti-eye mr-2"></i>55 Views</li>
-                <li><i class="ti-star text-warning mr-2"></i>4.7 Rating</li> --}}
                   </ul>
                 </div>
               </div>
