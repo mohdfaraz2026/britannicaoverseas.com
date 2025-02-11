@@ -774,15 +774,9 @@ Route::get('jobs/{page_slug}', [JobPageFc::class, 'detailPage'])->name('job.deta
 //   Route::get('/' . $row->page_slug, [JobPageFc::class, 'detailPage']);
 // }
 
-Route::get('exams', [ExamFc::class, 'index']);
-Route::get('exam/{exam_slug}/{tab_slug}', [ExamFc::class, 'examDetailPage']);
-
-Route::get('/articles', [BlogFc::class, 'index']);
-Route::get('/articles/{slug}', [BlogFc::class, 'blogByCategory']);
-$blogs = Blog::all();
-foreach ($blogs as $row) {
-  Route::get('{category}/' . $row->slug, [BlogFc::class, 'blogdetail']);
-}
+Route::get('/blog/', [BlogFc::class, 'index'])->name('blog');
+Route::get('blog/{category_slug}', [BlogFc::class, 'blogByCategory'])->name('blog.category');
+Route::get('blog/{category_slug}/{slug}', [BlogFc::class, 'blogdetail'])->name('blog.detail');
 
 // OLD CODE PLACE HERE
 

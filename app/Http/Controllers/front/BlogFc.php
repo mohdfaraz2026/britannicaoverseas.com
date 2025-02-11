@@ -17,9 +17,8 @@ class BlogFc extends Controller
     $data = compact('blogs');
     return view('front.blogs')->with($data);
   }
-  public function blogByCategory(Request $request)
+  public function blogByCategory($category_slug, Request $request)
   {
-    $category_slug = $request->segment(2);
     $category = BlogCategory::where('category_slug', $category_slug)->firstOrFail();
     $blogs = Blog::where('category_id', $category->id)->paginate(10)->withQueryString();
 
@@ -50,10 +49,10 @@ class BlogFc extends Controller
     $data = compact('category', 'blogs', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path');
     return view('front.blog-by-category')->with($data);
   }
-  public function blogdetail($category, Request $request)
+  public function blogdetail($category_slug, $slug, Request $request)
   {
-    $category = BlogCategory::where('category_slug', $category)->firstOrFail();
-    $slug = $request->segment(2);
+    $category = BlogCategory::where('category_slug', $category_slug)->firstOrFail();
+
     $blog = Blog::where('slug', $slug)->firstOrFail();
     $blogs = Blog::where('id', '!=', $blog->id)->limit(10)->get();
     $categories = BlogCategory::all();

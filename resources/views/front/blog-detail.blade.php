@@ -3,32 +3,42 @@
   @include('front.layouts.dynamic_page_meta_tag')
 @endpush
 @push('breadcrumb_schema')
-  <!-- breadcrumb schema Code -->
+  <!-- Breadcrumb Schema -->
   <script type="application/ld+json">
-    {
-      "@context": "https://schema.org/",
-      "@type": "BreadcrumbList",
-      "name": "{{ ucwords($meta_title) }}",
-      "description": "{{ $meta_description }}",
-      "itemListElement": [{
+  {
+    "@context": "https://schema.org/",
+    "@type": "BreadcrumbList",
+    "name": "{{ ucwords($meta_title) }}",
+    "description": "{{ $meta_description }}",
+    "itemListElement": [
+      {
         "@type": "ListItem",
         "position": 1,
         "name": "Home",
-        "item": "{{ url('/') }}"
-      }, {
+        "item": "{{ url('/') }}/"
+      },
+      {
         "@type": "ListItem",
         "position": 2,
-        "name": "Articles",
-        "item": "{{ url('articles') }}"
-      }, {
+        "name": "Blog",
+        "item": "{{ url('blog') }}/"
+      },
+      {
         "@type": "ListItem",
         "position": 3,
-        "name": "{{ $blog->title }}",
-        "item": "{{ url()->current() }}"
-      }]
-    }
+        "name": "{{ $blog->getCategory->cate_name }}",
+        "item": "{{ url('blog/'.$blog->getCategory->slug) }}/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "{{ ucfirst($blog->headline) }}",
+        "item": "{{ url()->current() }}/"
+      }
+    ]
+  }
   </script>
-  <!-- breadcrumb schema Code End -->
+  <!-- Breadcrumb Schema End -->
   <!-- webpage schema Code Destinations -->
   <script type="application/ld+json">
     {
@@ -61,6 +71,12 @@
       "image": { "@type": "ImageObject", "url": "<?= asset($og_image_path) ?>" }
     }
   </script>
+  <style>
+    .child-heading {
+      margin-left: 30px;
+      /* Adjust the value to set the desired indentation */
+    }
+  </style>
 @endpush
 @section('main-section')
   <!-- Breadcrumb -->
@@ -72,12 +88,12 @@
           <div class="ed_detail_wrap light">
             <ul class="cources_facts_list">
               <li class="facts-1"><a href="{{ url('/') }}">Home</a></li>
-              <li class="facts-1"><a href="{{ url('articles') }}">Articles</a></li>
+              <li class="facts-1"><a href="{{ route('blog') }}">Blog</a></li>
+              <li class="facts-1"><a
+                  href="{{ route('blog.category', ['category_slug' => $blog->getCategory->category_slug]) }}">{{ $blog->getCategory->category_name }}</a>
+              </li>
               <li class="facts-1">{{ $blog->title }}</li>
             </ul>
-            <div class="ed_header_caption mb-0">
-              <h1 class="ed_title mb-0">{{ $blog->title }}</h1>
-            </div>
           </div>
         </div>
       </div>
@@ -93,160 +109,122 @@
         <div class="col-lg-8 col-md-12 col-sm-12 col-12">
           <div class="article_detail_wrapss single_article_wrap format-standard">
             <div class="article_body_wrap">
-              <div class="article_featured_image">
-                <img class="img-fluid w-100" src="{{ asset($blog->thumbnail_path) }}" alt="{{ $blog->title }}">
-              </div>
-              <div class="article_top_info">
-                <ul class="article_middle_info">
-                  @if ($blog->user_id != null)
+              <h2 class="post-title">{{ $blog->title }}</h2>
+              @if ($blog->thumbnail_path != null)
+                <div class="article_featured_image">
+                  <img class="img-fluid w-100" src="{{ asset($blog->thumbnail_path) }}" alt="{{ $blog->title }}">
+                </div>
+              @endif
+              @if ($blog->user_id != null)
+                <div class="article_top_info">
+                  <ul class="article_middle_info">
                     <li>
                       <a href="javascript:void()">
                         <span class="icons"><i class="ti-user"></i></span>
                         by {{ $blog->getUser->name }}
                       </a>
                     </li>
-                  @endif
-                  {{-- <li><a href="#"><span class="icons"><i class="ti-comment-alt"></i></span>45 Comments</a></li> --}}
-                </ul>
-              </div>
-              <h2 class="post-title">{{ $blog->title }}</h2>
+                  </ul>
+                </div>
+              @endif
+              @if ($blog->contents->count() > 0)
+                {{-- TABLE OF CONTENT START HERE --}}
+                <div class="card">
+                  <div class="card-header">
+                    <h3>Table of Content</h3>
+                  </div>
+                  <div class="card-body pl-4 pr-4 bg-light">
+                    <div class="table-of-content">
+                      <div class="top-level">
+                        @php
+                          $mh = 1;
+                        @endphp
+                        @foreach ($blog->parentContents as $row)
+                          <span class="main-heading">
+                            <a href="#{{ $row->slug }}"><b>{{ $mh }}. {{ $row->title }}</b></a><br>
+                            @if ($row->childContents->count() > 0)
+                              <div class="child-heading">
+                                @php
+                                  $sh = 1;
+                                @endphp
+                                @foreach ($row->childContents as $child)
+                                  <span>
+                                    <a href="#{{ $child->slug }}">
+                                      {{ $mh }}.{{ $sh }} {{ $child->title }}
+                                    </a>
+                                  </span> <br>
+                                  @php $sh++; @endphp
+                                @endforeach
+                              </div>
+                            @endif
+                          </span>
+                          @php $mh++; @endphp
+                        @endforeach
+                        @if ($blog->faqs->count() > 0)
+                          <span class="main-heading"><a href="#faqs"><b>{{ $mh }}. Faqs</b></a></span>
+                        @endif
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <hr>
+                {{-- TABLE OF CONTENT END HERE --}}
+                @php
+                  $cmh = 1;
+                @endphp
+                @foreach ($blog->parentContents as $row)
+                  {{-- Main CONTENT START HERE --}}
+                  <div class="ps-document">
+                    <h2 id="{{ $row->slug }}">{{ $row->title }}</h2>
+                    <p>{!! $row->description !!}</p>
 
+                    @if ($row->childContents->count() > 0)
+                      @php
+                        $csh = 1;
+                      @endphp
+                      @foreach ($row->childContents as $child)
+                        {{-- CHILD CONTENT START HERE --}}
+                        <h2 id="{{ $child->slug }}">{{ $csh }}. {{ $child->title }}</h2>
+                        <p>{!! $child->description !!}</p>
+                        {{-- CHILD CONTENT END HERE --}}
+                        @php $csh++; @endphp
+                      @endforeach
+                    @endif
+                  </div>
+                  {{-- Main CONTENT end HERE --}}
+                  @php $cmh++; @endphp
+                @endforeach
+              @endif
               {!! $blog->description !!}
             </div>
           </div>
-          <!-- Blog Comment -->
-          {{-- <div class="article_detail_wrapss single_article_wrap format-standard">
-          <div class="comment-area">
-            <div class="all-comments">
-              <h3 class="comments-title">05 Comments</h3>
-              <div class="comment-list">
-                <ul>
-                  <li class="article_comments_wrap">
-                    <article>
-                      <div class="article_comments_thumb"><img data-src="{{ url('front/') }}/assets/img/user-1.jpg" alt="">
-                      </div>
-                      <div class="comment-details">
-                        <div class="comment-meta">
-                          <div class="comment-left-meta">
-                            <h4 class="author-name">Rosalina Kelian <span class="selected"><i
-                                  class="fas fa-bookmark"></i></span></h4>
-                            <div class="comment-date">19th May 2018</div>
-                          </div>
-                          <div class="comment-reply">
-                            <a href="#" class="reply"><span class="icona"><i class="ti-back-left"></i></span> Reply</a>
-                          </div>
-                        </div>
-                        <div class="comment-text">
-                          <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit
-                            anim laborumab.
-                            perspiciatis unde omnis iste natus error.
-                          </p>
-                        </div>
-                      </div>
-                    </article>
-                    <ul class="children">
-                      <li class="article_comments_wrap">
-                        <article>
-                          <div class="article_comments_thumb"><img data-src="{{ url('front/') }}/assets/img/user-2.jpg"
-                              alt=""></div>
-                          <div class="comment-details">
-                            <div class="comment-meta">
-                              <div class="comment-left-meta">
-                                <h4 class="author-name">Rosalina Kelian</h4>
-                                <div class="comment-date">19th May 2018</div>
-                              </div>
-                              <div class="comment-reply">
-                                <a href="#" class="reply"><span class="icons"><i class="ti-back-left"></i></span>
-                                  Reply</a>
-                              </div>
-                            </div>
-                            <div class="comment-text">
-                              <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt
-                                mollit anim laborumab.
-                                perspiciatis unde omnis iste natus error.
-                              </p>
-                            </div>
-                          </div>
-                        </article>
-                        <ul class="children">
-                          <li class="article_comments_wrap">
-                            <article>
-                              <div class="article_comments_thumb"><img data-src="{{ url('front/') }}/assets/img/user-4.jpg"
-                                  alt=""></div>
-                              <div class="comment-details">
-                                <div class="comment-meta">
-                                  <div class="comment-left-meta">
-                                    <h4 class="author-name">Rosalina Kelian</h4>
-                                    <div class="comment-date">19th May 2018</div>
-                                  </div>
-                                  <div class="comment-reply">
-                                    <a href="#" class="reply"><span class="icons"><i class="ti-back-left"></i></span>
-                                      Reply</a>
-                                  </div>
-                                </div>
-                                <div class="comment-text">
-                                  <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt
-                                    mollit anim laborumab.
-                                    perspiciatis unde omnis iste natus error.
-                                  </p>
-                                </div>
-                              </div>
-                            </article>
-                          </li>
-                        </ul>
-                      </li>
-                    </ul>
-                  </li>
-                  <li class="article_comments_wrap">
-                    <article>
-                      <div class="article_comments_thumb"><img data-src="{{ url('front/') }}/assets/img/user-5.jpg" alt="">
-                      </div>
-                      <div class="comment-details">
-                        <div class="comment-meta">
-                          <div class="comment-left-meta">
-                            <h4 class="author-name">Rosalina Kelian</h4>
-                            <div class="comment-date">19th May 2018</div>
-                          </div>
-                          <div class="comment-reply">
-                            <a href="#" class="reply"><span class="icons"><i class="ti-back-left"></i></span> Reply</a>
-                          </div>
-                        </div>
-                        <div class="comment-text">
-                          <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit
-                            anim laborumab.
-                            perspiciatis unde omnis iste natus error.
-                          </p>
-                        </div>
-                      </div>
-                    </article>
-                  </li>
-                </ul>
-              </div>
-            </div>
-            <div class="comment-box submit-form">
-              <h3 class="reply-title">Post Comment</h3>
-              <div class="comment-form">
-                <form action="#">
-                  <div class="row">
-                    <div class="col-lg-6 col-md-6 col-sm-12">
-                      <div class="form-group"><input type="text" class="form-control" placeholder="Your Name"></div>
-                    </div>
-                    <div class="col-lg-6 col-md-6 col-sm-12">
-                      <div class="form-group"><input type="text" class="form-control" placeholder="Your Email"></div>
-                    </div>
-                    <div class="col-lg-12 col-md-12 col-sm-12">
-                      <div class="form-group"><textarea name="comment" class="form-control" cols="30" rows="6"
-                          placeholder="Type your comments...."></textarea></div>
-                    </div>
-                    <div class="col-lg-12 col-md-12 col-sm-12">
-                      <div class="form-group"><a href="#" class="btn search-btn">Submit Now</a></div>
+
+          @if ($blog->faqs->count() > 0)
+            <div class="accordion faq-accordian " id="accordionExample">
+              <h2 id="faqs">FAQ </h2>
+              @foreach ($blog->faqs as $row)
+                <div class="card">
+                  <div class="card-header" id="headingTwo{{ $row->id }}">
+                    <h5 class="mb-0">
+                      <button class="btn btn-link collapsed w-100 d-flex align-items-center justify-content-between"
+                        type="button" data-toggle="collapse" data-target="#collapseTwo{{ $row->id }}"
+                        aria-expanded="false" aria-controls="collapseTwo{{ $row->id }}">
+                        {{ $row->question }}
+                        {{-- <img src="/front/img/down.png" class="img-down" alt=""> --}}
+                        <i style="font-size:24px" class="fa">&#xf107;</i>
+                      </button>
+                    </h5>
+                  </div>
+                  <div id="collapseTwo{{ $row->id }}" class="collapse"
+                    aria-labelledby="headingTwo{{ $row->id }}" data-parent="#accordionExample">
+                    <div class="card-body">
+                      {!! $row->answer !!}
                     </div>
                   </div>
-                </form>
-              </div>
+                </div>
+              @endforeach
             </div>
-          </div>
-        </div> --}}
+          @endif
         </div>
         <!-- Single blog Grid -->
         <div class="col-lg-4 col-md-12 col-sm-12 col-12">
@@ -256,7 +234,9 @@
             <h4 class="title">Categories</h4>
             <ul>
               @foreach ($categories as $row)
-                <li><a href="{{ url('articles/' . $row->category_slug) }}">{{ $row->category_name }} </a></li>
+                <li><a
+                    href="{{ route('blog.category', ['category_slug' => $row->category_slug]) }}">{{ $row->category_name }}
+                  </a></li>
               @endforeach
             </ul>
           </div>
@@ -271,7 +251,7 @@
                       class=""></span>
                   <span class="right">
                     <a class="feed-title"
-                      href="{{ url($row->getCategory->category_slug . '/' . $row->slug) }}">{{ $row->title }}</a>
+                      href="{{ route('blog.detail', ['category_slug' => $row->getCategory->category_slug, 'slug' => $row->slug]) }}">{{ $row->title }}</a>
                     <span class="post-date"><i
                         class="ti-calendar"></i>{{ getFormattedDate($row->created_at, 'd M, Y') }}</span>
                   </span>

@@ -13,11 +13,8 @@
           <div class="ed_detail_wrap light">
             <ul class="cources_facts_list">
               <li class="facts-1"><a href="{{ url('/') }}">Home</a></li>
-              <li class="facts-1">All Articles</li>
+              <li class="facts-1">Blog</li>
             </ul>
-            <div class="ed_header_caption mb-0">
-              <h1 class="ed_title mb-0">All Articles</h1>
-            </div>
           </div>
         </div>
       </div>
@@ -33,14 +30,16 @@
             <div class="singles_items p-0">
               <div class="education_block_grid style_2">
                 <div class="education_block_thumb n-shadow">
-                  <a href="{{ url($row->getCategory->category_slug . '/' . $row->slug) }}">
+                  <a
+                    href="{{ route('blog.detail', ['category_slug' => $row->getCategory->category_slug, 'slug' => $row->slug]) }}">
                     <img data-src="{{ asset($row->thumbnail_path) }}" class="img-fluid" alt="{{ $row->title }}">
                   </a>
                   <div class="cources_price">{{ $row->getCategory->category_name }}</div>
                 </div>
                 <div class="education_block_body">
                   <h4 class="bl-title">
-                    <a href="{{ url($row->getCategory->category_slug . '/' . $row->slug) }}">{{ $row->title }}</a>
+                    <a
+                      href="{{ route('blog.detail', ['category_slug' => $row->getCategory->category_slug, 'slug' => $row->slug]) }}">{{ $row->title }}</a>
                   </h4>
                 </div>
                 <div class="cources_info_style3">

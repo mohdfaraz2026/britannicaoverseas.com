@@ -134,7 +134,7 @@
         </div>
 
         <div class="row justify-content-center">
-          <a href="{{ url('articles') }}" class="btn btn-modern float-none">View all Articals<span><i
+          <a href="{{ route('blog') }}" class="btn btn-modern float-none">View all Articals<span><i
                 class="ti-arrow-right"></i></span></a>
         </div>
 
