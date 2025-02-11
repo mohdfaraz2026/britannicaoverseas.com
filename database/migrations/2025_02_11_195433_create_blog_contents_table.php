@@ -16,6 +16,7 @@ return new class extends Migration
     Schema::create('blog_contents', function (Blueprint $table) {
       $table->id();
       $table->string('title');
+      $table->string('slug');
       $table->longText('description');
       $table->text('image_path');
       $table->integer('position')->default(1);
