@@ -19,11 +19,11 @@ class JobPageFc extends Controller
     $data = compact('jobs', 'exams');
     return view('front.jobs')->with($data);
   }
-  public function detailPage(Request $request)
+  public function detailPage(Request $request, $page_slug)
   {
     $testimonials = Testimonial::limit(10)->where('page', 'jobs')->get();
-    $slug = $request->segment(1);
-    $row = JobPage::where('page_slug', $slug)->first();
+    $slug = $page_slug;
+    $row = JobPage::where('page_slug', $slug)->firstOrFail();
     $curJob = $row->page_name;
     $exams = Exam::where(['status' => 1])->limit(6)->get();
     $jobs = JobPage::where(['status' => 1])->where('page_slug', '!=', $slug)->get();

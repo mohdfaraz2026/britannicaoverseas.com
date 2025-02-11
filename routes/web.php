@@ -741,17 +741,19 @@ Route::prefix('/course-list')->group(function () {
   Route::get('/remove-all-filter', [UniversityProgramListFc::class, 'removeAllFilter']);
 });
 
-Route::get('services', [ServiceFc::class, 'index']);
-$services = Service::where(['status' => 1])->get();
-foreach ($services as $row) {
-  Route::get('/' . $row->slug, [ServiceFc::class, 'serviceDetail']);
-}
+Route::get('services', [ServiceFc::class, 'index'])->name('services');
+Route::get('services/{service_slug}', [ServiceFc::class, 'serviceDetail'])->name('service.detail');
+// $services = Service::where(['status' => 1])->get();
+// foreach ($services as $row) {
+//   Route::get('/' . $row->slug, [ServiceFc::class, 'serviceDetail']);
+// }
 
-Route::get('jobs', [JobPageFc::class, 'index']);
-$jobpages = JobPage::where(['status' => 1])->get();
-foreach ($jobpages as $row) {
-  Route::get('/' . $row->page_slug, [JobPageFc::class, 'detailPage']);
-}
+Route::get('jobs', [JobPageFc::class, 'index'])->name('jobs');
+Route::get('jobs/{page_slug}', [JobPageFc::class, 'detailPage'])->name('job.detail');
+// $jobpages = JobPage::where(['status' => 1])->get();
+// foreach ($jobpages as $row) {
+//   Route::get('/' . $row->page_slug, [JobPageFc::class, 'detailPage']);
+// }
 
 Route::get('exams', [ExamFc::class, 'index']);
 Route::get('exam/{exam_slug}/{tab_slug}', [ExamFc::class, 'examDetailPage']);

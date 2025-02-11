@@ -142,27 +142,13 @@
         </div>
 
         <div class="col-lg-4 col-md-4">
-          @if ($exams->count() > 0)
-            <div class="single_widgets widget_category new-page-heading">
-              <h5 class="title"><span>Important</span> Exams</h5>
-              <ul>
-                @foreach ($exams as $row)
-                  <li>
-                    <a href="{{ url('exam/' . $row->exam_slug . '/overview') }}">
-                      {{ $row->exam_name }}<span><i class="ti-arrow-right"></i></span>
-                    </a>
-                  </li>
-                @endforeach
-              </ul>
-            </div>
-          @endif
           @if ($jobs->count() > 0)
             <div class="single_widgets widget_category new-page-heading">
               <h5 class="title"><span>Other</span> Jobs</h5>
               <ul>
                 @foreach ($jobs as $row)
                   <li>
-                    <a href="{{ url($row->page_slug) }}">
+                    <a href="{{ route('job.detail', ['page_slug' => $row->page_slug]) }}">
                       {{ $row->page_name }}<span><i class="ti-arrow-right"></i></span>
                     </a>
                   </li>
@@ -276,6 +262,21 @@
 
             </div>
           </div>
+          @if ($exams->count() > 0)
+            <div class="single_widgets widget_category new-page-heading">
+              <h5 class="title"><span>Important</span> Exams</h5>
+              <ul>
+                @foreach ($exams as $row)
+                  <li>
+                    <a href="{{ url('exam/' . $row->exam_slug . '/overview') }}">
+                      {{ $row->exam_name }}<span><i class="ti-arrow-right"></i></span>
+                    </a>
+                  </li>
+                @endforeach
+              </ul>
+            </div>
+          @endif
+
         </div>
 
       </div>

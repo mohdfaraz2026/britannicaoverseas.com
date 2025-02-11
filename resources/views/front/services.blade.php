@@ -12,7 +12,7 @@
           <div class="ed_detail_wrap light">
             <ul class="cources_facts_list">
               <li class="facts-1"><a href="{{ url('/') }}">Home</a></li>
-              <li class="facts-1"><a href="{{ url('/services/') }}">Services</a></li>
+              <li class="facts-1"><a href="{{ route('services') }}">Services</a></li>
             </ul>
             <div class="ed_header_caption mb-0">
               <h1 class="ed_title mb-0">Services</h1>
@@ -34,11 +34,14 @@
                 <img data-src="{{ asset($row->thumbnail_path) }}" class="img-fluid" alt="{{ $row->title }}">
               </div>
               <div class="education_block_body">
-                <h4 class="bl-title"><a href="{{ url($row->slug) }}">{{ $row->title }}</a></h4>
+                <h4 class="bl-title"><a
+                    href="{{ route('service.detail', ['service_slug' => $row->slug]) }}">{{ $row->title }}</a></h4>
                 <p class="mb-2">{{ $row->shortnote }}</p>
               </div>
               <div class="education_block_footer align-items-center p-3">
-                <div class="education_block_author"><a href="{{ url($row->slug) }}" class="card-btn">Read More</a></div>
+                <div class="education_block_author"><a
+                    href="{{ route('service.detail', ['service_slug' => $row->slug]) }}" class="card-btn">Read More</a>
+                </div>
               </div>
             </div>
           </div>

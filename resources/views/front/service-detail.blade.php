@@ -119,7 +119,8 @@
             <h4 class="title">Related Services</h4>
             <ul>
               @foreach ($services as $ser)
-                <li><a href="{{ url($ser->slug) }}">{{ $ser->title }}<span><i class="ti-arrow-right"></i></span></a>
+                <li><a href="{{ route('service.detail', ['service_slug' => $ser->slug]) }}">{{ $ser->title }}<span><i
+                        class="ti-arrow-right"></i></span></a>
                 </li>
               @endforeach
             </ul>

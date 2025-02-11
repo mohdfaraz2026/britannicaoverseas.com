@@ -19,10 +19,10 @@ class ServiceFc extends Controller
     $data = compact('services', 'destinations');
     return view('front.services')->with($data);
   }
-  public function serviceDetail(Request $request)
+  public function serviceDetail(Request $request, $service_slug)
   {
-    $slug = $request->segment(1);
-    $row = Service::where('slug', $slug)->first();
+    $slug = $service_slug;
+    $row = Service::where('slug', $slug)->firstOrFail();
     $services = Service::where(['status' => 1])->where('slug', '!=', $slug)->get();
     $servicecontent = ServiceContent::where(['service_id' => $row->id])->get();
     $destinations = Destination::where(['status' => 1])->limit(10)->get();

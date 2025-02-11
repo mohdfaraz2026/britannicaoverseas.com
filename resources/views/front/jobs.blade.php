@@ -34,11 +34,12 @@
                 <img data-src="{{ asset($row->thumbnail_path) }}" class="img-fluid" alt="{{ $row->title }}">
               </div>
               <div class="education_block_body">
-                <h4 class="bl-title"><a href="{{ url($row->page_slug) }}">{{ $row->page_name }}</a></h4>
-                {{-- <p class="mb-2">{{ $row->shortnote }}</p> --}}
+                <h4 class="bl-title"><a
+                    href="{{ route('job.detail', ['page_slug' => $row->page_slug]) }}">{{ $row->page_name }}</a></h4>
               </div>
               <div class="education_block_footer align-items-center p-3">
-                <div class="education_block_author"><a href="{{ url($row->page_slug) }}" class="card-btn">Read More</a>
+                <div class="education_block_author"><a href="{{ route('job.detail', ['page_slug' => $row->page_slug]) }}"
+                    class="card-btn">Read More</a>
                 </div>
               </div>
             </div>

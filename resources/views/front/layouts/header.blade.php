@@ -98,44 +98,9 @@
                 <li class="login_click light"><a href="{{ url('/student/profile/') }}">Profile</a></li>
               @else
                 <li class="login_click light"><a href="{{ url('/') }}/sign-in">Login</a></li>
-                <!--<li class="login_click theme-bg"><a href="{{ url('/') }}/sign-up">Sign up</a></li>-->
               @endif
             </ul>
             <ul class="nav-menu align-to-right">
-
-              {{-- <li class="mega-dropdown"><a href="#">Courses<span class="submenu-indicator"></span></a>
-                <ul class="nav-dropdown nav-submenu mega-dropdown-menu">
-                  <div class="row">
-                    <div class="col-md-4">
-                      <ul>
-                        <li><a href="#"><i class="ti-arrow-right"></i> MBA</a></li>
-                        <li><a href="#"><i class="ti-arrow-right"></i> Management</a></li>
-                        <li><a href="#"><i class="ti-arrow-right"></i> Data Science</a></li>
-                        <li><a href="#"><i class="ti-arrow-right"></i> Business Analytics</a></li>
-                        <li><a href="#"><i class="ti-arrow-right"></i> AI & Machine
-                            learning</a></li>
-                      </ul>
-                    </div>
-                    <div class="col-md-4">
-                      <ul>
-                        <li><a href="#"><i class="ti-arrow-right"></i> Computer Science</a></li>
-                        <li><a href="#"><i class="ti-arrow-right"></i> Information Technology</a></li>
-                        <li><a href="#"><i class="ti-arrow-right"></i> Cybersecurity</a></li>
-                        <li><a href="#"><i class="ti-arrow-right"></i> Accounting</a></li>
-                        <li><a href="#"><i class="ti-arrow-right"></i> Bachelors Management</a></li>
-                      </ul>
-                    </div>
-                    <div class="col-md-4">
-                      <ul>
-                        <li><a href="#"><i class="ti-arrow-right"></i> Bachelors Technology</a></li>
-                        <li><a href="#"><i class="ti-arrow-right"></i> Project Management</a></li>
-                        <li><a href="#"><i class="ti-arrow-right"></i> Marketing</a></li>
-                        <li><a href="#"><i class="ti-arrow-right"></i> Entreprenuership</a></li>
-                      </ul>
-                    </div>
-                  </div>
-                </ul>
-              </li> --}}
 
               <li class="mega-dropdown"><a href="#">Study Destination<span class="submenu-indicator"></span></a>
                 <ul class="nav-dropdown nav-submenu mega-dropdown-menu">
@@ -147,8 +112,8 @@
                               alt="Study in UK flag">Study in
                             UK</a></li>
                         <li><a href="{{ url('/') }}/canada"><img
-                              src="{{ url('front/') }}/assets/img/flags/canadaflag.svg"
-                              alt="Study in Canada flag">Study in
+                              src="{{ url('front/') }}/assets/img/flags/canadaflag.svg" alt="Study in Canada flag">Study
+                            in
                             Canada</a></li>
                         <li><a href="{{ url('/') }}/australia"><img
                               src="{{ url('front/') }}/assets/img/flags/australiaflag.svg"
@@ -211,42 +176,6 @@
                             Uzbekistan</a></li>
                       </ul>
                     </div>
-                    <!--<div class="col-md-2">-->
-                    <!--  <ul>-->
-                    <!--    <li><a href="{{ url('/') }}/iran"><img-->
-                    <!--          src="{{ url('front/') }}/assets/img/flags/iran-flag-icon.svg"-->
-                    <!--          alt="Study in Iran flag">Study-->
-                    <!--        in Iran</a></li>-->
-                    <!--    <li><a href="{{ url('/') }}/kazakhstan"><img-->
-                    <!--          src="{{ url('front/') }}/assets/img/flags/kazakhstan-flag-icon.svg" alt="Study in kazakhstan flag">Study in Kazakhstan</a></li>-->
-                    <!--    <li><a href="{{ url('/') }}/turkey"><img-->
-                    <!--          src="{{ url('front/') }}/assets/img/flags/turkey-flag-icon.svg" alt=" Study in Turkey flag">Study in-->
-                    <!--        Turkey</a></li>-->
-                    <!--    <li><a href="{{ url('/') }}/russia"><img-->
-                    <!--          src="{{ url('front/') }}/assets/img/flags/russia-flag-icon.svg" alt="Study in russia flag">Study in-->
-                    <!--        Russia</a></li>-->
-                    <!--    <li><a href="{{ url('/') }}/romania"><img-->
-                    <!--          src="{{ url('front/') }}/assets/img/flags/romania-flag-icon.svg" alt="Study in Romania flag">Study in Romania</a></li>                    -->
-                    <!--  </ul>-->
-                    <!--</div>-->
-                    <!--<div class="col-md-2">-->
-                    <!--  <ul>-->
-                    <!--    <li><a href="{{ url('/') }}/mauritius"><img-->
-                    <!--          src="{{ url('front/') }}/assets/img/flags/mauritius-flag-icon.svg"-->
-                    <!--          alt="Study in Mauritius flag">Study-->
-                    <!--        in Mauritius</a></li>-->
-                    <!--    <li><a href="{{ url('/') }}/france"><img-->
-                    <!--          src="{{ url('front/') }}/assets/img/flags/france-flag-icon.svg" alt="Study in France flag">Study in France</a></li>-->
-                    <!--    <li><a href="{{ url('/') }}/austria"><img-->
-                    <!--          src="{{ url('front/') }}/assets/img/flags/austria-flag-icon.svg" alt=" Study in austria flag">Study in-->
-                    <!--        Austria</a></li>-->
-                    <!--    <li><a href="{{ url('/') }}/bulgaria"><img-->
-                    <!--          src="{{ url('front/') }}/assets/img/flags/bulgaria-flag-icon.svg" alt="Study in bulgaria flag">Study in-->
-                    <!--        Bulgaria</a></li>-->
-                    <!--    <li><a href="{{ url('/') }}/greece"><img-->
-                    <!--          src="{{ url('front/') }}/assets/img/flags/greece-flag-icon.svg" alt="Study in greece flag">Study in Greece</a></li>                    -->
-                    <!--  </ul>-->
-                    <!--</div>-->
                   </div>
                 </ul>
               </li>
@@ -254,7 +183,7 @@
               <li><a href="{{ url('/') }}/cities">Universities</a></li>
               <li><a href="{{ url('/') }}/#">Study guide</a></li>
               <li><a href="{{ url('/') }}/exams">Exams</a></li>
-              <li><a href="{{ url('/') }}/services">Services</a></li>
+              <li><a href="{{ route('services') }}">Services</a></li>
             </ul>
           </div>
         </nav>
