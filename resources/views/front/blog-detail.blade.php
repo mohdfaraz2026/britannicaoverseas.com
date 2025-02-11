@@ -253,7 +253,7 @@
                     <a class="feed-title"
                       href="{{ route('blog.detail', ['category_slug' => $row->getCategory->category_slug, 'slug' => $row->slug]) }}">{{ $row->title }}</a>
                     <span class="post-date"><i
-                        class="ti-calendar"></i>{{ getFormattedDate($row->created_at, 'd M, Y') }}</span>
+                        class="ti-calendar"></i>{{ getFormattedDate($row->updated_at, 'd M, Y') }}</span>
                   </span>
                 </li>
               @endforeach
