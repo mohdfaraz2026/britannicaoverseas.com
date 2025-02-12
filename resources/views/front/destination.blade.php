@@ -542,7 +542,8 @@
                         <div class="singles_items">
                           <div class="education_block_grid style_2">
                             <div class="education_block_thumb n-shadow">
-                              <a href="{{ url($row->getCategory->category_slug . '/' . $row->slug) }}">
+                              <a
+                                href="{{ route('blog.detail', ['category_slug' => $row->getCategory->category_slug, 'slug' => $row->slug]) }}">
                                 <img data-src="{{ asset($row->thumbnail_path) }}" class="img-fluid"
                                   alt="{{ $row->title }}">
                               </a>
@@ -551,14 +552,13 @@
                             <div class="education_block_body">
                               <h4 class="bl-title">
                                 <a
-                                  href="{{ url($row->getCategory->category_slug . '/' . $row->slug) }}">{{ $row->title }}</a>
+                                  href="{{ route('blog.detail', ['category_slug' => $row->getCategory->category_slug, 'slug' => $row->slug]) }}">{{ $row->title }}</a>
                               </h4>
                             </div>
                             <div class="cources_info_style3">
                               <ul>
-                                <li><i class="ti-calendar mr-2"></i>24 Aug 22</li>
-                                {{-- <li><i class="ti-eye mr-2"></i>55 Views</li>
-                          <li><i class="ti-star text-warning mr-2"></i>4.7 Rating</li> --}}
+                                <li><i class="ti-calendar mr-2"></i>{{ getFormattedDate($row->updated_at, 'd M, Y') }}
+                                </li>
                               </ul>
                             </div>
                           </div>
