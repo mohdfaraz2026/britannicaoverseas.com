@@ -774,6 +774,9 @@ Route::get('jobs/{page_slug}', [JobPageFc::class, 'detailPage'])->name('job.deta
 //   Route::get('/' . $row->page_slug, [JobPageFc::class, 'detailPage']);
 // }
 
+Route::get('exams', [ExamFc::class, 'index']);
+Route::get('exam/{exam_slug}/{tab_slug}', [ExamFc::class, 'examDetailPage']);
+
 Route::get('/blog/', [BlogFc::class, 'index'])->name('blog');
 Route::get('blog/{category_slug}', [BlogFc::class, 'blogByCategory'])->name('blog.category');
 Route::get('blog/{category_slug}/{slug}', [BlogFc::class, 'blogdetail'])->name('blog.detail');
