@@ -699,14 +699,15 @@
                         <div class="singles_items">
                           <div class="education_block_grid style_2">
                             <div class="education_block_thumb n-shadow">
-                              <a href="{{ url($row->getCategory->category_slug . '/' . $row->slug) }}"><img
+                              <a
+                                href="{{ route('blog.detail', ['category_slug' => $row->getCategory->category_slug, 'slug' => $row->slug]) }}"><img
                                   data-src="{{ asset($row->thumbnail_path) }}" class="article-img"
                                   alt="{{ $row->title }}"></a>
                               <div class="cources_price">{{ $row->getCategory->category_name }}</div>
                             </div>
                             <div class="education_block_body">
                               <h4 class="bl-title"><a
-                                  href="{{ url($row->getCategory->category_slug . '/' . $row->slug) }}">{{ $row->title }}</a>
+                                  href="{{ route('blog.detail', ['category_slug' => $row->getCategory->category_slug, 'slug' => $row->slug]) }}">{{ $row->title }}</a>
                               </h4>
                             </div>
                             <div class="cources_info_style3">
