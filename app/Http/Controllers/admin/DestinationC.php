@@ -76,7 +76,7 @@ class DestinationC extends Controller
       }
     }
     $field->destination_name = $request['destination_name'];
-    $field->destination_slug = slugify($request['destination_name']);
+    $field->destination_slug = slugify($request['destination_slug']);
     $field->country = $request['country'];
     $field->author_id = $request['author_id'];
     $field->title = $request['title'];
@@ -134,7 +134,7 @@ class DestinationC extends Controller
       }
     }
     $field->destination_name = $request['destination_name'];
-    $field->destination_slug = slugify($request['destination_name']);
+    $field->destination_slug = slugify($request['destination_slug']);
     $field->country = $request['country'];
     $field->author_id = $request['author_id'];
     $field->title = $request['title'];

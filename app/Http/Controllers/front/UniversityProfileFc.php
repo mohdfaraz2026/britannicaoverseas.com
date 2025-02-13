@@ -4,6 +4,7 @@ namespace App\Http\Controllers\front;
 
 use App\Http\Controllers\Controller;
 use App\Models\DefaultOgImage;
+use App\Models\Destination;
 use App\Models\DynamicPageSeo;
 use App\Models\FeesAndDeadline;
 use App\Models\University;
@@ -15,10 +16,11 @@ use Illuminate\Http\Request;
 
 class UniversityProfileFc extends Controller
 {
-  public function index($university_slug, Request $request)
+  public function index($destination_slug, $university_slug, Request $request)
   {
-    $slug = $request->segment(1);
-    $university = University::where(['slug' => $slug])->where('status', '1')->firstOrFail();
+    $slug = $university_slug;
+    $checkDestination = Destination::where(['destination_slug' => $destination_slug])->where('status', '1')->firstOrFail();
+    $university = University::where('destination_id', $checkDestination->id)->where(['slug' => $slug])->where('status', '1')->firstOrFail();
     $overview = UniversityOverview::where(['university_id' => $university->id])->get();
     // if ($overview->count() == 0) {
     //   abort(404);
@@ -29,8 +31,8 @@ class UniversityProfileFc extends Controller
     $gallery = UniversityGallery::where(['university_id' => $university->id])->get();
     $video = UniversityVideoGallery::where(['university_id' => $university->id])->get();
     $feesandapp = FeesAndDeadline::where(['university_id' => $university->id])->get();
-    $trendingUniversity = University::active()->where(['destination_id' => $university->destination_id])->limit(10)->get();
 
+    $trendingUniversity = University::trending($university->destination_id)->get();
     $categories = UniversityProgram::groupBy('course_category_id')->where('university_id', $university->id)->get();
 
     $page_url = url()->current();

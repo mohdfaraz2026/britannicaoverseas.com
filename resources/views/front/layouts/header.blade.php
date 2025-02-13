@@ -180,8 +180,8 @@
                 </ul>
               </li>
 
-              <li><a href="{{ url('/') }}/cities">Universities</a></li>
-              <li><a href="{{ url('blog') }}">Blog</a></li>
+              <li><a href="{{ route('universities') }}">Universities</a></li>
+              <li><a href="{{ route('blog') }}">Blog</a></li>
               <li><a href="{{ url('/') }}/exams">Exams</a></li>
               <li><a href="{{ route('services') }}">Services</a></li>
             </ul>

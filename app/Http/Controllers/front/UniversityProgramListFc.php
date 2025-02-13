@@ -311,7 +311,7 @@ class UniversityProgramListFc extends Controller
       $city = slugify(session()->get('FilterState'));
       $main = $city . '-universities';
     } else {
-      $main = $request->destination_slug . '-universities';
+      $main = 'universities';
     }
     $url = $request->destination_slug . '/' . $main;
     return url($url);

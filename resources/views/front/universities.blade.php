@@ -75,8 +75,8 @@
           <div class="ed_detail_wrap light">
             <ul class="cources_facts_list">
               <li class="facts-1"><a href="{{ url('/') }}">Home</a></li>
-              <li class="facts-1"><a href="{{ url($destination->destination_slug) }}">Study In
-                  {{ $destination->destination_name }}</a></li>
+              <li class="facts-1"><a
+                  href="{{ url($destination->destination_slug) }}">{{ $destination->destination_name }}</a></li>
               @if (
                   (session()->has('FilterCategory') ||
                       session()->has('FilterSpecialization') ||
@@ -87,7 +87,7 @@
                     Universities</a></li>
                 <li class="facts-1">{{ $headTitle }}</li>
               @else
-                <li class="facts-1">{{ $destination->destination_name }} Universities</li>
+                <li class="facts-1"> Universities</li>
               @endif
             </ul>
             <div class="ed_header_caption mb-0">
@@ -112,7 +112,7 @@
               @foreach ($destinations as $row)
                 <option value="{{ $row->getDestination->destination_slug }}"
                   {{ $row->destination_id == $destination->id ? 'selected' : '' }}>
-                  {{ $row->getDestination->destination_name }}
+                  {{ $row->getDestination->country }}
                 </option>
               @endforeach
             </select>
@@ -221,7 +221,8 @@
                         <div class="dashboard_single_course_head">
                           <div class="dashboard_single_course_head_flex mt-0">
                             <h4 class="dashboard_course_title mb-1" style="font-size:20px">
-                              <a href="{{ url($row->getUniversity->slug) }}">
+                              <a
+                                href="{{ route('university.overview', ['destination_slug' => $row->getUniversity->getDestination->destination_slug, 'university_slug' => $row->getUniversity->slug]) }}">
                                 {{ $row->getUniversity->name }}
                               </a>
                             </h4>
@@ -257,7 +258,7 @@
                         <div class="row">
                           <div class="col-lg-8 col-md-8 col-sm-6">
                             <h6 style="display: inline-block">
-                              <a href="{{ url($row->getUniversity->slug . '/course/' . $row->program_slug) }}"
+                              <a href="{{ route('university.course.detail', ['destination_slug' => $row->getUniversity->getDestination->destination_slug, 'university_slug' => $row->getUniversity->slug, 'program_slug' => $row->program_slug]) }}"
                                 contenteditable="false" style="cursor: pointer;"><i
                                   class="fa fa-hand-point-right mr-1 theme-cl"></i> {{ $row->program_name }}</a>
                             </h6>
@@ -287,7 +288,8 @@
                           </div>
                           <div class="col-lg-5 col-md-5  mt-1">
                             @if ($row->getUniversity->getPrograms->count() > 0)
-                              <a href="{{ url($row->getUniversity->slug . '/courses') }}" class="new-rbtn">
+                              <a href="{{ route('university.courses', ['destination_slug' => $row->getUniversity->getDestination->destination_slug, 'university_slug' => $row->getUniversity->slug]) }}"
+                                class="new-rbtn">
                                 <i class="fa fa-graduation-cap"></i> All Programs
                               </a>
                             @endif
@@ -376,7 +378,7 @@
             url: "{{ url('course-list/remove-all-filter') }}",
             method: "GET",
             success: function(b) {
-              var redirectUrl = baseUrl + '/' + selectedCountry + '/' + selectedCountry + '-universities';
+              var redirectUrl = baseUrl + '/' + selectedCountry + '/' + 'universities';
               window.location.href = redirectUrl;
             }
           });
@@ -391,7 +393,7 @@
             url: "{{ url('course-list/remove-all-filter') }}",
             method: "GET",
             success: function(b) {
-              var redirectUrl = baseUrl + '/' + selectedCountry + '/' + selectedCountry + '-universities';
+              var redirectUrl = baseUrl + '/' + selectedCountry + '/' + 'universities';
               window.location.href = redirectUrl;
             }
           });
@@ -452,7 +454,7 @@
         method: "GET",
         success: function(b) {
           window.open(
-            "{{ url($destination->destination_slug . '/' . $destination->destination_slug . '-universities/') }}",
+            "{{ url($destination->destination_slug . '/' . 'universities/') }}",
             '_SELF');
         }
       })

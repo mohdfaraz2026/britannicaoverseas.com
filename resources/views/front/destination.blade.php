@@ -33,7 +33,7 @@
           <div class="ed_detail_wrap light">
             <ul class="cources_facts_list">
               <li class="facts-1"><a href="{{ url('/') }}">Home</a></li>
-              <li class="facts-1">Study in {{ $destination->country }}</li>
+              <li class="facts-1">{{ $destination->destination_name }}</li>
             </ul>
           </div>
         </div>

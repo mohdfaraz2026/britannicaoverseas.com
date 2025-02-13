@@ -52,7 +52,7 @@ class DestinationFc extends Controller
   public function index(Request $request)
   {
     $destination_slug = $request->segment(1);
-    $destinations = Destination::where(['status' => 1])->where('destination_slug', '!=', $destination_slug)->limit(10)->get();
+    $destinations = Destination::inRandomOrder()->where(['status' => 1])->where('destination_slug', '!=', $destination_slug)->limit(14)->get();
     $destination = Destination::where(['destination_slug' => $destination_slug])->firstOrFail();
 
     $destinationArticles = DestinationArticle::orderBy('id', 'desc')->where(['destination_id' => $destination->id])->limit(20)->get();

@@ -15,7 +15,7 @@
           <div class="ed_detail_wrap light">
             <ul class="cources_facts_list">
               <li class="facts-1"><a href="{{ url('/') }}">Home</a></li>
-              <li class="facts-1">All Universities</li>
+              <li class="facts-1">Universities</li>
             </ul>
             <div class="ed_header_caption mb-0">
               <h1 class="ed_title mb-0">Top Universities & Colleges for Study Abroad</h1>
@@ -68,12 +68,6 @@
                                         href="{{ url($row->getDestination->destination_slug . '/' . $state->state_slug . '-universities') }}">{{ $state->state }}</a>
                                     </li>
                                   @endforeach
-
-                                  {{-- @foreach ($statesAndCities[$row->destination_id]['cities'] as $city)
-                                    <li><a
-                                        href="{{ url($row->getDestination->destination_slug . '/' . $city->city_slug . '-universities') }}">{{ $city->city }}</a>
-                                    </li>
-                                  @endforeach --}}
                                 </ul>
                               </div>
                               <a href="{{ url($row->getDestination->destination_slug . '/universities') }}"

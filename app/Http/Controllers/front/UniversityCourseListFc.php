@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\CourseCategory;
 use App\Models\CourseSpecialization;
 use App\Models\DefaultOgImage;
+use App\Models\Destination;
 use App\Models\DynamicPageSeo;
 use App\Models\Level;
 use App\Models\Month;
@@ -16,11 +17,11 @@ use Illuminate\Http\Request;
 
 class UniversityCourseListFc extends Controller
 {
-  public function index($university_slug, Request $request)
+  public function index($destination_slug, $university_slug, Request $request)
   {
-    $university_slug = $request->segment(1);
-    $filter = $request->segment(2);
-    $university = University::where(['slug' => $university_slug])->firstOrFail();
+    $checkDestination = Destination::where(['destination_slug' => $destination_slug])->where('status', '1')->firstOrFail();
+    $filter = $request->segment(4);
+    $university = University::where('destination_id', $checkDestination->id)->where(['slug' => $university_slug])->where('status', '1')->firstOrFail();
     $checkPrograms = UniversityProgram::where(['university_id' => $university->id, 'status' => 1])->count();
     if ($checkPrograms == 0) {
       abort(404);
@@ -184,11 +185,13 @@ class UniversityCourseListFc extends Controller
     session()->forget('UCF_specialization');
     session()->forget('UCF_study_mode');
   }
-  public function programDetail($university_slug, $program_slug, Request $request)
+  public function programDetail($destination_slug, $university_slug, $program_slug, Request $request)
   {
-    $slug = $request->segment(1);
-    $university = University::where(['slug' => $slug])->firstOrFail();
-    $trendingUniversity = University::where(['destination_id' => $university->destination_id])->limit(10)->get();
+    $checkDestination = Destination::where(['destination_slug' => $destination_slug])->where('status', '1')->firstOrFail();
+    $slug = $university_slug;
+    $university = University::where('destination_id', $checkDestination->id)->where(['slug' => $slug])->where('status', '1')->firstOrFail();
+
+    $trendingUniversity = University::trending($university->destination_id)->get();
 
     $program_slug = $program_slug;
     $program = UniversityProgram::where(['university_id' => $university->id, 'program_slug' => $program_slug])->firstOrFail();

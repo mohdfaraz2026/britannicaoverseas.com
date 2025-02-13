@@ -53,6 +53,10 @@
                       :ft="$ft" :sd="$sd"></x-InputField>
                   </div>
                   <div class="col-md-3 col-sm-12 mb-3">
+                    <x-InputField type="text" label="Destination Slug" name="destination_slug" id="destination_slug"
+                      :ft="$ft" :sd="$sd"></x-InputField>
+                  </div>
+                  <div class="col-md-3 col-sm-12 mb-3">
                     <x-SelectField label="Country" name="country" id="country" savev="nicename" showv="nicename"
                       :list="$countries" :ft="$ft" :sd="$sd"></x-SelectField>
                   </div>
