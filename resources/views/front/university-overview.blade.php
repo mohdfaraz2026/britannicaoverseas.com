@@ -270,10 +270,11 @@
                                 </div>
 
                                 <div class="education_block_footer pl-3 pr-3">
-                                  <a href="{{ url($tu->slug) }}" class="card-btn mr-3" style="font-size:13px">View
+                                  <a href="{{ route('university.overview', ['destination_slug' => $tu->getDestination->destination_slug, 'university_slug' => $tu->slug]) }}"
+                                    class="card-btn mr-3" style="font-size:13px">View
                                     detials</a>
-                                  <a href="{{ url($tu->slug . '/courses') }}" class="card-btn"
-                                    style="font-size:13px">View
+                                  <a href="{{ route('university.courses', ['destination_slug' => $tu->getDestination->destination_slug, 'university_slug' => $tu->slug]) }}"
+                                    class="card-btn" style="font-size:13px">View
                                     courses</a>
                                 </div>
                               </div>

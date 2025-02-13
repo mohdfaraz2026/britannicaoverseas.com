@@ -61,7 +61,7 @@
               <div class="col-lg-10 col-md-10 col-sm-12 mini-btns pl-0">
 
                 @foreach ($destinations as $row)
-                  <a href="{{ url($row->destination_slug) }}">{{ $row->destination_name }}</a>
+                  <a href="{{ url($row->destination_slug) }}">{{ $row->country }}</a>
                 @endforeach
               </div>
             </div>

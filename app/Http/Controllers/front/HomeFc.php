@@ -15,7 +15,7 @@ class HomeFc extends Controller
   public function index(Request $request)
   {
     $blogs = Blog::limit(10)->get();
-    $destinations = Destination::where(['status' => 1])->inRandomOrder()->limit(10)->get();
+    $destinations = Destination::where(['status' => 1])->inRandomOrder()->limit(14)->get();
     // $destinations = University::whereHas('getPrograms', function ($query) {
     //   $query->whereExists(function ($subQuery) {
     //     $subQuery->select('id')->from('university_programs')->whereColumn('university_id', 'universities.id');

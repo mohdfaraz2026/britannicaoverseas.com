@@ -1,5 +1,5 @@
 @php
-  $page = Request::segment(2);
+  $page = Request::segment(4);
 @endphp
 <div data-gssticky="1" class="addSticky">
   <div class="container">

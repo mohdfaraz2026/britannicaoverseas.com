@@ -82,7 +82,7 @@
               Countries:</div>
             <div class="col-lg-9 col-md-9 col-sm-9 mini-btns">
               @foreach ($destinations as $row)
-                <a href="{{ url($row->destination_slug) }}">{{ $row->destination_name }}</a>
+                <a href="{{ url($row->destination_slug) }}">{{ $row->country }}</a>
               @endforeach
             </div>
           </div>
@@ -392,10 +392,14 @@
                               <li><i class="fa fa-globe"></i>Ranked : {{ $row->university_rank }}</li>
                             </ul>
                             <ul class="cources_facts_list">
-                              <li class="facts-1 mb-0"><a href="{{ url($row->slug) }}"></i> View Details</a>
+                              <li class="facts-1 mb-0"><a
+                                  href="{{ route('university.overview', ['destination_slug' => $row->getDestination->destination_slug, 'university_slug' => $row->slug]) }}"></i>
+                                  View Details</a>
                               </li>
                               @if ($row->getPrograms->count() > 0)
-                                <li class="facts-1 mb-0 mt-2"><a href="{{ url($row->slug . '/courses') }}"> View all
+                                <li class="facts-1 mb-0 mt-2"><a
+                                    href="{{ route('university.courses', ['destination_slug' => $row->getDestination->destination_slug, 'university_slug' => $row->slug]) }}">
+                                    View all
                                     courses</a></li>
                               @endif
                             </ul>
@@ -492,9 +496,11 @@
                       <td width="60" class="d-none d-sm-block"><img
                           data-src="{{ universityLogo($row->logo_path) }}" alt="{{ $row->name }} Logo">
                       </td>
-                      <td><a href="{{ url($row->slug) }}">{{ $row->name }}</a><br><br>
-                        <a href="{{ url($row->slug . '/courses') }}">VIEW ALL COURSES <i
-                            class=" ti-arrow-right"></i></a>
+                      <td><a
+                          href="{{ route('university.overview', ['destination_slug' => $row->getDestination->destination_slug, 'university_slug' => $row->slug]) }}">{{ $row->name }}</a><br><br>
+                        <a
+                          href="{{ route('university.courses', ['destination_slug' => $row->getDestination->destination_slug, 'university_slug' => $row->slug]) }}">VIEW
+                          ALL COURSES <i class=" ti-arrow-right"></i></a>
                       </td>
                       <td>
                         <div class="circle-{{ $row->university_rank != null ? 'c' : 'g' }}">
