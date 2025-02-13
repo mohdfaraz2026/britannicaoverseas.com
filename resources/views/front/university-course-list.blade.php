@@ -409,7 +409,10 @@
         },
         success: function(result) {
           //alert(result);
-          window.open("{{ url($university->slug . '/') }}" + "/" + result, '_SELF');
+          window.open(
+            "{{ url($university->getDestination->destination_slug . '/universities/' . $university->slug) }}" +
+            "/" +
+            result, '_SELF');
         }
       })
     }
@@ -424,7 +427,9 @@
         },
         success: function(result) {
           //alert(result);
-          window.open("{{ url($university->slug . '/') }}" + "/" + result, '_SELF');
+          window.open(
+            "{{ url($university->getDestination->destination_slug . '/universities/' . $university->slug) }}" +
+            "/" + result, '_SELF');
         }
       })
     }
@@ -439,7 +444,9 @@
         },
         success: function(result) {
           //alert(result);
-          window.open("{{ url($university->slug . '/') }}" + "/" + result, '_SELF');
+          window.open(
+            "{{ url($university->getDestination->destination_slug . '/universities/' . $university->slug) }}" +
+            "/" + result, '_SELF');
         }
       })
     }
@@ -472,7 +479,9 @@
             value: a
           },
           success: function(b) {
-            window.open("{{ url($university->slug . '/courses/') }}", '_SELF');
+            window.open(
+              "{{ url($university->getDestination->destination_slug . '/universities/' . $university->slug . '/courses') }}",
+              '_SELF');
           }
         })
       }
@@ -483,7 +492,9 @@
         url: "{{ url('university-course-list/remove-all-filter') }}",
         method: "GET",
         success: function(b) {
-          window.open("{{ url($university->slug . '/courses/') }}", '_SELF');
+          window.open(
+            "{{ url($university->getDestination->destination_slug . '/universities/' . $university->slug . '/courses') }}",
+            '_SELF');
         }
       })
     }
