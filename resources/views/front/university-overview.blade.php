@@ -292,35 +292,7 @@
         </div>
         <!-- Sidebar -->
         <div class="col-lg-4 col-md-4">
-          <div class="ed_view_box style_2">
-            <div class="ed_author">
-              <div class="ed_author_box">
-                <h4>Affilated Colleges</h4>
-              </div>
-            </div>
-            @foreach ($trendingUniversity as $uni)
-              <div class="learnup-list">
-                <div class="learnup-list-thumb">
-                  <a href="{{ url($uni->slug) }}">
-                    <img data-src="{{ asset($uni->logo_path) }}" class="img-fluid" alt="{{ $uni->name }}">
-                  </a>
-                </div>
-                <div class="learnup-list-caption">
-                  <h6><a href="{{ url($uni->slug) }}">{{ $uni->name }}</a></h6>
-                  <p class="mb-0"><i class="ti-location-pin"></i> {{ $uni->city }}, {{ $uni->state }}</p>
-                  <div class="learnup-info">
-                    <span class="mr-3">
-                      <a href="{{ url($uni->slug) }}"><i class="fa fa-edit"></i> Admission</a>
-                    </span>
-                    <span>
-                      <a href="{{ url($uni->slug . '/courses') }}"><i class="fa fa-graduation-cap"></i> Programme</a>
-                    </span>
-                  </div>
-                </div>
-              </div>
-            @endforeach
-
-          </div>
+          @include('front.includes.trending-universities-right')
         </div>
       </div>
     </div>
