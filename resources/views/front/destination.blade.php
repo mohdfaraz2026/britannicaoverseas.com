@@ -264,8 +264,7 @@
           @endforeach
         </div>
         <div class="row justify-content-center">
-          <a href="{{ url($destination->destination_slug . '/' . $destination->destination_slug . '-universities') }}"
-            class="btn btn-modern float-none">
+          <a href="{{ url($destination->destination_slug . '/universities') }}" class="btn btn-modern float-none">
             View all Programmes<span><i class="ti-arrow-right"></i></span>
           </a>
         </div>
