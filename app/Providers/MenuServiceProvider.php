@@ -26,7 +26,7 @@ class MenuServiceProvider extends ServiceProvider
   public function boot()
   {
     View::composer('front.layouts.header', function ($view) {
-      $menuDestinations = Destination::where('status', 1)->inRandomOrder()->limit(15)->get();
+      $menuDestinations = Destination::where('status', 1)->inRandomOrder()->limit(24)->get();
       $view->with('menuDestinations', $menuDestinations);
     });
   }

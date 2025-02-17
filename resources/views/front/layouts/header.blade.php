@@ -105,7 +105,7 @@
               <li class="mega-dropdown"><a href="#">Study Destination<span class="submenu-indicator"></span></a>
                 <ul class="nav-dropdown nav-submenu mega-dropdown-menu">
                   <div class="row">
-                    @foreach ($menuDestinations->chunk(5) as $chunk)
+                    @foreach ($menuDestinations->chunk(4) as $chunk)
                       {{-- Split into columns of 5 items --}}
                       <div class="col-md-2">
                         <ul>
@@ -121,77 +121,6 @@
                         </ul>
                       </div>
                     @endforeach
-                    {{-- <div class="col-md-2">
-                      <ul>
-                        <li><a href="{{ url('/') }}/uk"><img
-                              src="{{ url('front/') }}/assets/img/flags/unitedkingdomflag.svg"
-                              alt="Study in UK flag">Study in
-                            UK</a></li>
-                        <li><a href="{{ url('/') }}/canada"><img
-                              src="{{ url('front/') }}/assets/img/flags/canadaflag.svg" alt="Study in Canada flag">Study
-                            in
-                            Canada</a></li>
-                        <li><a href="{{ url('/') }}/australia"><img
-                              src="{{ url('front/') }}/assets/img/flags/australiaflag.svg"
-                              alt="Study in Australia flag">Study
-                            in Australia</a></li>
-                        <li><a href="{{ url('/') }}/germany"><img
-                              src="{{ url('front/') }}/assets/img/flags/germanyflag.png"
-                              alt="Study in Germany flag">Study in
-                            Germany</a></li>
-                        <li><a href="{{ url('/') }}/south-korea"><img
-                              src="{{ url('front/') }}/assets/img/flags/South-Korea.svg"
-                              alt="Study in South Korea flag">Study in South Korea</a>
-                        </li>
-                      </ul>
-                    </div>
-                    <div class="col-md-2">
-                      <ul>
-                        <li><a href="{{ url('/') }}/cyprus"><img
-                              src="{{ url('front/') }}/assets/img/flags/cyprusflag.png"
-                              alt="Study in Cyprus flag">Study in
-                            Cyprus</a></li>
-                        <li><a href="{{ url('/') }}/netherlands"><img
-                              src="{{ url('front/') }}/assets/img/flags/netherlandsflag.png"
-                              alt="Study in Netherlands flag">Study in Netherlands</a></li>
-                        <li><a href="{{ url('/') }}/singapore"><img
-                              src="{{ url('front/') }}/assets/img/flags/singapore.svg"
-                              alt="Study in singapore flag">Study in
-                            Singapore</a></li>
-                        <li><a href="{{ url('/') }}/usa"><img
-                              src="{{ url('front/') }}/assets/img/flags/usaflag.svg" alt="Study in usa flag">Study in
-                            USA</a>
-                        </li>
-                        <li><a href="{{ url('/') }}/poland"><img
-                              src="{{ url('front/') }}/assets/img/flags/poland-flag-icon.svg"
-                              alt="Study in Poland flag">Study in Poland</a>
-                        </li>
-                      </ul>
-                    </div>
-                    <div class="col-md-2">
-                      <ul>
-                        <li><a href="{{ url('/') }}/new-zealand"><img
-                              src="{{ url('front/') }}/assets/img/flags/newzealandflag.svg"
-                              alt="Study in Newzealand flag">Study
-                            in NewZealand</a></li>
-                        <li><a href="{{ url('/') }}/india"><img
-                              src="{{ url('front/') }}/assets/img/flags/indiaflag.png" alt="Study in India flag">Study
-                            in
-                            India</a></li>
-                        <li><a href="{{ url('/') }}/malaysia"><img
-                              src="{{ url('front/') }}/assets/img/flags/malaysia.svg"
-                              alt=" Study in Malaysia flag">Study in
-                            Malaysia</a></li>
-                        <li><a href="{{ url('/') }}/hungary"><img
-                              src="{{ url('front/') }}/assets/img/flags/hungary.svg" alt="Study in hungary flag">Study
-                            in
-                            Hungary</a></li>
-                        <li><a href="{{ url('/') }}/uzbekistan"><img
-                              src="{{ url('front/') }}/assets/img/flags/uzbekistan.svg" alt="Study in Uzbekistan">Study
-                            in
-                            Uzbekistan</a></li>
-                      </ul>
-                    </div> --}}
                   </div>
                 </ul>
               </li>

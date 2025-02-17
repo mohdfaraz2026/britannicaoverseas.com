@@ -97,7 +97,7 @@
         <div class="edu_wraper mb-0">
           <div class="show-more-box-country">
 
-            <div class="text show-more-height">
+            <div class="text show-more-heigh">
               <div class="author">
                 <div class="img-div">
                   <img src="{{ userIcon($destination->getUser->profile_picture ?? null) }}"
@@ -174,7 +174,7 @@
               @endif
 
             </div>
-            <div class="show-more">(Show More)</div>
+            {{-- <div class="show-more">(Show More)</div> --}}
           </div>
         </div>
       </div>

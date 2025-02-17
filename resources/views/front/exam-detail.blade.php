@@ -180,13 +180,12 @@
               <div id="accordionExample" class="accordion circullum">
                 <div class="card mt-4 mb-4 shadow-0">
                   <div id="headingOne" class="card-header border-0 pl-4 pr-4 bg-light">
-                    <h3 class="mb-0"><a data-toggle="collapse" data-target="#collapseOne" aria-expanded="false"
-                        role="button" aria-controls="collapseOne"
-                        class="d-block position-relative text-dark collapsible-link">Table of
-                        Content</a></h3>
+                    <h3 class="mb-0">
+                      Table of Content
+                    </h3>
                   </div>
 
-                  <div id="collapseOne" aria-labelledby="headingOne" data-parent="#accordionExample" class="collapse">
+                  <div id="collapseOne">
                     <div class="card-body pl-4 pr-4 bg-light">
                       <div class="table-of-content">
                         <ul>
