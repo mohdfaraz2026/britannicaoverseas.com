@@ -13,4 +13,8 @@ class Destination extends Model
   {
     return $this->hasOne(User::class, 'id', 'author_id');
   }
+  public function getIso()
+  {
+    return $this->hasOne(Country::class, 'name', 'country');
+  }
 }

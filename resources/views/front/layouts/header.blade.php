@@ -105,7 +105,23 @@
               <li class="mega-dropdown"><a href="#">Study Destination<span class="submenu-indicator"></span></a>
                 <ul class="nav-dropdown nav-submenu mega-dropdown-menu">
                   <div class="row">
-                    <div class="col-md-2">
+                    @foreach ($menuDestinations->chunk(5) as $chunk)
+                      {{-- Split into columns of 5 items --}}
+                      <div class="col-md-2">
+                        <ul>
+                          @foreach ($chunk as $destination)
+                            <li>
+                              <a href="{{ url('/') }}/{{ $destination->destination_slug }}">
+                                <img src="{{ asset('country/fm/' . slugify($destination->getIso->iso) . '.png') }}"
+                                  alt="Study in {{ $destination->destination_name }} flag">
+                                {{ $destination->destination_name }}
+                              </a>
+                            </li>
+                          @endforeach
+                        </ul>
+                      </div>
+                    @endforeach
+                    {{-- <div class="col-md-2">
                       <ul>
                         <li><a href="{{ url('/') }}/uk"><img
                               src="{{ url('front/') }}/assets/img/flags/unitedkingdomflag.svg"
@@ -175,7 +191,7 @@
                             in
                             Uzbekistan</a></li>
                       </ul>
-                    </div>
+                    </div> --}}
                   </div>
                 </ul>
               </li>
