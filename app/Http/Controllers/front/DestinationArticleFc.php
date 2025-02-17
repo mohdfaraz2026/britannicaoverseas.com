@@ -27,7 +27,7 @@ class DestinationArticleFc extends Controller
     $articles = DestinationArticle::where('id', '!=', $article->id)->limit(10)->get();
     // printArray($articles);
     // die;
-    $trendingUniversity = University::active()->where(['destination_id' => $destination->id])->limit(10)->get();
+    $trendingUniversity = University::trending($destination->id)->get();
     //$categories = BlogCategory::all();
 
     $page_url = url()->current();

@@ -25,7 +25,7 @@ class UniversityOtherTabFc extends Controller
     $gallery = UniversityGallery::where(['university_id' => $university->id])->get();
     $video = UniversityVideoGallery::where(['university_id' => $university->id])->get();
     $feesandapp = FeesAndDeadline::where(['university_id' => $university->id])->get();
-    $trendingUniversity = University::where(['destination_id' => $university->destination_id])->limit(10)->get();
+    $trendingUniversity = University::trending($university->destination_id)->get();
 
     $page_url = url()->current();
     $wrdseo = ['url' => 'university-overview'];

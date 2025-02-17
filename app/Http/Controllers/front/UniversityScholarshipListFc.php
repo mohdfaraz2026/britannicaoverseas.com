@@ -91,8 +91,7 @@ class UniversityScholarshipListFc extends Controller
   {
     $slug = $request->segment(1);
     $university = University::where(['slug' => $slug])->firstOrFail();
-    $trendingUniversity = University::where(['destination_id' => $university->destination_id])->limit(10)->get();
-
+    $trendingUniversity = University::trending($university->destination_id)->get();
     $scholarship_slug = $scholarship_slug;
     $scholarship = UniversityScholarship::where(['scholarship_slug' => $scholarship_slug])->firstOrFail();
     $rows = UniversityScholarshipContent::where('scholarship_id', $scholarship->id)->get();
