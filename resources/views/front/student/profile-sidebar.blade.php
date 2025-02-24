@@ -12,8 +12,8 @@
         </svg>
       </a>
       <input id="upload-file" type="file" />
-      <h4>abdul rafay</h4>
-      <span>mohdabdulrafay@gmail.com</span>
+      <h4>{{ $student->name }}</h4>
+      <span>{{ $student->email }}</span>
     </div>
     <div class="d-navigation">
       <ul id="side-menu">
