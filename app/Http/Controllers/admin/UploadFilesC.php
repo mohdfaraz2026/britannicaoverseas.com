@@ -58,7 +58,17 @@ class UploadFilesC extends Controller
         $field->file_name = $file_name;
         $field->file_path = 'uploads/files/' . $file_name;
       }
+
+      // Store file in storage/app/public/uploads/files
+      // $path = $request->file('file')->storeAs('public/uploads/files', $file_name);
+
+      // if ($path) {
+      //   $field->file_name = $file_name;
+      //   $field->file_path = 'storage/uploads/files/' . $file_name; // Path for accessing via URL
+      // }
     }
+
+
     $field->title = $request['title'];
     $field->save();
     return response()->json(['success' => 'Record hase been added succesfully.']);

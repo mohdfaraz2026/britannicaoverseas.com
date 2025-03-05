@@ -16,6 +16,17 @@ define('CC_NAME', 'Vandana Sarswat');
 define('BCC_EMAIL', 'farazahmad280@gmail.com');
 define('BCC_NAME', 'Mohd Faraz');
 
+define('IMAGE_DOMAIN', 'https://www.images.britannicaoverseas.com/bo');
+
+if (!function_exists('ftpFile')) {
+
+  function ftpFile($path)
+  {
+    $output = IMAGE_DOMAIN . $path;
+    return $output;
+  }
+}
+
 
 if (!function_exists('printArray')) {
   function printArray($data)
