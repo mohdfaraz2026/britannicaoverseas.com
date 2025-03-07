@@ -7,7 +7,7 @@
     <loc>{{ url('/') }}/sitemap-home.xml</loc>
   </sitemap>
   <sitemap>
-    <loc>{{ url('/') }}/sitemap-articles.xml</loc>
+    <loc>{{ url('/') }}/sitemap-blog.xml</loc>
   </sitemap>
   <sitemap>
     <loc>{{ url('/') }}/sitemap-destinations.xml</loc>

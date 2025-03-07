@@ -649,7 +649,7 @@ Route::middleware(['adminLoggedIn'])->group(function () {
 // SITE MAP
 Route::get('sitemap.xml', [SitemapController::class, 'sitemap']);
 Route::get('sitemap-home.xml', [SitemapController::class, 'home']);
-Route::get('sitemap-articles.xml', [SitemapController::class, 'article']);
+Route::get('sitemap-blog.xml', [SitemapController::class, 'blog']);
 Route::get('sitemap-destinations.xml', [SitemapController::class, 'destination']);
 Route::get('sitemap-universities.xml', [SitemapController::class, 'university']);
 Route::get('sitemap-exams.xml', [SitemapController::class, 'exam']);

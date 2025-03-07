@@ -39,7 +39,7 @@
     <priority>1</priority>
   </url>
   <url>
-    <loc>{{ url('cities') }}</loc>
+    <loc>{{ url('universities') }}</loc>
     <lastmod>{{ date('Y-m-d') }}</lastmod>
     <changefreq>always</changefreq>
     <priority>1</priority>

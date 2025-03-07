@@ -10,14 +10,14 @@
   </url>
   <?php foreach ($categories as $row) { ?>
   <url>
-    <loc>{{ url('articles/' . $row->category_slug) }}</loc>
+    <loc>{{ url('blog/' . $row->category_slug) }}</loc>
     <priority>0.80</priority>
     <changefreq>always</changefreq>
     <lastmod><?php echo date('Y-m-d', strtotime($row->updated_at)); ?></lastmod>
   </url>
   @foreach ($row->blogs as $b)
     <url>
-      <loc>{{ url($row->category_slug . '/' . $b->slug) }}</loc>
+      <loc>{{ url('blog/' . $row->category_slug . '/' . $b->slug) }}</loc>
       <priority>0.80</priority>
       <changefreq>always</changefreq>
       <lastmod><?php echo date('Y-m-d', strtotime($b->updated_at)); ?></lastmod>

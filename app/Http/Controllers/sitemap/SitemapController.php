@@ -31,7 +31,7 @@ class SitemapController extends Controller
     $data = compact('utf');
     return response()->view('sm.home', $data)->header('Content-Type', 'text/xml');
   }
-  public function article(Request $request)
+  public function blog(Request $request)
   {
     $categories = BlogCategory::all();
     $blogs = Blog::all();
@@ -51,7 +51,11 @@ class SitemapController extends Controller
   public function university(Request $request)
   {
     $utf = '<?xml version="1.0" encoding="UTF-8"?>';
-    $universities = University::where('status', 1)->get();
+    $universities = University::whereHas('getPrograms', function ($query) {
+      $query->whereExists(function ($subQuery) {
+        $subQuery->select('id')->from('university_programs')->whereColumn('university_id', 'universities.id');
+      });
+    })->where('status', 1)->get();
     $data = compact('utf', 'universities');
     return response()->view('sm.university', $data)->header('Content-Type', 'application/xml; charset=utf-8');
   }
@@ -101,9 +105,10 @@ class SitemapController extends Controller
   public function universityCourses()
   {
     $utf = '<?xml version="1.0" encoding="UTF-8"?>';
-    $universities = University::where('status', 1)->get();
-    $programs = UniversityProgram::where('status', 1)->get();
-    $data = compact('utf', 'programs', 'universities');
+    $programs = UniversityProgram::whereHas('getUniversity', function ($query) {
+      $query->where('status', 1);
+    })->where('status', 1)->get();
+    $data = compact('utf', 'programs');
     return response()->view('sm.universityCourses', $data)->header('Content-Type', 'application/xml; charset=utf-8');
   }
   public function universityList()
