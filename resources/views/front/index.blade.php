@@ -16,7 +16,7 @@
     <div class="container text-center" style="position:absolute">
       <div class="hero-caption mb-2">
         <h1 class="big-header-capt cl_2 mb-0">Britannica Overseas Education Your Gateway to Global Education</h1>
-        <p class="text-center">Welcome to Britannica Overseas Education, your trusted partner in realizing your dreams of
+        <p class="text-center caption-para">Welcome to Britannica Overseas Education, your trusted partner in realizing your dreams of
           pursuing world-class education. We take immense pride in being the bridge that connects you to an array of
           global opportunities in education.</p>
       </div>
@@ -57,8 +57,8 @@
         <div class="row justify-content-center mt-3 text-left">
           <div class="col-lg-9 col-md-12 col-sm-12">
             <div class="row align-items-center">
-              <div class="col-lg-2 col-md-2 col-sm-12 text-white text-right">Choose Destination:</div>
-              <div class="col-lg-10 col-md-10 col-sm-12 mini-btns pl-0">
+              <div class="col-lg-12 col-md-12 col-sm-12 text-white text-center mb-4">Choose Destination:</div>
+              <div class="col-lg-12 col-md-12 col-sm-12 mini-btns mb-4 text-center">
 
                 @foreach ($destinations as $row)
                   <a href="{{ url($row->destination_slug) }}">{{ $row->country }}</a>
@@ -448,10 +448,13 @@
       @if ($destinations->count() > 0)
         <div class="row mt-3 five_slide _wrk_prc_wrap active">
           @foreach ($destinations as $row)
-            <div class="singles_items">
-              <div class="card shadow-0 mb-0">
+            <div class="singles_items multi-itmes">
+              <div class="card shadow-0 mb-0 ">
+                <div class="card-images">
                 <img data-src="{{ asset($row->thumbnail_path) }}" class="img-fluid"
-                  alt="{{ $row->destination_name }}">
+                alt="{{ $row->destination_name }}">
+                </div>
+                
                 <div class="card-header bg-light border-0 pl-4 pr-4">
                   <h4 class="text-center" style="font-size:15px; font-weight:600;">Study in
                     {{ $row->destination_name }}</h4>
@@ -696,16 +699,17 @@
                     <div class="three_slide">
                       @foreach ($blogs as $row)
                         <!-- Single Slide -->
-                        <div class="singles_items">
+                        <div class="singles_item Articles_itmes ">
                           <div class="education_block_grid style_2">
                             <div class="education_block_thumb n-shadow">
-                              <a
+                              <a class="imageblogs"
                                 href="{{ route('blog.detail', ['category_slug' => $row->getCategory->category_slug, 'slug' => $row->slug]) }}"><img
                                   data-src="{{ asset($row->thumbnail_path) }}" class="article-img"
                                   alt="{{ $row->title }}"></a>
                               <div class="cources_price">{{ $row->getCategory->category_name }}</div>
                             </div>
-                            <div class="education_block_body">
+                         <div>
+                         <div class="education_block_body">
                               <h4 class="bl-title"><a
                                   href="{{ route('blog.detail', ['category_slug' => $row->getCategory->category_slug, 'slug' => $row->slug]) }}">{{ $row->title }}</a>
                               </h4>
@@ -716,6 +720,7 @@
                                 </li>
                               </ul>
                             </div>
+                         </div>
                           </div>
                         </div>
                       @endforeach

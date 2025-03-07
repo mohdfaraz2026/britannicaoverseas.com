@@ -26,11 +26,11 @@
     <div class="container">
       <div class="row">
         @foreach ($blogs as $row)
-          <div class="col-md-4">
-            <div class="singles_items p-0">
-              <div class="education_block_grid style_2">
+          <div class="col-md-4  ">
+            <div class="singles_items p-0 mb-4  ">
+              <div class="education_block_grid style_2 blog-items">
                 <div class="education_block_thumb n-shadow">
-                  <a
+                  <a class="imageblogs"
                     href="{{ route('blog.detail', ['category_slug' => $row->getCategory->category_slug, 'slug' => $row->slug]) }}">
                     <img data-src="{{ asset($row->thumbnail_path) }}" class="img-fluid" alt="{{ $row->title }}">
                   </a>

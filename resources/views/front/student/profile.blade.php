@@ -943,8 +943,9 @@
               <h2>Uploaded Documents</h2>
             </div>
           </div>
-          <table class="table table-striped table-inverse table-responsive">
-            <thead class="thead-inverse">
+         <div class="table-responsive">
+         <table class="table table-striped">
+            <thead>
               <tr>
                 <th>S.N.</th>
                 <th>Doc Name</th>
@@ -972,6 +973,7 @@
               @endforeach
             </tbody>
           </table>
+         </div>
         </div>
         @endif
       </div>

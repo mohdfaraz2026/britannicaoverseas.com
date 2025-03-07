@@ -36,23 +36,30 @@
       </div>
       <div class="row">
         @foreach ($exams as $row)
-          <div class="col-lg-4 col-md-4 col-sm-6">
-            <div class="education_block_grid style_2 mb-4">
+          <div class="col-lg-4 col-md-4 col-sm-6 mb-4">
+            <div class="education_block_grid style_2 exam-slides">
               <div class="education_block_thumb n-shadow">
+                <div class="card-images">
                 <img data-src="{{ asset($row->thumbnail_path) }}" class="img-fluid" alt="{{ $row->exam_name }}">
+                </div>
+                
                 <div class="cources_price">{{ $row->exam_name }}</div>
               </div>
-              <div class="education_block_body">
+             <div>
+           <div class="d-flex flex-column justify-content-between" >
+           <div class="education_block_body">
                 <h4 class="bl-title">{{ $row->title }}</h4>
               </div>
               <div class="cources_info_style3">
                 <p class="mb-0">{{ $row->shortnote }}</p>
               </div>
+           </div>
               <div class="education_block_footer align-items-center p-3">
                 <div class="education_block_author"><a href="{{ url('/sign-up/?return_to=') }}"
                     class="card-btn">{{ $row->exam_name }} Registration</a></div>
                 <a href="{{ url('exam/' . $row->exam_slug . '/overview') }}" class="card-btn">View Details</a>
               </div>
+             </div>
             </div>
           </div>
         @endforeach

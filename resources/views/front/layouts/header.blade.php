@@ -107,7 +107,7 @@
                   <div class="row">
                     @foreach ($menuDestinations->chunk(4) as $chunk)
                       {{-- Split into columns of 5 items --}}
-                      <div class="col-md-2">
+                      <div class="col-12 col-sm-12 col-md-3">
                         <ul>
                           @foreach ($chunk as $destination)
                             <li>
