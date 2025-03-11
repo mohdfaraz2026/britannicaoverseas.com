@@ -211,7 +211,7 @@
           <div class="col-lg-12 col-md-12 col-sm-12">
             <div class="sec-heading">
               <div class="sec-heading">
-                <h2>Study in <span class="theme-cl1">{{ $destination->destination_name }} </span> Guides & Resources
+                <h2><span class="theme-cl1">{{ $destination->destination_name }} </span> Guides & Resources
                 </h2>
               </div>
             </div>

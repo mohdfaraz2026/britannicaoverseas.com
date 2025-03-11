@@ -511,7 +511,7 @@
               <div class="card shadow-0 mb-0">
                 <img data-src="{{ asset($row->thumbnail_path) }}" class="img-fluid" alt="{{ $row->destination_name }}">
                 <div class="card-header bg-light border-0 pl-4 pr-4">
-                  <h4 class="text-center" style="font-size:15px; font-weight:600;">Study in {{ $row->destination_name }}
+                  <h4 class="text-center" style="font-size:15px; font-weight:600;"> {{ $row->destination_name }}
                   </h4>
                   <a href="{{ url($row->destination_slug) }}" class="btn btn_apply w-100" style="height:40px">View
                     Details</a>

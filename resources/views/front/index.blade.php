@@ -16,7 +16,8 @@
     <div class="container text-center" style="position:absolute">
       <div class="hero-caption mb-2">
         <h1 class="big-header-capt cl_2 mb-0">Britannica Overseas Education Your Gateway to Global Education</h1>
-        <p class="text-center caption-para">Welcome to Britannica Overseas Education, your trusted partner in realizing your dreams of
+        <p class="text-center caption-para">Welcome to Britannica Overseas Education, your trusted partner in realizing
+          your dreams of
           pursuing world-class education. We take immense pride in being the bridge that connects you to an array of
           global opportunities in education.</p>
       </div>
@@ -451,12 +452,12 @@
             <div class="singles_items multi-itmes">
               <div class="card shadow-0 mb-0 ">
                 <div class="card-images">
-                <img data-src="{{ asset($row->thumbnail_path) }}" class="img-fluid"
-                alt="{{ $row->destination_name }}">
+                  <img data-src="{{ asset($row->thumbnail_path) }}" class="img-fluid"
+                    alt="{{ $row->destination_name }}">
                 </div>
-                
+
                 <div class="card-header bg-light border-0 pl-4 pr-4">
-                  <h4 class="text-center" style="font-size:15px; font-weight:600;">Study in
+                  <h4 class="text-center" style="font-size:15px; font-weight:600;">
                     {{ $row->destination_name }}</h4>
                   <a href="{{ url($row->destination_slug) }}" class="btn btn_apply w-100" style="height:40px">View
                     Details</a>
@@ -708,19 +709,19 @@
                                   alt="{{ $row->title }}"></a>
                               <div class="cources_price">{{ $row->getCategory->category_name }}</div>
                             </div>
-                         <div>
-                         <div class="education_block_body">
-                              <h4 class="bl-title"><a
-                                  href="{{ route('blog.detail', ['category_slug' => $row->getCategory->category_slug, 'slug' => $row->slug]) }}">{{ $row->title }}</a>
-                              </h4>
+                            <div>
+                              <div class="education_block_body">
+                                <h4 class="bl-title"><a
+                                    href="{{ route('blog.detail', ['category_slug' => $row->getCategory->category_slug, 'slug' => $row->slug]) }}">{{ $row->title }}</a>
+                                </h4>
+                              </div>
+                              <div class="cources_info_style3">
+                                <ul>
+                                  <li><i class="ti-calendar mr-2"></i>{{ getFormattedDate($row->created_at, 'd M, Y') }}
+                                  </li>
+                                </ul>
+                              </div>
                             </div>
-                            <div class="cources_info_style3">
-                              <ul>
-                                <li><i class="ti-calendar mr-2"></i>{{ getFormattedDate($row->created_at, 'd M, Y') }}
-                                </li>
-                              </ul>
-                            </div>
-                         </div>
                           </div>
                         </div>
                       @endforeach

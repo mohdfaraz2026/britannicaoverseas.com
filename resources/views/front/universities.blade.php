@@ -26,7 +26,7 @@
       }, {
         "@type": "ListItem",
         "position": 2,
-        "name": "Study In {{ $destination->destination_name }}",
+        "name": " {{ $destination->destination_name }}",
         "item": "{{ url($destination->destination_slug) }}"
       }
       @if ((session()->has('FilterCategory') || session()->has('FilterSpecialization') || session()->has('FilterInstituteType')) && $headTitle != null)

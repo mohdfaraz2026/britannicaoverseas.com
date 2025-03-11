@@ -113,7 +113,7 @@
                             <li>
                               <a href="{{ url('/') }}/{{ $destination->destination_slug }}">
                                 <img src="{{ asset('country/fm/' . slugify($destination->getIso->iso) . '.png') }}"
-                                  alt="Study in {{ $destination->destination_name }} flag">
+                                  alt=" {{ $destination->destination_name }} flag">
                                 {{ $destination->destination_name }}
                               </a>
                             </li>
