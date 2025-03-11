@@ -469,7 +469,7 @@
       @endif
 
       <div class="row justify-content-center mt-4">
-        <a href="{{ url('cities') }}" class="btn btn-modern float-none">View all Destinations<span><i
+        <a href="{{ url('universities') }}" class="btn btn-modern float-none">View all Destinations<span><i
               class="ti-arrow-right"></i></span></a>
       </div>
     </div>
