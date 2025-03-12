@@ -39,13 +39,13 @@
           <div class="footer-widget">
             <span class="widget-title">Top Countries</span>
             <ul class="footer-menu">
-              <li><a href="{{ url('/') }}/canada"><i class="ti-arrow-right"></i> CANADA</a></li>
-              <li><a href="{{ url('/') }}/usa"><i class="ti-arrow-right"></i> USA</a></li>
-              <li><a href="{{ url('/') }}/uk"><i class="ti-arrow-right"></i> UK</a></li>
-              <li><a href="{{ url('/') }}/"><i class="ti-arrow-right"></i> UAE</a></li>
-              <li><a href="{{ url('/') }}/australia"><i class="ti-arrow-right"></i> AUSTRALIA</a></li>
-              <li><a href="{{ url('/') }}/germany"><i class="ti-arrow-right"></i> GERMANY</a></li>
-              <li><a href="{{ url('/') }}/cyprus"><i class="ti-arrow-right"></i> Cyprus</a></li>
+              @foreach ($topCountries as $country)
+                <li>
+                  <a href="{{ url($country->destination_slug) }}">
+                    <i class="ti-arrow-right"></i> {{ strtoupper($country->country) }}
+                  </a>
+                </li>
+              @endforeach
             </ul>
           </div>
         </div>
@@ -54,13 +54,13 @@
           <div class="footer-widget">
             <span class="widget-title">Study Abroad</span>
             <ul class="footer-menu">
-              <li><a href="{{ url('/') }}"><i class="ti-arrow-right"></i> IRELAND</a></li>
-              <li><a href="{{ url('/') }}/new-zealand"><i class="ti-arrow-right"></i> NEW ZEALAND</a></li>
-              <li><a href="{{ url('/') }}/"><i class="ti-arrow-right"></i> HONG KONG</a></li>
-              <li><a href="{{ url('/') }}/singapore"><i class="ti-arrow-right"></i> SINGAPORE</a></li>
-              <li><a href="{{ url('/') }}/malaysia"><i class="ti-arrow-right"></i> MALAYSIA</a></li>
-              <li><a href="{{ url('/') }}/netherlands"><i class="ti-arrow-right"></i> NETHERLANDS</a></li>
-              <li><a href="{{ url('/') }}/hungary"><i class="ti-arrow-right"></i> Hungary</a></li>
+              @foreach ($studyAbroad as $abroad)
+                <li>
+                  <a href="{{ url($abroad->destination_slug) }}">
+                    <i class="ti-arrow-right"></i> {{ $abroad->destination_name }}
+                  </a>
+                </li>
+              @endforeach
             </ul>
           </div>
         </div>
