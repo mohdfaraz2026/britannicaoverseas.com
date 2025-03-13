@@ -92,6 +92,7 @@ use App\Models\JobPage;
 use App\Models\Service;
 use App\Models\University;
 use App\Models\UniversityProgram;
+use App\Models\UrlRedirection;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Route;
@@ -828,5 +829,12 @@ $oldUniversities = University::where('status', '1')->get();
 foreach ($oldUniversities as $row) {
   Route::get($row->slug, function () use ($row) {
     return redirect($row->getDestination->destination_slug . '/universities/' . $row->slug . '/', 301);
+  });
+}
+
+$customsRedirections = UrlRedirection::all();
+foreach ($customsRedirections as $row) {
+  Route::get($row->old_url, function () use ($row) {
+    return redirect($row->new_url, 301);
   });
 }

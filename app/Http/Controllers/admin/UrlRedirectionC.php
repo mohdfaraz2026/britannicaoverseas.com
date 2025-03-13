@@ -5,6 +5,7 @@ namespace App\Http\Controllers\admin;
 use App\Http\Controllers\Controller;
 use App\Models\UrlRedirection;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Validator;
 
@@ -93,6 +94,7 @@ class UrlRedirectionC extends Controller
     $field->old_url = $request['old_url'];
     $field->new_url = $request['new_url'];
     $field->save();
+    Artisan::call('optimize');
     return response()->json(['success' => 'Record hase been added succesfully.']);
   }
   public function delete($id)
