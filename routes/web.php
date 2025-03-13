@@ -91,6 +91,7 @@ use App\Models\JobPage;
 use App\Models\Service;
 use App\Models\University;
 use App\Models\UniversityProgram;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Route;
 
@@ -712,7 +713,15 @@ Route::prefix('/inquiry')->group(function () {
 
 $destinations = Destination::where(['status' => 1])->get();
 foreach ($destinations as $row) {
+  $oldSlug = str_replace("study-in-", "", $row->destination_slug);
+
   Route::get('/' . $row->destination_slug, [DestinationFc::class, 'index']);
+  Route::get($oldSlug, function () use ($row) {
+    return redirect($row->destination_slug . '/', 301);
+  });
+  Route::get($oldSlug . '/articles/{page_url}', function () use ($row) {
+    return redirect($row->destination_slug . '/articles/{page_url}', 301);
+  });
 }
 
 $destinationsUniversities = University::whereHas('getPrograms', function ($query) {
@@ -742,10 +751,12 @@ Route::get('services/{service_slug}', [ServiceFc::class, 'serviceDetail'])->name
 
 Route::get('jobs', [JobPageFc::class, 'index'])->name('jobs');
 Route::get('jobs/{page_slug}', [JobPageFc::class, 'detailPage'])->name('job.detail');
-// $jobpages = JobPage::where(['status' => 1])->get();
-// foreach ($jobpages as $row) {
-//   Route::get('/' . $row->page_slug, [JobPageFc::class, 'detailPage']);
-// }
+$jobpages = JobPage::where(['status' => 1])->get();
+foreach ($jobpages as $row) {
+  Route::get($row->page_slug, function () use ($row) {
+    return redirect('jobs/' . $row->page_slug, 301);
+  });
+}
 
 Route::get('exams', [ExamFc::class, 'index']);
 Route::get('exam/{exam_slug}/{tab_slug}', [ExamFc::class, 'examDetailPage']);
@@ -776,6 +787,7 @@ Route::prefix('/university-scholarship-list')->group(function () {
 Route::get('/{destination_slug}/articles/{page_url}', [DestinationArticleFc::class, 'detailPage']);
 
 
+
 Route::prefix('{destination_slug}/universities/')->group(function () {
   Route::get('/{university_slug}/', [UniversityProfileFc::class, 'index'])->name('university.overview');
   Route::get('/{university_slug}/courses', [UniversityCourseListFc::class, 'index'])->name('university.courses');
@@ -802,3 +814,10 @@ Route::prefix('{destination_slug}/universities/')->group(function () {
   Route::get('/{university_slug}/{tab_slug}', [UniversityOtherTabFc::class, 'index'])->name('university.tab.content');
 });
 Route::post('/university/write-review', [UniversityReviewFc::class, 'addReview']);
+
+$oldUniversities = University::where('status', '1')->get();
+foreach ($oldUniversities as $row) {
+  Route::get($row->slug, function () use ($row) {
+    return redirect($row->getDestination->destination_slug . '/universities/' . $row->slug . '/', 301);
+  });
+}
