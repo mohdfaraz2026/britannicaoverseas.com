@@ -100,7 +100,7 @@ class TestimonialC extends Controller
     $output .= '<div>' . $rows->links('pagination::bootstrap-5') . '</div>';
     return $output;
   }
-  public function storeAjax(Request $request)
+  public function store(Request $request)
   {
     $validator = Validator::make($request->all(), [
       'name' => 'required',

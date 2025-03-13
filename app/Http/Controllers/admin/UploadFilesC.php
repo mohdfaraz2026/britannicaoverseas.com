@@ -34,7 +34,7 @@ class UploadFilesC extends Controller
     $data = compact('rows', 'sd', 'ft', 'title', 'page_title', 'page_route', 'page_no', 'url');
     return view('admin.upload-files')->with($data);
   }
-  public function storeAjax(Request $request)
+  public function store(Request $request)
   {
     $validator = Validator::make($request->all(), [
       'file' => 'required|max:5000|mimes:jpg,jpeg,png,gif,webp',

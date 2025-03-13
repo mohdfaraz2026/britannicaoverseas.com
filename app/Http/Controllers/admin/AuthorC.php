@@ -34,7 +34,7 @@ class AuthorC extends Controller
     $data = compact('rows', 'sd', 'ft', 'title', 'page_title', 'page_route', 'page_no', 'url');
     return view('admin.authors')->with($data);
   }
-  public function storeAjax(Request $request)
+  public function store(Request $request)
   {
     $validator = Validator::make($request->all(), [
       'name' => 'required',

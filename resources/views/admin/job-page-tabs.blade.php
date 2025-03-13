@@ -95,7 +95,7 @@
           event.preventDefault();
           $(".errSpan").text('');
           $.ajax({
-            url: "{{ aurl($page_route . '/store-ajax/') }}",
+            url: "{{ aurl($page_route . '/store/') }}",
             method: "POST",
             data: new FormData(this),
             contentType: false,

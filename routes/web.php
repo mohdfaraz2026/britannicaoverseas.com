@@ -52,6 +52,7 @@ use App\Http\Controllers\admin\UniversityScholarshipC;
 use App\Http\Controllers\admin\UniversityScholarshipContentC;
 use App\Http\Controllers\admin\UniversityVideoGalleryC;
 use App\Http\Controllers\admin\UploadFilesC;
+use App\Http\Controllers\admin\UrlRedirectionC;
 use App\Http\Controllers\admin\UserC;
 use App\Http\Controllers\CareerFc;
 use App\Http\Controllers\CommonController;
@@ -217,7 +218,7 @@ Route::middleware(['adminLoggedIn'])->group(function () {
     Route::prefix('/destination-faqs')->group(function () {
       Route::get('/get-data', [DestinationFaqC::class, 'getData']);
       Route::get('/delete/{id}', [DestinationFaqC::class, 'delete']);
-      Route::post('/store-ajax', [DestinationFaqC::class, 'storeAjax']);
+      Route::post('/store', [DestinationFaqC::class, 'store']);
       Route::get('/{destination_id}/', [DestinationFaqC::class, 'index']);
       Route::get('/{destination_id}/update/{id}', [DestinationFaqC::class, 'index']);
       Route::post('/{destination_id}/update/{id}', [DestinationFaqC::class, 'update']);
@@ -336,7 +337,7 @@ Route::middleware(['adminLoggedIn'])->group(function () {
     Route::prefix('/other-content')->group(function () {
       Route::get('/get-data', [UniversityOtherContentC::class, 'getData']);
       Route::get('/delete/{id}', [UniversityOtherContentC::class, 'delete']);
-      Route::post('/store-ajax', [UniversityOtherContentC::class, 'storeAjax']);
+      Route::post('/store', [UniversityOtherContentC::class, 'store']);
       Route::get('/{university_id}/', [UniversityOtherContentC::class, 'index']);
       Route::get('/{university_id}/update/{id}', [UniversityOtherContentC::class, 'index']);
       Route::post('/{university_id}/update/{id}', [UniversityOtherContentC::class, 'update']);
@@ -366,7 +367,7 @@ Route::middleware(['adminLoggedIn'])->group(function () {
       Route::get('/get-tabs', [ExamPageTabC::class, 'getTabs']);
       Route::get('/get-data', [ExamPageTabC::class, 'getData']);
       Route::get('/delete/{id}', [ExamPageTabC::class, 'delete']);
-      Route::post('/store-ajax', [ExamPageTabC::class, 'storeAjax']);
+      Route::post('/store', [ExamPageTabC::class, 'store']);
       Route::get('/{exam_id}/', [ExamPageTabC::class, 'index']);
       Route::get('/{exam_id}/update/{id}', [ExamPageTabC::class, 'index']);
       Route::post('/{exam_id}/update/{id}', [ExamPageTabC::class, 'update']);
@@ -375,7 +376,7 @@ Route::middleware(['adminLoggedIn'])->group(function () {
       Route::get('/get-headings', [ExamPageTabContentC::class, 'getHeadings']);
       Route::get('/get-data', [ExamPageTabContentC::class, 'getData']);
       Route::get('/delete/{id}', [ExamPageTabContentC::class, 'delete']);
-      Route::post('/store-ajax', [ExamPageTabContentC::class, 'storeAjax']);
+      Route::post('/store', [ExamPageTabContentC::class, 'store']);
       Route::get('/{tab_id}/', [ExamPageTabContentC::class, 'index']);
       Route::get('/{tab_id}/update/{id}', [ExamPageTabContentC::class, 'index']);
       Route::post('/{tab_id}/update/{id}', [ExamPageTabContentC::class, 'update']);
@@ -390,7 +391,7 @@ Route::middleware(['adminLoggedIn'])->group(function () {
     Route::prefix('/job-page-tabs')->group(function () {
       Route::get('/get-data', [JobPageTabC::class, 'getData']);
       Route::get('/delete/{id}', [JobPageTabC::class, 'delete']);
-      Route::post('/store-ajax', [JobPageTabC::class, 'storeAjax']);
+      Route::post('/store', [JobPageTabC::class, 'store']);
       Route::get('/{page_id}/', [JobPageTabC::class, 'index']);
       Route::get('/{page_id}/update/{id}', [JobPageTabC::class, 'index']);
       Route::post('/{page_id}/update/{id}', [JobPageTabC::class, 'update']);
@@ -398,7 +399,7 @@ Route::middleware(['adminLoggedIn'])->group(function () {
     Route::prefix('/job-page-tab-contents')->group(function () {
       Route::get('/get-data', [JobPageTabContentC::class, 'getData']);
       Route::get('/delete/{id}', [JobPageTabContentC::class, 'delete']);
-      Route::post('/store-ajax', [JobPageTabContentC::class, 'storeAjax']);
+      Route::post('/store', [JobPageTabContentC::class, 'store']);
       Route::get('/{tab_id}/', [JobPageTabContentC::class, 'index']);
       Route::get('/{tab_id}/update/{id}', [JobPageTabContentC::class, 'index']);
       Route::post('/{tab_id}/update/{id}', [JobPageTabContentC::class, 'update']);
@@ -406,7 +407,7 @@ Route::middleware(['adminLoggedIn'])->group(function () {
     Route::prefix('/exam-tab-faqs')->group(function () {
       Route::get('/get-data', [ExamTabFaqC::class, 'getData']);
       Route::get('/delete/{id}', [ExamTabFaqC::class, 'delete']);
-      Route::post('/store-ajax', [ExamTabFaqC::class, 'storeAjax']);
+      Route::post('/store', [ExamTabFaqC::class, 'store']);
       Route::get('/{exam_id}/', [ExamTabFaqC::class, 'index']);
       Route::get('/{exam_id}/update/{id}', [ExamTabFaqC::class, 'index']);
       Route::post('/{exam_id}/update/{id}', [ExamTabFaqC::class, 'update']);
@@ -414,7 +415,7 @@ Route::middleware(['adminLoggedIn'])->group(function () {
     Route::prefix('/exam-faqs')->group(function () {
       Route::get('/get-data', [ExamFaqC::class, 'getData']);
       Route::get('/delete/{id}', [ExamFaqC::class, 'delete']);
-      Route::post('/store-ajax', [ExamFaqC::class, 'storeAjax']);
+      Route::post('/store', [ExamFaqC::class, 'store']);
       Route::get('/{exam_id}/', [ExamFaqC::class, 'index']);
       Route::get('/{exam_id}/update/{id}', [ExamFaqC::class, 'index']);
       Route::post('/{exam_id}/update/{id}', [ExamFaqC::class, 'update']);
@@ -510,7 +511,7 @@ Route::middleware(['adminLoggedIn'])->group(function () {
     Route::prefix('/university-scholarships/')->group(function () {
       Route::get('/get-data', [UniversityScholarshipC::class, 'getData']);
       Route::get('/delete/{id}', [UniversityScholarshipC::class, 'delete']);
-      Route::post('/store-ajax', [UniversityScholarshipC::class, 'storeAjax']);
+      Route::post('/store', [UniversityScholarshipC::class, 'store']);
       Route::get('/{university_id}/', [UniversityScholarshipC::class, 'index']);
       Route::get('{university_id}/update/{id}', [UniversityScholarshipC::class, 'index']);
       Route::post('{university_id}/update/{id}', [UniversityScholarshipC::class, 'update']);
@@ -518,7 +519,7 @@ Route::middleware(['adminLoggedIn'])->group(function () {
     Route::prefix('/university-scholarship-contents/')->group(function () {
       Route::get('/get-data', [UniversityScholarshipContentC::class, 'getData']);
       Route::get('/delete/{id}', [UniversityScholarshipContentC::class, 'delete']);
-      Route::post('/store-ajax', [UniversityScholarshipContentC::class, 'storeAjax']);
+      Route::post('/store', [UniversityScholarshipContentC::class, 'store']);
       Route::get('/{scholarship_id}/', [UniversityScholarshipContentC::class, 'index']);
       Route::get('{scholarship_id}/update/{id}', [UniversityScholarshipContentC::class, 'index']);
       Route::post('{scholarship_id}/update/{id}', [UniversityScholarshipContentC::class, 'update']);
@@ -536,13 +537,13 @@ Route::middleware(['adminLoggedIn'])->group(function () {
 
 
       Route::get('/add2', [StudentC::class, 'add2']);
-      Route::post('/store-ajax', [StudentC::class, 'storeAjax']);
+      Route::post('/store', [StudentC::class, 'store']);
     });
     Route::prefix('/university-reviews')->group(function () {
       Route::get('/', [UniversityReviewC::class, 'index']);
       Route::get('/get-data', [UniversityReviewC::class, 'getData']);
       Route::get('/delete/{id}', [UniversityReviewC::class, 'delete']);
-      Route::post('/store-ajax', [UniversityReviewC::class, 'storeAjax']);
+      Route::post('/store', [UniversityReviewC::class, 'store']);
       Route::get('/update/{id}', [UniversityReviewC::class, 'index']);
       Route::post('/update/{id}', [UniversityReviewC::class, 'update']);
     });
@@ -550,7 +551,7 @@ Route::middleware(['adminLoggedIn'])->group(function () {
       Route::get('/', [UploadFilesC::class, 'index']);
       Route::get('/get-data', [UploadFilesC::class, 'getData']);
       Route::get('/delete/{id}', [UploadFilesC::class, 'delete']);
-      Route::post('/store-ajax', [UploadFilesC::class, 'storeAjax']);
+      Route::post('/store', [UploadFilesC::class, 'store']);
       Route::get('/update/{id}', [UploadFilesC::class, 'index']);
       Route::post('/update/{id}', [UploadFilesC::class, 'update']);
     });
@@ -558,7 +559,7 @@ Route::middleware(['adminLoggedIn'])->group(function () {
       Route::get('/', [AuthorC::class, 'index']);
       Route::get('/get-data', [AuthorC::class, 'getData']);
       Route::get('/delete/{id}', [AuthorC::class, 'delete']);
-      Route::post('/store-ajax', [AuthorC::class, 'storeAjax']);
+      Route::post('/store', [AuthorC::class, 'store']);
       Route::get('/update/{id}', [AuthorC::class, 'index']);
       Route::post('/update/{id}', [AuthorC::class, 'update']);
     });
@@ -566,7 +567,7 @@ Route::middleware(['adminLoggedIn'])->group(function () {
       Route::get('/', [UserC::class, 'index']);
       Route::get('/get-data', [UserC::class, 'getData']);
       Route::get('/delete/{id}', [UserC::class, 'delete']);
-      Route::post('/store-ajax', [UserC::class, 'storeAjax']);
+      Route::post('/store', [UserC::class, 'store']);
       Route::get('/update/{id}', [UserC::class, 'index']);
       Route::post('/update/{id}', [UserC::class, 'update']);
     });
@@ -574,14 +575,14 @@ Route::middleware(['adminLoggedIn'])->group(function () {
       Route::get('/', [TestimonialC::class, 'index']);
       Route::get('/get-data', [TestimonialC::class, 'getData']);
       Route::get('/delete/{id}', [TestimonialC::class, 'delete']);
-      Route::post('/store-ajax', [TestimonialC::class, 'storeAjax']);
+      Route::post('/store', [TestimonialC::class, 'store']);
       Route::get('/update/{id}', [TestimonialC::class, 'index']);
       Route::post('/update/{id}', [TestimonialC::class, 'update']);
     });
     Route::prefix('/destination-articles')->group(function () {
       Route::get('/', [DestinationArticleC::class, 'index']);
       Route::get('/get-data', [DestinationArticleC::class, 'getData']);
-      Route::post('/store-ajax', [DestinationArticleC::class, 'storeAjax']);
+      Route::post('/store', [DestinationArticleC::class, 'store']);
       Route::get('/update/{id}', [DestinationArticleC::class, 'index']);
       Route::post('/update/{id}', [DestinationArticleC::class, 'update']);
       Route::get('/delete/{id}', [DestinationArticleC::class, 'delete']);
@@ -590,7 +591,7 @@ Route::middleware(['adminLoggedIn'])->group(function () {
       Route::get('/get-headings', [DestinationArticleContentC::class, 'getHeadings']);
       Route::get('/get-data', [DestinationArticleContentC::class, 'getData']);
       Route::get('/delete/{id}', [DestinationArticleContentC::class, 'delete']);
-      Route::post('/store-ajax', [DestinationArticleContentC::class, 'storeAjax']);
+      Route::post('/store', [DestinationArticleContentC::class, 'store']);
       Route::get('/{article_id}/', [DestinationArticleContentC::class, 'index']);
       Route::get('/{article_id}/update/{id}', [DestinationArticleContentC::class, 'index']);
       Route::post('/{article_id}/update/{id}', [DestinationArticleContentC::class, 'update']);
@@ -598,7 +599,7 @@ Route::middleware(['adminLoggedIn'])->group(function () {
     Route::prefix('/destination-article-faqs')->group(function () {
       Route::get('/get-data', [DestinationArticleFaqsC::class, 'getData']);
       Route::get('/delete/{id}', [DestinationArticleFaqsC::class, 'delete']);
-      Route::post('/store-ajax', [DestinationArticleFaqsC::class, 'storeAjax']);
+      Route::post('/store', [DestinationArticleFaqsC::class, 'store']);
       Route::get('/{destination_article_id}/', [DestinationArticleFaqsC::class, 'index']);
       Route::get('/{destination_article_id}/update/{id}', [DestinationArticleFaqsC::class, 'index']);
       Route::post('/{destination_article_id}/update/{id}', [DestinationArticleFaqsC::class, 'update']);
@@ -606,7 +607,7 @@ Route::middleware(['adminLoggedIn'])->group(function () {
     Route::prefix('/career')->group(function () {
       Route::get('/', [CareerC::class, 'index']);
       Route::get('/get-data', [CareerC::class, 'getData']);
-      Route::post('/store-ajax', [CareerC::class, 'storeAjax']);
+      Route::post('/store', [CareerC::class, 'store']);
       Route::get('/update/{id}', [CareerC::class, 'index']);
       Route::post('/update/{id}', [CareerC::class, 'update']);
       Route::get('/delete/{id}', [CareerC::class, 'delete']);
@@ -615,14 +616,14 @@ Route::middleware(['adminLoggedIn'])->group(function () {
       Route::get('/', [JobApplicationC::class, 'index']);
       Route::get('/get-data', [JobApplicationC::class, 'getData']);
       Route::get('/delete/{id}', [JobApplicationC::class, 'delete']);
-      Route::post('/store-ajax', [JobApplicationC::class, 'storeAjax']);
+      Route::post('/store', [JobApplicationC::class, 'store']);
       Route::get('/update/{id}', [JobApplicationC::class, 'index']);
       Route::post('/update/{id}', [JobApplicationC::class, 'update']);
     });
     Route::prefix('/faq-categories')->group(function () {
       Route::get('/', [FaqCategoryC::class, 'index']);
       Route::get('/get-data', [FaqCategoryC::class, 'getData']);
-      Route::post('/store-ajax', [FaqCategoryC::class, 'storeAjax']);
+      Route::post('/store', [FaqCategoryC::class, 'store']);
       Route::get('/update/{id}', [FaqCategoryC::class, 'index']);
       Route::post('/update/{id}', [FaqCategoryC::class, 'update']);
       Route::get('/delete/{id}', [FaqCategoryC::class, 'delete']);
@@ -630,10 +631,18 @@ Route::middleware(['adminLoggedIn'])->group(function () {
     Route::prefix('/faqs')->group(function () {
       Route::get('/', [FaqC::class, 'index']);
       Route::get('/get-data', [FaqC::class, 'getData']);
-      Route::post('/store-ajax', [FaqC::class, 'storeAjax']);
+      Route::post('/store', [FaqC::class, 'store']);
       Route::get('/update/{id}', [FaqC::class, 'index']);
       Route::post('/update/{id}', [FaqC::class, 'update']);
       Route::get('/delete/{id}', [FaqC::class, 'delete']);
+    });
+    Route::prefix('/url-redirections')->group(function () {
+      Route::get('/', [UrlRedirectionC::class, 'index']);
+      Route::get('/get-data', [UrlRedirectionC::class, 'getData']);
+      Route::post('/store', [UrlRedirectionC::class, 'store']);
+      Route::get('/update/{id}', [UrlRedirectionC::class, 'index']);
+      Route::post('/update/{id}', [UrlRedirectionC::class, 'update']);
+      Route::get('/delete/{id}', [UrlRedirectionC::class, 'delete']);
     });
   });
   Route::prefix('common')->group(function () {
