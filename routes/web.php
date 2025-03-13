@@ -796,8 +796,6 @@ Route::prefix('/university-scholarship-list')->group(function () {
 
 Route::get('/{destination_slug}/articles/{page_url}', [DestinationArticleFc::class, 'detailPage']);
 
-
-
 Route::prefix('{destination_slug}/universities/')->group(function () {
   Route::get('/{university_slug}/', [UniversityProfileFc::class, 'index'])->name('university.overview');
   Route::get('/{university_slug}/courses', [UniversityCourseListFc::class, 'index'])->name('university.courses');
