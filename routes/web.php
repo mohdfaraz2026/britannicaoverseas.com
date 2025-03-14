@@ -828,6 +828,12 @@ foreach ($oldUniversities as $row) {
   Route::get($row->slug, function () use ($row) {
     return redirect($row->getDestination->destination_slug . '/universities/' . $row->slug . '/', 301);
   });
+  Route::get($row->slug . '/course/{program_slug}', function ($program_slug) use ($row) {
+    return redirect($row->getDestination->destination_slug . '/universities/' . $row->slug . '/courses/' . $program_slug, 301);
+  });
+  Route::get($row->slug . '/courses/', function () use ($row) {
+    return redirect($row->getDestination->destination_slug . '/universities/' . $row->slug . '/courses/', 301);
+  });
 }
 
 $customsRedirections = UrlRedirection::all();
