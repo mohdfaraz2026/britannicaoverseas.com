@@ -107,7 +107,8 @@
                 <p>Thank you for writing a review of your experience at {{ $university->name }}. Your honest feedback can
                   help
                   future students make the right decision about their choice of institution and course.</p> <a
-                  href="{{ url($university->slug) }}">View Full Details of {{ $university->name }}</a>
+                  href="{{ route('university.overview', ['destination_slug' => $university->getDestination->destination_slug, 'university_slug' => $university->slug]) }}">View
+                  Full Details of {{ $university->name }}</a>
               </div>
             </div>
           </div>
