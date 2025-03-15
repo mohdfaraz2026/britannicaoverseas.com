@@ -12,9 +12,8 @@ use Illuminate\Http\Request;
 
 class UniversityReviewFc extends Controller
 {
-  public function index($university_slug, Request $request)
+  public function index($destination_slug, $university_slug, Request $request)
   {
-    $university_slug = $request->segment(1);
     $university = University::where(['slug' => $university_slug])->firstOrFail();
 
     $totalrating = UniversityReviews::where(['university_id' => $university->id, 'status' => 1])->sum('rating');
@@ -65,14 +64,16 @@ class UniversityReviewFc extends Controller
     $apr = $tcpr / $total;
     $ahr = $tchr / $total;
 
-    $data = compact('university', 'rows', 'i', 'total', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path', 'avrgRating', 'air', 'afr', 'apr', 'ahr');
+    $breadcrumbCurrent = '<li class="facts-1">Reviews</li>';
+
+    $data = compact('university', 'rows', 'i', 'total', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path', 'avrgRating', 'air', 'afr', 'apr', 'ahr', 'breadcrumbCurrent');
     return view('front.university-reviews')->with($data);
   }
-  public function writeReview($university_slug, Request $request)
+  public function writeReview($destination_slug, $university_slug, Request $request)
   {
-    $university_slug = $request->segment(1);
+
     $university = University::where(['slug' => $university_slug])->firstOrFail();
-    $programs = UniversityProgram::where(['university_id' => $university->id])->get();
+    $programs = UniversityProgram::select('id', 'program_name')->where(['university_id' => $university->id])->get();
 
     $page_url = url()->current();
 
@@ -103,6 +104,7 @@ class UniversityReviewFc extends Controller
   public function addReview(Request $request)
   {
     // printArray($request->all());
+    // echo $request['program'];
     // die;
     $university = University::find($request->university_id);
     $request->validate(
@@ -146,6 +148,6 @@ class UniversityReviewFc extends Controller
     $field->hostel_rating = $request['hostel_rating'];
     $field->save();
     session()->flash('smsg', 'You review has been added successfully.');
-    return redirect(url($university->slug . '/write-a-review'));
+    return redirect(url($university->getDestination->destination_slug . '/universities/' . $university->slug . '/write-a-review'));
   }
 }

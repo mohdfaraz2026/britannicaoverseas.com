@@ -23,8 +23,13 @@
       }, {
         "@type": "ListItem",
         "position": 3,
+        "name": "Universities",
+        "item": "{{ url($university->getDestination->destination_slug.'/universities') }}"
+      }, {
+        "@type": "ListItem",
+        "position": 4,
         "name": "{{ url($university->slug) }}",
-        "item": "{{ $university->name }}"
+        "item": "{{ url()->current() }}"
       }]
     }
   </script>

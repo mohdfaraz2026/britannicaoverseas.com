@@ -28,27 +28,12 @@
         "position": 2,
         "name": " {{ $destination->destination_name }}",
         "item": "{{ url($destination->destination_slug) }}"
-      }
-      @if ((session()->has('FilterCategory') || session()->has('FilterSpecialization') || session()->has('FilterInstituteType')) && $headTitle != null)
-      , {
-        "@type": "ListItem",
-        "position": 3,
-        "name": "{{ $destination->destination_name }} Universities",
-        "item": "{{ url($destination->destination_slug . '/' . $destination->destination_slug . '-universities') }}"
       }, {
         "@type": "ListItem",
-        "position": 4,
-        "name": "{{ $headTitle }}",
-        "item": "{{ url()->current() }}"
-      }
-      @else
-      , {
-        "@type": "ListItem",
         "position": 3,
-        "name": "{{ $destination->destination_name }} Universities",
+        "name": "{{ unslugify(Request::segment(2)) }}",
         "item": "{{ url()->current() }}"
       }
-      @endif
       ]
     }
   </script>
@@ -77,24 +62,13 @@
               <li class="facts-1"><a href="{{ url('/') }}">Home</a></li>
               <li class="facts-1"><a
                   href="{{ url($destination->destination_slug) }}">{{ $destination->destination_name }}</a></li>
-              @if (
-                  (session()->has('FilterCategory') ||
-                      session()->has('FilterSpecialization') ||
-                      session()->has('FilterInstituteType')) &&
-                      $headTitle != null)
-                <li class="facts-1"><a
-                    href="{{ url($destination->destination_slug . '/' . $destination->destination_slug . '-universities') }}">{{ $destination->destination_name }}
-                    Universities</a></li>
-                <li class="facts-1">{{ $headTitle }}</li>
-              @else
-                <li class="facts-1"> Universities</li>
-              @endif
+              <li class="facts-1"> {{ unslugify(Request::segment(2)) }}</li>
             </ul>
-            <div class="ed_header_caption mb-0">
+            {{-- <div class="ed_header_caption mb-0">
               <h1 class="ed_title mb-0">
                 {{ $pageHeading }}
               </h1>
-            </div>
+            </div> --}}
           </div>
         </div>
       </div>

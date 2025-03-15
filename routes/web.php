@@ -726,6 +726,7 @@ foreach ($destinations as $row) {
   $oldSlug = str_replace("study-in-", "", $row->destination_slug);
 
   Route::get('/' . $row->destination_slug, [DestinationFc::class, 'index']);
+
   Route::get($oldSlug, function () use ($row) {
     return redirect($row->destination_slug . '/', 301);
   });

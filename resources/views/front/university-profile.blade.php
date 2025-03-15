@@ -12,14 +12,12 @@
             <li class="facts-1"><a
                 href="{{ url($university->getDestination->destination_slug) }}">{{ $university->getDestination->destination_name }}</a>
             </li>
+            <li class="facts-1">
+              <a href="{{ url($university->getDestination->destination_slug . '/universities') }}">Universities</a>
+            </li>
             <li class="facts-1"><a
                 href="{{ route('university.overview', ['destination_slug' => $university->getDestination->destination_slug, 'university_slug' => $university->slug]) }}">{{ $university->name }}</a>
             </li>
-            @if (Request::segment(5))
-              <li class="facts-1"><a
-                  href="{{ route('university.courses', ['destination_slug' => $university->getDestination->destination_slug, 'university_slug' => $university->slug]) }}">Courses</a>
-              </li>
-            @endif
             {!! $breadcrumbCurrent ?? '' !!}
           </ul>
           <div class="ed_header_caption">
@@ -42,8 +40,8 @@
                 class="ti-download mr-1"></i> Download Brochure</a>
             <a href="{{ url('book-demo') }}" class="btn btn-white-t-theme btn-50R"><i class="ti-user mr-1"></i> Get
               Counselling</a>
-            <a href="{{ url($university->slug . '/write-a-review') }}" class="btn btn-white-t-theme"><i
-                class="ti-pencil-alt mr-1"></i> Write a review</a>
+            <a href="{{ route('university.write.review', ['destination_slug' => $university->getDestination->destination_slug, 'university_slug' => $university->slug]) }}"
+              class="btn btn-white-t-theme"><i class="ti-pencil-alt mr-1"></i> Write a review</a>
           </div>
         </div>
       </div>

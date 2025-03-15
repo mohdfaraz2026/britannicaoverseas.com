@@ -32,16 +32,21 @@
       }, {
         "@type": "ListItem",
         "position": 3,
-        "name": "{{ url($university->slug) }}",
-        "item": "{{ $university->name }}"
+        "name": "Universities",
+        "item": "{{ url($university->getDestination->destination_slug.'/universities') }}"
       }, {
         "@type": "ListItem",
         "position": 4,
-        "name": "Courses",
-        "item": "{{ url($university->slug.'/courses') }}"
+        "name": "{{ $university->name }}",
+        "item": "{{ url($university->getDestination->destination_slug.'/universities/'.$university->slug) }}"
       }, {
         "@type": "ListItem",
         "position": 5,
+        "name": "Courses",
+        "item": "{{ url($university->getDestination->destination_slug.'/universities/'.$university->slug.'/courses') }}"
+      }, {
+        "@type": "ListItem",
+        "position": 6,
         "name": "{{ $title }}",
         "item": "{{ url()->current() }}"
       }]

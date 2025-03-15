@@ -2,38 +2,59 @@
 @push('seo_meta_tag')
   @include('front.layouts.dynamic_page_meta_tag')
 @endpush
+@push('breadcrumb_schema')
+  <!-- breadcrumb schema Code -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org/",
+      "@type": "BreadcrumbList",
+      "name": "{{ ucwords($meta_title) }}",
+      "description": "{{ $meta_description }}",
+      "itemListElement": [{
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "{{ url('/') }}"
+      }, {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "{{ $university->getDestination->destination_name }}",
+        "item": "{{ url($university->getDestination->destination_slug) }}"
+      }, {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Universities",
+        "item": "{{ url($university->getDestination->destination_slug.'/universities') }}"
+      }, {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "{{ $university->name }}",
+        "item": "{{ url($university->getDestination->destination_slug.'/universities/'.$university->slug) }}"
+      }, {
+        "@type": "ListItem",
+        "position": 5,
+        "name": "Reviews",
+        "item": "{{ url()->current() }}"
+      }]
+    }
+  </script>
+  <!-- breadcrumb schema Code End -->
+  <!-- webpage schema Code Destinations -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org/",
+      "@type": "webpage",
+      "url": "{{ url()->current() }}",
+      "name": "{{ $meta_title }}",
+      "description": "{{ $meta_description }}",
+      "inLanguage": "en-US",
+      "keywords": ["{{ $meta_keyword }}"]
+    }
+  </script>
+@endpush
 @section('main-section')
   <!-- Breadcrumb -->
-  <div class="image-cove ed_detail_head lg" data-overlay="8">
-    <div class="container">
-      <div class="row align-items-center justify-content-center">
-        <div class="col-lg-2 col-md-2 col-6">
-          <img data-src="{{ asset($university->logo_path) }}" class="img-fluid circle" alt="{{ $university->name }}">
-        </div>
-        <div class="col-lg-7 col-md-7">
-          <div class="ed_detail_wrap light">
-            <div class="ed_header_caption">
-              <h1 class="ed_title">{{ $university->name }}</h1>
-              <ul class="b-b pb-2 mb-3">
-                <li><i class="ti-location-pin"></i><span>Location:</span> {{ $university->city }},
-                  {{ $university->state }}</li>
-
-              </ul>
-            </div>
-            <a href="{{ url($university->slug . '/write-a-review') }}" class="btn btn-white-t-theme">
-              <i class="ti-pencil-alt mr-1"></i> Write a review
-            </a>
-          </div>
-        </div>
-        <div class="col-lg-3 col-md-3 col-12">
-          <div class="rating-overview-box b-0 w-100 text-white">
-            <span class="rating-overview-box-total-small">{{ $avrgRating }}/5</span>
-            <span class="rating-overview-box-percent">Based on {{ $total }} Student Reviews</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+  @include('front.university-profile')
   <!-- Breadcrumb -->
   <!-- Menu -->
   @include('front.university-profile-menu')

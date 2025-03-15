@@ -2,6 +2,56 @@
 @push('seo_meta_tag')
   @include('front.layouts.dynamic_page_meta_tag')
 @endpush
+@push('breadcrumb_schema')
+  <!-- breadcrumb schema Code -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org/",
+      "@type": "BreadcrumbList",
+      "name": "{{ ucwords($meta_title) }}",
+      "description": "{{ $meta_description }}",
+      "itemListElement": [{
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "{{ url('/') }}"
+      }, {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "{{ $university->getDestination->destination_name }}",
+        "item": "{{ url($university->getDestination->destination_slug) }}"
+      }, {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Universities",
+        "item": "{{ url($university->getDestination->destination_slug.'/universities') }}"
+      }, {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "{{ $university->name }}",
+        "item": "{{ url($university->getDestination->destination_slug.'/universities/'.$university->slug) }}"
+      }, {
+        "@type": "ListItem",
+        "position": 5,
+        "name": "Write a review",
+        "item": "{{ url()->current() }}"
+      }]
+    }
+  </script>
+  <!-- breadcrumb schema Code End -->
+  <!-- webpage schema Code Destinations -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org/",
+      "@type": "webpage",
+      "url": "{{ url()->current() }}",
+      "name": "{{ $meta_title }}",
+      "description": "{{ $meta_description }}",
+      "inLanguage": "en-US",
+      "keywords": ["{{ $meta_keyword }}"]
+    }
+  </script>
+@endpush
 @section('main-section')
   <!-- Breadcrumb -->
   <div class="ed_detail_head lg" data-overlay="8">
@@ -11,12 +61,17 @@
           <div class="ed_detail_wrap light">
             <ul class="cources_facts_list">
               <li class="facts-1"><a href="{{ url('/') }}">Home</a></li>
-              <li class="facts-1"><a href="{{ url($university->slug) }}">Reviwe {{ $university->name }}</a></li>
+              <li class="facts-1"><a
+                  href="{{ url($university->getDestination->destination_slug) }}">{{ $university->getDestination->destination_name }}</a>
+              </li>
+              <li class="facts-1">
+                <a href="{{ url($university->getDestination->destination_slug . '/universities') }}">Universities</a>
+              </li>
+              <li class="facts-1"><a
+                  href="{{ route('university.overview', ['destination_slug' => $university->getDestination->destination_slug, 'university_slug' => $university->slug]) }}">{{ $university->name }}</a>
+              </li>
               <li class="facts-1">Write a Review</li>
             </ul>
-            <div class="ed_header_caption mb-0">
-              <h1 class="ed_title mb-0">{{ $university->name }} Reviews</h1>
-            </div>
           </div>
         </div>
       </div>
@@ -49,8 +104,10 @@
             </div>
             <div class="prc_wrap-body">
               <div class="contact-info">
-                <p>Thank you for writing a review of your experience at {{ $university->name }}. Your honest feedback can help
-                  future students make the right decision about their choice of institution and course.</p> <a href="{{ url($university->slug) }}">View Full Details of {{ $university->name }}</a>
+                <p>Thank you for writing a review of your experience at {{ $university->name }}. Your honest feedback can
+                  help
+                  future students make the right decision about their choice of institution and course.</p> <a
+                  href="{{ url($university->slug) }}">View Full Details of {{ $university->name }}</a>
               </div>
             </div>
           </div>
@@ -58,7 +115,8 @@
           <div class="prc_wrap bg-light">
             <div class="prc_wrap-body">
 
-              <h4 class="mt-2">Rate the {{ $university->name }} - <span class="theme-cl1">SUBMIT YOUR REVIEW</span></h4>
+              <h4 class="mt-2">Rate the {{ $university->name }} - <span class="theme-cl1">SUBMIT YOUR REVIEW</span>
+              </h4>
               <p>Your email address will not be published. Required fields are marked<span class="theme-cl1">*</span>
               </p>
               <form action="{{ url('university/write-review') }}" method="post">
@@ -120,7 +178,7 @@
                       <select name="program" class="form-control">
                         <option value="">Select</option>
                         @foreach ($programs as $row)
-                          <option id="{{ $row->id }}">{{ $row->program_name }}</option>
+                          <option value="{{ $row->id }}">{{ $row->program_name }}</option>
                         @endforeach
                       </select>
                       <span class="text-danger">
