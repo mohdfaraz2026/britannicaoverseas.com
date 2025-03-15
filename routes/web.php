@@ -729,8 +729,8 @@ foreach ($destinations as $row) {
   Route::get($oldSlug, function () use ($row) {
     return redirect($row->destination_slug . '/', 301);
   });
-  Route::get($oldSlug . '/articles/{page_url}', function () use ($row) {
-    return redirect($row->destination_slug . '/articles/{page_url}', 301);
+  Route::get($oldSlug . '/articles/{page_url}', function ($page_url) use ($row) {
+    return redirect($row->destination_slug . '/articles/' . $page_url, 301);
   });
 }
 
@@ -828,13 +828,21 @@ foreach ($oldUniversities as $row) {
   Route::get($row->slug, function () use ($row) {
     return redirect($row->getDestination->destination_slug . '/universities/' . $row->slug . '/', 301);
   });
-  Route::get($row->slug . '/course/{program_slug}', function ($program_slug) use ($row) {
-    return redirect($row->getDestination->destination_slug . '/universities/' . $row->slug . '/courses/' . $program_slug, 301);
-  });
   Route::get($row->slug . '/courses/', function () use ($row) {
     return redirect($row->getDestination->destination_slug . '/universities/' . $row->slug . '/courses/', 301);
   });
 }
+
+Route::get('{slug}/course/{program_slug}', function ($slug, $program_slug) {
+  $university = University::where('slug', $slug)->where('status', '1')->first();
+
+  if (!$university || !$university->getDestination) {
+    abort(404);
+  }
+
+  return redirect($university->getDestination->destination_slug . '/universities/' . $slug . '/courses/' . $program_slug, 301);
+});
+
 
 $customsRedirections = UrlRedirection::all();
 foreach ($customsRedirections as $row) {
