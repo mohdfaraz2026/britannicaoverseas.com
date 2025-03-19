@@ -405,7 +405,7 @@
       <span class="d-block font-size-13 mb-2">The team typically replies in a few minutes.</span>
 
       <a class="country-box" target="_blank"
-        href="https://api.whatsapp.com/send?phone=918448436700&text=Hello there!! I want to get counseling by experts. Want to know more information about Study Abroad Consultants in India - Britannica Overseas Education">
+        href="https://api.whatsapp.com/send?phone=918130798532&text=Hello there!! I want to get counseling by experts. Want to know more information about Study Abroad Consultants in India - Britannica Overseas Education">
         <div class="row align-items-center">
           <div class="col-2 pr-0"><img data-src="https://www.britannicaoverseas.com/front/assets/img/flag-india.png"
               alt="indian flag" class="img-fluid"></div>
