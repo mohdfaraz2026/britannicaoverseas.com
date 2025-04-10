@@ -58,7 +58,7 @@
                   <div class="cn-info-content">
                     <h4 class="cn-info-title"><i class="ti-mobile mr-1 theme-cl"></i> Call Us</h4>
                     (+91) 9818560331<br>
-                    (+91) 8130798532
+                    (+91) 8448436700
                   </div>
                 </div>
 
@@ -224,8 +224,8 @@
                             <h4 class="cn-info-title"><i class="ti-home mr-1 theme-cl"></i> Location:</h4>
                             <p class="card-text">Office No. 35, PP Chamber, Fathe Ali Road, Dombivli East, Thane,
                               Maharashtra, 421201</p>
-                            <p class="cn-info-title theme-cl"><i class="ti-mobile mr-1 theme-cl"></i> Contact: <a
-                                href="tel:+918448788675">+91-84484-36700</a></p>
+                              <p class="cn-info-title theme-cl"><i class="ti-mobile mr-1 theme-cl"></i> Contact: <a
+                              href="tel:+919818560331">+91-9818-560-331</a></p>
                             <p class="cn-info-title theme-cl"><i class="ti-email mr-1 theme-cl"></i> Email: <a
                                 href="mailto:info@britannicaoverseas.com">info@britannicaoverseas.com</a></p>
                           </div>
@@ -238,8 +238,8 @@
                             <h4 class="cn-info-title"><i class="ti-home mr-1 theme-cl"></i> Location:</h4>
                             <p class="card-text">Flat No - 116, Jamuna Towers, Opp Yashoda Hospital, Malakpet, Hyderabad
                               500036,
-                            <p class="cn-info-title theme-cl"><i class="ti-mobile mr-1 theme-cl"></i> Contact: <a
-                                href="tel:+918448587456">+91-84484-36700</a></p>
+                              <p class="cn-info-title theme-cl"><i class="ti-mobile mr-1 theme-cl"></i> Contact: <a
+                              href="tel:+919818560331">+91-9818-560-331</a></p>
                             <p class="cn-info-title theme-cl"><i class="ti-email mr-1 theme-cl"></i> Email: <a
                                 href="mailto:info@britannicaoverseas.com">info@britannicaoverseas.com</a></p>
                           </div>

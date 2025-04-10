@@ -134,7 +134,7 @@
             @if ($article->image_path != null)
               <img src="{{ asset($article->image_path) }}" alt="{{ $article->title }}">
             @endif
-            <a href="{{ url($article->getDestination->destination_slug) }}" class="big-center-btn text-white">Study In
+            <a href="{{ url($article->getDestination->destination_slug) }}" class="big-center-btn text-white">
               {{ $article->getDestination->destination_name }}
             </a>
             <div class="edu_wraper">

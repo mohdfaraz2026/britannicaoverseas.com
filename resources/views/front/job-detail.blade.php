@@ -25,11 +25,11 @@
   <!-- Breadcrumb -->
 
   <!-- Content -->
-  <section class="bg-light pt-40 pb-40">
+  <section class="bg-light pt-40 pb-40 jb-detialss">
     <div class="container">
       <div class="row">
         <div class="col-lg-8 col-md-8">
-          <div class="nursing-image">
+          <div class="nursing-image ">
             <div class="thumb">
               <div class="sec-heading heading-padding">
                 <h2>{{ $row->title }}</h2>
@@ -77,7 +77,7 @@
 
           {{-- Form Pop up --}}
 
-          <div class="edu_wraper box-style mt-5">
+          <div class="edu_wraper box-style mt-4">
             {!! $row->description !!}
           </div>
 
