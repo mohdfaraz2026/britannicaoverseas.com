@@ -88,7 +88,7 @@
     <div class="container">
       <div class="row align-items-center">
         <div class="col-lg-6 col-md-6">
-          <p class="mb-0">© {{ year() }} Britannica Overseas Education</p>
+          <p class="mb-0">© {{ date('Y') }} Britannica Overseas Education</p>
         </div>
 
         <div class="col-lg-6 col-md-6 text-right">

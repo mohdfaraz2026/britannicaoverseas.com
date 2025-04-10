@@ -685,7 +685,7 @@
         <div class="row justify-content-center">
           <div class="col-lg-12 col-md-12">
             <div class="sec-heading">
-              <h2>Recent Articles</h2>
+              <h2>Recent Blog</h2>
             </div>
           </div>
         </div>
@@ -734,7 +734,7 @@
           </div>
         </div>
         <div class="row justify-content-center">
-          <a href="{{ route('blog') }}" class="btn btn-modern float-none">View all Articals<span><i
+          <a href="{{ route('blog') }}" class="btn btn-modern float-none">View all Blog<span><i
                 class="ti-arrow-right"></i></span></a>
         </div>
       </div>
