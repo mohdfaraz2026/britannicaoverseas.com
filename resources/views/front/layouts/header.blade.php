@@ -84,7 +84,136 @@
   <!-- End Google Tag Manager (noscript) -->
   <div id="main-wrapper">
     <!-- Top header-->
-    <div class="header header-light head-shadow">
+<!-- <button data-toggle="modal" data-target="#britannicamodal" >.</button> -->
+   <!-- Modal -->
+   <!-- <div class="modal all-malaysia fade" id="britannicamodal" tabindex="-1" role="dialog" aria-labelledby="britannicamodalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <img src="{{ url('front/') }}/assets/img/logo.webp" class="logo-max" alt="Education Malaysia Education Logo">
+          <div class="modal-body">
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button>
+
+            <div class="row">
+              
+              <div class="col-12 col-sm-12 col-md-12">
+                <div class="all-fieldss">
+
+                <h2 class="malaysiastudys" >Study Abroad – Get Up to 100% Scholarships!  <span>( Limited Time Only! )</span></h2>
+
+                  <form class="row">
+                   
+                    <div class="col-12 col-sm-6 col-md-6">
+                      <div class="form-group">
+                        <div>
+                        <input type="text" class="form-control" id="fullName" name="name"
+                          placeholder="Full Name">
+                        <span class="text-danger error-name span-bs"></span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-md-6">
+                      <div class="form-group">
+                        <div>
+                        <input type="email" class="form-control" id="email" name="email"
+                          placeholder="Email Address">
+                        <span class="text-danger error-email span-bs"></span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-md-6" >
+                      <div class="form-group">
+                       
+                        
+                         <select name="country_code" id="country_code" class="form-control">
+                            <option value="">Country Code</option>
+                            <option value="1">
+                                +1 (UNITED STATES MINOR OUTLYING ISLANDS)
+                              </option>
+                                                        <option value="1">
+                                +1 (UNITED STATES)
+                              </option>
+                          </select>
+                          <span class="text-danger error-country_code span-bs"></span>
+                         </div>
+                        
+
+                      </div>
+                      <div class="col-12 col-sm-6 col-md-6">
+                      <div class="form-group" >
+                         <input type="tel" class="form-control" id="phone" name="mobile"
+                            placeholder="Mobile Number">
+                          <span class="text-danger error-mobile span-bs"></span>
+                         </div>
+                      </div>
+
+                    <div class="col-12 col-sm-12 col-md-12">
+                      <div class="form-group">
+                      <div >
+                      <select class="form-control" id="rcountry" name="country">
+                          <option value="">Select Country</option>
+                          <option value="">Select Country</option>
+                                                      <option value="AFGHANISTAN">AFGHANISTAN</option>
+                                                      <option value="ALBANIA">ALBANIA</option>
+                                                      <option value="ALGERIA">ALGERIA</option>
+                                                      <option value="AMERICAN SAMOA">AMERICAN SAMOA</option>
+                        </select>
+                        <span class="text-danger error-country span-bs"></span>
+                      </div>
+                      </div>
+                    </div>
+
+                    <div class="col-12 col-sm-12 col-md-12">
+                      <div class="form-group">
+                      <div>
+                      <select class="form-control" id="highest_qualification" name="highest_qualification">
+                          <option value="">Select your qualification</option>
+                          <option>High School</option>
+                                      <option>Diploma</option>
+                                      <option>Bachelor's Degree</option>
+                                      <option>Master's Degree</option>
+                                      <option>PhD</option>
+                        </select>
+                        <span class="text-danger error-highest_qualification span-bs"></span>
+                      </div>
+                      </div>
+                    </div>
+
+                    <div class="col-12 col-sm-12 col-md-12">
+                      <div class="form-group">
+                        <div>
+                        <select class="form-control" id="program" name="interested_program">
+                          <option value="">Select a program</option>
+                          <option>MBBS</option>
+                          <option>Pharmacy</option>
+                          <option>Engineering</option>
+                          <option>Business Administration</option>
+                          <option>Other</option>
+                        </select>
+                        <span class="text-danger error-interested_program span-bs"></span>
+                        </div> 
+                      </div>
+                    </div>
+
+                
+
+                    <div class="col-12">
+                      <button type="submit" class="btn btn-primary w-100" id="submitBtn">Submit</button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div> -->
+
+    <div class="header header-light head-shadow"  >
       <div class="container">
         <nav id="navigation" class="navigation navigation-landscape">
           <div class="nav-header">
