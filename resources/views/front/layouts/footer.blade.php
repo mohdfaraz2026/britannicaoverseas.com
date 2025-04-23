@@ -125,7 +125,7 @@
 <span id="back2Top" class="top-scroll" title="Back to top"><i class="ti-arrow-up"></i></span>
 </div>
 <!-- All Js -->
-<script src="{{ url('front/') }}/assets/js/jquery.min.js"></script>
+
 <script src="{{ url('front/') }}/assets/js/popper.min.js"></script>
 <script src="{{ url('front/') }}/assets/js/bootstrap.min.js"></script>
 <script src="{{ url('front/') }}/assets/js/select2.min.js"></script>

@@ -2,18 +2,18 @@
 
 use Carbon\Carbon;
 
-define('TO_EMAIL', 'studytutelage@gmail.com');
-define('TO_NAME', 'Team tutelage Study');
-define('CC_EMAIL', 'vandana@britannicaoverseas.com');
-define('CC_NAME', 'Vandana Sarswat');
+// define('TO_EMAIL', 'studytutelage@gmail.com');
+// define('TO_NAME', 'Team tutelage Study');
+// define('CC_EMAIL', 'vandana@britannicaoverseas.com');
+// define('CC_NAME', 'Vandana Sarswat');
 
-// define('TO_EMAIL', 'farazahmad280@gmail.com');
-// define('TO_NAME', 'Mohd Faraz');
-// define('CC_EMAIL', '4hm3df4r42@gmail.com');
-// define('CC_NAME', 'Britannica Overseas Education');
+define('TO_EMAIL', 'farazahmad280@gmail.com');
+define('TO_NAME', 'Mohd Faraz');
+define('CC_EMAIL', '4hm3df4r42@gmail.com');
+define('CC_NAME', 'Britannica Overseas Education');
 
 
-define('BCC_EMAIL', 'farazahmad280@gmail.com');
+define('BCC_EMAIL', 'f4r424hm3d@gmail.com');
 define('BCC_NAME', 'Mohd Faraz');
 
 define('IMAGE_DOMAIN', 'https://www.images.britannicaoverseas.com/bo');

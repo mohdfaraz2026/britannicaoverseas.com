@@ -37,7 +37,7 @@ class StudentLoginFc extends Controller
     $seg1 = $request['return_to'] != null ? 'return_to=' . $request['return_to'] : null;
     $return_url = 'sign-up?' . $seg1;
     $otp = rand(1000, 9999);
-    $otp_expire_at = date("YmdHis", strtotime("+5 minutes"));
+    $otp_expire_at = date("YmdHis", strtotime("+15 minutes"));
     $request->validate(
       [
         'captcha_answer' => ['required', 'numeric', new MathCaptchaValidationRule()],
@@ -89,7 +89,7 @@ class StudentLoginFc extends Controller
         'c_code' => $request['c_code'],
         'mobile' => $request['mobile'],
         'highest_qualification' => $request['current_qualification_level'],
-        'intrested_subject' => $request['intrested_course_category'],
+        'interested_course_category' => $request['intrested_course_category'],
         'source' => 'Britannica Overseas Sign-up',
       ];
 
@@ -117,14 +117,15 @@ class StudentLoginFc extends Controller
   }
   public function submitOtp(Request $request)
   {
-    //printArray($request->all());
-    $seg1 = $request['return_to'] != null ? 'return_to=' . $request['return_to'] : null;
-    $return_url = 'sign-up?' . $seg1;
+    // printArray($request->all());
+    // die;
+    $seg1 = ($request['return_to'] != null) || ($request['return_to'] != '/') ? 'return_to=' . $request['return_to'] : null;
+    // $return_url = 'sign-up?' . $seg1;
     $result = Student::find($request['id']);
     $current_time = date("YmdHis");
     if ($result->otp == $request['otp']) {
       if ($current_time > $result->otp_expire_at) {
-        $otp_expire_at = date("YmdHis", strtotime("+5 minute"));
+        $otp_expire_at = date("YmdHis", strtotime("+15 minute"));
         $new_otp = rand(1000, 9999);
         $result->otp = $new_otp;
         $result->otp_expire_at = $otp_expire_at;
@@ -142,7 +143,6 @@ class StudentLoginFc extends Controller
         $result->email_verified = 1;
         $result->status = 1;
         $result->lead_type = 'new';
-        $result->source = 'signup';
         $result->save();
         session()->flash('smsg', 'Email verified. Succesfully logged in.');
         $request->session()->put('studentLoggedIn', true);
@@ -227,7 +227,7 @@ class StudentLoginFc extends Controller
         }
       } else {
         $otp = rand(1000, 9999);
-        $otp_expire_at = date("YmdHis", strtotime("+5 minutes"));
+        $otp_expire_at = date("YmdHis", strtotime("+15 minutes"));
 
         $emaildata = ['name' => $field->name, 'otp' => $otp];
         $dd = ['to' => $field->email, 'to_name' => $field->name, 'subject' => 'Email OTP'];

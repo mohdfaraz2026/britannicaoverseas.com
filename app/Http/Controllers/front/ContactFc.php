@@ -74,7 +74,7 @@ class ContactFc extends Controller
 
     Mail::send(
       'mails.inquiry-mail-to-team',
-      $emaildata2,
+      ['emaildata2' => $emaildata2],
       function ($message) use ($dd2) {
         $message->to($dd2['to'], $dd2['to_name']);
         $message->cc($dd2['cc'], $dd2['cc_name']);

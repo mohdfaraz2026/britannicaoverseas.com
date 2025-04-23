@@ -71,12 +71,13 @@
                 New Inquiry from <b>{{ config('app.name') }}</b><br>
 
               <ul>
-                <li>Name : {{ $name }}</li>
-                <li>Email : {{ $email }}</li>
-                <li>Mobile : {{ $c_code??'' }} {{ $mobile }}</li>
-                @if ($intrest)
-                <li>Exam : {{ $intrest }}</li>
-                @endif
+                @foreach ($emaildata2 as $key => $value)
+                  @if (!empty($value))
+                    {{-- optional: only show non-empty values --}}
+                    <li>{{ ucwords(str_replace('_', ' ', $key)) }} :
+                      {{ is_bool($value) ? ($value ? 'Yes' : 'No') : $value }}</li>
+                  @endif
+                @endforeach
               </ul>
               </p>
             </td>

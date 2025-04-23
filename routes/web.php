@@ -720,6 +720,7 @@ Route::prefix('/inquiry')->group(function () {
   Route::post('/exam-page', [InquiryController::class, 'examPage']);
   Route::post('/job-page', [InquiryController::class, 'jobPage']);
 });
+Route::post('/submit-modal-form', [InquiryController::class, 'submitCounselling'])->name('counselling.submit');
 
 $destinations = Destination::where(['status' => 1])->get();
 foreach ($destinations as $row) {

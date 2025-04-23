@@ -7,6 +7,8 @@ use App\Models\Student;
 use App\Rules\MathCaptchaValidationRule;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Config;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Mail;
 
@@ -86,7 +88,7 @@ class InquiryController extends Controller
 
     Mail::send(
       'mails.inquiry-mail-to-team',
-      $emaildata2,
+      ['emaildata2' => $emaildata2],
       function ($message) use ($dd2) {
         $message->to($dd2['to'], $dd2['to_name']);
         $message->cc($dd2['cc'], $dd2['cc_name']);
@@ -94,16 +96,6 @@ class InquiryController extends Controller
         $message->priority(1);
       }
     );
-
-    // $api_url = "https://www.tutelagestudy.com/crm/Api/submitInquiryFromTutelageWeb";
-    // $form_data = $emaildata;
-    // //echo json_encode($form_data, true);
-    // $client = curl_init($api_url);
-    // curl_setopt($client, CURLOPT_POST, true);
-    // curl_setopt($client, CURLOPT_POSTFIELDS, $form_data);
-    // curl_setopt($client, CURLOPT_RETURNTRANSFER, true);
-    // $response = curl_exec($client);
-    // curl_close($client);
 
     return redirect($request->retpath);
   }
@@ -165,7 +157,7 @@ class InquiryController extends Controller
 
     Mail::send(
       'mails.inquiry-mail-to-team',
-      $emaildata2,
+      ['emaildata2' => $emaildata2],
       function ($message) use ($dd2) {
         $message->to($dd2['to'], $dd2['to_name']);
         $message->cc($dd2['cc'], $dd2['cc_name']);
@@ -175,5 +167,118 @@ class InquiryController extends Controller
     );
 
     return back();
+  }
+  public function submitCounselling(Request $request)
+  {
+    $seg1 = ($request['return_to'] != null) || ($request['return_to'] != '/') ? 'return_to=' . $request['return_to'] : null;
+    $otp = rand(1000, 9999);
+    $otp_expire_at = date("YmdHis", strtotime("+15 minutes"));
+    // Validate and store data
+    $request->validate([
+      'name' => 'required|regex:/^[a-zA-Z ]*$/',
+      'email' => 'required|email|unique:students,email',
+      'c_code' => 'required|numeric',
+      'mobile' => 'required|numeric',
+      'current_qualification_level' => 'required',
+      'intrested_course_category' => 'required',
+      'country' => 'required'
+    ], [
+      'c_code' => 'Country Code is required',
+    ]);
+
+    $field = new Student();
+    $field->name = $request['name'];
+    $field->email = $request['email'];
+    $field->c_code = $request['c_code'];
+    $field->mobile = $request['mobile'];
+    $field->country = $request['country'];
+    $field->current_qualification_level = $request['current_qualification_level'];
+    $field->intrested_course_category = $request['intrested_course_category'];
+    $field->source = $request['source'];
+    $field->source_path = $request['source_path'];
+    $field->otp = $otp;
+    $field->otp_expire_at = $otp_expire_at;
+    $field->status = 0;
+    $field->save();
+
+    //session()->flash('smsg', ' Your inquiry has been submitted. we will contact you soon..');
+
+    session()->flash('smsg', 'An OTP has been send to your registered email address.');
+    $request->session()->put('last_id', $field->id);
+
+    try {
+      $form_data = [
+        'website' => 'BRI',
+        'name' => $request['name'],
+        'email' => $request['email'],
+        'c_code' => $request['c_code'],
+        'mobile' => $request['mobile'],
+        'country' => $request['country'],
+        'current_qualification_level' => $request['current_qualification_level'],
+        'interested_course_category' => $request['intrested_course_category'],
+        'source' => $request['source'],
+        'source_path' => $request['source_path'],
+      ];
+
+      $response = Http::asForm()
+        ->withHeaders([
+          'API-KEY' => env('CRM_API_KEY'),
+        ])
+        ->timeout(10)
+        ->post('https://www.crm.britannicaoverseas.com/api/bo-modal-form', $form_data);
+
+      if (!$response->successful()) {
+        Log::warning('CRM API failed', [
+          'status' => $response->status(),
+          'body' => $response->body(),
+        ]);
+      }
+    } catch (\Exception $e) {
+      Log::error('CRM API Exception: ' . $e->getMessage());
+    }
+
+    $emaildata = ['name' => $request['name'], 'otp' => $otp];
+    $dd = ['to' => $request['email'], 'to_name' => $request['name'], 'subject' => 'OTP'];
+    Mail::send(
+      'mails.send-otp',
+      $emaildata,
+      function ($message) use ($dd) {
+        $message->to($dd['to'], $dd['to_name']);
+        $message->subject('OTP');
+        $message->priority(1);
+      }
+    );
+
+
+    $emaildata2 = [
+      'name' => $request['name'],
+      'email' => $request['email'],
+      'c_code' => $request['c_code'],
+      'mobile' => $request['mobile'],
+      'country' => $request['country'],
+      'current_qualification_level' => $request['current_qualification_level'],
+      'intrested_course_category' => $request['intrested_course_category'],
+      'source' => $request['source'],
+      'source_path' => $request['source_path'],
+      'intrest' => false,
+    ];
+
+    $dd2 = ['to' => TO_EMAIL, 'cc' => CC_EMAIL, 'to_name' => TO_NAME, 'cc_name' => CC_NAME, 'subject' => 'New Inquiry', 'bcc' => BCC_EMAIL, 'bcc_name' => BCC_NAME];
+
+    Mail::send(
+      'mails.inquiry-mail-to-team',
+      ['emaildata2' => $emaildata2],
+      function ($message) use ($dd2) {
+        $message->to($dd2['to'], $dd2['to_name']);
+        $message->cc($dd2['cc'], $dd2['cc_name']);
+        $message->bcc($dd2['bcc'], $dd2['bcc_name']);
+        $message->subject($dd2['subject']);
+        $message->priority(1);
+      }
+    );
+
+    //return redirect(url('thank-you/'));
+
+    return response()->json(['success' => true, 'seg' => $seg1]);
   }
 }

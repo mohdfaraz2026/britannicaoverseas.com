@@ -1,3 +1,13 @@
+@php
+  use App\Models\Level;
+  use App\Models\Country;
+  use App\Models\CourseCategory;
+
+  $modalPhonecodes = Country::orderBy('phonecode', 'ASC')->where('phonecode', '!=', 0)->get();
+  $modalLevels = Level::groupBy('level')->orderBy('level', 'ASC')->get();
+  $modalCategories = CourseCategory::orderBy('category_name', 'asc')->get();
+
+@endphp
 <!DOCTYPE html>
 <html lang="en">
 
@@ -9,6 +19,8 @@
   <link href="{{ url('front/') }}/assets/css/styles.css" rel="stylesheet">
   <link rel="preload" href="{{ url('front/') }}/assets/css/colors.css" as="style"
     onload="this.onload=null;this.rel='stylesheet'">
+
+  <script src="{{ url('front/') }}/assets/js/jquery.min.js"></script>
   <style>
     .hide-this {
       display: none;
@@ -84,136 +96,9 @@
   <!-- End Google Tag Manager (noscript) -->
   <div id="main-wrapper">
     <!-- Top header-->
-<!-- <button data-toggle="modal" data-target="#britannicamodal" >.</button> -->
-   <!-- Modal -->
-   <!-- <div class="modal all-malaysia fade" id="britannicamodal" tabindex="-1" role="dialog" aria-labelledby="britannicamodalLabel" aria-hidden="true">
-      <div class="modal-dialog modal-dialog-centered" role="document">
-        <div class="modal-content">
-            <img src="{{ url('front/') }}/assets/img/logo.webp" class="logo-max" alt="Education Malaysia Education Logo">
-          <div class="modal-body">
-            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-              <span aria-hidden="true">&times;</span>
-            </button>
+    {{-- <button data-toggle="modal" data-target="#britannicamodal">.</button> --}}
 
-            <div class="row">
-              
-              <div class="col-12 col-sm-12 col-md-12">
-                <div class="all-fieldss">
-
-                <h2 class="malaysiastudys" >Study Abroad – Get Up to 100% Scholarships!  <span>( Limited Time Only! )</span></h2>
-
-                  <form class="row">
-                   
-                    <div class="col-12 col-sm-6 col-md-6">
-                      <div class="form-group">
-                        <div>
-                        <input type="text" class="form-control" id="fullName" name="name"
-                          placeholder="Full Name">
-                        <span class="text-danger error-name span-bs"></span>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div class="col-12 col-sm-6 col-md-6">
-                      <div class="form-group">
-                        <div>
-                        <input type="email" class="form-control" id="email" name="email"
-                          placeholder="Email Address">
-                        <span class="text-danger error-email span-bs"></span>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div class="col-12 col-sm-6 col-md-6" >
-                      <div class="form-group">
-                       
-                        
-                         <select name="country_code" id="country_code" class="form-control">
-                            <option value="">Country Code</option>
-                            <option value="1">
-                                +1 (UNITED STATES MINOR OUTLYING ISLANDS)
-                              </option>
-                                                        <option value="1">
-                                +1 (UNITED STATES)
-                              </option>
-                          </select>
-                          <span class="text-danger error-country_code span-bs"></span>
-                         </div>
-                        
-
-                      </div>
-                      <div class="col-12 col-sm-6 col-md-6">
-                      <div class="form-group" >
-                         <input type="tel" class="form-control" id="phone" name="mobile"
-                            placeholder="Mobile Number">
-                          <span class="text-danger error-mobile span-bs"></span>
-                         </div>
-                      </div>
-
-                    <div class="col-12 col-sm-12 col-md-12">
-                      <div class="form-group">
-                      <div >
-                      <select class="form-control" id="rcountry" name="country">
-                          <option value="">Select Country</option>
-                          <option value="">Select Country</option>
-                                                      <option value="AFGHANISTAN">AFGHANISTAN</option>
-                                                      <option value="ALBANIA">ALBANIA</option>
-                                                      <option value="ALGERIA">ALGERIA</option>
-                                                      <option value="AMERICAN SAMOA">AMERICAN SAMOA</option>
-                        </select>
-                        <span class="text-danger error-country span-bs"></span>
-                      </div>
-                      </div>
-                    </div>
-
-                    <div class="col-12 col-sm-12 col-md-12">
-                      <div class="form-group">
-                      <div>
-                      <select class="form-control" id="highest_qualification" name="highest_qualification">
-                          <option value="">Select your qualification</option>
-                          <option>High School</option>
-                                      <option>Diploma</option>
-                                      <option>Bachelor's Degree</option>
-                                      <option>Master's Degree</option>
-                                      <option>PhD</option>
-                        </select>
-                        <span class="text-danger error-highest_qualification span-bs"></span>
-                      </div>
-                      </div>
-                    </div>
-
-                    <div class="col-12 col-sm-12 col-md-12">
-                      <div class="form-group">
-                        <div>
-                        <select class="form-control" id="program" name="interested_program">
-                          <option value="">Select a program</option>
-                          <option>MBBS</option>
-                          <option>Pharmacy</option>
-                          <option>Engineering</option>
-                          <option>Business Administration</option>
-                          <option>Other</option>
-                        </select>
-                        <span class="text-danger error-interested_program span-bs"></span>
-                        </div> 
-                      </div>
-                    </div>
-
-                
-
-                    <div class="col-12">
-                      <button type="submit" class="btn btn-primary w-100" id="submitBtn">Submit</button>
-                    </div>
-                  </form>
-                </div>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </div> -->
-
-    <div class="header header-light head-shadow"  >
+    <div class="header header-light head-shadow">
       <div class="container">
         <nav id="navigation" class="navigation navigation-landscape">
           <div class="nav-header">
@@ -264,4 +149,226 @@
       </div>
     </div>
     <div class="clearfix"></div>
+    <!-- Modal -->
+    <div class="modal all-malaysia fade" id="britannicamodal" tabindex="-1" role="dialog"
+      aria-labelledby="britannicamodalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+          <img src="{{ url('front/') }}/assets/img/logo.webp" class="logo-max" alt="Education Malaysia Education Logo">
+          <div class="modal-body">
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button>
+
+            <div class="row">
+
+              <div class="col-12 col-sm-12 col-md-12">
+                <div class="all-fieldss">
+
+                  <h2 class="malaysiastudys">Study Abroad – Get Up to 100% Scholarships! <span>( Limited Time Only!
+                      )</span></h2>
+
+                  <form id="counsellingForm" class="row">
+                    <input type="hidden" name="return_to" value="{{ request()->path() }}">
+                    <input type="hidden" name="source" value="Britannica Overseas - Modal Form">
+                    <input type="hidden" name="source_path" value="{{ url()->current() }}">
+
+                    <div class="col-12 col-sm-6 col-md-6">
+                      <div class="form-group">
+                        <div>
+                          <input type="text" class="form-control" id="mf_name" name="name"
+                            placeholder="Full Name">
+                          <span class="text-danger error-name span-bs"></span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-md-6">
+                      <div class="form-group">
+                        <div>
+                          <input type="email" class="form-control" id="mf_email" name="email"
+                            placeholder="Email Address">
+                          <span class="text-danger error-email span-bs"></span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-md-6">
+                      <div class="form-group">
+                        <select name="c_code" id="c_code" class="form-control">
+                          <option value="">Select</option>
+                          @foreach ($modalPhonecodes as $row)
+                            <option value="{{ $row->phonecode }}"
+                              {{ (old('c_code') && old('c_code') == $row->phonecode) || $row->phonecode == '91' ? 'Selected' : '' }}>
+                              +{{ $row->phonecode }} ({{ $row->name }})
+                            </option>
+                          @endforeach
+                        </select>
+                        <span class="text-danger error-c_code span-bs"></span>
+                      </div>
+
+                    </div>
+                    <div class="col-12 col-sm-6 col-md-6">
+                      <div class="form-group">
+                        <input type="tel" class="form-control" id="mf_phone" name="mobile"
+                          placeholder="Mobile Number">
+                        <span class="text-danger error-mobile span-bs"></span>
+                      </div>
+                    </div>
+
+                    <div class="col-12 col-sm-12 col-md-12">
+                      <div class="form-group">
+                        <div>
+                          <select class="form-control" id="rcountry" name="country">
+                            <option value="">Select</option>
+                            @foreach ($modalPhonecodes as $row)
+                              <option value="{{ $row->name }}"
+                                {{ old('country') && old('country') == $row->name ? 'Selected' : '' }}>
+                                {{ $row->name }}
+                              </option>
+                            @endforeach
+                          </select>
+                          <span class="text-danger error-country span-bs"></span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="col-12 col-sm-12 col-md-12">
+                      <div class="form-group">
+                        <div>
+                          <select class="form-control" id="current_qualification_level"
+                            name="current_qualification_level">
+                            <option value="">Select</option>
+                            @foreach ($modalLevels as $row)
+                              <option value="{{ $row->level }}"
+                                {{ old('current_qualification_level') && old('current_qualification_level') == $row->level ? 'Selected' : '' }}>
+                                {{ $row->level }}</option>
+                            @endforeach
+                          </select>
+                          <span class="text-danger error-current_qualification_level span-bs"></span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="col-12 col-sm-12 col-md-12">
+                      <div class="form-group">
+                        <div>
+                          <select class="form-control" id="program" name="intrested_course_category">
+                            <option value="">Select a program</option>
+                            @foreach ($modalCategories as $row)
+                              <option value="{{ $row->category_name }}"
+                                {{ old('intrested_course_category') && old('intrested_course_category') == $row->category_name
+                                    ? 'Selected'
+                                    : '' }}>
+                                {{ $row->category_name }}</option>
+                            @endforeach
+                          </select>
+                          <span class="text-danger error-intrested_course_category span-bs"></span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="col-12">
+                      <button type="submit" class="btn btn-primary w-100" id="submitBtn">Submit</button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
     <!-- Top header-->
+    <script>
+      $(document).ready(function() {
+        //alert('openModal');
+        //$('#britannicamodal').modal('show');
+        const studentLoggedIn = {{ session()->has('studentLoggedIn') ? 'true' : 'false' }};
+        const excludedPaths = [
+          '/sign-in/',
+          '/sign-up/',
+        ];
+
+        const modalKey = 'bo_modal_status';
+        const currentPath = window.location.pathname;
+        // Do not show modal on excluded pages
+        if (excludedPaths.includes(currentPath)) {
+          return;
+        }
+
+        function openModal() {
+          //alert('openModal');
+          $('#britannicamodal').modal('show');
+        }
+
+        let modalStatus = localStorage.getItem(modalKey);
+
+        if (!studentLoggedIn && modalStatus !== 'submitted') {
+          if (modalStatus !== 'closed') {
+            openModal();
+          } else {
+            const lastClosed = localStorage.getItem('bo_modal_closed_time');
+            if (lastClosed) {
+              const diff = Date.now() - parseInt(lastClosed);
+              // if (diff > 5 * 60 * 1000) {
+              //   openModal();
+              // }
+              if (diff > 1 * 1000) {
+                openModal();
+              }
+            }
+          }
+        }
+
+        $('#britannicamodal').on('hidden.bs.modal', function() {
+          if (localStorage.getItem(modalKey) !== 'submitted') {
+            localStorage.setItem(modalKey, 'closed');
+            localStorage.setItem('bo_modal_closed_time', Date.now().toString());
+          }
+        });
+
+
+
+        $('#counsellingForm').on('submit', function(e) {
+          e.preventDefault();
+
+          // Disable the button and show loading
+          let submitBtn = $('#submitBtn');
+          submitBtn.prop('disabled', true).html('Submitting...');
+
+          $('.text-danger').text(''); // Clear previous errors
+
+          $.ajax({
+            url: "{{ route('counselling.submit') }}",
+            method: 'POST',
+            data: $(this).serialize(),
+            headers: {
+              'X-CSRF-TOKEN': '{{ csrf_token() }}'
+            },
+            success: function(res) {
+              if (res.success) {
+                localStorage.setItem(modalKey, 'submitted');
+                // window.location.href = "{{ url('thank-you') }}";
+                window.location.href = "{{ url('confirmed-email') }}" + "?" + res.seg;
+              }
+            },
+            error: function(xhr) {
+              // Re-enable the button
+              submitBtn.prop('disabled', false).html('Submit');
+
+              if (xhr.status === 422) {
+                let errors = xhr.responseJSON.errors;
+                $.each(errors, function(key, val) {
+                  $('.error-' + key).text(val[0]);
+                });
+              } else {
+                alert('Something went wrong. Please try again.');
+              }
+            }
+          });
+        });
+
+      });
+    </script>
