@@ -118,6 +118,11 @@ Route::get('/optimize', function () {
   $exitCode = Artisan::call('optimize');
   return '<h1>Reoptimized class loader</h1>';
 });
+//Reoptimized class loader:
+Route::get('/optimize-clear', function () {
+  $exitCode = Artisan::call('optimize:clear');
+  return '<h1>Reoptimized class loader</h1>';
+});
 Route::get('/f/optimize', function () {
   $exitCode = Artisan::call('optimize');
   return true;
@@ -721,6 +726,7 @@ Route::prefix('/inquiry')->group(function () {
   Route::post('/job-page', [InquiryController::class, 'jobPage']);
 });
 Route::post('/submit-modal-form', [InquiryController::class, 'submitCounselling'])->name('counselling.submit');
+Route::get('/test-api', [InquiryController::class, 'testApi']);
 
 $destinations = Destination::where(['status' => 1])->get();
 foreach ($destinations as $row) {

@@ -281,4 +281,54 @@ class InquiryController extends Controller
 
     return response()->json(['success' => true, 'seg' => $seg1]);
   }
+  public function testApi(Request $request)
+  {
+    try {
+      $form_data = [
+        'website' => 'BRI',
+        'name' => 'Faraz',
+        'email' => 'farazahmad280@gmail.com',
+        'c_code' => '91',
+        'mobile' => '9876543210',
+        'country' => 'India',
+        'current_qualification_level' => 'UG',
+        'interested_course_category' => 'CS',
+        'source' => 'Test Api',
+        'source_path' => 'test-api',
+      ];
+
+      $response = Http::asForm()
+        ->withHeaders([
+          'API-KEY' => env('CRM_API_KEY'),
+        ])
+        ->timeout(10)
+        ->post('https://www.crm.britannicaoverseas.com/api/bo-modal-form', $form_data);
+
+      if (!$response->successful()) {
+        Log::warning('CRM API failed', [
+          'status' => $response->status(),
+          'body' => $response->body(),
+        ]);
+
+        return response()->json([
+          'success' => false,
+          'status' => $response->status(),
+          'body' => $response->body(),
+        ]);
+      }
+
+      return response()->json([
+        'success' => true,
+        'status' => $response->status(),
+        'body' => $response->body(),
+      ]);
+    } catch (\Exception $e) {
+      Log::error('CRM API Exception: ' . $e->getMessage());
+
+      return response()->json([
+        'success' => false,
+        'error' => $e->getMessage(),
+      ]);
+    }
+  }
 }
