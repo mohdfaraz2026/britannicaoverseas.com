@@ -216,4 +216,8 @@ return [
     'Excel' => Maatwebsite\Excel\Facades\Excel::class,
   ])->toArray(),
 
+  'cdn' => array(
+    "britannicaoverseas01.b-cdn.net" => ""
+  ),
+
 ];

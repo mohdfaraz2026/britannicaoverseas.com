@@ -16,11 +16,11 @@
   @stack('seo_meta_tag')
   @stack('pagination_tag')
   <!-- CSS -->
-  <link href="{{ url('front/') }}/assets/css/styles.css" rel="stylesheet">
-  <link rel="preload" href="{{ url('front/') }}/assets/css/colors.css" as="style"
+  <link href="{{ cdn('front/assets/css/styles.css') }}" rel="stylesheet">
+  <link rel="preload" href="{{ cdn('front/assets/css/colors.css') }}" as="style"
     onload="this.onload=null;this.rel='stylesheet'">
 
-  <script src="{{ url('front/') }}/assets/js/jquery.min.js"></script>
+  <script src="{{ cdn('front/assets/js/jquery.min.js') }}"></script>
   <style>
     .hide-this {
       display: none;
