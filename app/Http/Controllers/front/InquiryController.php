@@ -222,7 +222,7 @@ class InquiryController extends Controller
 
       $response = Http::asForm()
         ->withHeaders([
-          'API-KEY' => env('CRM_API_KEY'),
+          'API-KEY' => config('services.crm_api_key'),
         ])
         ->timeout(10)
         ->post('https://www.crm.britannicaoverseas.com/api/bo-modal-form', $form_data);
@@ -283,6 +283,8 @@ class InquiryController extends Controller
   }
   public function testApi(Request $request)
   {
+    // dd(config('services.crm_api_key'));
+
     try {
       $form_data = [
         'website' => 'BRI',
@@ -296,10 +298,12 @@ class InquiryController extends Controller
         'source' => 'Test Api',
         'source_path' => 'test-api',
       ];
+      // 🔍 Log the API key being sent
+      Log::info('Sending API Key new:', ['key' => config('services.crm_api_key')]);
 
       $response = Http::asForm()
         ->withHeaders([
-          'API-KEY' => env('CRM_API_KEY'),
+          'API-KEY' => config('services.crm_api_key'),
         ])
         ->timeout(10)
         ->post('https://www.crm.britannicaoverseas.com/api/bo-modal-form', $form_data);
