@@ -129,23 +129,23 @@ class StudentFc extends Controller
     $request->validate(
       [
         'name' => 'required|regex:/^[a-zA-Z ]*$/',
-        'email' => 'required',
+        'email' => 'required|email:rfc,dns|unique:students,email,' . $id,
         'c_code' => 'required|numeric',
         'mobile' => 'required|numeric',
-        'father' => 'required',
-        'mother' => 'required',
+        'father' => 'required|regex:/^[a-zA-Z ]*$/',
+        'mother' => 'required|regex:/^[a-zA-Z ]*$/',
         'dob' => 'required|date',
-        'first_language' => 'required',
+        'first_language' => 'required|regex:/^[a-zA-Z ]*$/',
         'nationality' => 'required',
         'passport_number' => 'required',
         'passport_expiry' => 'required|date',
         'marital_status' => 'required',
         'gender' => 'required',
-        'home_address' => 'required',
+        'home_address' => 'required|regex:/^[a-zA-Z0-9 ]*$/',
         'city' => 'regex:/^[a-zA-Z ]*$/',
         'state' => 'regex:/^[a-zA-Z ]*$/',
         'country' => 'regex:/^[a-zA-Z ]*$/',
-        'zip_code' => 'required',
+        'zip_code' => 'required|numeric',
         'home_contact_number' => 'required|numeric',
       ]
     );
@@ -181,7 +181,7 @@ class StudentFc extends Controller
         'country_of_education' => 'required',
         'highest_level_of_education' => 'required',
         'grading_scheme' => 'required',
-        'grade_average' => 'required',
+        'grade_average' => 'required|numeric',
       ]
     );
     $field = Student::find($id);

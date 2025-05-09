@@ -167,16 +167,18 @@ Route::middleware(['studentLoggedIn'])->group(function () {
     Route::get('/applied-college', [StudentFc::class, 'appliedCollege']);
     Route::get('/shortlist', [StudentFc::class, 'shortlist']);
     Route::get('/account-settings', [StudentFc::class, 'settings']);
-    Route::post('/personal-information', [StudentFc::class, 'submitPersonalInfo']);
-    Route::post('/education-summary', [StudentFc::class, 'submitEduSum']);
-    Route::post('/add-school', [StudentFc::class, 'addSchool']);
-    Route::post('/update-school', [StudentFc::class, 'updateSchool']);
-    Route::post('/update-test-score', [StudentFc::class, 'updateTestScore']);
-    Route::post('/update-gre-score', [StudentFc::class, 'updateGRE']);
-    Route::post('/update-gmat-score', [StudentFc::class, 'updateGMAT']);
-    Route::post('/update-sat-score', [StudentFc::class, 'updateSAT']);
-    Route::post('/update-background-info', [StudentFc::class, 'updateBI']);
-    Route::post('/upload-documents', [StudentFc::class, 'updateDocs']);
+
+    Route::post('/personal-information', [StudentFc::class, 'submitPersonalInfo'])->name('pi');
+    Route::post('/education-summary', [StudentFc::class, 'submitEduSum'])->name('education.summary');
+    Route::post('/add-school', [StudentFc::class, 'addSchool'])->name('add.school');
+    Route::post('/update-school', [StudentFc::class, 'updateSchool'])->name('update.school');
+    Route::post('/update-test-score', [StudentFc::class, 'updateTestScore'])->name('update.test.score');
+    Route::post('/update-gre-score', [StudentFc::class, 'updateGRE'])->name('update.gre.score');
+    Route::post('/update-gmat-score', [StudentFc::class, 'updateGMAT'])->name('update.gmat.score');
+    Route::post('/update-sat-score', [StudentFc::class, 'updateSAT'])->name('update.sat.score');
+    Route::post('/update-background-info', [StudentFc::class, 'updateBI'])->name('update.bi');
+    Route::post('/upload-documents', [StudentFc::class, 'updateDocs'])->name('upload.document');
+
     Route::get('/apply-program', [ApplyProgramFc::class, 'applyProgram']);
     Route::get('/shortlist-program', [ApplyProgramFc::class, 'shortlistProgram']);
     Route::get('/delete-program/{id}', [StudentFc::class, 'deleteProgram']);

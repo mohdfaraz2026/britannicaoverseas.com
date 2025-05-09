@@ -83,7 +83,7 @@
                       <div class="input-group">
                         <div class="input-icon"><span class="ti-user"></span></div>
                         <input name="name" type="text" class="form-control b-0 bg-white pl-0"
-                          placeholder="Ex. Mohd Abdul Rafay" value="{{ old('name') }}" required="">
+                          placeholder="Enter Your Name" value="{{ old('name') }}" required="">
                       </div>
                       <span class="text-danger">
                         @error('name')
@@ -95,7 +95,7 @@
                       <div class="input-group">
                         <div class="input-icon"><span class="ti-email"></span></div>
                         <input name="email" type="email" class="form-control b-0 bg-white pl-0"
-                          placeholder="Ex. mohdrafay@gmail.com" value="{{ old('email') }}" required="">
+                          placeholder="Enter Your Email Address" value="{{ old('email') }}" required="">
                       </div>
                       <span class="text-danger">
                         @error('email')
