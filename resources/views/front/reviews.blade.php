@@ -21,7 +21,7 @@
               </ul>
             </div>
 
-            <a href="write-a-review.html" class="btn btn-white-t-theme"><i class="ti-pencil-alt mr-1"></i> Write a
+            <a href="write-a-review" class="btn btn-white-t-theme"><i class="ti-pencil-alt mr-1"></i> Write a
               review</a>
           </div>
         </div>

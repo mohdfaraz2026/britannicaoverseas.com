@@ -841,6 +841,9 @@ foreach ($oldUniversities as $row) {
   Route::get($row->slug . '/courses/', function () use ($row) {
     return redirect($row->getDestination->destination_slug . '/universities/' . $row->slug . '/courses/', 301);
   });
+  Route::get($row->slug . '/write-a-review/', function () use ($row) {
+    return redirect($row->getDestination->destination_slug . '/universities/' . $row->slug . '/write-a-review/', 301);
+  });
 }
 
 Route::get('{slug}/course/{program_slug}', function ($slug, $program_slug) {
