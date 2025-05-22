@@ -153,7 +153,7 @@
                         <div class="col-lg-3 col-md-3 col-sm-3 col-6 pmr-7">
                           <div class="courses b-all">
                             <a target="_blank"
-                              href="{{ url($university->slug . '/' . $row->getCategory->category_slug . '-courses') }}">
+                              href="{{ url($university->getDestination->destination_slug . '/universities/' . $university->slug . '/' . $row->getCategory->category_slug . '-courses') }}">
                               <img data-src="{{ categoryIcon($row->getCategory->icon_path) }}" alt="icon"
                                 height="40" width="40">
                               <span>{{ $row->getCategory->category_name }}</span>
@@ -162,7 +162,8 @@
                         </div>
                       @endforeach
                     </div>
-                    <div align="center"><a href="{{ url($university->slug . '/courses') }}"
+                    <div align="center"><a
+                        href="{{ url($university->getDestination->destination_slug . '/universities/' . $university->slug . '/courses') }}"
                         class="btn btn-outline-theme">View all courses</a>
                     </div>
                   </div>
