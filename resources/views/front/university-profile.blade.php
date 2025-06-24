@@ -1,8 +1,11 @@
-<div class="image-cover ed_detail_head lg" style="background:url({{ asset($university->banner_path) }});" data-overlay="8">
+<div class="image-cover ed_detail_head lg main-heading" data-overlay="8">
+  <!-- style="background:url({{ asset($university->banner_path) }});" -->
   <div class="container">
     <div class="row align-items-center justify-content-center">
       <div class="col-lg-2 col-md-2 col-6">
-        <img data-src="{{ asset($university->logo_path) }}" class="w-100 circle" alt="{{ $university->name }}">
+        <div class="img-circle">
+          <img data-src="{{ asset($university->logo_path) }}" class="w-100 circle" alt="{{ $university->name }}">
+        </div>
       </div>
 
       <div class="col-lg-10 col-md-10">

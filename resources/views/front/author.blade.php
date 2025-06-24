@@ -4,8 +4,9 @@
 @endpush
 @section('main-section')
   <!-- Breadcrumb -->
-  <div class="image-cover ed_detail_head lg" style="background:url({{ url('/front/') }}/assets/img/ub.jpg);"
+  <div class="image-cover ed_detail_head lg" 
     data-overlay="8">
+    <!-- style="background:url({{ url('/front/') }}/assets/img/ub.jpg);" -->
     <div class="container">
       <div class="row align-items-center">
         <div class="col-lg-12 col-md-12">
@@ -134,7 +135,7 @@
         </div>
 
         <div class="row justify-content-center">
-          <a href="{{ route('blog') }}" class="btn btn-modern float-none">View all Blog<span><i
+          <a href="{{ route('blog') }}" class="btn btn-modern float-none">View all Articals<span><i
                 class="ti-arrow-right"></i></span></a>
         </div>
 

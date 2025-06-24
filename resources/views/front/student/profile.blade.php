@@ -320,7 +320,7 @@
           <div class="infoContent" id="SchAtd">
             <div class="row">
               <div class="col-md-12">
-                <h2>
+                <h2 class="main-attend" >
                   Schools Attended
                   <button style="float:right" class="schAtdBtn" onclick="toggleSchoolAttendedForm()">Add Attended
                     School<i class="fa fa-plus css-1a2afmv"></i></button>
@@ -331,7 +331,7 @@
             <form action="{{ $schoolurl }}" method="post" class="school-attended-form hide-this">
               @csrf
               <div class="row">
-                <div class="col-md-3">
+                <div class="col-12 col-sm-6 col-md-4">
                   <label>Country of Institution <span class="red">*</span></label>
                   <select name="country_of_institution" class=" pif select2">
                     <option value="">Select</option>
@@ -343,12 +343,12 @@
                     <span class="text-danger">{{ $message }}</span>
                   @enderror
                 </div>
-                <div class="col-md-3">
+                <div class="col-12 col-sm-6 col-md-4">
                   <label>Name of Institution <span class="red">*</span></label>
                   <input type="text" class="" name="name_of_institution" id="name_of_institution"
                     placeholder="Enter Name of Institution" required>
                 </div>
-                <div class="col-md-3">
+                <div class="col-12 col-sm-6 col-md-4">
                   <label>Level of Education <span class="red">*</span></label>
                   <select name="level_of_education" id="level_of_education" class=" pif select2">
                     <option value="">Select
@@ -361,53 +361,54 @@
                     <span class="text-danger">{{ $message }}</span>
                   @enderror
                 </div>
-                <div class="col-md-3">
+                <div class="col-12 col-sm-6 col-md-4">
                   <label>Primary Language of Instruction <span class="red">*</span></label>
                   <input type="text" class="" name="primary_language_of_instruction"
                     id="primary_language_of_instruction" placeholder="Enter Primary Language of Instruction" required>
                 </div>
-              </div>
-              <div class="row">
-                <div class="col-md-4">
+              
+                <div class="col-12 col-sm-6 col-md-4">
                   <label>Attended Institution From <span class="red">*</span></label>
                   <input type="date" class="" name="attended_institution_from" id="attended_institution_from"
                     placeholder="Enter Attended Institution From" required>
                 </div>
-                <div class="col-md-4">
+                <div class="col-12 col-sm-6 col-md-4">
                   <label>Attended Institution To <span class="red">*</span></label>
                   <input type="date" class="" name="attended_institution_to" id="attended_institution_to"
                     placeholder="Enter Attended Institution to" required>
                 </div>
-                <div class="col-md-4">
+                <div class="col-12 col-sm-6 col-md-4">
                   <label>Degree Name <span class="red">*</span></label>
                   <input type="text" class="" name="degree_name" id="degree_name"
                     placeholder="Enter Degree Name">
                 </div>
                 <div class="clearfix"></div>
-                <div class="col-md-4">
-                  <label style="font-size:18px!important; font-weight:400!important; color:#606a84!important;">I have
+                <div class="col-12 col-sm-6 col-md-4">
+                  <label>I have
                     graduated from this institution <span class="red">*</span></label>
-                  <label class="checkCircle" style="margin-top:10px!important">
+                 <div class="d-flex align-itmes-center">
+                   <label class="checkCircle main-checkCricel">
                     Yes
                     <input class="form-check-input" type="radio" name="graduated_from_this" value="1" checked>
                     <span class="checkmark"></span>
                   </label>
-                  <label class="checkCircle" style="margin-top:10px!important">
+                  <label class="checkCircle main-checkCricel">
                     No
                     <input class="form-check-input" type="radio" name="graduated_from_this" value="0">
                     <span class="checkmark"></span>
                   </label>
+                 </div>
                 </div>
                 <div class="clearfix"></div>
-                <div class="col-md-4 grdf">
+                <div class="col-12 col-sm-6 col-md-4 ">
                   <label>Graduation Date </label>
                   <input type="date" class="" name="graduation_date" id="graduation_date"
                     placeholder="Enter Graduation Date" required>
                 </div>
                 <div class="clearfix"></div>
-                <div class="col-md-4 grdf">
-                  <label style="margin-top:0px!important"></label>
-                  <label class="checkRyt" style="margin-top:0px!important">
+                <div class="col-12 col-sm-6 col-md-6">
+               
+                  <label class="checkRyt">
                     I have the physical certificate for this degree
                     <input class="form-check-input" type="checkbox" name="have_physical_certificate"
                       id="have_physical_certificate" value="1">
@@ -416,9 +417,9 @@
                 </div>
                 <div class="clearfix"></div>
                 <div class="col-md-12" style="margin-top:40px">
-                  <h3>School Address Detail</h3>
+                  <h2>School Address Detail</h2>
                 </div>
-                <div class="col-md-4">
+                <div class="col-12 col-sm-6 col-md-6">
                   <label>Address <span class="red">*</span></label>
                   <input type="text" class="" name="address" id="address" placeholder="Enter address"
                     required>
@@ -648,7 +649,7 @@
                 <div class="col-md-12">
                   <h2>Test Scores</h2>
                 </div>
-                <div class="col-md-2">
+                <div class="col-12 col-sm-4 col-md-4 col">
                   <label>English Exam Type</label>
                   <select name="english_exam_type" id="english_exam_type" class=" pif select2"
                     onchange="testScoreMagic()">
@@ -663,36 +664,36 @@
                     <?php } ?>
                   </select>
                 </div>
-                <div class="col-md-2 allfh" id="date_of_exam_div">
+                <div class="col-12 col-sm-4 col-md-4 col allfh" id="date_of_exam_div">
                   <label>Date of Exam</label>
                   <input type="date" class=" pif" name="date_of_exam" id="date_of_exam"
                     placeholder="Enter Grade Average" value="<?php echo $student->date_of_exam; ?>">
                 </div>
-                <div class="col-md-2 allfh testpartsdiv" id="listening_score_div">
+                <div class="col-12 col-sm-4 col-md-4 col allfh testpartsdiv" id="listening_score_div">
                   <label>Listening</label>
                   <input type="number" class=" pif" name="listening_score" id="listening_score"
                     placeholder="Enter Exact Score Listening" value="<?php echo $student->listening_score; ?>" step="any"
                     min="0">
                 </div>
-                <div class="col-md-2 allfh testpartsdiv" id="reading_score_div">
+                <div class="col-12 col-sm-4 col-md-4 col allfh testpartsdiv" id="reading_score_div">
                   <label class="hideM">Reading</label>
                   <input type="number" class=" pif" name="reading_score" id="reading_score"
                     placeholder="Enter Exact Score Reading" value="<?php echo $student->reading_score; ?>" step="any"
                     min="0">
                 </div>
-                <div class="col-md-2 allfh testpartsdiv" id="writing_score_div">
+                <div class="col-12 col-sm-4 col-md-4 col allfh testpartsdiv" id="writing_score_div">
                   <label class="hideM">Writing</label>
                   <input type="number" class=" pif" name="writing_score" id="writing_score"
                     placeholder="Enter Exact Score Writing" value="<?php echo $student->writing_score; ?>" step="any"
                     min="0">
                 </div>
-                <div class="col-md-2 allfh testpartsdiv" id="speaking_score_div">
+                <div class="col-12 col-sm-4 col-md-4 col allfh testpartsdiv" id="speaking_score_div">
                   <label class="hideM">Speaking</label>
                   <input type="number" class=" pif" name="speaking_score" id="speaking_score"
                     placeholder="Enter Exact Score Speaking" value="<?php echo $student->speaking_score; ?>" step="any"
                     min="0">
                 </div>
-                <div class="col-md-2 allfh" id="overall_score_div">
+                <div class="col-12 col-sm-4 col-md-4 col allfh" id="overall_score_div">
                   <label class="hideM">Overall Score</label>
                   <input type="number" class=" pif" name="overall_score" id="overall_score"
                     placeholder="Enter Exact overall score" value="<?php echo $student->overall_score; ?>" step="any"
@@ -727,31 +728,39 @@
               </div>
               <div class="<?php echo $student->gre == '0' || $student->gre == null ? 'hide-this' : ''; ?>" id="greDiv">
                 <div class="row">
-                  <div class="col-md-3">
+                  <div class=" col-12 col-sm-6 col-md-6">
                     <label>Date of Exam</label>
                     <input type="date" class="" name="gre_exam_date" placeholder="Exam Date"
                       value="<?php echo $student->gre_exam_date; ?>" required>
                   </div>
-                  <div class="col-md-2">
+                  <div class=" col-12 col-sm-6 col-md-6">
                     <label>Verbal</label>
-                    <input type="number" class="" name="gre_v_score" placeholder="Score"
+                   <div class="d-flex main-verbal">
+                     <input type="number" class="" name="gre_v_score" placeholder="Score"
                       value="<?php echo $student->gre_v_score; ?>" max="170" step="any" min="0" required>
                     <input type="number" class="" name="gre_v_rank" placeholder="Rank"
                       value="<?php echo $student->gre_v_rank; ?>" step="any" max="100" min="0" required>
+                   </div>
                   </div>
-                  <div class="col-md-2">
+                  <div class=" col-12 col-sm-6 col-md-6">
                     <label>Quantitative</label>
-                    <input type="number" class="" name="gre_q_score" placeholder="Score"
+                    <div class="d-flex main-verbal">
+                      <input type="number" class="" name="gre_q_score" placeholder="Score"
                       value="<?php echo $student->gre_q_score; ?>" max="170" step="any" min="0" required>
                     <input type="number" class="" name="gre_q_rank" placeholder="Rank"
                       value="<?php echo $student->gre_q_rank; ?>" step="any" max="100" min="0" required>
+                    </div>
+                    
                   </div>
-                  <div class="col-md-2">
+                  <div class=" col-12 col-sm-6 col-md-6">
                     <label>Writing</label>
-                    <input type="number" class="" name="gre_w_score" placeholder="Score"
+                     <div class="d-flex main-verbal">
+                       <input type="number" class="" name="gre_w_score" placeholder="Score"
                       value="<?php echo $student->gre_w_score; ?>" max="6" step="any" min="0" required>
                     <input type="number" class="" name="gre_w_rank" placeholder="Rank"
                       value="<?php echo $student->gre_w_rank; ?>" step="any" max="100" min="0" required>
+                     </div>
+                   
                   </div>
                   <div class="col-md-12">
                     <button class="saveBtn" type="submit">Save</button>
@@ -765,7 +774,7 @@
               @csrf
               <input type="hidden" name="id" value="<?php echo $student->id; ?>">
               <div class="row">
-                <div class="col-md-12" style="margin-top:20px">
+                <div class="col-md-12" >
                   <label>I have GMAT exam scores</label>
                   <div class="OnOff">
                     <input onclick="toggleGMAT()" type="checkbox" name="gmat" id="gmat" <?php echo $student->gmat == '1' ? 'checked' : ''; ?>
@@ -776,45 +785,60 @@
               </div>
               <div class="<?php echo $student->gmat == '0' || $student->gmat == null ? 'hide-this' : ''; ?>" id="gmatDiv">
                 <div class="row">
-                  <div class="col-md-2">
+                  <div class="col-12 col-sm-6 col-md-6">
                     <label>Date of Exam</label>
                     <input type="date" class="" name="gmat_exam_date" placeholder="Exam Date"
                       value="<?php echo $student->gmat_exam_date; ?>" required>
                   </div>
-                  <div class="col-md-2">
+                  <div class="col-12 col-sm-6 col-md-6">
                     <label>Verbal</label>
-                    <input type="number" class="" name="gmat_v_score" placeholder="Score"
+                    <div class="d-flex main-verbal">
+                      <input type="number" class="" name="gmat_v_score" placeholder="Score"
                       value="<?php echo $student->gmat_v_score; ?>" max="51" min="0" step="any" required>
                     <input type="number" class="" name="gmat_v_rank" placeholder="Rank"
                       value="<?php echo $student->gmat_v_rank; ?>" step="any" max="100" min="0" required>
+                    </div>
+                    
                   </div>
-                  <div class="col-md-2">
+                  <div class="col-12 col-sm-6 col-md-6">
                     <label>Quantitative</label>
-                    <input type="number" class="" name="gmat_q_score" placeholder="Score"
+                     <div class="d-flex main-verbal">
+                      <input type="number" class="" name="gmat_q_score" placeholder="Score"
                       value="<?php echo $student->gmat_q_score; ?>" max="51" min="0" step="any" required>
                     <input type="number" class="" name="gmat_q_rank" placeholder="Rank"
                       value="<?php echo $student->gmat_q_rank; ?>" step="any" max="100" min="0" required>
+                     </div>
+                    
                   </div>
-                  <div class="col-md-2">
+                  <div class="col-12 col-sm-6 col-md-6">
                     <label>Writing</label>
-                    <input type="number" class="" name="gmat_w_score" placeholder="Score"
+                     <div class="d-flex main-verbal">
+                      <input type="number" class="" name="gmat_w_score" placeholder="Score"
                       value="<?php echo $student->gmat_w_score; ?>" max="6" min="0" step="any" required>
                     <input type="number" class="" name="gmat_w_rank" placeholder="Rank"
                       value="<?php echo $student->gmat_w_rank; ?>" step="any" max="100" min="0" required>
+                     </div>
+                    
                   </div>
-                  <div class="col-md-2">
+                  <div class="col-12 col-sm-6 col-md-6">
                     <label>Integrated reasoning</label>
-                    <input type="number" class="" name="gmat_ir_score" placeholder="Score"
+                     <div class="d-flex main-verbal">
+                      <input type="number" class="" name="gmat_ir_score" placeholder="Score"
                       value="<?php echo $student->gmat_ir_score; ?>" max="8" min="0" step="any">
                     <input type="number" class="" name="gmat_ir_rank" placeholder="Rank"
                       value="<?php echo $student->gmat_ir_rank; ?>" step="any" max="100" min="0">
+                     </div>
+                    
                   </div>
-                  <div class="col-md-2">
+                  <div class="col-12 col-sm-6 col-md-6">
                     <label>Total</label>
-                    <input type="number" class="" name="gmat_total_score" placeholder="Score"
+                     <div class="d-flex main-verbal">
+                      <input type="number" class="" name="gmat_total_score" placeholder="Score"
                       value="<?php echo $student->gmat_total_score; ?>" min="200" max="800" step="any" required>
                     <input type="number" class="" name="gmat_total_rank" placeholder="Rank"
                       value="<?php echo $student->gmat_total_rank; ?>" step="any" max="100" min="0" required>
+                     </div>
+                    
                   </div>
                   <div class="col-md-12">
                     <button class="saveBtn" type="submit">Save</button>
@@ -828,7 +852,7 @@
               @csrf
               <input type="hidden" name="id" value="<?php echo $student->id; ?>">
               <div class="row">
-                <div class="col-md-12" style="margin-top:20px">
+                <div class="col-md-12">
                   <label>I have SAT exam scores</label>
                   <div class="OnOff">
                     <input onclick="toggleSAT()" type="checkbox" name="sat" id="sat" <?php echo $student->sat == '1' ? 'checked' : ''; ?>
@@ -839,17 +863,17 @@
               </div>
               <div class="<?php echo $student->sat == '0' || $student->sat == null ? 'hide-this' : ''; ?>" id="satDiv">
                 <div class="row">
-                  <div class="col-md-3">
+                  <div class="col-12 col-sm-4 col-md-4">
                     <label>Date of Exam</label>
                     <input type="date" class="" name="sat_exam_date" placeholder="Exam Date"
                       value="<?php echo $student->sat_exam_date; ?>" required>
                   </div>
-                  <div class="col-md-2">
+                  <div class="col-12 col-sm-4 col-md-4">
                     <label>Reasoing Test Points</label>
                     <input type="number" class="" name="sat_reasoning_point" placeholder="SAT Reasoning Point"
                       value="<?php echo $student->sat_reasoning_point; ?>" step="any" min="0" max="1600" required>
                   </div>
-                  <div class="col-md-2">
+                  <div class="col-12 col-sm-4 col-md-4">
                     <label>SAT Subject Test Point</label>
                     <input type="number" class="" name="sat_subject_point" placeholder="SAT Subject Points"
                       value="<?php echo $student->sat_subject_point; ?>" step="any" min="0" max="800" required>
@@ -871,7 +895,7 @@
                 <div class="col-md-12">
                   <h2>Background Information</h2>
                 </div>
-                <div class="col-md-6">
+                <div class="col-md-12">
                   <label>Have you been refused a visa from Canada, USA, UK, Australia more...? <i
                       class="fa fa-info-circle"
                       title="The schools listed share biometric information. Hence, visa refusal from these countries might result in a low visa chance approval rate."></i>
@@ -885,7 +909,7 @@
                     <span class="text-danger">{{ $message }}</span>
                   @enderror
                 </div>
-                <div class="col-md-6">
+                <div class="col-md-12">
                   <label>Do you have a valid Study Permit / Visa? <i class="fa fa-info-circle"></i></label>
                   <select class=" select2" name="valid_study_permit">
                     <option value="" <?php echo $student->valid_study_permit == '' ? 'Selected' : ''; ?>>Select</option>

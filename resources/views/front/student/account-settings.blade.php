@@ -21,7 +21,7 @@
           </div>
 
           <div class="row justify-content-center">
-            <div class="col-md-6 mt-3">
+            <div class="col-md-12 mt-3">
 
               <div class="b-all p-4 rounded">
 

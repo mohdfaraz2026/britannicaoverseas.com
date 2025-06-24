@@ -20,7 +20,7 @@
               </div>
             @endif
             <div class="no-gutters position-relative log_rads">
-              <div class="log_wraps">
+              <div class="log_wraps"> 
                 <form method="post" action="{{ url('submit-email-otp') }}" enctype="multipart/form-data">
                   @csrf
                   <input type="hidden" name="return_to" value="{{ $_GET['return_to'] ?? null }}">
@@ -54,11 +54,11 @@
                     </div>
                   </div>
                   <div class="form-group">
-                    <button type="submit" class="btn btn_apply w-100">Submit</button>
+                    <button type="submit" class="btn btn-theme-2 rounded w-100">Submit</button>
                   </div>
                   <div class="form-group text-center mb-0">
                     Are you a already member?&nbsp;&nbsp; <a href="{{ url('sign-in') }}"
-                      class="theme-cl btn btn-primary">Sign In</a>
+                      class="theme-cl1">Sign In</a>
                   </div>
                 </form>
               </div>

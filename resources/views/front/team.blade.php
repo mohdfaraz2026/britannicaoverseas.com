@@ -38,12 +38,12 @@
             <div class="tab-content" id="myTabContent">
 
               <!-- Classess -->
-              <div class="tab-pane fade show active p-2" id="home" role="tabpanel" aria-labelledby="home-tab">
+              <div class="tab-pane fade show active p-2 ddd" id="home" role="tabpanel" aria-labelledby="home-tab">
                 <div class="row">
                   @foreach ($all as $row)
-                    <div class="col-lg-3 col-md-4">
+                    <div class="col-12 col-sm-6 col-md-4 col-lg-4 mb-4">
                       <!-- Single Slide -->
-                      <div class="singles_items">
+                     
                         <div class="instructor_wrap">
                           <div class="instructor_thumb">
                             <img src="{{ asset($row->profile_picture) }}" class="img-fluid"
@@ -52,17 +52,17 @@
                           <div class="instructor_caption">
                             <h4>{{ $row->name }}</h4>
                             @if ($row->working_status != null)
-                              <span class="badge bg-{{ $row->ws->class }}">{{ $row->ws->status }}</span>
+                              <span class="badge main-badge bg-{{ $row->ws->class }}">{{ $row->ws->status }}</span>
                             @endif
                             <ul class="instructor_info">
                               <li><i class="ti-tag"></i> {{ $row->designation }}</li>
                               <li><i class="ti-user"></i> {{ $row->experience_short }}</li>
                             </ul>
-                            <a href="{{ url('team/' . $row->slug . '-' . $row->id) }}" class="btn btn-outline-theme">View
+                            <a href="{{ url('team/' . $row->slug . '-' . $row->id) }}" class="btn btn-theme-2 rounded w-100 d-flex justify-content-between main-btns ">View
                               Details <i class="ti-arrow-right"></i></a>
                           </div>
                         </div>
-                      </div>
+                   
                     </div>
                   @endforeach
                 </div>
@@ -75,9 +75,9 @@
                   <div class="row">
                     <!-- Single Video -->
                     @foreach ($dr->empByDepartment as $row)
-                      <div class="col-lg-3 col-md-4">
+                      <div class="col-12 col-sm-6 col-md-4 col-lg-4 mb-4">
                         <!-- Single Slide -->
-                        <div class="singles_items">
+                       
                           <div class="instructor_wrap">
                             <div class="instructor_thumb">
                               <img src="{{ asset($row->profile_picture) }}" class="img-fluid"
@@ -86,18 +86,18 @@
                             <div class="instructor_caption">
                               <h4>{{ $row->name }}</h4>
                               @if ($row->working_status != null)
-                                <span class="badge bg-{{ $row->ws->class }}">{{ $row->ws->status }}</span>
+                                <span class="  main-badge  badge bg-{{ $row->ws->class }}">{{ $row->ws->status }}</span>
                               @endif
                               <ul class="instructor_info">
                                 <li><i class="ti-tag"></i> {{ $row->designation }}</li>
                                 <li><i class="ti-user"></i> {{ $row->experience_short }}</li>
                               </ul>
                               <a href="{{ url('team/' . $row->slug . '-' . $row->id) }}"
-                                class="btn btn-outline-theme">View
+                                class="btn btn-theme-2 rounded w-100 d-flex justify-content-between main-btns ">View
                                 Details <i class="ti-arrow-right"></i></a>
                             </div>
                           </div>
-                        </div>
+                       
                       </div>
                     @endforeach
                   </div>

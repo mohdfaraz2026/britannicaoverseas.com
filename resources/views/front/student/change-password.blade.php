@@ -20,8 +20,7 @@
               <div class="col-md-12">
                 <h2>Change Password</h2>
               </div>
-              <div class="col-md-4"></div>
-              <div class="col-md-4">
+              <div class="col-12 col-sm-6">
                 <label>Password <span class="red">*</span></label>
                 <input name="old_password" type="password" placeholder="Enter Current Password" required>
                 <span class="text-danger">
@@ -30,9 +29,8 @@
                   @enderror
                 </span>
               </div>
-              <div class="col-md-4"></div>
-              <div class="col-md-4"></div>
-              <div class="col-md-4">
+         
+              <div class="col-12 col-sm-6">
                 <label>Enter New Password</label>
                 <input name="new_password" type="password" placeholder="Enter New Password" required>
                 <span class="text-danger">
@@ -41,9 +39,8 @@
                   @enderror
                 </span>
               </div>
-              <div class="col-md-4"></div>
-              <div class="col-md-4"></div>
-              <div class="col-md-4">
+             
+              <div class="col-12 col-sm-6">
                 <label>Confirm New Password</label>
                 <input name="confirm_new_password" type="password" placeholder="Confirm New Password" required>
                 <span class="text-danger">
@@ -52,7 +49,7 @@
                   @enderror
                 </span>
               </div>
-              <div class="col-md-4"></div>
+             
               <div class="col-md-12"><button class="saveBtn">Save</button><button class="cancelBtn">Cancel</button>
               </div>
             </div>

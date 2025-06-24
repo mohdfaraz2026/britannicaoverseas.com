@@ -5,7 +5,8 @@
 
 @section('main-section')
   <!-- Breadcrumb -->
-  <div class="image-cover ed_detail_head lg" style="background:url({{ url('/front/') }}/assets/img/ub.jpg);"
+   <!-- style="background:url({{ url('/front/') }}/assets/img/ub.jpg);" -->
+  <div class="image-cover ed_detail_head lg" 
     data-overlay="8">
     <div class="container">
       <div class="row align-items-center">
@@ -45,7 +46,7 @@
                 
                 <div class="cources_price">{{ $row->exam_name }}</div>
               </div>
-             <div>
+             <div class="main-block-body" >
            <div class="d-flex flex-column justify-content-between" >
            <div class="education_block_body">
                 <h4 class="bl-title">{{ $row->title }}</h4>

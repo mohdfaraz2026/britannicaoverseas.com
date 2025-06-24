@@ -4,7 +4,8 @@
 @endpush
 @section('main-section')
   <!-- Breadcrumb -->
-  <div class="image-cover ed_detail_head lg" style="background:url({{ url('/front/') }}/assets/img/ub.jpg);"
+   <!-- style="background:url({{ url('/front/') }}/assets/img/ub.jpg);" -->
+  <div class="image-cover ed_detail_head lg" 
     data-overlay="8">
     <div class="container">
       <div class="row align-items-center">
@@ -28,7 +29,7 @@
     <div class="container">
       <div class="row">
         @foreach ($services as $row)
-          <div class="col-lg-4 col-md-4 col-sm-6">
+          <div class="col-lg-4 col-md-4 col-sm-6 mb-4">
             <div class="education_block_grid style_2 mb-4">
               <div class="education_block_thumb n-shadow">
                 <img data-src="{{ asset($row->thumbnail_path) }}" class="img-fluid" alt="{{ $row->title }}">

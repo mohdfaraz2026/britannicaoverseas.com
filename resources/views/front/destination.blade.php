@@ -42,13 +42,14 @@
   </div>
   <!-- Breadcrumb -->
   <!-- Content -->
-  <div class="hero_banner" data-overlay="7" style="height: 280px;">
+  <!-- style="height: 280px;" -->
+  <div class="hero_banner" data-overlay="7" >
     <div id="main-banner">
       <div class="singles_items"> </div>
     </div>
     <div class="container text-center" style="position:absolute">
       <div class="hero-caption mb-2">
-        <h2 class="big-header-capt cl_2 mb-0">Study in {{ $destination->country }}</h2>
+        <h2 class="big-header-capt cl_2 mb-0 ">Study in {{ $destination->country }}</h2>
         <p class="text-center">Study any topic, anytime. Explore thousands of courses for the lowest price ever!</p>
       </div>
       <div class="row justify-content-center">
@@ -78,9 +79,9 @@
       <div class="row justify-content-center mt-3">
         <div class="col-lg-7 col-md-12 col-sm-12">
           <div class="row align-items-center justify-content-center">
-            <div class="col-lg-2 col-md-2 col-sm-2 text-white text-right d-none d-sm-inline-block pb-2 pr-0">Other
+            <div class="col-lg-12 col-md-12 col-sm-12 text-white text-center  d-none d-sm-inline-block pb-2 pr-0">Other
               Countries:</div>
-            <div class="col-lg-9 col-md-9 col-sm-9 mini-btns">
+            <div class="col-lg-12 col-md-12 col-sm-12 mini-btns mb-4 text-center mini-btns">
               @foreach ($destinations as $row)
                 <a href="{{ url($row->destination_slug) }}">{{ $row->country }}</a>
               @endforeach
@@ -211,7 +212,7 @@
           <div class="col-lg-12 col-md-12 col-sm-12">
             <div class="sec-heading">
               <div class="sec-heading">
-                <h2><span class="theme-cl1">{{ $destination->destination_name }} </span> Guides & Resources
+                <h2>Study in <span class="theme-cl1">{{ $destination->destination_name }} </span> Guides & Resources
                 </h2>
               </div>
             </div>
@@ -549,8 +550,10 @@
                             <div class="education_block_thumb n-shadow">
                               <a
                                 href="{{ route('blog.detail', ['category_slug' => $row->getCategory->category_slug, 'slug' => $row->slug]) }}">
-                                <img data-src="{{ asset($row->thumbnail_path) }}" class="img-fluid"
+                                <div class="img-educations">
+                                  <img data-src="{{ asset($row->thumbnail_path) }}" class="img-fluid"
                                   alt="{{ $row->title }}">
+                                </div>
                               </a>
                               <div class="cources_price">{{ $row->getCategory->category_name }}</div>
                             </div>
@@ -577,7 +580,7 @@
           </div>
         </div>
         <div class="row justify-content-center"> <a href="{{ route('blog') }}" class="btn btn-modern float-none">
-            View all Blog<span><i class="ti-arrow-right"></i></span> </a> </div>
+            View all Articals<span><i class="ti-arrow-right"></i></span> </a> </div>
       </div>
     </section>
   @endif

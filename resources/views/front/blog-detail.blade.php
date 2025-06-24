@@ -73,14 +73,15 @@
   </script>
   <style>
     .child-heading {
-      margin-left: 5px;
+      margin-left: 30px;
       /* Adjust the value to set the desired indentation */
     }
   </style>
 @endpush
 @section('main-section')
   <!-- Breadcrumb -->
-  <div class="image-cover ed_detail_head lg" style="background:url({{ url('/front/') }}/assets/img/ub.jpg);"
+   <!-- style="background:url({{ url('/front/') }}/assets/img/ub.jpg);" -->
+  <div class="image-cover ed_detail_head lg" 
     data-overlay="8">
     <div class="container">
       <div class="row align-items-center">
@@ -107,7 +108,7 @@
       <div class="row">
         <!-- Blog Detail -->
         <div class="col-lg-8 col-md-12 col-sm-12 col-12">
-          <div class="article_detail_wrapss single_article_wrap format-standard">
+          <div class="article_detail_wrapss single_article_wrap format-standard main-articals">
             <div class="article_body_wrap">
               <h2 class="post-title">{{ $blog->title }}</h2>
               @if ($blog->thumbnail_path != null)
@@ -135,7 +136,7 @@
                   </div>
                   <div class="card-body pl-4 pr-4 bg-light">
                     <div class="table-of-content">
-                      <div class="top-level">
+                      <div class="top-level main-top-level">
                         @php
                           $mh = 1;
                         @endphp
@@ -203,10 +204,10 @@
             <div class="accordion faq-accordian " id="accordionExample">
               <h2 id="faqs">FAQ </h2>
               @foreach ($blog->faqs as $row)
-                <div class="card">
-                  <div class="card-header" id="headingTwo{{ $row->id }}">
+                <div class="card mb-1">
+                  <div class="card-header main_hederss" id="headingTwo{{ $row->id }}">
                     <h5 class="mb-0">
-                      <button class="btn btn-link collapsed w-100 d-flex align-items-center justify-content-between"
+                      <button class=" main-decorations  btn btn-link collapsed w-100 d-flex align-items-center justify-content-between"
                         type="button" data-toggle="collapse" data-target="#collapseTwo{{ $row->id }}"
                         aria-expanded="false" aria-controls="collapseTwo{{ $row->id }}">
                         {{ $row->question }}

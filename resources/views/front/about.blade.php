@@ -4,8 +4,9 @@
 @endpush
 @section('main-section')
   <!-- Breadcrumb -->
-  <div class="image-cover ed_detail_head lg" style="background:url({{ asset('front/') }}/assets/img/ub.jpg);"
+  <div class="image-cover ed_detail_head lg" 
     data-overlay="8">
+    <!-- style="background:url({{ asset('front/') }}/assets/img/ub.jpg);" -->
     <div class="container">
       <div class="row align-items-center">
         <div class="col-lg-12 col-md-12">
@@ -64,7 +65,7 @@
     <div class="container">
       <div class="row">
 
-        <div class="col-md-4">
+        <div class="col-md-4 mb-3 ">
           <div class="item m-0">
             <i class="fas fa-eye-slash"></i>
             <h4>Vision</h4>
@@ -74,7 +75,7 @@
           </div>
         </div>
 
-        <div class="col-md-4">
+        <div class="col-md-4 mb-3 ">
           <div class="item m-0">
             <i class="fas fa-bullseye"></i>
             <h4>Mission</h4>
@@ -83,7 +84,7 @@
           </div>
         </div>
 
-        <div class="col-md-4">
+        <div class="col-md-4 mb-3 ">
           <div class="item m-0">
             <i class="fas fa-tasks"></i>
             <h4>Objective</h4>
@@ -151,39 +152,39 @@
       <div class="row">
 
         <div class="col-lg-3 col-md-6 col-sm-12">
-          <div class="_get_know_wrap">
-            <div class="_get_know_caption">
+          
+            <div class="_get_know_caption main-captions  ">
               <h4><span class="counts">9</span>+</h4>
               <p>Years Of Experience</p>
             </div>
-          </div>
+        
         </div>
 
         <div class="col-lg-3 col-md-6 col-sm-12">
-          <div class="_get_know_wrap">
-            <div class="_get_know_caption">
+        
+            <div class="_get_know_caption main-captions  ">
               <h4><span class="counts">17</span>+</h4>
               <p>Professional Experts</p>
             </div>
-          </div>
+         
         </div>
 
         <div class="col-lg-3 col-md-6 col-sm-12">
-          <div class="_get_know_wrap">
-            <div class="_get_know_caption">
+     
+            <div class="_get_know_caption main-captions  ">
               <h4><span class="counts">1800</span>+</h4>
               <p>Partners Universities</p>
             </div>
-          </div>
+        
         </div>
 
         <div class="col-lg-3 col-md-6 col-sm-12">
-          <div class="_get_know_wrap">
-            <div class="_get_know_caption">
+          
+            <div class="_get_know_caption main-captions  ">
               <h4><span class="counts">8</span>+</h4>
               <p>So far we have offices across 5 countries</p>
             </div>
-          </div>
+          
         </div>
 
       </div>
