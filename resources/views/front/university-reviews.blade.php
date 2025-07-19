@@ -152,7 +152,7 @@
               <div class="show-more-box-country">
                 <div class="text show-more-heigh">
                   <div class="author pt-0">
-                    <div class="img-div"><img data-src="{{ asset('front/assets/img/user-3.jpg') }}"
+                    <div class="img-div"><img src="{{ cdn('front/assets/img/user-3.jpg') }}"
                         alt="{{ $row->name }}"><i class="fa fa-check-circle"></i>
                     </div>
                     <div class="cont-div">

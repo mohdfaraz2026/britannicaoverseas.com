@@ -44,9 +44,8 @@
 @endpush
 @section('main-section')
   <!-- Breadcrumb -->
-   <!-- style="background:url({{ url('/front/') }}/assets/img/ub.jpg);" -->
-  <div class="image-cover ed_detail_head lg" 
-    data-overlay="8">
+  <!-- style="background:url({{ cdn('/front/') }}/assets/img/ub.jpg);" -->
+  <div class="image-cover ed_detail_head lg" data-overlay="8">
     <div class="container">
       <div class="row align-items-center">
         <div class="col-lg-12 col-md-12">
@@ -76,7 +75,7 @@
                 <h2>{{ $row->title }}</h2>
               </div>
               <hr>
-              <img data-src="{{ asset($row->thumbnail_path) }}" class="img-fluid w-100 mb-3" alt="{{ $row->title }}">
+              <img src="{{ cdn($row->thumbnail_path) }}" class="img-fluid w-100 mb-3" alt="{{ $row->title }}">
             </div>
           </div>
 
@@ -100,8 +99,7 @@
                 @foreach ($destinations as $row)
                   <div class="singles_items">
                     <div class="card shadow-0 mb-0">
-                      <img data-src="{{ asset($row->thumbnail_path) }}" class="img-fluid"
-                        alt="{{ $row->destination_name }}">
+                      <img src="{{ cdn($row->thumbnail_path) }}" class="img-fluid" alt="{{ $row->destination_name }}">
                       <div class="card-header bg-light border-0 pl-4 pr-4">
                         <h4 class="text-center" style="font-size:18px; font-weight:600;">Study in
                           {{ $row->destination_name }}</h4>

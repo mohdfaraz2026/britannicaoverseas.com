@@ -4,8 +4,7 @@
 @endpush
 @section('main-section')
   <!-- Breadcrumb -->
-  <div class="image-cover ed_detail_head lg" 
-    data-overlay="8">
+  <div class="image-cover ed_detail_head lg" data-overlay="8">
     <!-- style="background:url({{ asset('front/') }}/assets/img/ub.jpg);" -->
     <div class="container">
       <div class="row align-items-center">
@@ -53,7 +52,7 @@
           </div>
         </div>
         <div class="col-lg-6 col-md-6 col-sm-12">
-          <div class="list_facts_wrap_img"><img data-src="{{ asset('front/') }}/assets/img/edu_2.png" class="img-fluid"
+          <div class="list_facts_wrap_img"><img src="{{ cdn('front/') }}/assets/img/edu_2.png" class="img-fluid"
               alt="Photo">
           </div>
         </div>
@@ -102,7 +101,7 @@
     <div class="container">
       <div class="row align-items-center">
         <div class="col-lg-6 col-md-6 col-sm-12">
-          <div class="list_facts_wrap_img"><img data-src="{{ asset('front/') }}/assets/img/edu_2.png" class="img-fluid"
+          <div class="list_facts_wrap_img"><img src="{{ cdn('front/') }}/assets/img/edu_2.png" class="img-fluid"
               alt="">
           </div>
         </div>
@@ -152,39 +151,39 @@
       <div class="row">
 
         <div class="col-lg-3 col-md-6 col-sm-12">
-          
-            <div class="_get_know_caption main-captions  ">
-              <h4><span class="counts">9</span>+</h4>
-              <p>Years Of Experience</p>
-            </div>
-        
+
+          <div class="_get_know_caption main-captions  ">
+            <h4><span class="counts">9</span>+</h4>
+            <p>Years Of Experience</p>
+          </div>
+
         </div>
 
         <div class="col-lg-3 col-md-6 col-sm-12">
-        
-            <div class="_get_know_caption main-captions  ">
-              <h4><span class="counts">17</span>+</h4>
-              <p>Professional Experts</p>
-            </div>
-         
+
+          <div class="_get_know_caption main-captions  ">
+            <h4><span class="counts">17</span>+</h4>
+            <p>Professional Experts</p>
+          </div>
+
         </div>
 
         <div class="col-lg-3 col-md-6 col-sm-12">
-     
-            <div class="_get_know_caption main-captions  ">
-              <h4><span class="counts">1800</span>+</h4>
-              <p>Partners Universities</p>
-            </div>
-        
+
+          <div class="_get_know_caption main-captions  ">
+            <h4><span class="counts">1800</span>+</h4>
+            <p>Partners Universities</p>
+          </div>
+
         </div>
 
         <div class="col-lg-3 col-md-6 col-sm-12">
-          
-            <div class="_get_know_caption main-captions  ">
-              <h4><span class="counts">8</span>+</h4>
-              <p>So far we have offices across 5 countries</p>
-            </div>
-          
+
+          <div class="_get_know_caption main-captions  ">
+            <h4><span class="counts">8</span>+</h4>
+            <p>So far we have offices across 5 countries</p>
+          </div>
+
         </div>
 
       </div>

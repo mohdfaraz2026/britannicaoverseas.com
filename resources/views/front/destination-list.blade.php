@@ -7,9 +7,8 @@
 @endpush
 @section('main-section')
   <!-- Breadcrumb -->
-   <!-- style="background:url({{ url('/front/') }}/assets/img/ub.jpg);" -->
-  <div class="image-cover ed_detail_head lg" 
-    data-overlay="8">
+  <!-- style="background:url({{ cdn('/front/') }}/assets/img/ub.jpg);" -->
+  <div class="image-cover ed_detail_head lg" data-overlay="8">
     <div class="container">
       <div class="row align-items-center">
         <div class="col-lg-12 col-md-12">
@@ -77,7 +76,7 @@
                             </div>
                           </div>
                           <div class="col-md-3 d-none d-md-block">
-                            <img data-src="{{ asset($row->getDestination->thumbnail_path) }}" class="img-fluid"
+                            <img src="{{ cdn($row->getDestination->thumbnail_path) }}" class="img-fluid"
                               alt="{{ $row->getDestination->destination_name }}">
                           </div>
                         </div>

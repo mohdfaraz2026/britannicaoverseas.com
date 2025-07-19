@@ -4,9 +4,8 @@
 @endpush
 @section('main-section')
   <!-- Breadcrumb -->
-   <!-- style="background:url({{ url('/front/') }}/assets/img/ub.jpg);" -->
-  <div class="image-cover ed_detail_head lg" 
-    data-overlay="8">
+  <!-- style="background:url({{ cdn('/front/') }}/assets/img/ub.jpg);" -->
+  <div class="image-cover ed_detail_head lg" data-overlay="8">
     <div class="container">
       <div class="row align-items-center">
         <div class="col-lg-12 col-md-12">
@@ -225,8 +224,8 @@
                             <h4 class="cn-info-title"><i class="ti-home mr-1 theme-cl"></i> Location:</h4>
                             <p class="card-text">Office No. 35, PP Chamber, Fathe Ali Road, Dombivli East, Thane,
                               Maharashtra, 421201</p>
-                              <p class="cn-info-title theme-cl"><i class="ti-mobile mr-1 theme-cl"></i> Contact: <a
-                              href="tel:+919818560331">+91-9818-560-331</a></p>
+                            <p class="cn-info-title theme-cl"><i class="ti-mobile mr-1 theme-cl"></i> Contact: <a
+                                href="tel:+919818560331">+91-9818-560-331</a></p>
                             <p class="cn-info-title theme-cl"><i class="ti-email mr-1 theme-cl"></i> Email: <a
                                 href="mailto:info@britannicaoverseas.com">info@britannicaoverseas.com</a></p>
                           </div>
@@ -239,8 +238,8 @@
                             <h4 class="cn-info-title"><i class="ti-home mr-1 theme-cl"></i> Location:</h4>
                             <p class="card-text">Flat No - 116, Jamuna Towers, Opp Yashoda Hospital, Malakpet, Hyderabad
                               500036,
-                              <p class="cn-info-title theme-cl"><i class="ti-mobile mr-1 theme-cl"></i> Contact: <a
-                              href="tel:+919818560331">+91-9818-560-331</a></p>
+                            <p class="cn-info-title theme-cl"><i class="ti-mobile mr-1 theme-cl"></i> Contact: <a
+                                href="tel:+919818560331">+91-9818-560-331</a></p>
                             <p class="cn-info-title theme-cl"><i class="ti-email mr-1 theme-cl"></i> Email: <a
                                 href="mailto:info@britannicaoverseas.com">info@britannicaoverseas.com</a></p>
                           </div>

@@ -38,7 +38,7 @@
                 <div class="col-8">
                   <div class="new-author">
                     <div class="img-div">
-                      <img data-src="https://britannicaoverseas.com/uploads/users/britannica-author_1691754396.jpg"
+                      <img src="{{ cdn('/') }}/uploads/users/britannica-author_1691754396.jpg"
                         alt="{{ $row->getAuthor->name }}"><i class="fa fa-check-circle"></i>
                     </div>
                     <div class="cont-div">
@@ -65,7 +65,7 @@
                 </div>
               </div>
               <div class="img">
-                <img data-src="{{ asset($row->thumbnail_path) }}">
+                <img src="{{ cdn($row->thumbnail_path) }}">
               </div>
 
             </div>
@@ -295,8 +295,7 @@
       <div class="row mt-3 arrow_slide five_slide arrow_middle _wrk_prc_wrap active">
         <div class="singles_items">
           <div class="card shadow-0 mb-0">
-            <img data-src="https://britannicaoverseas.com/uploads/destination/c1_1693905223.jpg" class="img-fluid"
-              alt="UK">
+            <img src="{{ cdn('/') }}/uploads/destination/c1_1693905223.jpg" class="img-fluid" alt="UK">
             <div class="card-header bg-light border-0 pl-4 pr-4">
               <h4 class="text-center" style="font-size:15px; font-weight:600;">Study in
                 UK</h4>
@@ -307,8 +306,7 @@
         </div>
         <div class="singles_items">
           <div class="card shadow-0 mb-0">
-            <img data-src="https://britannicaoverseas.com/uploads/destination/canada_1694003866.jpg" class="img-fluid"
-              alt="Canada">
+            <img src="{{ cdn('/') }}/uploads/destination/canada_1694003866.jpg" class="img-fluid" alt="Canada">
             <div class="card-header bg-light border-0 pl-4 pr-4">
               <h4 class="text-center" style="font-size:15px; font-weight:600;">Study in
                 Canada</h4>
@@ -319,8 +317,8 @@
         </div>
         <div class="singles_items">
           <div class="card shadow-0 mb-0">
-            <img data-src="https://britannicaoverseas.com/uploads/destination/australia_1694003416.jpg"
-              class="img-fluid" alt="Australia">
+            <img src="{{ cdn('/') }}/uploads/destination/australia_1694003416.jpg" class="img-fluid"
+              alt="Australia">
             <div class="card-header bg-light border-0 pl-4 pr-4">
               <h4 class="text-center" style="font-size:15px; font-weight:600;">Study in
                 Australia</h4>
@@ -331,7 +329,7 @@
         </div>
         <div class="singles_items">
           <div class="card shadow-0 mb-0">
-            <img data-src="https://britannicaoverseas.com/uploads/destination/germany_1694003453.jpg" class="img-fluid"
+            <img src="{{ cdn('/') }}/uploads/destination/germany_1694003453.jpg" class="img-fluid"
               alt="Germany">
             <div class="card-header bg-light border-0 pl-4 pr-4">
               <h4 class="text-center" style="font-size:15px; font-weight:600;">Study in
@@ -343,8 +341,7 @@
         </div>
         <div class="singles_items">
           <div class="card shadow-0 mb-0">
-            <img data-src="https://britannicaoverseas.com/uploads/destination/cyprus_1694003541.jpg" class="img-fluid"
-              alt="Cyprus">
+            <img src="{{ cdn('/') }}/uploads/destination/cyprus_1694003541.jpg" class="img-fluid" alt="Cyprus">
             <div class="card-header bg-light border-0 pl-4 pr-4">
               <h4 class="text-center" style="font-size:15px; font-weight:600;">Study in
                 Cyprus</h4>
@@ -355,8 +352,8 @@
         </div>
         <div class="singles_items">
           <div class="card shadow-0 mb-0">
-            <img data-src="https://britannicaoverseas.com/uploads/destination/netherlands_1694003580.jpg"
-              class="img-fluid" alt="Netherlands">
+            <img src="{{ cdn('/') }}/uploads/destination/netherlands_1694003580.jpg" class="img-fluid"
+              alt="Netherlands">
             <div class="card-header bg-light border-0 pl-4 pr-4">
               <h4 class="text-center" style="font-size:15px; font-weight:600;">Study in
                 Netherlands</h4>
@@ -367,8 +364,8 @@
         </div>
         <div class="singles_items">
           <div class="card shadow-0 mb-0">
-            <img data-src="https://britannicaoverseas.com/uploads/destination/singapore_1694003784.jpg"
-              class="img-fluid" alt="Singapore">
+            <img src="{{ cdn('/') }}/uploads/destination/singapore_1694003784.jpg" class="img-fluid"
+              alt="Singapore">
             <div class="card-header bg-light border-0 pl-4 pr-4">
               <h4 class="text-center" style="font-size:15px; font-weight:600;">Study in
                 Singapore</h4>
@@ -379,8 +376,7 @@
         </div>
         <div class="singles_items">
           <div class="card shadow-0 mb-0">
-            <img data-src="https://britannicaoverseas.com/uploads/destination/usa_1694003802.jpg" class="img-fluid"
-              alt="USA">
+            <img src="{{ cdn('/') }}/uploads/destination/usa_1694003802.jpg" class="img-fluid" alt="USA">
             <div class="card-header bg-light border-0 pl-4 pr-4">
               <h4 class="text-center" style="font-size:15px; font-weight:600;">Study in
                 USA</h4>
@@ -391,8 +387,8 @@
         </div>
         <div class="singles_items">
           <div class="card shadow-0 mb-0">
-            <img data-src="https://britannicaoverseas.com/uploads/destination/new-zealand_1694003819.jpg"
-              class="img-fluid" alt="New Zealand">
+            <img src="{{ cdn('/') }}/uploads/destination/new-zealand_1694003819.jpg" class="img-fluid"
+              alt="New Zealand">
             <div class="card-header bg-light border-0 pl-4 pr-4">
               <h4 class="text-center" style="font-size:15px; font-weight:600;">Study in
                 New Zealand</h4>
@@ -403,8 +399,7 @@
         </div>
         <div class="singles_items">
           <div class="card shadow-0 mb-0">
-            <img data-src="https://britannicaoverseas.com/uploads/destination/india_1694003915.jpg" class="img-fluid"
-              alt="India">
+            <img src="{{ cdn('/') }}/uploads/destination/india_1694003915.jpg" class="img-fluid" alt="India">
             <div class="card-header bg-light border-0 pl-4 pr-4">
               <h4 class="text-center" style="font-size:15px; font-weight:600;">Study in
                 India</h4>

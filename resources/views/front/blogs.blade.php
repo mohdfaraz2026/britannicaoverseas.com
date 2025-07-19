@@ -5,9 +5,8 @@
 @section('main-section')
   <!-- Top header-->
   <!-- Breadcrumb -->
-   <!-- style="background:url({{ url('/front/') }}/assets/img/ub.jpg);" -->
-  <div class="image-cover ed_detail_head lg" 
-    data-overlay="8">
+  <!-- style="background:url({{ cdn('/front/') }}/assets/img/ub.jpg);" -->
+  <div class="image-cover ed_detail_head lg" data-overlay="8">
     <div class="container">
       <div class="row align-items-center">
         <div class="col-lg-12 col-md-12">
@@ -33,7 +32,7 @@
                 <div class="education_block_thumb n-shadow">
                   <a class="imageblogs"
                     href="{{ route('blog.detail', ['category_slug' => $row->getCategory->category_slug, 'slug' => $row->slug]) }}">
-                    <img data-src="{{ asset($row->thumbnail_path) }}" class="img-fluid" alt="{{ $row->title }}">
+                    <img src="{{ cdn($row->thumbnail_path) }}" class="img-fluid" alt="{{ $row->title }}">
                   </a>
                   <div class="cources_price">{{ $row->getCategory->category_name }}</div>
                 </div>

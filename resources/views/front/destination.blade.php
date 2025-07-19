@@ -43,7 +43,7 @@
   <!-- Breadcrumb -->
   <!-- Content -->
   <!-- style="height: 280px;" -->
-  <div class="hero_banner" data-overlay="7" >
+  <div class="hero_banner" data-overlay="7">
     <div id="main-banner">
       <div class="singles_items"> </div>
     </div>
@@ -192,7 +192,7 @@
               <div class="item singles_item">
                 <a href="{{ url($destination->destination_slug . '/' . $row->state_slug . '-universities') }}">
                   <div class="fuc-box justify-content-center">
-                    <span><img data-src="{{ url('front/') }}/assets/img/city-icon.png" alt="city name"></span>
+                    <span><img src="{{ cdn('front/') }}/assets/img/city-icon.png" alt="city name"></span>
                     <p>{{ $row->state }} <i class="fa fa-angle-right float-right"></i></p>
                   </div>
                 </a>
@@ -350,7 +350,7 @@
           </div>
         </div>
         <div class="col-lg-4 col-md-4 col-sm-12">
-          <div class="list_facts_wrap_img"><img data-src="{{ url('front/') }}/assets/img/online.jpg" class="img-fluid"
+          <div class="list_facts_wrap_img"><img src="{{ cdn('front/') }}/assets/img/online.jpg" class="img-fluid"
               alt="Talk to Counsellor"> </div>
         </div>
       </div>
@@ -551,8 +551,8 @@
                               <a
                                 href="{{ route('blog.detail', ['category_slug' => $row->getCategory->category_slug, 'slug' => $row->slug]) }}">
                                 <div class="img-educations">
-                                  <img data-src="{{ asset($row->thumbnail_path) }}" class="img-fluid"
-                                  alt="{{ $row->title }}">
+                                  <img src="{{ cdn($row->thumbnail_path) }}" class="img-fluid"
+                                    alt="{{ $row->title }}">
                                 </div>
                               </a>
                               <div class="cources_price">{{ $row->getCategory->category_name }}</div>

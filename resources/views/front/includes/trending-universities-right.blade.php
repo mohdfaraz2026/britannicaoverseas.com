@@ -10,7 +10,7 @@
         <div class="learnup-list-thumb">
           <a
             href="{{ route('university.overview', ['destination_slug' => $uni->getDestination->destination_slug, 'university_slug' => $uni->slug]) }}">
-            <img data-src="{{ asset($uni->logo_path) }}" class="img-fluid" alt="{{ $uni->name }}">
+            <img src="{{ cdn($uni->logo_path) }}" class="img-fluid" alt="{{ $uni->name }}">
           </a>
         </div>
         <div class="learnup-list-caption">

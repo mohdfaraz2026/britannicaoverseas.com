@@ -274,7 +274,7 @@
 
               @foreach ($articles as $row)
                 <li>
-                  <span class="left"><img data-src="{{ asset($row->image_path) }}" alt="{{ $row->title }}"
+                  <span class="left"><img src="{{ cdn($row->image_path) }}" alt="{{ $row->title }}"
                       class=""></span>
                   <span class="right">
                     <a class="feed-title"

@@ -217,7 +217,7 @@ return [
   ])->toArray(),
 
   'cdn' => array(
-    "britannicaoverseas21junepavan.b-cdn.net" => ""
+    "britannicaoverseas18july.b-cdn.net" => ""
   ),
 
 ];

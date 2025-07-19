@@ -4,13 +4,12 @@
 @endpush
 @section('main-section')
   <!-- Breadcrumb -->
-   <!-- style="background:url({{ url('/front/') }}/assets/img/ub.jpg);" -->
-  <div class="image-cover ed_detail_head lg" 
-    data-overlay="8">
+  <!-- style="background:url({{ cdn('/front/') }}/assets/img/ub.jpg);" -->
+  <div class="image-cover ed_detail_head lg" data-overlay="8">
     <div class="container">
       <div class="row align-items-center justify-content-center">
-        <div class="col-lg-2 col-md-2 col-6"><img data-src="{{ url('front/') }}/assets/img/u-logo.jpeg"
-            class="img-fluid circle" alt=""></div>
+        <div class="col-lg-2 col-md-2 col-6"><img src="{{ cdn('front/') }}/assets/img/u-logo.jpeg" class="img-fluid circle"
+            alt=""></div>
         <div class="col-lg-7 col-md-7">
           <div class="ed_detail_wrap light">
 
@@ -145,7 +144,7 @@
             <div class="show-more-box-country">
               <div class="text show-more-height">
                 <div class="author pt-0">
-                  <div class="img-div"><img data-src="{{ url('front/') }}/assets/img/user-3.jpg" alt=""><i
+                  <div class="img-div"><img src="{{ cdn('front/') }}/assets/img/user-3.jpg" alt=""><i
                       class="fa fa-check-circle"></i></div>
                   <div class="cont-div">
                     <h5 class="mb-0">Student Abdul</h5>

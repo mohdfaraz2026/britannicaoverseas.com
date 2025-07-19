@@ -4,7 +4,7 @@
     <div class="row align-items-center justify-content-center">
       <div class="col-lg-2 col-md-2 col-6">
         <div class="img-circle">
-          <img data-src="{{ asset($university->logo_path) }}" class="w-100 circle" alt="{{ $university->name }}">
+          <img src="{{ cdn($university->logo_path) }}" class="w-100 circle" alt="{{ $university->name }}">
         </div>
       </div>
 

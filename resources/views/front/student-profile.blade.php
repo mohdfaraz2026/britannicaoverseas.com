@@ -11,7 +11,7 @@
 
         <div class="col-lg-3 col-md-3">
           <div class="dashboard-navbar">
-            <div class="d-user-avater"><img data-src="{{ url('front/') }}/assets/img/user.jpg" class="img-fluid avater"
+            <div class="d-user-avater"><img src="{{ cdn('front/') }}/assets/img/user.jpg" class="img-fluid avater"
                 alt="">
               <a href="javascript:void(0)" id="upload"><svg width="30" height="30" viewBox="0 0 30 30"
                   fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -43,13 +43,13 @@
         <div class=" col-lg-9 col-md-9 col-sm-12">
 
           <!--div class="topMenu">
-  <ul class="hor-scrlbar">
-  <li class="active"><a href="#">Profile</a></li>
-  <li><a href="#">Search and Apply</a></li>
-  <li><a href="#">Applications <span>2</span></a></li>
-  <li><a href="#">Payments</a></li>
-  </ul>
-  </div-->
+    <ul class="hor-scrlbar">
+    <li class="active"><a href="#">Profile</a></li>
+    <li><a href="#">Search and Apply</a></li>
+    <li><a href="#">Applications <span>2</span></a></li>
+    <li><a href="#">Payments</a></li>
+    </ul>
+    </div-->
 
           <div class="proHead" id="myHeader">
             <ul class="links scrollTo hor-scrlbar" data-gssticky="1">
@@ -65,9 +65,9 @@
 
           <!--div class="proContent noti"><i class="fa fa-bell"></i> Please enter your information accurately and correctly. All fields will be sent to the selected school upon submission of your application on ApplyBoard. <span class="fa fa-close close"></span></div>
 
-  <div class="proContent noti"><h2>Profile Complete!</h2></div>
+    <div class="proContent noti"><h2>Profile Complete!</h2></div>
 
-  <div class="notiBlank"><h3>Registration Date: January 2nd, 2022</h3></div-->
+    <div class="notiBlank"><h3>Registration Date: January 2nd, 2022</h3></div-->
 
           <div class="infoContent mt-3" id="PerInfo">
             <div class="row">

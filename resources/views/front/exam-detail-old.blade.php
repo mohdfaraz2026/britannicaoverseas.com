@@ -4,9 +4,8 @@
 @endpush
 @section('main-section')
   <!-- Breadcrumb -->
-   <!-- style="background:url({{ url('/front/') }}/assets/img/ub.jpg);" -->
-  <div class="image-cover ed_detail_head lg" 
-    data-overlay="8">
+  <!-- style="background:url({{ cdn('/front/') }}/assets/img/ub.jpg);" -->
+  <div class="image-cover ed_detail_head lg" data-overlay="8">
     <div class="container">
       <div class="row align-items-center">
         <div class="col-lg-12 col-md-12">
@@ -163,8 +162,8 @@
           <div class="edu_cat_2">
             <div class="d-flex align-items-center">
               <div class="edu_cat_icons border">
-                <span class="pic-main"><img data-src="https://britannicaoverseas.com/front/assets/img/usa-flag.jpg"
-                    class="img-fluid" alt="Country Flag"></span>
+                <span class="pic-main"><img src="{{ cdn('/') }}/front/assets/img/usa-flag.jpg" class="img-fluid"
+                    alt="Country Flag"></span>
               </div>
               <div class="edu_cat_data">
                 <h4 class="title"><a href="#">Universities in USA</a></h4>
@@ -214,8 +213,8 @@
           <div class="edu_cat_2">
             <div class="d-flex align-items-center">
               <div class="edu_cat_icons border">
-                <span class="pic-main"><img data-src="https://britannicaoverseas.com/front/assets/img/uk-flag.jpg"
-                    class="img-fluid" alt="Country Flag"></span>
+                <span class="pic-main"><img src="{{ cdn('/') }}/front/assets/img/uk-flag.jpg" class="img-fluid"
+                    alt="Country Flag"></span>
               </div>
               <div class="edu_cat_data">
                 <h4 class="title"><a href="#">Universities in UK</a></h4>
