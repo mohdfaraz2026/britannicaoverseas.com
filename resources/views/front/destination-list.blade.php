@@ -30,9 +30,9 @@
   <section class="bg-light pt-4 pb-4">
     <div class="container">
       <div class="row">
-        <div class="col-lg-3 col-md-12 col-sm-12">
-        </div>
-        <div class="col-lg-9 col-md-12 col-12">
+        <!-- <div class="col-lg-3 col-md-12 col-sm-12">
+        </div> -->
+        <div class="col-lg-12 col-md-12 col-12">
           <div class="row align-items-center mb-2">
             <div class="col-lg-8 col-md-8 col-sm-12">
               <h3>Top Universities & Colleges</h3>
@@ -76,8 +76,10 @@
                             </div>
                           </div>
                           <div class="col-md-3 d-none d-md-block">
-                            <img src="{{ cdn($row->getDestination->thumbnail_path) }}" class="img-fluid"
+                           <div class="dest-img">
+                             <img src="{{ cdn($row->getDestination->thumbnail_path) }}" class="img-fluid"
                               alt="{{ $row->getDestination->destination_name }}">
+                           </div>
                           </div>
                         </div>
                       </div>

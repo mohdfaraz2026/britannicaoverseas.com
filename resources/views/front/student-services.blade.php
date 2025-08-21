@@ -3,42 +3,7 @@
   @include('front.layouts.static_page_meta_tag')
 @endpush
 @section('main-section')
-  <style>
-    .sItems {
-      width: 100%;
-      height: 118px;
-      overflow: auto;
-      top: 0px;
-    }
 
-    .sItems ul {}
-
-    .sItems ul li {
-      border-bottom: 1px solid #eee;
-      text-align: left
-    }
-
-    .sItems ul li.active {
-      font-size: 15px;
-      text-align: left;
-      padding: 8px 15px;
-      display: block;
-      background: #ff57221c;
-      color: #da0b4e;
-      text-transform: uppercase;
-      font-weight: 600;
-    }
-
-    .sItems ul li a {
-      padding: 8px 15px;
-      display: block
-    }
-
-    .sItems ul li a:hover {
-      background: #da0b4e;
-      color: #fff
-    }
-  </style>
   <div class="image-cover half_banner"
     style="background:#0b2248 url(https://www.britannicaoverseas.com/front/assets/img/students-banner.jpg) no-repeat;">
     <div class="container">
@@ -57,7 +22,7 @@
       </div>
     </div>
   </div>
-  <div class="container-fluid pt-2 pb-1" data-overlay="9">
+  <div class="container-fluid py-3" data-overlay="9">
     <div class="row align-items-center">
       <div class="col-lg-12 col-md-12">
         <div class="ed_detail_wrap light">

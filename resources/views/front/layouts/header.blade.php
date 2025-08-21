@@ -25,6 +25,12 @@
     .hide-this {
       display: none;
     }
+    .submit-more{
+        text-transform: uppercase;
+    font-size: 13px;
+    font-family: sans-serif;
+    color: #000000;
+}
   </style>
 
   <!-- organization schema code -->
@@ -55,11 +61,11 @@
       display: none;
     }
   </style>
-  <style>
+  <!-- <style>
     .sItems ul li a,
     .sItems ul li.active {
       padding: 8px 15px;
-      display: block
+      display: block;
     }
 
     .sItems {
@@ -86,7 +92,7 @@
       background: #da0b4e;
       color: #fff
     }
-  </style>
+  </style> -->
 </head>
 
 <body class="red-skin">
@@ -272,6 +278,7 @@
                       <button type="submit" class="btn btn-primary w-100" id="submitBtn">Submit</button>
                     </div>
                   </form>
+                  <p class="submit-more text-center mt-2 mb-0" >( Submit once – no more popups after that! )</p>
                 </div>
               </div>
             </div>

@@ -486,7 +486,7 @@
 
       <div class="row">
 
-        <div class="col-lg-4 col-md-4 col-sm-6">
+        <div class="col-lg-4 col-md-4 col-sm-6 mb-4">
           <div class="education_block_grid style_2 mb-4">
             <div class="education_block_body">
               <div class="course-short">IELTS</div>
@@ -503,7 +503,7 @@
           </div>
         </div>
 
-        <div class="col-lg-4 col-md-4 col-sm-6">
+        <div class="col-lg-4 col-md-4 col-sm-6 mb-4">
           <div class="education_block_grid style_2 mb-4">
             <div class="education_block_body">
               <div class="course-short">TOEFL</div>
@@ -520,7 +520,7 @@
           </div>
         </div>
 
-        <div class="col-lg-4 col-md-4 col-sm-6">
+        <div class="col-lg-4 col-md-4 col-sm-6 mb-4">
           <div class="education_block_grid style_2 mb-4">
             <div class="education_block_body">
               <div class="course-short">PTE</div>
@@ -537,7 +537,7 @@
           </div>
         </div>
 
-        <div class="col-lg-4 col-md-4 col-sm-6">
+        <div class="col-lg-4 col-md-4 col-sm-6 mb-4">
           <div class="education_block_grid style_2 mb-4">
             <div class="education_block_body">
               <div class="course-short">NHS</div>
@@ -554,7 +554,7 @@
           </div>
         </div>
 
-        <div class="col-lg-4 col-md-4 col-sm-6">
+        <div class="col-lg-4 col-md-4 col-sm-6 mb-4">
           <div class="education_block_grid style_2 mb-4">
             <div class="education_block_body">
               <div class="course-short">GMAT</div>
@@ -571,7 +571,7 @@
           </div>
         </div>
 
-        <div class="col-lg-4 col-md-4 col-sm-6">
+        <div class="col-lg-4 col-md-4 col-sm-6 mb-4">
           <div class="education_block_grid style_2 mb-4">
             <div class="education_block_body">
               <div class="course-short">OET</div>

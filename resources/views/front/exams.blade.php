@@ -56,8 +56,8 @@
                 </div>
                 <div class="education_block_footer align-items-center p-3">
                   <div class="education_block_author"><a href="{{ url('/sign-up/?return_to=') }}"
-                      class="card-btn">{{ $row->exam_name }} Registration</a></div>
-                  <a href="{{ url('exam/' . $row->exam_slug . '/overview') }}" class="card-btn">View Details</a>
+                      class="card-btn">{{ $row->exam_name }} Registration</a>
+                  <a href="{{ url('exam/' . $row->exam_slug . '/overview') }}" class="card-btn">View Details</a></div>
                 </div>
               </div>
             </div>

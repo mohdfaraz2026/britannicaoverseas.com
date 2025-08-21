@@ -36,7 +36,7 @@
                       <div>
                         <div class="dashboard_container_body p-4 bg-light">
                           <div class="viewer_detail_wraps">
-                            <div class="viewer_detail_thumb">
+                            <div class="viewer_detail_thumbss">
                               <img src="{{ asset($user->profile_picture) }}" class="img-fluid w-100 circle"
                                 alt="">
                               @if ($user->working_status != null)
@@ -48,9 +48,9 @@
                                   {{ $user->experience_short }}</strong></div>
                               <div class="viewer_header">
                                 <h4>{{ $user->name }}</h4>
-                                <span class="viewer_location"><strong>Designation :</strong>
+                                <span class="viewer_locationss"><strong>Designation :</strong>
                                   {{ $user->designation }}</span>
-                                <span class="viewer_location"><strong>Branch Name : </strong> {{ $user->branch }}</span>
+                                <span class="viewer_locationss"><strong>Branch Name : </strong> {{ $user->branch }}</span>
                               </div>
 
                               @if ($user->ws->status != null)
@@ -67,7 +67,8 @@
                     </div>
                   </div>
 
-                  <div class="row">
+                <div class="all-teass">
+                    <div class="row">
                     <div class="col-md-12">
                       <h4 class="b-b pb-2 pt-4 theme-cl1">About {{ $user->name }}</h4>
                       <p class="font-size-16">
@@ -83,50 +84,12 @@
                       {!! $user->education !!}
                     </div>
                     <div class="col-md-12">
-                      {{-- <h4 class="b-b pb-2 theme-cl1 mt-4">Skills</h4>
-                      <div class="rating-bars">
-                        <div class="rating-bars-item">
-                          <span class="rating-bars-name">HTML</span>
-                          <span class="rating-bars-inner">
-                            <span class="rating-bars-rating high" data-rating="4.7">
-                              <span class="rating-bars-rating-inner" style="width: 85%;"></span>
-                            </span>
-                            <strong>85%</strong>
-                          </span>
-                        </div>
-                        <div class="rating-bars-item">
-                          <span class="rating-bars-name">CSS</span>
-                          <span class="rating-bars-inner">
-                            <span class="rating-bars-rating good" data-rating="3.9">
-                              <span class="rating-bars-rating-inner" style="width: 75%;"></span>
-                            </span>
-                            <strong>75%</strong>
-                          </span>
-                        </div>
-                        <div class="rating-bars-item">
-                          <span class="rating-bars-name">SEO</span>
-                          <span class="rating-bars-inner">
-                            <span class="rating-bars-rating mid" data-rating="3.2">
-                              <span class="rating-bars-rating-inner" style="width: 52.2%;"></span>
-                            </span>
-                            <strong>53%</strong>
-                          </span>
-                        </div>
-                        <div class="rating-bars-item">
-                          <span class="rating-bars-name">PHP</span>
-                          <span class="rating-bars-inner">
-                            <span class="rating-bars-rating poor" data-rating="2.0">
-                              <span class="rating-bars-rating-inner" style="width:20%;"></span>
-                            </span>
-                            <strong>20%</strong>
-                          </span>
-                        </div>
-                      </div> --}}
+                     
                       <h4 class="b-b pb-2 theme-cl1 mt-4">Experience</h4>
                       {!! $user->experience_description !!}
                       <h4 class="b-b pb-2 theme-cl1 mt-4">Language</h4>
                       @if ($user->languages != null)
-                        <ul class="list-btn">
+                        <ul class="list-btnss">
                           @php
                             $lang = explode(',', $user->languages);
                           @endphp
@@ -138,6 +101,7 @@
                     </div>
                   </div>
                 </div>
+                </div>
               </div>
             </div>
           </div>
@@ -147,60 +111,4 @@
 
     </div>
   </section>
-
-  <style type="text/css">
-    .list-btn {
-      padding: 0px;
-    }
-
-    .list-btn li {
-      padding: 0px 10px 0px;
-      margin: 15px 0px 15px;
-      display: inline-flex;
-    }
-
-    .list-btn li span {
-      padding: 13px 18px 13px;
-      background: #f4f8fa;
-      border-radius: 18px;
-      font-weight: 600;
-    }
-
-    .list-btn li :hover {
-      background: rgba(218, 11, 78, 0.2);
-    }
-
-    .btn.btn_apply.w-100 {
-      background: #da0b4e;
-      height: 48px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 4px;
-      color: #ffffff;
-    }
-
-    .viewer_location {
-      display: block;
-    }
-
-    .customize-tab.tabs_creative .nav-link {
-      font-weight: 600;
-      display: block;
-      background: #edf0f5;
-      border-radius: 4px;
-      border: 1px solid #edf0f5 !important;
-      margin-right: 0.5rem;
-      padding: 8px 30px 8px;
-    }
-
-    .viewer_detail_thumb {
-      width: 170px;
-      height: 170px;
-      border-radius: 50%;
-      position: relative;
-      margin-right: 1rem;
-      display: flex;
-    }
-  </style>
 @endsection
