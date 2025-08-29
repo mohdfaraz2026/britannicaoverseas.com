@@ -25,12 +25,13 @@
     .hide-this {
       display: none;
     }
-    .submit-more{
-        text-transform: uppercase;
-    font-size: 13px;
-    font-family: sans-serif;
-    color: #000000;
-}
+
+    .submit-more {
+      text-transform: uppercase;
+      font-size: 13px;
+      font-family: sans-serif;
+      color: #000000;
+    }
   </style>
 
   <!-- organization schema code -->
@@ -278,7 +279,7 @@
                       <button type="submit" class="btn btn-primary w-100" id="submitBtn">Submit</button>
                     </div>
                   </form>
-                  <p class="submit-more text-center mt-2 mb-0" >( Submit once – no more popups after that! )</p>
+                  <p class="submit-more text-center mt-2 mb-0">( Submit once – no more popups after that! )</p>
                 </div>
               </div>
             </div>
@@ -290,8 +291,6 @@
     <!-- Top header-->
     <script>
       $(document).ready(function() {
-        //alert('openModal');
-        //$('#britannicamodal').modal('show');
         const studentLoggedIn = {{ session()->has('studentLoggedIn') ? 'true' : 'false' }};
         const excludedPaths = [
           '/sign-in/',
@@ -299,53 +298,62 @@
         ];
 
         const modalKey = 'bo_modal_status';
+        const closeCountKey = 'bo_modal_close_count';
+        const neverShowKey = 'bo_modal_never_show';
         const currentPath = window.location.pathname;
+
         // Do not show modal on excluded pages
         if (excludedPaths.includes(currentPath)) {
           return;
         }
 
         function openModal() {
-          //alert('openModal');
           $('#britannicamodal').modal('show');
         }
 
         let modalStatus = localStorage.getItem(modalKey);
+        let neverShow = localStorage.getItem(neverShowKey) === 'true';
+        let closeCount = parseInt(localStorage.getItem(closeCountKey) || '0');
 
-        if (!studentLoggedIn && modalStatus !== 'submitted') {
+        // Show modal only if user is NOT logged in, NOT marked "never show", NOT submitted, and closed less than 3 times
+        if (!studentLoggedIn && !neverShow && modalStatus !== 'submitted' && closeCount < 3) {
           if (modalStatus !== 'closed') {
-            openModal();
+            // Show modal after 5 seconds delay
+            setTimeout(openModal, 5000);
           } else {
             const lastClosed = localStorage.getItem('bo_modal_closed_time');
             if (lastClosed) {
               const diff = Date.now() - parseInt(lastClosed);
-              // if (diff > 5 * 60 * 1000) {
-              //   openModal();
-              // }
-              if (diff > 1 * 1000) {
-                openModal();
+              if (diff > 5000) {
+                setTimeout(openModal, 5000);
               }
             }
           }
         }
 
+        // When modal is closed, track close count
         $('#britannicamodal').on('hidden.bs.modal', function() {
           if (localStorage.getItem(modalKey) !== 'submitted') {
             localStorage.setItem(modalKey, 'closed');
             localStorage.setItem('bo_modal_closed_time', Date.now().toString());
+
+            let closeCount = parseInt(localStorage.getItem(closeCountKey) || '0') + 1;
+            localStorage.setItem(closeCountKey, closeCount.toString());
+
+            // After 3 closes, never show modal again
+            if (closeCount >= 3) {
+              localStorage.setItem(neverShowKey, 'true');
+            }
           }
         });
 
-
-
+        // Form submission via AJAX
         $('#counsellingForm').on('submit', function(e) {
           e.preventDefault();
 
-          // Disable the button and show loading
           let submitBtn = $('#submitBtn');
           submitBtn.prop('disabled', true).html('Submitting...');
-
-          $('.text-danger').text(''); // Clear previous errors
+          $('.text-danger').text('');
 
           $.ajax({
             url: "{{ route('counselling.submit') }}",
@@ -357,12 +365,10 @@
             success: function(res) {
               if (res.success) {
                 localStorage.setItem(modalKey, 'submitted');
-                // window.location.href = "{{ url('thank-you') }}";
                 window.location.href = "{{ url('confirmed-email') }}" + "?" + res.seg;
               }
             },
             error: function(xhr) {
-              // Re-enable the button
               submitBtn.prop('disabled', false).html('Submit');
 
               if (xhr.status === 422) {
@@ -376,6 +382,5 @@
             }
           });
         });
-
       });
     </script>
