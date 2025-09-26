@@ -16,7 +16,7 @@
           <div class="col-lg-12 col-md-12">
             <div class="row no-gutters position-relative log_rads">
               <div class="d-none d-md-block col-lg-6 col-md-5 bg-cover"
-                style="background:#1f2431 url({{ cdn('/front/') }}/assets/img/log.png)no-repeat;">
+                style="background:#1f2431 url({{ storage_cdn('front/') }}/assets/img/log.png)no-repeat;">
                 <div class="lui_9okt6">
                   <div class="_loh_revu97">
                     <div id="reviews-login">

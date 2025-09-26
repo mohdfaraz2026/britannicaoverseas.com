@@ -8,9 +8,9 @@
   <!-- ============================ Hero Banner  Start================================== -->
   <div class="image-cover hero_banner hero-inner-2 shadow rlt" data-overlay="7">
     <div id="main-banner" class="arrow_slide one_slide-dots arrow_middle">
-      <div class="singles_items" style="background:url({{ cdn('/front/') }}/assets/img/banner-2.jpg) no-repeat;"
+      <div class="singles_items" style="background:url({{ storage_cdn('front/') }}/assets/img/banner-2.jpg) no-repeat;"
         data-overlay="7"></div>
-      <div class="singles_items" style="background:url({{ cdn('/front/') }}/assets/img/banner-3.jpg) no-repeat;"
+      <div class="singles_items" style="background:url({{ storage_cdn('front/') }}/assets/img/banner-3.jpg) no-repeat;"
         data-overlay="7"></div>
     </div>
     <div class="container text-center" style="position:absolute">
@@ -741,8 +741,8 @@
     </section>
   @endif
   <!-- ============================== Start Newsletter ================================== -->
-  <section class="bg-cover newsletter inverse-theme" style="background:url({{ cdn('/front/') }}/assets/img/bg-sv.svg);"
-    data-overlay="9">
+  <section class="bg-cover newsletter inverse-theme"
+    style="background:url({{ storage_cdn('front/') }}/assets/img/bg-sv.svg);" data-overlay="9">
     <div class="container">
       <div class="row justify-content-center">
         <div class="col-lg-7 col-md-8 col-sm-12">

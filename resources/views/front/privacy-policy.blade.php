@@ -4,7 +4,7 @@
 @endpush
 @section('main-section')
   <!-- Breadcrumb -->
-  <div class="image-cover ed_detail_head lg" style="background:url({{ cdn('/front/') }}/assets/img/ub.jpg);"
+  <div class="image-cover ed_detail_head lg" style="background:url({{ storage_cdn('front/') }}/assets/img/ub.jpg);"
     data-overlay="8">
     <div class="container">
       <div class="row align-items-center">

@@ -4,7 +4,7 @@
 @endpush
 @section('main-section')
   <!-- Breadcrumb -->
-  <!-- style="background:url({{ cdn('/front/') }}/assets/img/ub.jpg);" -->
+  <!-- style="background:url({{ storage_cdn('front/') }}/assets/img/ub.jpg);" -->
   <div class="image-cover ed_detail_head lg" data-overlay="8">
     <div class="container">
       <div class="row align-items-center">
@@ -101,50 +101,50 @@
         </div> --}}
 
           <!--div class="ed_view_box style_2">
-          <div class="ed_author">
-          <div class="ed_author_box">
-          <h4>Photo Gallery</h4>
-          </div>
-          </div>
-          <div class="row p-4">
-          <div class="col-4 mb-4"><a href="#"><img src="{{ storage_cdn('front/') }}/assets/img/h-3.png" class="img-fluid rounded" alt=""></a></div>
-          <div class="col-4 mb-4"><a href="#"><img src="{{ storage_cdn('front/') }}/assets/img/h-3.png" class="img-fluid rounded" alt=""></a></div>
-          <div class="col-4 mb-4"><a href="#"><img src="{{ storage_cdn('front/') }}/assets/img/h-3.png" class="img-fluid rounded" alt=""></a></div>
-          <div class="col-4 mb-4"><a href="#"><img src="{{ storage_cdn('front/') }}/assets/img/h-3.png" class="img-fluid rounded" alt=""></a></div>
-          <div class="col-4 mb-4"><a href="#"><img src="{{ storage_cdn('front/') }}/assets/img/h-3.png" class="img-fluid rounded" alt=""></a></div>
-          <div class="col-4 mb-4"><a href="#"><img src="{{ storage_cdn('front/') }}/assets/img/h-3.png" class="img-fluid rounded" alt=""></a></div>
-          <div class="col-12" align="center"><button type="submit" class="btn btn-outline-theme">View all gallery</button></div>
-          </div>
-          </div>
+            <div class="ed_author">
+            <div class="ed_author_box">
+            <h4>Photo Gallery</h4>
+            </div>
+            </div>
+            <div class="row p-4">
+            <div class="col-4 mb-4"><a href="#"><img src="{{ storage_cdn('front/') }}/assets/img/h-3.png" class="img-fluid rounded" alt=""></a></div>
+            <div class="col-4 mb-4"><a href="#"><img src="{{ storage_cdn('front/') }}/assets/img/h-3.png" class="img-fluid rounded" alt=""></a></div>
+            <div class="col-4 mb-4"><a href="#"><img src="{{ storage_cdn('front/') }}/assets/img/h-3.png" class="img-fluid rounded" alt=""></a></div>
+            <div class="col-4 mb-4"><a href="#"><img src="{{ storage_cdn('front/') }}/assets/img/h-3.png" class="img-fluid rounded" alt=""></a></div>
+            <div class="col-4 mb-4"><a href="#"><img src="{{ storage_cdn('front/') }}/assets/img/h-3.png" class="img-fluid rounded" alt=""></a></div>
+            <div class="col-4 mb-4"><a href="#"><img src="{{ storage_cdn('front/') }}/assets/img/h-3.png" class="img-fluid rounded" alt=""></a></div>
+            <div class="col-12" align="center"><button type="submit" class="btn btn-outline-theme">View all gallery</button></div>
+            </div>
+            </div>
 
-          <div class="ed_view_box style_2">
-          <div class="edu-watching">
-          <div class="property_video">
-          <div class="thumb">
-          <img class="pro_img img-fluid w100" src="{{ storage_cdn('front/') }}/assets/img/course-6.jpg" alt="7.jpg">
-          <div class="overlay_icon">
-          <div class="bb-video-box">
-          <div class="bb-video-box-inner">
-          <div class="bb-video-box-innerup">
-          <a href="https://www.youtube.com/watch?v=A8EI6JaFbv4" data-toggle="modal" data-target="#popup-video" class="theme-cl" tabindex="-1"><i class="ti-control-play"></i></a>
-          </div>
-          </div>
-          </div>
-          </div>
-          </div>
-          <div class="edu_duration"><i class="ti-alarm-clock mr-2"></i> 20:30</div>
-          </div>
-          <div class="edu_video p-4">
-          <div class="edu_video_header">
-          <h4><a href="#" tabindex="-1">Tableau 2020 A-Z:Hands-On Tableau Training For Data Science!</a></h4>
-          </div>
-          <div class="edu_video_bottom">
-          <div class="edu_video_bottom_left"><span>Lession 05 of 12</span></div>
-          <div class="edu_video_bottom_right"><i class="ti-desktop"></i> Designing</div>
-          </div>
-          </div>
-          </div>
-          </div-->
+            <div class="ed_view_box style_2">
+            <div class="edu-watching">
+            <div class="property_video">
+            <div class="thumb">
+            <img class="pro_img img-fluid w100" src="{{ storage_cdn('front/') }}/assets/img/course-6.jpg" alt="7.jpg">
+            <div class="overlay_icon">
+            <div class="bb-video-box">
+            <div class="bb-video-box-inner">
+            <div class="bb-video-box-innerup">
+            <a href="https://www.youtube.com/watch?v=A8EI6JaFbv4" data-toggle="modal" data-target="#popup-video" class="theme-cl" tabindex="-1"><i class="ti-control-play"></i></a>
+            </div>
+            </div>
+            </div>
+            </div>
+            </div>
+            <div class="edu_duration"><i class="ti-alarm-clock mr-2"></i> 20:30</div>
+            </div>
+            <div class="edu_video p-4">
+            <div class="edu_video_header">
+            <h4><a href="#" tabindex="-1">Tableau 2020 A-Z:Hands-On Tableau Training For Data Science!</a></h4>
+            </div>
+            <div class="edu_video_bottom">
+            <div class="edu_video_bottom_left"><span>Lession 05 of 12</span></div>
+            <div class="edu_video_bottom_right"><i class="ti-desktop"></i> Designing</div>
+            </div>
+            </div>
+            </div>
+            </div-->
 
         </div>
 

@@ -7,7 +7,7 @@
 @endpush
 @section('main-section')
   <!-- Breadcrumb -->
-  <!-- style="background:url({{ cdn('/front/') }}/assets/img/ub.jpg);" -->
+  <!-- style="background:url({{ storage_cdn('front/') }}/assets/img/ub.jpg);" -->
   <div class="image-cover ed_detail_head lg" data-overlay="8">
     <div class="container">
       <div class="row align-items-center">
@@ -31,7 +31,7 @@
     <div class="container">
       <div class="row">
         <!-- <div class="col-lg-3 col-md-12 col-sm-12">
-          </div> -->
+            </div> -->
         <div class="col-lg-12 col-md-12 col-12">
           <div class="row align-items-center mb-2">
             <div class="col-lg-8 col-md-8 col-sm-12">

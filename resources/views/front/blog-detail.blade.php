@@ -80,7 +80,7 @@
 @endpush
 @section('main-section')
   <!-- Breadcrumb -->
-  <!-- style="background:url({{ cdn('/front/') }}/assets/img/ub.jpg);" -->
+  <!-- style="background:url({{ storage_cdn('front/') }}/assets/img/ub.jpg);" -->
   <div class="image-cover ed_detail_head lg" data-overlay="8">
     <div class="container">
       <div class="row align-items-center">

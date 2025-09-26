@@ -133,7 +133,8 @@
                           @foreach ($chunk as $destination)
                             <li>
                               <a href="{{ url('/') }}/{{ $destination->destination_slug }}">
-                                <img src="{{ asset('country/fm/' . slugify($destination->getIso->iso) . '.png') }}"
+                                <img
+                                  src="{{ storage_cdn('country/fm/' . slugify($destination->getIso->iso) . '.png') }}"
                                   alt=" {{ $destination->destination_name }} flag">
                                 {{ $destination->destination_name }}
                               </a>
