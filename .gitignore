@@ -18,3 +18,9 @@ yarn-error.log
 /.idea
 /.vscode
 *.zip
+
+# Ignore storage except app/public
+/storage/*
+!/storage/app/
+/storage/app/*
+!/storage/app/public
