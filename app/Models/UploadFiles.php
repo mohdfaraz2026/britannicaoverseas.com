@@ -7,5 +7,6 @@ use Illuminate\Database\Eloquent\Model;
 
 class UploadFiles extends Model
 {
-    use HasFactory;
+  use HasFactory;
+  protected $fillable = ['file_name', 'file_path', 'file_type'];
 }

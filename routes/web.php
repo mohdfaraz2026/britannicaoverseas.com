@@ -83,6 +83,7 @@ use App\Http\Controllers\student\ApplyProgramFc;
 use App\Http\Controllers\student\BookDemoC;
 use App\Http\Controllers\student\StudentFc;
 use App\Http\Controllers\student\StudentLoginFc;
+use App\Http\Controllers\TempController;
 use App\Http\Controllers\TestController;
 use App\Models\Blog;
 use App\Models\BlogCategory;
@@ -863,3 +864,17 @@ foreach ($customsRedirections as $row) {
     return redirect($row->new_url, 301);
   });
 }
+Route::prefix('temp')->group(function () {
+  Route::get('/run', [TempController::class, 'index']);
+  Route::get('/gallery', [TempController::class, 'moveGalleries']);
+  Route::get('/overview', [TempController::class, 'moveOverviews']);
+  Route::get('/files', [TempController::class, 'moveUploadFiles']);
+  Route::get('/docs', [TempController::class, 'moveStudentDocuments']);
+  Route::get('/services', [TempController::class, 'moveServiceThumbnails']);
+  Route::get('/exams', [TempController::class, 'moveExamThumbnails']);
+  Route::get('/exam-tabs', [TempController::class, 'moveExamTabImages']);
+  Route::get('/blogs', [TempController::class, 'moveBlogThumbnails']);
+  Route::get('/destinations', [TempController::class, 'moveDestinationImages']);
+  Route::get('/articles', [TempController::class, 'moveDestinationArticleImages']);
+  Route::get('/users', [TempController::class, 'moveUserProfilePictures']);
+});

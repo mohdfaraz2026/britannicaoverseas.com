@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class Blog extends Model
 {
   use HasFactory;
+  protected $guarded = [];
   public function getCategory()
   {
     return $this->hasOne(BlogCategory::class, 'id', 'category_id');

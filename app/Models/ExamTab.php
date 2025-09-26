@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class ExamTab extends Model
 {
   use HasFactory;
+  protected $guarded = [];
   public function getParentTab()
   {
     return $this->hasOne(ExamTab::class, 'id', 'parent_id');
