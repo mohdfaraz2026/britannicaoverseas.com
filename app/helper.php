@@ -1,7 +1,9 @@
 <?php
 
+use App\Helpers\FileStorageHelper;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Config;
+use Illuminate\Support\Facades\Storage;
 
 define('TO_EMAIL', 'studytutelage@gmail.com');
 define('TO_NAME', 'Team tutelage Study');
@@ -324,5 +326,59 @@ if (!function_exists('cdnPath')) {
   function cdnPath($cdn, $asset)
   {
     return  "//" . rtrim($cdn, "/") . "/" . ltrim($asset, "/");
+  }
+}
+function storage_cdn($asset)
+{
+
+  // Verify if KeyCDN URLs are present in the config file
+  if (!Config::get('app.cdn'))
+    return asset('storage/' . $asset);
+
+  // Get file name incl extension and CDN URLs
+  $cdns = Config::get('app.cdn');
+  $assetName = basename($asset);
+
+  // Remove query string
+  $assetName = explode("?", $assetName);
+  $assetName = $assetName[0];
+
+  // Select the CDN URL based on the extension
+  foreach ($cdns as $cdn => $types) {
+    if (preg_match('/^.*\.(' . $types . ')$/i', $assetName))
+      return cdnPath($cdn, $asset);
+  }
+
+  // In case of no match use the last in the array
+  end($cdns);
+  return cdnPath(key($cdns), $asset);
+}
+if (!function_exists('upload_file')) {
+  /**
+   * Global helper for file upload
+   *
+   * @param \Illuminate\Http\UploadedFile|null $file
+   * @param string $folder
+   * @param string|null $oldFilePath
+   * @param string|null $extension
+   * @return array|null ['filename' => string, 'path' => string]
+   */
+  function upload_file(?\Illuminate\Http\UploadedFile $file, string $folder, ?string $oldFilePath = null, ?string $extension = null): ?array
+  {
+    return FileStorageHelper::upload($file, $folder, $oldFilePath, $extension);
+  }
+}
+function delete_file(?string $filePath): bool
+{
+  if ($filePath && Storage::disk('public')->exists($filePath)) {
+    return Storage::disk('public')->delete($filePath);
+  }
+  return false;
+}
+
+if (! function_exists('storage_url')) {
+  function storage_url($path)
+  {
+    return asset('storage/' . ltrim($path, '/'));
   }
 }
