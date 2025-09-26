@@ -133,7 +133,7 @@
                       <td>{{ $row->category_name }}</td>
                       <td>
                         @if ($row->icon_path != null)
-                          <img src="{{ asset($row->icon_path) }}" alt="icon" height="40" width="40">
+                          <img src="{{ storage_url($row->icon_path) }}" alt="icon" height="40" width="40">
                         @else
                           N/A
                         @endif

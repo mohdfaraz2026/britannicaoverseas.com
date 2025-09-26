@@ -117,7 +117,8 @@
                       </td>
                       <td>
                         @if ($row->thumbnail_path != null)
-                          <img src="{{ asset($row->thumbnail_path) }}" alt="" height="80" width="80">
+                          <img src="{{ storage_url($row->thumbnail_path) }}" alt="" height="80"
+                            width="80">
                         @else
                           N/A
                         @endif

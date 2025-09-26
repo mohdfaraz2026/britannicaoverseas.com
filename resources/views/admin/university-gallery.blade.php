@@ -102,7 +102,7 @@
                       <td>{{ $row->title }}</td>
                       <td>
                         @if ($row->image_path != null)
-                          <img src="{{ asset($row->image_path) }}" alt="" height="80" width="80">
+                          <img src="{{ storage_url($row->image_path) }}" alt="" height="80" width="80">
                         @else
                           N/A
                         @endif
