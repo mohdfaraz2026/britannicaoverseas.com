@@ -509,7 +509,8 @@
           @foreach ($destinations as $row)
             <div class="singles_items">
               <div class="card shadow-0 mb-0">
-                <img src="{{ cdn($row->thumbnail_path) }}" class="img-fluid" alt="{{ $row->destination_name }}">
+                <img src="{{ storage_cdn($row->thumbnail_path) }}" class="img-fluid"
+                  alt="{{ $row->destination_name }}">
                 <div class="card-header bg-light border-0 pl-4 pr-4">
                   <h4 class="text-center" style="font-size:15px; font-weight:600;"> {{ $row->destination_name }}
                   </h4>
@@ -636,7 +637,7 @@
                         <div class="singles_items">
                           <div class="education_block_grid style_2">
                             <div class="education_block_thumb n-shadow">
-                              <a href="{{ url($row->slug) }}"><img src="{{ cdn($row->thumbnail_path) }}"
+                              <a href="{{ url($row->slug) }}"><img src="{{ storage_cdn($row->thumbnail_path) }}"
                                   class="article-img" alt="{{ $row->title }}"></a>
                               <div class="cources_price">{{ $row->getCategory->category_name }}</div>
                             </div>

@@ -65,7 +65,7 @@
                 </div>
               </div>
               <div class="img">
-                <img src="{{ cdn($row->thumbnail_path) }}">
+                <img src="{{ storage_cdn($row->thumbnail_path) }}">
               </div>
 
             </div>

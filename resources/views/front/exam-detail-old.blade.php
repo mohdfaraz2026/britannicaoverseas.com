@@ -108,7 +108,7 @@
             @foreach ($exams as $exam)
               <div class="learnup-list align-items-center">
                 <div class="learnup-list-thumb"><a href="{{ $exam->exam_slug }}"><img
-                      src="{{ asset($exam->thumbnail_path) }}" class="img-fluid" alt=""></a></div>
+                      src="{{ storage_cdn($exam->thumbnail_path) }}" class="img-fluid" alt=""></a></div>
                 <div class="learnup-list-caption ml-2">
                   <h6><a href="{{ $exam->exam_slug }}">{{ $exam->exam_name }}</a></h6>
                   <p class="mb-0" style="line-height:normal">{{ $exam->title }}</p>

@@ -9,8 +9,8 @@
 <link rel="shortcut icon" href="{{ asset('/front/') }}/img/favicon.png" type="image/x-icon">
 <link rel="apple-touch-icon" href="{{ asset('/front/') }}/img/favicon.png" />
 <!-- CSS -->
-<link href="{{ url('front/') }}/assets/css/styles.css" rel="stylesheet">
-<link href="{{ url('front/') }}/assets/css/colors.css" rel="stylesheet">
+<link href="{{ storage_cdn('front/') }}/assets/css/styles.css" rel="stylesheet">
+<link href="{{ storage_cdn('front/') }}/assets/css/colors.css" rel="stylesheet">
 <style>
   .hide-this {
     display: none;

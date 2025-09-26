@@ -285,13 +285,13 @@
                     <option value="" <?php echo $student->grading_scheme == '' ? 'Selected' : ''; ?>>Select</option>
                     <option value="Percentage scale (0-100)" <?php echo $student->grading_scheme ==
                     'Percentage scale
-                                                                                                                                            (0-100)'
+                                                                                                                                                                (0-100)'
                         ? 'Selected'
                         : ''; ?>>Percentage
                       scale (0-100)</option>
                     <option value="Grade Points (10 scale)" <?php echo $student->grading_scheme ==
                     'Grade Points (10
-                                                                                                                                            scale)'
+                                                                                                                                                                scale)'
                         ? 'Selected'
                         : ''; ?>>Grade Points
                       (10 scale)</option>
@@ -320,7 +320,7 @@
           <div class="infoContent" id="SchAtd">
             <div class="row">
               <div class="col-md-12">
-                <h2 class="main-attend" >
+                <h2 class="main-attend">
                   Schools Attended
                   <button style="float:right" class="schAtdBtn" onclick="toggleSchoolAttendedForm()">Add Attended
                     School<i class="fa fa-plus css-1a2afmv"></i></button>
@@ -366,7 +366,7 @@
                   <input type="text" class="" name="primary_language_of_instruction"
                     id="primary_language_of_instruction" placeholder="Enter Primary Language of Instruction" required>
                 </div>
-              
+
                 <div class="col-12 col-sm-6 col-md-4">
                   <label>Attended Institution From <span class="red">*</span></label>
                   <input type="date" class="" name="attended_institution_from" id="attended_institution_from"
@@ -386,18 +386,19 @@
                 <div class="col-12 col-sm-6 col-md-4">
                   <label>I have
                     graduated from this institution <span class="red">*</span></label>
-                 <div class="d-flex align-itmes-center">
-                   <label class="checkCircle main-checkCricel">
-                    Yes
-                    <input class="form-check-input" type="radio" name="graduated_from_this" value="1" checked>
-                    <span class="checkmark"></span>
-                  </label>
-                  <label class="checkCircle main-checkCricel">
-                    No
-                    <input class="form-check-input" type="radio" name="graduated_from_this" value="0">
-                    <span class="checkmark"></span>
-                  </label>
-                 </div>
+                  <div class="d-flex align-itmes-center">
+                    <label class="checkCircle main-checkCricel">
+                      Yes
+                      <input class="form-check-input" type="radio" name="graduated_from_this" value="1"
+                        checked>
+                      <span class="checkmark"></span>
+                    </label>
+                    <label class="checkCircle main-checkCricel">
+                      No
+                      <input class="form-check-input" type="radio" name="graduated_from_this" value="0">
+                      <span class="checkmark"></span>
+                    </label>
+                  </div>
                 </div>
                 <div class="clearfix"></div>
                 <div class="col-12 col-sm-6 col-md-4 ">
@@ -407,7 +408,7 @@
                 </div>
                 <div class="clearfix"></div>
                 <div class="col-12 col-sm-6 col-md-6">
-               
+
                   <label class="checkRyt">
                     I have the physical certificate for this degree
                     <input class="form-check-input" type="checkbox" name="have_physical_certificate"
@@ -735,32 +736,32 @@
                   </div>
                   <div class=" col-12 col-sm-6 col-md-6">
                     <label>Verbal</label>
-                   <div class="d-flex main-verbal">
-                     <input type="number" class="" name="gre_v_score" placeholder="Score"
-                      value="<?php echo $student->gre_v_score; ?>" max="170" step="any" min="0" required>
-                    <input type="number" class="" name="gre_v_rank" placeholder="Rank"
-                      value="<?php echo $student->gre_v_rank; ?>" step="any" max="100" min="0" required>
-                   </div>
+                    <div class="d-flex main-verbal">
+                      <input type="number" class="" name="gre_v_score" placeholder="Score"
+                        value="<?php echo $student->gre_v_score; ?>" max="170" step="any" min="0" required>
+                      <input type="number" class="" name="gre_v_rank" placeholder="Rank"
+                        value="<?php echo $student->gre_v_rank; ?>" step="any" max="100" min="0" required>
+                    </div>
                   </div>
                   <div class=" col-12 col-sm-6 col-md-6">
                     <label>Quantitative</label>
                     <div class="d-flex main-verbal">
                       <input type="number" class="" name="gre_q_score" placeholder="Score"
-                      value="<?php echo $student->gre_q_score; ?>" max="170" step="any" min="0" required>
-                    <input type="number" class="" name="gre_q_rank" placeholder="Rank"
-                      value="<?php echo $student->gre_q_rank; ?>" step="any" max="100" min="0" required>
+                        value="<?php echo $student->gre_q_score; ?>" max="170" step="any" min="0" required>
+                      <input type="number" class="" name="gre_q_rank" placeholder="Rank"
+                        value="<?php echo $student->gre_q_rank; ?>" step="any" max="100" min="0" required>
                     </div>
-                    
+
                   </div>
                   <div class=" col-12 col-sm-6 col-md-6">
                     <label>Writing</label>
-                     <div class="d-flex main-verbal">
-                       <input type="number" class="" name="gre_w_score" placeholder="Score"
-                      value="<?php echo $student->gre_w_score; ?>" max="6" step="any" min="0" required>
-                    <input type="number" class="" name="gre_w_rank" placeholder="Rank"
-                      value="<?php echo $student->gre_w_rank; ?>" step="any" max="100" min="0" required>
-                     </div>
-                   
+                    <div class="d-flex main-verbal">
+                      <input type="number" class="" name="gre_w_score" placeholder="Score"
+                        value="<?php echo $student->gre_w_score; ?>" max="6" step="any" min="0" required>
+                      <input type="number" class="" name="gre_w_rank" placeholder="Rank"
+                        value="<?php echo $student->gre_w_rank; ?>" step="any" max="100" min="0" required>
+                    </div>
+
                   </div>
                   <div class="col-md-12">
                     <button class="saveBtn" type="submit">Save</button>
@@ -774,7 +775,7 @@
               @csrf
               <input type="hidden" name="id" value="<?php echo $student->id; ?>">
               <div class="row">
-                <div class="col-md-12" >
+                <div class="col-md-12">
                   <label>I have GMAT exam scores</label>
                   <div class="OnOff">
                     <input onclick="toggleGMAT()" type="checkbox" name="gmat" id="gmat" <?php echo $student->gmat == '1' ? 'checked' : ''; ?>
@@ -794,51 +795,51 @@
                     <label>Verbal</label>
                     <div class="d-flex main-verbal">
                       <input type="number" class="" name="gmat_v_score" placeholder="Score"
-                      value="<?php echo $student->gmat_v_score; ?>" max="51" min="0" step="any" required>
-                    <input type="number" class="" name="gmat_v_rank" placeholder="Rank"
-                      value="<?php echo $student->gmat_v_rank; ?>" step="any" max="100" min="0" required>
+                        value="<?php echo $student->gmat_v_score; ?>" max="51" min="0" step="any" required>
+                      <input type="number" class="" name="gmat_v_rank" placeholder="Rank"
+                        value="<?php echo $student->gmat_v_rank; ?>" step="any" max="100" min="0" required>
                     </div>
-                    
+
                   </div>
                   <div class="col-12 col-sm-6 col-md-6">
                     <label>Quantitative</label>
-                     <div class="d-flex main-verbal">
+                    <div class="d-flex main-verbal">
                       <input type="number" class="" name="gmat_q_score" placeholder="Score"
-                      value="<?php echo $student->gmat_q_score; ?>" max="51" min="0" step="any" required>
-                    <input type="number" class="" name="gmat_q_rank" placeholder="Rank"
-                      value="<?php echo $student->gmat_q_rank; ?>" step="any" max="100" min="0" required>
-                     </div>
-                    
+                        value="<?php echo $student->gmat_q_score; ?>" max="51" min="0" step="any" required>
+                      <input type="number" class="" name="gmat_q_rank" placeholder="Rank"
+                        value="<?php echo $student->gmat_q_rank; ?>" step="any" max="100" min="0" required>
+                    </div>
+
                   </div>
                   <div class="col-12 col-sm-6 col-md-6">
                     <label>Writing</label>
-                     <div class="d-flex main-verbal">
+                    <div class="d-flex main-verbal">
                       <input type="number" class="" name="gmat_w_score" placeholder="Score"
-                      value="<?php echo $student->gmat_w_score; ?>" max="6" min="0" step="any" required>
-                    <input type="number" class="" name="gmat_w_rank" placeholder="Rank"
-                      value="<?php echo $student->gmat_w_rank; ?>" step="any" max="100" min="0" required>
-                     </div>
-                    
+                        value="<?php echo $student->gmat_w_score; ?>" max="6" min="0" step="any" required>
+                      <input type="number" class="" name="gmat_w_rank" placeholder="Rank"
+                        value="<?php echo $student->gmat_w_rank; ?>" step="any" max="100" min="0" required>
+                    </div>
+
                   </div>
                   <div class="col-12 col-sm-6 col-md-6">
                     <label>Integrated reasoning</label>
-                     <div class="d-flex main-verbal">
+                    <div class="d-flex main-verbal">
                       <input type="number" class="" name="gmat_ir_score" placeholder="Score"
-                      value="<?php echo $student->gmat_ir_score; ?>" max="8" min="0" step="any">
-                    <input type="number" class="" name="gmat_ir_rank" placeholder="Rank"
-                      value="<?php echo $student->gmat_ir_rank; ?>" step="any" max="100" min="0">
-                     </div>
-                    
+                        value="<?php echo $student->gmat_ir_score; ?>" max="8" min="0" step="any">
+                      <input type="number" class="" name="gmat_ir_rank" placeholder="Rank"
+                        value="<?php echo $student->gmat_ir_rank; ?>" step="any" max="100" min="0">
+                    </div>
+
                   </div>
                   <div class="col-12 col-sm-6 col-md-6">
                     <label>Total</label>
-                     <div class="d-flex main-verbal">
+                    <div class="d-flex main-verbal">
                       <input type="number" class="" name="gmat_total_score" placeholder="Score"
-                      value="<?php echo $student->gmat_total_score; ?>" min="200" max="800" step="any" required>
-                    <input type="number" class="" name="gmat_total_rank" placeholder="Rank"
-                      value="<?php echo $student->gmat_total_rank; ?>" step="any" max="100" min="0" required>
-                     </div>
-                    
+                        value="<?php echo $student->gmat_total_score; ?>" min="200" max="800" step="any" required>
+                      <input type="number" class="" name="gmat_total_rank" placeholder="Rank"
+                        value="<?php echo $student->gmat_total_rank; ?>" step="any" max="100" min="0" required>
+                    </div>
+
                   </div>
                   <div class="col-md-12">
                     <button class="saveBtn" type="submit">Save</button>
@@ -1002,8 +1003,9 @@
                         <td scope="row">{{ $i }}</td>
                         <td>{{ $row->document_name }}</td>
                         <td>
-                          <a target="blank" href="{{ asset($row->file_path) }}" class="btn btn-sm btn-info">View</a> |
-                          <a target="blank" href="{{ asset($row->file_path) }}" class="btn btn-sm btn-secondary"
+                          <a target="blank" href="{{ storage_cdn($row->file_path) }}"
+                            class="btn btn-sm btn-info">View</a> |
+                          <a target="blank" href="{{ storage_cdn($row->file_path) }}" class="btn btn-sm btn-secondary"
                             download>Download</a>
                         </td>
                       </tr>

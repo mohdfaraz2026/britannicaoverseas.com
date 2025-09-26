@@ -31,7 +31,7 @@
     <div class="container">
       <div class="row">
         <!-- <div class="col-lg-3 col-md-12 col-sm-12">
-        </div> -->
+          </div> -->
         <div class="col-lg-12 col-md-12 col-12">
           <div class="row align-items-center mb-2">
             <div class="col-lg-8 col-md-8 col-sm-12">
@@ -76,10 +76,10 @@
                             </div>
                           </div>
                           <div class="col-md-3 d-none d-md-block">
-                           <div class="dest-img">
-                             <img src="{{ cdn($row->getDestination->thumbnail_path) }}" class="img-fluid"
-                              alt="{{ $row->getDestination->destination_name }}">
-                           </div>
+                            <div class="dest-img">
+                              <img src="{{ storage_cdn($row->getDestination->thumbnail_path) }}" class="img-fluid"
+                                alt="{{ $row->getDestination->destination_name }}">
+                            </div>
                           </div>
                         </div>
                       </div>

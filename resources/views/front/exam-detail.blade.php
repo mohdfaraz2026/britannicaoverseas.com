@@ -164,7 +164,7 @@
             </div>
 
             @if ($examtab->image_path != null)
-              <img src="{{ cdn($examtab->image_path) }}" alt="{{ $examtab->heading }}">
+              <img src="{{ storage_cdn($examtab->image_path) }}" alt="{{ $examtab->heading }}">
             @endif
 
             <a href="{{ url('exam/' . $exam->exam_slug . '/overview') }}" class="big-center-btn">{{ $exam->exam_name }}
@@ -300,7 +300,7 @@
                     @foreach ($destinations as $row)
                       <div class="singles_items">
                         <div class="card shadow-0 mb-0">
-                          <img src="{{ cdn($row->thumbnail_path) }}" class="img-fluid"
+                          <img src="{{ storage_cdn($row->thumbnail_path) }}" class="img-fluid"
                             alt="{{ $row->destination_name }}">
                           <div class="card-header bg-light border-0 pl-4 pr-4">
                             <h4 class="text-center" style="font-size:18px; font-weight:600;">

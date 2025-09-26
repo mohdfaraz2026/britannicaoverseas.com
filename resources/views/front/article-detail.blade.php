@@ -132,7 +132,7 @@
             </div>
 
             @if ($article->image_path != null)
-              <img src="{{ asset($article->image_path) }}" alt="{{ $article->title }}">
+              <img src="{{ storage_cdn($article->image_path) }}" alt="{{ $article->title }}">
             @endif
             <a href="{{ url($article->getDestination->destination_slug) }}" class="big-center-btn text-white">
               {{ $article->getDestination->destination_name }}
@@ -274,7 +274,7 @@
 
               @foreach ($articles as $row)
                 <li>
-                  <span class="left"><img src="{{ cdn($row->image_path) }}" alt="{{ $row->title }}"
+                  <span class="left"><img src="{{ storage_cdn($row->image_path) }}" alt="{{ $row->title }}"
                       class=""></span>
                   <span class="right">
                     <a class="feed-title"

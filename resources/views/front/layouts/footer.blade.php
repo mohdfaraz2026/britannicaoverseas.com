@@ -126,22 +126,22 @@
 </div>
 <!-- All Js -->
 
-<script src="{{ cdn('front/assets/js/popper.min.js') }}"></script>
-<script src="{{ cdn('front/assets/js/bootstrap.min.js') }}"></script>
-<script src="{{ cdn('front/assets/js/select2.min.js') }}"></script>
-<script src="{{ cdn('front/assets/js/slick.js') }}"></script>
-<script src="{{ cdn('front/assets/js/jquery.counterup.min.js') }}"></script>
-<script src="{{ cdn('front/assets/js/counterup.min.js') }}"></script>
-<script src="{{ cdn('front/assets/js/custom.js') }}"></script>
+<script src="{{ storage_cdn('front/assets/js/popper.min.js') }}"></script>
+<script src="{{ storage_cdn('front/assets/js/bootstrap.min.js') }}"></script>
+<script src="{{ storage_cdn('front/assets/js/select2.min.js') }}"></script>
+<script src="{{ storage_cdn('front/assets/js/slick.js') }}"></script>
+<script src="{{ storage_cdn('front/assets/js/jquery.counterup.min.js') }}"></script>
+<script src="{{ storage_cdn('front/assets/js/counterup.min.js') }}"></script>
+<script src="{{ storage_cdn('front/assets/js/custom.js') }}"></script>
 <script>
   $('#side-menu').metisMenu();
 </script>
-<script src="{{ cdn('front/assets/js/metisMenu.min.js') }}"></script>
+<script src="{{ storage_cdn('front/assets/js/metisMenu.min.js') }}"></script>
 
 <!-- Zoom -->
-<link rel="preload" href="{{ cdn('front/assets/fancybox/jquery.fancybox.min.css') }}" as="style"
+<link rel="preload" href="{{ storage_cdn('front/assets/fancybox/jquery.fancybox.min.css') }}" as="style"
   onload="this.onload=null;this.rel='stylesheet'">
-<script src="{{ cdn('front/assets/fancybox/jquery.fancybox.min.js') }}" defer></script>
+<script src="{{ storage_cdn('front/assets/fancybox/jquery.fancybox.min.js') }}" defer></script>
 <script>
   jQuery(document).ready(function($) {
     $(function() {
@@ -243,7 +243,6 @@
 </script>
 
 <style>
-  
   .whats-float {
     position: fixed;
     transform: translate(-125px, 0px);
@@ -290,7 +289,8 @@
 </style>
 
 <div class="whats-float">
-  <a href="https://api.whatsapp.com/send?phone=919818560331&text=Hello there!! I want to get counseling by experts. Want to know more information about Study Abroad Consultants in India - Britannica Overseas Education" class="whatspp_britan" onClick="openForm()">
+  <a href="https://api.whatsapp.com/send?phone=919818560331&text=Hello there!! I want to get counseling by experts. Want to know more information about Study Abroad Consultants in India - Britannica Overseas Education"
+    class="whatspp_britan" onClick="openForm()">
     <span>Need any help<br><small>Chat with us</small></span>
     <img data-src="https://www.britannicaoverseas.com/front/assets/img/wa.png" width="30" alt="whatsapp"></a>
 </div>

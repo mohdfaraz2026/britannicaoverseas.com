@@ -34,7 +34,7 @@
 <meta property="og:title" content="{{ $meta_title }}" />
 <meta property="og:description" content="{{ $meta_description }}" />
 <meta property="og:site_name" content="Britannica Overseas Education" />
-<meta property="og:image" content="{{ url('front/assets/img/banner-2.jpg') }}" />
+<meta property="og:image" content="{{ storage_cdn('front/assets/img/banner-2.jpg') }}" />
 <meta property="og:url" content="{{ $page_url }}" />
 <meta property="og:image:alt" content="{{ $page_content }}" />
 <meta name="twitter:card" content="summary_large_image" />
@@ -43,12 +43,12 @@
 <meta name="twitter:url" content="{{ $page_url }}/" />
 <meta name="twitter:title" content="{{ $meta_title }}" />
 <meta name="twitter:description" content="{{ $meta_description }}" />
-<meta name="twitter:image" content="{{ url('front/assets/img/banner-2.jpg') }}" />
+<meta name="twitter:image" content="{{ storage_cdn('front/assets/img/banner-2.jpg') }}" />
 <meta property="twitter:image:type" content="image/jpeg" />
 <meta name="google-site-verification" content="SokbVdHyUAjOFBjbYT24LZso--Gh5GaYXY2TKUldJIY" />
 <!-- CSS -->
-<link href="{{ url('front/') }}/assets/css/styles.css" rel="stylesheet">
-<link href="{{ url('front/') }}/assets/css/colors.css" rel="stylesheet">
+<link href="{{ storage_cdn('front/') }}/assets/css/styles.css" rel="stylesheet">
+<link href="{{ storage_cdn('front/') }}/assets/css/colors.css" rel="stylesheet">
 <style>
   .hide-this {
     display: none;

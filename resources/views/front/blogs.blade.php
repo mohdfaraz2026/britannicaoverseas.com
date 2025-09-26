@@ -32,7 +32,7 @@
                 <div class="education_block_thumb n-shadow">
                   <a class="imageblogs"
                     href="{{ route('blog.detail', ['category_slug' => $row->getCategory->category_slug, 'slug' => $row->slug]) }}">
-                    <img src="{{ cdn($row->thumbnail_path) }}" class="img-fluid" alt="{{ $row->title }}">
+                    <img src="{{ storage_cdn($row->thumbnail_path) }}" class="img-fluid" alt="{{ $row->title }}">
                   </a>
                   <div class="cources_price">{{ $row->getCategory->category_name }}</div>
                 </div>

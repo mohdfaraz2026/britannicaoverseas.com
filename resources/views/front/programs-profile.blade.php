@@ -286,7 +286,8 @@
                                   <div class="row align-items-center mb-2">
                                     <div class="col-3 pr-0">
                                       <div class="path-img border-primary border rounded">
-                                        <img src="{{ cdn($tu->logo_path) }}" class="img-fluid rounded" alt="">
+                                        <img src="{{ storage_cdn($tu->logo_path) }}" class="img-fluid rounded"
+                                          alt="">
                                       </div>
                                     </div>
                                     <div class="col-9">

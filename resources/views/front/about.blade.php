@@ -5,7 +5,7 @@
 @section('main-section')
   <!-- Breadcrumb -->
   <div class="image-cover ed_detail_head lg" data-overlay="8">
-    <!-- style="background:url({{ asset('front/') }}/assets/img/ub.jpg);" -->
+    <!-- style="background:url({{ storage_url('front/') }}/assets/img/ub.jpg);" -->
     <div class="container">
       <div class="row align-items-center">
         <div class="col-lg-12 col-md-12">
@@ -52,7 +52,7 @@
           </div>
         </div>
         <div class="col-lg-6 col-md-6 col-sm-12">
-          <div class="list_facts_wrap_img"><img src="{{ cdn('front/') }}/assets/img/edu_2.png" class="img-fluid"
+          <div class="list_facts_wrap_img"><img src="{{ storage_cdn('front/') }}/assets/img/edu_2.png" class="img-fluid"
               alt="Photo">
           </div>
         </div>
@@ -101,7 +101,7 @@
     <div class="container">
       <div class="row align-items-center">
         <div class="col-lg-6 col-md-6 col-sm-12">
-          <div class="list_facts_wrap_img"><img src="{{ cdn('front/') }}/assets/img/edu_2.png" class="img-fluid"
+          <div class="list_facts_wrap_img"><img src="{{ storage_cdn('front/') }}/assets/img/edu_2.png" class="img-fluid"
               alt="">
           </div>
         </div>

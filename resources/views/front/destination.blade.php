@@ -61,7 +61,8 @@
                   <div class="form-group">
                     <div class="input-with-icon"> <input type="text" id="search" class="form-control"
                         placeholder="Search Universities and programs" /> <img
-                        src="{{ url('front/') }}/assets/img/search.svg" class="search-icon" alt="search icon" /> </div>
+                        src="{{ storage_cdn('front/') }}/assets/img/search.svg" class="search-icon" alt="search icon" />
+                    </div>
                   </div>
                 </div>
                 <div class="col-lg-2 col-md-2 col-sm-3 pl-0 col-3">
@@ -192,7 +193,7 @@
               <div class="item singles_item">
                 <a href="{{ url($destination->destination_slug . '/' . $row->state_slug . '-universities') }}">
                   <div class="fuc-box justify-content-center">
-                    <span><img src="{{ cdn('front/') }}/assets/img/city-icon.png" alt="city name"></span>
+                    <span><img src="{{ storage_cdn('front/') }}/assets/img/city-icon.png" alt="city name"></span>
                     <p>{{ $row->state }} <i class="fa fa-angle-right float-right"></i></p>
                   </div>
                 </a>
@@ -350,8 +351,8 @@
           </div>
         </div>
         <div class="col-lg-4 col-md-4 col-sm-12">
-          <div class="list_facts_wrap_img"><img src="{{ cdn('front/') }}/assets/img/online.jpg" class="img-fluid"
-              alt="Talk to Counsellor"> </div>
+          <div class="list_facts_wrap_img"><img src="{{ storage_cdn('front/') }}/assets/img/online.jpg"
+              class="img-fluid" alt="Talk to Counsellor"> </div>
         </div>
       </div>
     </div>
@@ -551,7 +552,7 @@
                               <a
                                 href="{{ route('blog.detail', ['category_slug' => $row->getCategory->category_slug, 'slug' => $row->slug]) }}">
                                 <div class="img-educations">
-                                  <img src="{{ cdn($row->thumbnail_path) }}" class="img-fluid"
+                                  <img src="{{ storage_cdn($row->thumbnail_path) }}" class="img-fluid"
                                     alt="{{ $row->title }}">
                                 </div>
                               </a>

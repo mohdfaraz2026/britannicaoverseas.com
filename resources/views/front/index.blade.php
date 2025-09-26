@@ -33,7 +33,7 @@
                       {{-- <input type="file" capture="enviroment" accept="image/*"> --}}
                       <input type="text" id="search" class="form-control"
                         placeholder="Search Universities and programs" />
-                      <img src="{{ cdn('front/') }}/assets/img/search.svg" class="search-icon" alt="" />
+                      <img src="{{ storage_cdn('front/') }}/assets/img/search.svg" class="search-icon" alt="" />
                     </div>
                   </div>
                 </div>
@@ -237,8 +237,8 @@
           </div>
         </div>
         <div class="col-lg-6 col-md-6 col-sm-12">
-          <div class="list_facts_wrap_img"><img src="{{ cdn('front/') }}/assets/img/edu_2.png" class="img-fluid"
-              alt="">
+          <div class="list_facts_wrap_img"><img src="{{ storage_cdn('front/') }}/assets/img/edu_2.png"
+              class="img-fluid" alt="">
           </div>
         </div>
       </div>
@@ -291,8 +291,8 @@
           </div>
 
           <div class="col-lg-5">
-            <div class="list_facts_wrap_img"><img src="{{ cdn('front/') }}/assets/img/student2.png" class="img-fluid"
-                alt="">
+            <div class="list_facts_wrap_img"><img src="{{ storage_cdn('front/') }}/assets/img/student2.png"
+                class="img-fluid" alt="">
             </div>
           </div>
         </div>
@@ -302,8 +302,8 @@
         <div class="row align-items-center">
 
           <div class="col-lg-5">
-            <div class="list_facts_wrap_img"><img src="{{ cdn('front/') }}/assets/img/partners.png" class="img-fluid"
-                alt="">
+            <div class="list_facts_wrap_img"><img src="{{ storage_cdn('front/') }}/assets/img/partners.png"
+                class="img-fluid" alt="">
             </div>
           </div>
 
@@ -380,8 +380,8 @@
           </div>
 
           <div class="col-lg-5">
-            <div class="list_facts_wrap_img"><img src="{{ cdn('front/') }}/assets/img/franchise.png" class="img-fluid"
-                alt="">
+            <div class="list_facts_wrap_img"><img src="{{ storage_cdn('front/') }}/assets/img/franchise.png"
+                class="img-fluid" alt="">
             </div>
           </div>
 
@@ -392,7 +392,7 @@
         <div class="row align-items-center">
 
           <div class="col-lg-5">
-            <div class="list_facts_wrap_img"><img src="{{ cdn('front/') }}/assets/img/university2.png"
+            <div class="list_facts_wrap_img"><img src="{{ storage_cdn('front/') }}/assets/img/university2.png"
                 class="img-fluid" alt="">
             </div>
           </div>
@@ -452,7 +452,8 @@
             <div class="singles_items multi-itmes">
               <div class="card shadow-0 mb-0 ">
                 <div class="card-images">
-                  <img src="{{ cdn($row->thumbnail_path) }}" class="img-fluid" alt="{{ $row->destination_name }}">
+                  <img src="{{ storage_cdn($row->thumbnail_path) }}" class="img-fluid"
+                    alt="{{ $row->destination_name }}">
                 </div>
 
                 <div class="card-header bg-light border-0 pl-4 pr-4">
@@ -704,7 +705,7 @@
                             <div class="education_block_thumb n-shadow">
                               <a class="imageblogs"
                                 href="{{ route('blog.detail', ['category_slug' => $row->getCategory->category_slug, 'slug' => $row->slug]) }}"><img
-                                  src="{{ cdn($row->thumbnail_path) }}" class="article-img"
+                                  src="{{ storage_cdn($row->thumbnail_path) }}" class="article-img"
                                   alt="{{ $row->title }}"></a>
                               <div class="cources_price">{{ $row->getCategory->category_name }}</div>
                             </div>

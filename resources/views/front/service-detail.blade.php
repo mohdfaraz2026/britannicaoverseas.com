@@ -75,7 +75,7 @@
                 <h2>{{ $row->title }}</h2>
               </div>
               <hr>
-              <img src="{{ cdn($row->thumbnail_path) }}" class="img-fluid w-100 mb-3" alt="{{ $row->title }}">
+              <img src="{{ storage_cdn($row->thumbnail_path) }}" class="img-fluid w-100 mb-3" alt="{{ $row->title }}">
             </div>
           </div>
 
@@ -99,7 +99,8 @@
                 @foreach ($destinations as $row)
                   <div class="singles_items">
                     <div class="card shadow-0 mb-0">
-                      <img src="{{ cdn($row->thumbnail_path) }}" class="img-fluid" alt="{{ $row->destination_name }}">
+                      <img src="{{ storage_cdn($row->thumbnail_path) }}" class="img-fluid"
+                        alt="{{ $row->destination_name }}">
                       <div class="card-header bg-light border-0 pl-4 pr-4">
                         <h4 class="text-center" style="font-size:18px; font-weight:600;">Study in
                           {{ $row->destination_name }}</h4>

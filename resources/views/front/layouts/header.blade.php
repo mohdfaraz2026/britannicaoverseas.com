@@ -16,11 +16,11 @@
   @stack('seo_meta_tag')
   @stack('pagination_tag')
   <!-- CSS -->
-  <link href="{{ cdn('front/assets/css/styles.css') }}" rel="stylesheet">
-  <link rel="preload" href="{{ cdn('front/assets/css/colors.css') }}" as="style"
+  <link href="{{ storage_cdn('front/assets/css/styles.css') }}" rel="stylesheet">
+  <link rel="preload" href="{{ storage_cdn('front/assets/css/colors.css') }}" as="style"
     onload="this.onload=null;this.rel='stylesheet'">
 
-  <script src="{{ cdn('front/assets/js/jquery.min.js') }}"></script>
+  <script src="{{ storage_cdn('front/assets/js/jquery.min.js') }}"></script>
   <style>
     .hide-this {
       display: none;
@@ -109,7 +109,7 @@
       <div class="container">
         <nav id="navigation" class="navigation navigation-landscape">
           <div class="nav-header">
-            <a class="nav-brand" href="{{ url('/') }}"><img src="{{ url('front/') }}/assets/img/logo.webp"
+            <a class="nav-brand" href="{{ url('/') }}"><img src="{{ storage_cdn('front/') }}/assets/img/logo.webp"
                 class="logo" alt="Britannica Overseas Education Logo" /></a>
             <div class="nav-toggle"></div>
           </div>
@@ -161,7 +161,8 @@
       aria-labelledby="britannicamodalLabel" aria-hidden="true">
       <div class="modal-dialog modal-dialog-centered" role="document">
         <div class="modal-content">
-          <img src="{{ url('front/') }}/assets/img/logo.webp" class="logo-max" alt="Education Malaysia Education Logo">
+          <img src="{{ storage_cdn('front/') }}/assets/img/logo.webp" class="logo-max"
+            alt="Education Malaysia Education Logo">
           <div class="modal-body">
             <button type="button" class="close" data-dismiss="modal" aria-label="Close">
               <span aria-hidden="true">&times;</span>

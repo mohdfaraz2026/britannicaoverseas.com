@@ -189,9 +189,9 @@
                         <div class="col-lg-4 col-md-4 col-sm-4 col-6">
                           <div class="course_overlay_cat">
                             <div class="course_overlay_cat_thumb">
-                              <a href="{{ asset($g->image_path) }}" class="fancybox" data-fancybox="gallery"
+                              <a href="{{ storage_cdn($g->image_path) }}" class="fancybox" data-fancybox="gallery"
                                 data-caption="Image title type here">
-                                <img src="{{ cdn($g->image_path) }}" class="img-fluid" alt="{{ $g->title }}">
+                                <img src="{{ storage_cdn($g->image_path) }}" class="img-fluid" alt="{{ $g->title }}">
                               </a>
                             </div>
                           </div>
@@ -262,7 +262,8 @@
                                   <div class="row align-items-center mb-2">
                                     <div class="col-3 pr-0">
                                       <div class="path-img border-primary border rounded">
-                                        <img src="{{ cdn($tu->logo_path) }}" class="img-fluid rounded" alt="">
+                                        <img src="{{ storage_cdn($tu->logo_path) }}" class="img-fluid rounded"
+                                          alt="">
                                       </div>
                                     </div>
                                     <div class="col-9">

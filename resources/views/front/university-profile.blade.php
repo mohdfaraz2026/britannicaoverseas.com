@@ -1,10 +1,10 @@
 <div class="image-cover ed_detail_head lg main-heading" data-overlay="8">
-  <!-- style="background:url({{ asset($university->banner_path) }});" -->
+  <!-- style="background:url({{ storage_cdn($university->banner_path) }});" -->
   <div class="container">
     <div class="row align-items-center justify-content-center">
       <div class="col-lg-2 col-md-2 col-6">
         <div class="img-circle">
-          <img src="{{ cdn($university->logo_path) }}" class="w-100 circle" alt="{{ $university->name }}">
+          <img src="{{ storage_cdn($university->logo_path) }}" class="w-100 circle" alt="{{ $university->name }}">
         </div>
       </div>
 

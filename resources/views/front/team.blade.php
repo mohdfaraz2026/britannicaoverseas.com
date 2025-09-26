@@ -43,26 +43,27 @@
                   @foreach ($all as $row)
                     <div class="col-12 col-sm-6 col-md-4 col-lg-4 mb-4">
                       <!-- Single Slide -->
-                     
-                        <div class="instructor_wrap">
-                          <div class="instructor_thumb">
-                            <img src="{{ asset($row->profile_picture) }}" class="img-fluid"
-                              alt="{{ $row->name }} education counsellor">
-                          </div>
-                          <div class="instructor_caption">
-                            <h4>{{ $row->name }}</h4>
-                            @if ($row->working_status != null)
-                              <span class="badge main-badge bg-{{ $row->ws->class }}">{{ $row->ws->status }}</span>
-                            @endif
-                            <ul class="instructor_info">
-                              <li><i class="ti-tag"></i> {{ $row->designation }}</li>
-                              <li><i class="ti-user"></i> {{ $row->experience_short }}</li>
-                            </ul>
-                            <a href="{{ url('team/' . $row->slug . '-' . $row->id) }}" class="btn btn-theme-2 rounded w-100 d-flex justify-content-between main-btns ">View
-                              Details <i class="ti-arrow-right"></i></a>
-                          </div>
+
+                      <div class="instructor_wrap">
+                        <div class="instructor_thumb">
+                          <img src="{{ storage_cdn($row->profile_picture) }}" class="img-fluid"
+                            alt="{{ $row->name }} education counsellor">
                         </div>
-                   
+                        <div class="instructor_caption">
+                          <h4>{{ $row->name }}</h4>
+                          @if ($row->working_status != null)
+                            <span class="badge main-badge bg-{{ $row->ws->class }}">{{ $row->ws->status }}</span>
+                          @endif
+                          <ul class="instructor_info">
+                            <li><i class="ti-tag"></i> {{ $row->designation }}</li>
+                            <li><i class="ti-user"></i> {{ $row->experience_short }}</li>
+                          </ul>
+                          <a href="{{ url('team/' . $row->slug . '-' . $row->id) }}"
+                            class="btn btn-theme-2 rounded w-100 d-flex justify-content-between main-btns ">View
+                            Details <i class="ti-arrow-right"></i></a>
+                        </div>
+                      </div>
+
                     </div>
                   @endforeach
                 </div>
@@ -77,27 +78,27 @@
                     @foreach ($dr->empByDepartment as $row)
                       <div class="col-12 col-sm-6 col-md-4 col-lg-4 mb-4">
                         <!-- Single Slide -->
-                       
-                          <div class="instructor_wrap">
-                            <div class="instructor_thumb">
-                              <img src="{{ asset($row->profile_picture) }}" class="img-fluid"
-                                alt="{{ $row->name }} education counsellor">
-                            </div>
-                            <div class="instructor_caption">
-                              <h4>{{ $row->name }}</h4>
-                              @if ($row->working_status != null)
-                                <span class="  main-badge  badge bg-{{ $row->ws->class }}">{{ $row->ws->status }}</span>
-                              @endif
-                              <ul class="instructor_info">
-                                <li><i class="ti-tag"></i> {{ $row->designation }}</li>
-                                <li><i class="ti-user"></i> {{ $row->experience_short }}</li>
-                              </ul>
-                              <a href="{{ url('team/' . $row->slug . '-' . $row->id) }}"
-                                class="btn btn-theme-2 rounded w-100 d-flex justify-content-between main-btns ">View
-                                Details <i class="ti-arrow-right"></i></a>
-                            </div>
+
+                        <div class="instructor_wrap">
+                          <div class="instructor_thumb">
+                            <img src="{{ storage_cdn($row->profile_picture) }}" class="img-fluid"
+                              alt="{{ $row->name }} education counsellor">
                           </div>
-                       
+                          <div class="instructor_caption">
+                            <h4>{{ $row->name }}</h4>
+                            @if ($row->working_status != null)
+                              <span class="  main-badge  badge bg-{{ $row->ws->class }}">{{ $row->ws->status }}</span>
+                            @endif
+                            <ul class="instructor_info">
+                              <li><i class="ti-tag"></i> {{ $row->designation }}</li>
+                              <li><i class="ti-user"></i> {{ $row->experience_short }}</li>
+                            </ul>
+                            <a href="{{ url('team/' . $row->slug . '-' . $row->id) }}"
+                              class="btn btn-theme-2 rounded w-100 d-flex justify-content-between main-btns ">View
+                              Details <i class="ti-arrow-right"></i></a>
+                          </div>
+                        </div>
+
                       </div>
                     @endforeach
                   </div>

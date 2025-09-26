@@ -11,7 +11,7 @@
 
         <div class="col-lg-3 col-md-3">
           <div class="dashboard-navbar">
-            <div class="d-user-avater"><img src="{{ cdn('front/') }}/assets/img/user-3.jpg" class="img-fluid avater"
+            <div class="d-user-avater"><img src="{{ storage_cdn('front/') }}/assets/img/user-3.jpg" class="img-fluid avater"
                 alt="">
               <a href="javascript:void(0)" id="upload"><svg width="30" height="30" viewBox="0 0 30 30"
                   fill="none" xmlns="http://www.w3.org/2000/svg">

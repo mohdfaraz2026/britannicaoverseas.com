@@ -112,7 +112,7 @@
               <h2 class="post-title">{{ $blog->title }}</h2>
               @if ($blog->thumbnail_path != null)
                 <div class="article_featured_image">
-                  <img class="img-fluid w-100" src="{{ asset($blog->thumbnail_path) }}" alt="{{ $blog->title }}">
+                  <img class="img-fluid w-100" src="{{ storage_cdn($blog->thumbnail_path) }}" alt="{{ $blog->title }}">
                 </div>
               @endif
               @if ($blog->user_id != null)
@@ -248,7 +248,7 @@
 
               @foreach ($blogs as $row)
                 <li>
-                  <span class="left"><img src="{{ cdn($row->thumbnail_path) }}" alt="{{ $row->title }}"
+                  <span class="left"><img src="{{ storage_cdn($row->thumbnail_path) }}" alt="{{ $row->title }}"
                       class=""></span>
                   <span class="right">
                     <a class="feed-title"
