@@ -2,10 +2,12 @@
 
 namespace App\Http\Controllers\admin;
 
+use App\Helpers\CommonHelper;
 use App\Http\Controllers\Controller;
 use App\Imports\CourseCategoryImport;
 use App\Models\CourseCategory;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Maatwebsite\Excel\Facades\Excel;
 
 class CourseCategoryC extends Controller
@@ -44,34 +46,37 @@ class CourseCategoryC extends Controller
       ]
     );
     $field = new CourseCategory;
-    if ($request->hasFile('svg_icon')) {
-      $fileOriginalName = $request->file('svg_icon')->getClientOriginalName();
-      $fileNameWithoutExtention = pathinfo($fileOriginalName, PATHINFO_FILENAME);
-      $file_name_slug = slugify($fileNameWithoutExtention);
-      $fileExtention = $request->file('svg_icon')->getClientOriginalExtension();
-      $file_name = $file_name_slug . '_' . time() . '.' . $fileExtention;
-      $move = $request->file('svg_icon')->move('uploads/category/', $file_name);
-      if ($move) {
-        $field->icon_path = 'uploads/category/' . $file_name;
-      } else {
-        session()->flash('emsg', 'Some problem occured. File not uploaded.');
-      }
-    }
     $field->category_name = $request['category_name'];
     $field->category_slug = slugify($request['category_name']);
-    $field->meta_title = $request['meta_title'];
-    $field->meta_keyword = $request['meta_keyword'];
-    $field->meta_description = $request['meta_description'];
-    $field->page_content = $request['page_content'];
-    $field->seo_rating = $request['seo_rating'];
+
+    CommonHelper::assignSeoFields($field, $request);
+
+    $svg_icon = upload_file($request->file('svg_icon'), 'category', $field->icon_path);
+    if ($svg_icon) {
+      $field->thumbnail_name = $svg_icon['file_name'];
+      $field->icon_path = $svg_icon['file_path'];
+    }
     $field->save();
     session()->flash('smsg', 'New record has been added successfully.');
     return redirect('admin/course-category');
   }
   public function delete($id)
   {
-    //echo $id;
-    echo $result = CourseCategory::find($id)->delete();
+    if ($id) {
+      $row = CourseCategory::findOrFail($id);
+      // Delete uploaded files if exist
+      $fileFields = ['icon_path']; // add all image fields you store
+
+      foreach ($fileFields as $field) {
+        if (!empty($row->$field) && Storage::disk('public')->exists($row->$field)) {
+          Storage::disk('public')->delete($row->$field);
+        }
+      }
+      $row->delete();
+      return response()->json(['success' => true]);
+    } else {
+      return response()->json(['success' => false]);
+    }
   }
   public function update($id, Request $request)
   {
@@ -82,26 +87,16 @@ class CourseCategoryC extends Controller
       ]
     );
     $field = CourseCategory::find($id);
-    if ($request->hasFile('svg_icon')) {
-      $fileOriginalName = $request->file('svg_icon')->getClientOriginalName();
-      $fileNameWithoutExtention = pathinfo($fileOriginalName, PATHINFO_FILENAME);
-      $file_name_slug = slugify($fileNameWithoutExtention);
-      $fileExtention = $request->file('svg_icon')->getClientOriginalExtension();
-      $file_name = $file_name_slug . '_' . time() . '.' . $fileExtention;
-      $move = $request->file('svg_icon')->move('uploads/category/', $file_name);
-      if ($move) {
-        $field->icon_path = 'uploads/category/' . $file_name;
-      } else {
-        session()->flash('emsg', 'Some problem occured. File not uploaded.');
-      }
-    }
     $field->category_name = $request['category_name'];
     $field->category_slug = slugify($request['category_name']);
-    $field->meta_title = $request['meta_title'];
-    $field->meta_keyword = $request['meta_keyword'];
-    $field->meta_description = $request['meta_description'];
-    $field->page_content = $request['page_content'];
-    $field->seo_rating = $request['seo_rating'];
+
+    CommonHelper::assignSeoFields($field, $request);
+
+    $svg_icon = upload_file($request->file('svg_icon'), 'category', $field->icon_path);
+    if ($svg_icon) {
+      $field->thumbnail_name = $svg_icon['file_name'];
+      $field->icon_path = $svg_icon['file_path'];
+    }
     $field->save();
     session()->flash('smsg', 'Record has been updated successfully.');
     return redirect('admin/course-category');

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\admin;
 
 use App\Exports\UniversityListExport;
+use App\Helpers\CommonHelper;
 use App\Http\Controllers\Controller;
 use App\Imports\UniversityImport;
 use App\Imports\UniversityListBulkUpdateImport;
@@ -14,10 +15,16 @@ use App\Models\InstituteType;
 use App\Models\State;
 use App\Models\University;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Maatwebsite\Excel\Facades\Excel;
 
 class UniversityC extends Controller
 {
+  protected $page_route;
+  public function __construct()
+  {
+    $this->page_route = 'universities';
+  }
   public function index(Request $request, $id = null)
   {
     $limit_per_page = $request->limit_per_page ?? 10;
@@ -109,34 +116,6 @@ class UniversityC extends Controller
       ]
     );
     $field = new University;
-    if ($request->hasFile('logo')) {
-      $fileOriginalName = $request->file('logo')->getClientOriginalName();
-      $fileNameWithoutExtention = pathinfo($fileOriginalName, PATHINFO_FILENAME);
-      $file_name_slug = slugify($fileNameWithoutExtention);
-      $fileExtention = $request->file('logo')->getClientOriginalExtension();
-      $file_name = $file_name_slug . '_' . time() . '.' . $fileExtention;
-      $move = $request->file('logo')->move('university/', $file_name);
-      if ($move) {
-        $field->logo_name = $file_name;
-        $field->logo_path = 'university/' . $file_name;
-      } else {
-        session()->flash('emsg', 'Some problem occured. File not uploaded.');
-      }
-    }
-    if ($request->hasFile('banner')) {
-      $fileOriginalName = $request->file('banner')->getClientOriginalName();
-      $fileNameWithoutExtention = pathinfo($fileOriginalName, PATHINFO_FILENAME);
-      $file_name_slug = slugify($fileNameWithoutExtention);
-      $fileExtention = $request->file('banner')->getClientOriginalExtension();
-      $file_name = $file_name_slug . '_' . time() . '.' . $fileExtention;
-      $move = $request->file('banner')->move('university/', $file_name);
-      if ($move) {
-        $field->banner_name = $file_name;
-        $field->banner_path = 'university/' . $file_name;
-      } else {
-        session()->flash('emsg', 'Some problem occured. File not uploaded.');
-      }
-    }
     $field->name = $request['name'];
     $field->slug = slugify($request['name']);
     $field->destination_id = $request['destination_id'];
@@ -152,19 +131,41 @@ class UniversityC extends Controller
     $field->qs_rank = $request['qs_rank'];
     $field->us_world_rank = $request['us_world_rank'];
     $field->parent_university_id = $request['parent_university_id'];
-    $field->meta_title = $request['meta_title'];
-    $field->meta_keyword = $request['meta_keyword'];
-    $field->meta_description = $request['meta_description'];
-    $field->page_content = $request['page_content'];
-    $field->seo_rating = $request['seo_rating'];
+
+    CommonHelper::assignSeoFields($field, $request);
+
+    $logo = upload_file($request->file('logo'), $this->page_route, $field->logo_path);
+    if ($logo) {
+      $field->logo_name = $logo['file_name'];
+      $field->logo_path = $logo['file_path'];
+    }
+    $banner = upload_file($request->file('banner'), $this->page_route, $field->banner_path);
+    if ($banner) {
+      $field->banner_name = $banner['file_name'];
+      $field->banner_path = $banner['file_path'];
+    }
+
     $field->save();
     session()->flash('smsg', 'New record has been added successfully.');
     return redirect('admin/university/add');
   }
   public function delete($id)
   {
-    //echo $id;
-    echo $result = University::find($id)->delete();
+    if ($id) {
+      $row = University::findOrFail($id);
+      // Delete uploaded files if exist
+      $fileFields = ['logo_path', 'banner_path']; // add all image fields you store
+
+      foreach ($fileFields as $field) {
+        if (!empty($row->$field) && Storage::disk('public')->exists($row->$field)) {
+          Storage::disk('public')->delete($row->$field);
+        }
+      }
+      $row->delete();
+      return response()->json(['success' => true]);
+    } else {
+      return response()->json(['success' => false]);
+    }
   }
   public function update($id, Request $request)
   {
@@ -178,34 +179,6 @@ class UniversityC extends Controller
     );
 
     $field = University::find($id);
-    if ($request->hasFile('logo')) {
-      $fileOriginalName = $request->file('logo')->getClientOriginalName();
-      $fileNameWithoutExtention = pathinfo($fileOriginalName, PATHINFO_FILENAME);
-      $file_name_slug = slugify($fileNameWithoutExtention);
-      $fileExtention = $request->file('logo')->getClientOriginalExtension();
-      $file_name = $file_name_slug . '_' . time() . '.' . $fileExtention;
-      $move = $request->file('logo')->move('uploads/university/', $file_name);
-      if ($move) {
-        $field->logo_name = $file_name;
-        $field->logo_path = 'uploads/university/' . $file_name;
-      } else {
-        session()->flash('emsg', 'Some problem occured. File not uploaded.');
-      }
-    }
-    if ($request->hasFile('banner')) {
-      $fileOriginalName = $request->file('banner')->getClientOriginalName();
-      $fileNameWithoutExtention = pathinfo($fileOriginalName, PATHINFO_FILENAME);
-      $file_name_slug = slugify($fileNameWithoutExtention);
-      $fileExtention = $request->file('banner')->getClientOriginalExtension();
-      $file_name = $file_name_slug . '_' . time() . '.' . $fileExtention;
-      $move = $request->file('banner')->move('uploads/university/', $file_name);
-      if ($move) {
-        $field->banner_name = $file_name;
-        $field->banner_path = 'uploads/university/' . $file_name;
-      } else {
-        session()->flash('emsg', 'Some problem occured. File not uploaded.');
-      }
-    }
     $field->name = $request['name'];
     $field->slug = slugify($request['name']);
     $field->destination_id = $request['destination_id'];
@@ -221,11 +194,19 @@ class UniversityC extends Controller
     $field->qs_rank = $request['qs_rank'];
     $field->us_world_rank = $request['us_world_rank'];
     $field->parent_university_id = $request['parent_university_id'];
-    $field->meta_title = $request['meta_title'];
-    $field->meta_keyword = $request['meta_keyword'];
-    $field->meta_description = $request['meta_description'];
-    $field->page_content = $request['page_content'];
-    $field->seo_rating = $request['seo_rating'];
+
+    CommonHelper::assignSeoFields($field, $request);
+
+    $logo = upload_file($request->file('logo'), $this->page_route, $field->logo_path);
+    if ($logo) {
+      $field->logo_name = $logo['file_name'];
+      $field->logo_path = $logo['file_path'];
+    }
+    $banner = upload_file($request->file('banner'), $this->page_route, $field->banner_path);
+    if ($banner) {
+      $field->banner_name = $banner['file_name'];
+      $field->banner_path = $banner['file_path'];
+    }
     $field->save();
     session()->flash('smsg', 'Record has been updated successfully.');
     return redirect('admin/university');
