@@ -333,14 +333,6 @@
                 @endforeach
               </ul>
             </div>
-            <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-765613919107"
-              crossorigin="anonymous"></script>
-            <!-- ads-1 -->
-            <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-765613919107"
-              data-ad-slot="2084450086" data-ad-format="auto" data-full-width-responsive="true"></ins>
-            <script>
-              (adsbygoogle = window.adsbygoogle || []).push({});
-            </script><br>
           @endif
           @if ($exam->getAllTabsForSide->count() > 0)
             <div class="single_widgets widget_category">
