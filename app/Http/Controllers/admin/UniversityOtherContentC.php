@@ -91,7 +91,7 @@ class UniversityOtherContentC extends Controller
       $output .= '</td>
       <td>';
       if ($row->thumbnail_path != null) {
-        $output .= '<img src="' . asset($row->thumbnail_path) . '" alt="" height="80" width="80">';
+        $output .= '<img src="' . storage_url($row->thumbnail_path) . '" alt="" height="80" width="80">';
       } else {
         $output .= 'N/A';
       }

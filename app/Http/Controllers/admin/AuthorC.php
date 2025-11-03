@@ -106,7 +106,7 @@ class AuthorC extends Controller
       </td>
       <td>';
       if ($row->profile_pic_path != null) {
-        $output .= '<img src="' . asset($row->profile_pic_path) . '" alt="" height="80" width="80">';
+        $output .= '<img src="' . storage_url($row->profile_pic_path) . '" alt="" height="80" width="80">';
       } else {
         $output .= 'N/A';
       }

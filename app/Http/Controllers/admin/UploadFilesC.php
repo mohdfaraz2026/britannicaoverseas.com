@@ -105,13 +105,13 @@ class UploadFilesC extends Controller
       <td>' . $row->title . '</td>
                   <td>' . getFormattedDate($row->created_at, 'd M Y - h:i A') . '</td>
                   <td>
-                    <a href="' . asset($row->file_path) . '" target="_blank"
+                    <a href="' . storage_url($row->file_path) . '" target="_blank"
                       class="waves-effect waves-light btn btn-xs btn-info">view</a> | <a
-                      href="' . asset($row->file_path) . '" download
+                      href="' . storage_url($row->file_path) . '" download
                       class="waves-effect waves-light btn btn-xs btn-danger">download</a>
                   </td>
                   <td>
-                    <input type="text" id="url' . $row->id . '" value="' . asset($row->file_path) . '">&nbsp;&nbsp;
+                    <input type="text" id="url' . $row->id . '" value="' . storage_url($row->file_path) . '">&nbsp;&nbsp;
                     <a onclick="copyFunc(`' . $row->id . '`)" href="javascript:void()" data-toggle="tooltip"
                       class="waves-effect waves-light btn btn-xs btn-warning" title="Copy to clipboard">Copy</a>
                   </td>

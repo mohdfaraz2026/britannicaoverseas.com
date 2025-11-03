@@ -74,7 +74,7 @@ class ExamPageTabC extends Controller
       <td>' . $author . '</td>
       <td>';
       if ($row->image_path != null) {
-        $output .= '<img src="' . asset($row->image_path) . '" alt="" height="80" width="80">';
+        $output .= '<img src="' . storage_url($row->image_path) . '" alt="" height="80" width="80">';
       } else {
         $output .= 'N/A';
       }

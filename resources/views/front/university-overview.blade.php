@@ -64,7 +64,7 @@
           "name": "Tutelage Study",
           "logo": { "@type": "ImageObject", "name": "Tutelage Study", "url": "https://www.britannicaoverseas.com/front/assets/img/logo.webp", "height": "65", "width": "258" }
       },
-      "image": { "@type": "ImageObject", "url": "<?= asset($og_image_path) ?>" }
+      "image": { "@type": "ImageObject", "url": "{{ storage_cdn($og_image_path) }}" }
     }
   </script>
   @endif

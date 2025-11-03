@@ -185,10 +185,14 @@
                       </td>
                       <td>
                         Logo : {!! $row->logo_path != null
-                            ? '<a href="' . asset($row->logo_path) . '" target="_blank"><i class="fa fa-image" aria-hidden="true"></i></a>'
+                            ? '<a href="' .
+                                storage_url($row->logo_path) .
+                                '" target="_blank"><i class="fa fa-image" aria-hidden="true"></i></a>'
                             : 'N/A' !!} <br>
                         Banner : {!! $row->banner_path != null
-                            ? '<a href="' . asset($row->banner_path) . '" target="_blank"><i class="fa fa-image" aria-hidden="true"></i></a>'
+                            ? '<a href="' .
+                                storage_url($row->banner_path) .
+                                '" target="_blank"><i class="fa fa-image" aria-hidden="true"></i></a>'
                             : 'N/A' !!}
                       </td>
                       <td id="statustd{{ $row->id }}">

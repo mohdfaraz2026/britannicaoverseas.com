@@ -75,7 +75,7 @@ class EmployeeC extends Controller
       </td>
       <td>';
       if ($row->profile_picture != null) {
-        $output .= '<img src="' . asset($row->profile_picture) . '" alt="" height="80" width="80">';
+        $output .= '<img src="' . storage_url($row->profile_picture) . '" alt="" height="80" width="80">';
       } else {
         $output .= 'N/A';
       }
