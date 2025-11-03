@@ -8,8 +8,8 @@
 <link rel="canonical" href="{{ $page_url }}" />
 <meta property="og:title" content="{{ $meta_title }}" />
 <meta property="og:description" content="{{ $meta_description }}" />
-<link rel="shortcut icon" href="{{ asset('/front/') }}/assets/img/favicon.png" type="image/x-icon">
-<link rel="apple-touch-icon" href="{{ asset('/front/') }}/assets/img/favicon.png" />
+<link rel="shortcut icon" href="{{ storage_cdn('/front/assets/img/favicon.png') }}" type="image/x-icon">
+<link rel="apple-touch-icon" href="{{ storage_cdn('/front/assets/img/favicon.png') }}" />
 <meta property="og:site_name" content="Britannica Overseas Education" />
 <meta property="og:url" content="{{ $page_url }}" />
 <meta name="twitter:card" content="summary_large_image" />
