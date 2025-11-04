@@ -391,20 +391,30 @@ class StudentFc extends Controller
     $field = new StudentDocument();
     $field->student_id = $id;
     $field->document_name = $request->document_name;
+
     if ($request->hasFile('doc')) {
-      $fileOriginalName = $request->file('doc')->getClientOriginalName();
-      $fileNameWithoutExtention = pathinfo($fileOriginalName, PATHINFO_FILENAME);
-      $file_name_slug = slugify($fileNameWithoutExtention);
-      $fileExtention = $request->file('doc')->getClientOriginalExtension();
-      $file_name = $file_name_slug . '_' . time() . '.' . $fileExtention;
-      $move = $request->file('doc')->move('uploads/documents/', $file_name);
-      if ($move) {
-        $field->file_name = $file_name;
-        $field->file_path = 'uploads/documents/' . $file_name;
+      $file = $request->file('doc');
+
+      $fileOriginalName = $file->getClientOriginalName();
+      $fileNameWithoutExt = pathinfo($fileOriginalName, PATHINFO_FILENAME);
+      $fileSlug = slugify($fileNameWithoutExt);
+      $fileExt = $file->getClientOriginalExtension();
+      $fileName = $fileSlug . '_' . time() . '.' . $fileExt;
+
+      // Add folder structure with year/month
+      $folderPath = 'uploads/documents/' . date('Y') . '/' . date('m') . '/' . date('d');
+
+      // Store file inside storage/app/uploads/documents/
+      $path = $file->storeAs($folderPath, $fileName, 'public');
+
+      if ($path) {
+        $field->file_name = $fileName;
+        $field->file_path = $path; // e.g. "uploads/documents/filename.pdf"
       } else {
-        session()->flash('emsg', 'Some problem occured. File not uploaded.');
+        session()->flash('emsg', 'Some problem occurred. File not uploaded.');
       }
     }
+
     $field->save();
     session()->flash('smsg', 'Record has been updated successfully.');
     return redirect('student/profile');

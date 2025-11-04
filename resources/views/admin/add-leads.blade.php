@@ -217,7 +217,7 @@
                     <label class="form-label">&nbsp;&nbsp;</label>
                     <button style="margin-top:28px" type="submit" name="import_csv" class="btn btn-sm btn-info"
                       id="import_csv_btn">Import</button>
-                    <a download href="{{ asset('format/import-student-format.xlsx') }}" style="margin-top:28px"
+                    <a download href="{{ storage_url('format//import-student-format.xlsx') }}" style="margin-top:28px"
                       class="btn btn-sm btn-primary" title="Download Format">Format</a>
                   </div>
                 </div>

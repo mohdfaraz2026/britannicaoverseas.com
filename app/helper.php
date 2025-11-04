@@ -149,7 +149,7 @@ if (!function_exists('universityLogo')) {
     if ($path != '') {
       return asset($path);
     } else {
-      return asset('default/university-logo.png');
+      return storage_cdn('default/university-logo.png');
     }
   }
 }
@@ -159,7 +159,7 @@ if (!function_exists('universityBanner')) {
     if ($path != '') {
       return asset($path);
     } else {
-      return asset('default/university-banner.jpeg');
+      return storage_cdn('default/university-banner.jpeg');
     }
   }
 }
@@ -175,7 +175,7 @@ if (!function_exists('userIcon')) {
     if ($path != null || $path != '') {
       return asset($path);
     } else {
-      return asset('default/user-icon.png');
+      return storage_cdn('default/user-icon.png');
     }
   }
 }
@@ -185,7 +185,7 @@ if (!function_exists('categoryIcon')) {
     if ($path != null || $path != '') {
       return asset($path);
     } else {
-      return asset('default/category.svg');
+      return storage_cdn('default/category.svg');
     }
   }
 }
