@@ -5992,7 +5992,7 @@ a.btn-br-more {
     }
 /* footer css  */
 
-  .whats-float {
+  /* .whats-float {
     position: fixed;
     transform: translate(-125px, 0px);
     bottom: 133px;
@@ -6034,7 +6034,53 @@ a.btn-br-more {
 
   .whats-float:hover img {
     transform: rotate(360deg);
-  }
+  } */
+
+.whats-float { 
+  position: fixed;
+  transform: translate(125px, 0px);
+  bottom: 133px;
+  right: 0;
+  width: 174px;
+  overflow: hidden;
+  background-color: #2db742;
+  color: #FFF;
+  border-radius: 6px 0 0 6px;
+  z-index: 10;
+  transition: all 0.5s ease-in-out;
+  vertical-align: middle;
+}
+
+.whats-float a span {
+  color: white;
+  font-size: 14px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  position: absolute;
+  line-height: 16px;
+  font-weight: 600;
+  padding-right: 15px;
+  text-align: right;
+}
+
+.whats-float img {
+  width: 50px;
+  padding: 10px;
+  transform: rotate(0deg);
+  transition: all 0.5s ease-in-out;
+  float: left;
+}
+
+.whats-float:hover {
+  color: #FFFFFF;
+  transform: translate(0px, 0px);
+}
+
+.whats-float:hover img {
+  transform: rotate(360deg);
+}
+
+
 /* all internal pages css added end  */
 
 
