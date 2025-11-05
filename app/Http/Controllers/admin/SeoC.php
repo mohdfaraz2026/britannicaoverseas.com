@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\admin;
 
+use App\Helpers\CommonHelper;
 use App\Http\Controllers\Controller;
 use App\Models\Seo;
 use Illuminate\Http\Request;
@@ -43,11 +44,7 @@ class SeoC extends Controller
     );
     $field = new Seo;
     $field->url = $request['url'];
-    $field->meta_title = $request['meta_title'];
-    $field->meta_keyword = $request['meta_keyword'];
-    $field->meta_description = $request['meta_description'];
-    $field->page_content = $request['page_content'];
-    $field->seo_rating = $request['seo_rating'];
+    CommonHelper::assignSeoFields($field, $request);
     $field->save();
     session()->flash('smsg', 'New record has been added successfully.');
     return redirect('admin/seos');
@@ -67,11 +64,7 @@ class SeoC extends Controller
     );
     $field = Seo::find($id);
     $field->url = $request['url'];
-    $field->meta_title = $request['meta_title'];
-    $field->meta_keyword = $request['meta_keyword'];
-    $field->meta_description = $request['meta_description'];
-    $field->page_content = $request['page_content'];
-    $field->seo_rating = $request['seo_rating'];
+    CommonHelper::assignSeoFields($field, $request);
     $field->save();
     session()->flash('smsg', 'Record has been updated successfully.');
     return redirect('admin/seos');

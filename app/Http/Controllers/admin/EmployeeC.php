@@ -160,17 +160,7 @@ class EmployeeC extends Controller
     }
 
     $field = new User();
-    if ($request->hasFile('profile_picture')) {
-      $fileOriginalName = $request->file('profile_picture')->getClientOriginalName();
-      $fileNameWithoutExtention = pathinfo($fileOriginalName, PATHINFO_FILENAME);
-      $file_name_slug = slugify($fileNameWithoutExtention);
-      $fileExtention = $request->file('profile_picture')->getClientOriginalExtension();
-      $file_name = $file_name_slug . '_' . time() . '.' . $fileExtention;
-      $move = $request->file('profile_picture')->move('uploads/employees/', $file_name);
-      if ($move) {
-        $field->profile_picture = 'uploads/employees/' . $file_name;
-      }
-    }
+
     $field->name = $request['name'];
     $field->slug = slugify($request['name']);
     $field->email = $request['email'];
@@ -188,6 +178,12 @@ class EmployeeC extends Controller
     $field->education = $request['education'];
     $field->languages = $request['languages'];
     $field->working_status = $request['working_status'];
+
+    $profile_picture = upload_file($request->file('profile_picture'), 'employees');
+    if ($profile_picture) {
+      $field->profile_picture = $profile_picture['file_path'];
+    }
+
     $field->save();
     return response()->json(['success' => 'Record hase been added succesfully.']);
   }
@@ -205,17 +201,6 @@ class EmployeeC extends Controller
     );
 
     $field = User::find($id);
-    if ($request->hasFile('profile_picture')) {
-      $fileOriginalName = $request->file('profile_picture')->getClientOriginalName();
-      $fileNameWithoutExtention = pathinfo($fileOriginalName, PATHINFO_FILENAME);
-      $file_name_slug = slugify($fileNameWithoutExtention);
-      $fileExtention = $request->file('profile_picture')->getClientOriginalExtension();
-      $file_name = $file_name_slug . '_' . time() . '.' . $fileExtention;
-      $move = $request->file('profile_picture')->move('uploads/employees/', $file_name);
-      if ($move) {
-        $field->profile_picture = 'uploads/employees/' . $file_name;
-      }
-    }
     $field->name = $request['name'];
     $field->slug = slugify($request['name']);
     $field->email = $request['email'];
@@ -233,6 +218,12 @@ class EmployeeC extends Controller
     $field->education = $request['education'];
     $field->languages = $request['languages'];
     $field->working_status = $request['working_status'];
+
+    $profile_picture = upload_file($request->file('profile_picture'), 'employees', $field->profile_picture);
+    if ($profile_picture) {
+      $field->profile_picture = $profile_picture['file_path'];
+    }
+
     $field->save();
     session()->flash('smsg', 'Record has been updated successfully.');
     return redirect('admin/employees');

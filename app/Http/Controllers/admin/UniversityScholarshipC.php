@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\admin;
 
+use App\Helpers\CommonHelper;
 use App\Http\Controllers\Controller;
 use App\Models\Level;
 use App\Models\University;
@@ -60,11 +61,8 @@ class UniversityScholarshipC extends Controller
     $field->amount = $request['amount'];
     $field->number_of_scholarship = $request['number_of_scholarship'];
     $field->level_id = $request['level_id'];
-    $field->meta_title = $request['meta_title'];
-    $field->meta_keyword = $request['meta_keyword'];
-    $field->meta_description = $request['meta_description'];
-    $field->page_content = $request['page_content'];
-    $field->seo_rating = $request['seo_rating'];
+
+    CommonHelper::assignSeoFields($field, $request);
     $field->save();
     session()->flash('smsg', 'Record has been updated successfully.');
     return redirect('admin/university-scholarships/' . $university_id);
@@ -180,11 +178,8 @@ class UniversityScholarshipC extends Controller
       $field->amount = $request['amount'];
       $field->number_of_scholarship = $request['number_of_scholarship'];
       $field->level_id = $request['level_id'];
-      $field->meta_title = $request['meta_title'];
-      $field->meta_keyword = $request['meta_keyword'];
-      $field->meta_description = $request['meta_description'];
-      $field->page_content = $request['page_content'];
-      $field->seo_rating = $request['seo_rating'];
+
+      CommonHelper::assignSeoFields($field, $request);
       $field->save();
 
       return response()->json(['success' => 'Records inserted succesfully.']);

@@ -39,28 +39,6 @@ class UniversityScholarshipContentC extends Controller
     $data = compact('rows', 'sd', 'ft', 'title', 'page_title', 'page_route', 'page_no', 'scholarship', 'url');
     return view('admin.university-scholarship-contents')->with($data);
   }
-  public function delete($id)
-  {
-    //echo $id;
-    echo $result = UniversityScholarshipContent::find($id)->delete();
-  }
-  public function update($scholarship_id, $id, Request $request)
-  {
-    $request->validate(
-      [
-        'scholarship_id' => 'required',
-        'title' => 'required',
-        'description' => 'required',
-      ]
-    );
-    $field = UniversityScholarshipContent::find($id);
-    $field->scholarship_id = $request['scholarship_id'];
-    $field->title = $request['title'];
-    $field->description = $request['description'];
-    $field->save();
-    session()->flash('smsg', 'Record has been updated successfully.');
-    return redirect('admin/university-scholarship-contents/' . $scholarship_id);
-  }
   public function getData(Request $request)
   {
     // return $request;
@@ -146,5 +124,27 @@ class UniversityScholarshipContentC extends Controller
     $field->description = $request['description'];
     $field->save();
     return response()->json(['success' => 'Records inserted succesfully.']);
+  }
+  public function update($scholarship_id, $id, Request $request)
+  {
+    $request->validate(
+      [
+        'scholarship_id' => 'required',
+        'title' => 'required',
+        'description' => 'required',
+      ]
+    );
+    $field = UniversityScholarshipContent::find($id);
+    $field->scholarship_id = $request['scholarship_id'];
+    $field->title = $request['title'];
+    $field->description = $request['description'];
+    $field->save();
+    session()->flash('smsg', 'Record has been updated successfully.');
+    return redirect('admin/university-scholarship-contents/' . $scholarship_id);
+  }
+  public function delete($id)
+  {
+    //echo $id;
+    echo $result = UniversityScholarshipContent::find($id)->delete();
   }
 }

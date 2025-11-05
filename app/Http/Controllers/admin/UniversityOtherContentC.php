@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\admin;
 
+use App\Helpers\CommonHelper;
 use App\Http\Controllers\Controller;
 use App\Models\University;
 use App\Models\UniversityOtherContent;
@@ -159,27 +160,18 @@ class UniversityOtherContentC extends Controller
     }
 
     $field = new UniversityOtherContent();
-    if ($request->hasFile('thumbnail')) {
-      $fileOriginalName = $request->file('thumbnail')->getClientOriginalName();
-      $fileNameWithoutExtention = pathinfo($fileOriginalName, PATHINFO_FILENAME);
-      $file_name_slug = slugify($fileNameWithoutExtention);
-      $fileExtention = $request->file('thumbnail')->getClientOriginalExtension();
-      $file_name = $file_name_slug . '_' . time() . '.' . $fileExtention;
-      $move = $request->file('thumbnail')->move('uploads/university/', $file_name);
-      if ($move) {
-        $field->thumbnail_name = $file_name;
-        $field->thumbnail_path = 'uploads/university/' . $file_name;
-      }
-    }
     $field->university_id = $request['university_id'];
     $field->tab_name = $request['tab_name'];
     $field->tab_slug = slugify($request['tab_name']);
     $field->description = $request['description'];
-    $field->meta_title = $request['meta_title'];
-    $field->meta_keyword = $request['meta_keyword'];
-    $field->meta_description = $request['meta_description'];
-    $field->page_content = $request['page_content'];
-    $field->seo_rating = $request['seo_rating'];
+
+    CommonHelper::assignSeoFields($field, $request);
+
+    $thumbnail = upload_file($request->file('thumbnail'), 'university');
+    if ($thumbnail) {
+      $field->thumbnail_name = $thumbnail['file_name'];
+      $field->thumbnail_path = $thumbnail['file_path'];
+    }
     $field->save();
     return response()->json(['success' => 'Record hase been added succesfully.']);
   }
@@ -196,26 +188,16 @@ class UniversityOtherContentC extends Controller
       ]
     );
     $field = UniversityOtherContent::find($id);
-    if ($request->hasFile('thumbnail')) {
-      $fileOriginalName = $request->file('thumbnail')->getClientOriginalName();
-      $fileNameWithoutExtention = pathinfo($fileOriginalName, PATHINFO_FILENAME);
-      $file_name_slug = slugify($fileNameWithoutExtention);
-      $fileExtention = $request->file('thumbnail')->getClientOriginalExtension();
-      $file_name = $file_name_slug . '_' . time() . '.' . $fileExtention;
-      $move = $request->file('thumbnail')->move('uploads/university/', $file_name);
-      if ($move) {
-        $field->thumbnail_name = $file_name;
-        $field->thumbnail_path = 'uploads/university/' . $file_name;
-      }
-    }
     $field->tab_name = $request['tab_name'];
     $field->tab_slug = slugify($request['tab_name']);
     $field->description = $request['description'];
-    $field->meta_title = $request['meta_title'];
-    $field->meta_keyword = $request['meta_keyword'];
-    $field->meta_description = $request['meta_description'];
-    $field->page_content = $request['page_content'];
-    $field->seo_rating = $request['seo_rating'];
+    CommonHelper::assignSeoFields($field, $request);
+
+    $thumbnail = upload_file($request->file('thumbnail'), 'university', $field->thumbnail_path);
+    if ($thumbnail) {
+      $field->thumbnail_name = $thumbnail['file_name'];
+      $field->thumbnail_path = $thumbnail['file_path'];
+    }
     $field->save();
     session()->flash('smsg', 'Record has been updated successfully.');
     return redirect('admin/other-content/' . $university_id);

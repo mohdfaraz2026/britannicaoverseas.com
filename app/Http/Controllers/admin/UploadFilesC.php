@@ -47,25 +47,10 @@ class UploadFilesC extends Controller
     }
 
     $field = new UploadFiles();
-    if ($request->hasFile('file')) {
-      $fileOriginalName = $request->file('file')->getClientOriginalName();
-      $fileNameWithoutExtention = pathinfo($fileOriginalName, PATHINFO_FILENAME);
-      $file_name_slug = slugify($fileNameWithoutExtention);
-      $fileExtention = $request->file('file')->getClientOriginalExtension();
-      $file_name = $file_name_slug . '_' . time() . '.' . $fileExtention;
-      $move = $request->file('file')->move('uploads/files/', $file_name);
-      if ($move) {
-        $field->file_name = $file_name;
-        $field->file_path = 'uploads/files/' . $file_name;
-      }
-
-      // Store file in storage/app/public/uploads/files
-      // $path = $request->file('file')->storeAs('public/uploads/files', $file_name);
-
-      // if ($path) {
-      //   $field->file_name = $file_name;
-      //   $field->file_path = 'storage/uploads/files/' . $file_name; // Path for accessing via URL
-      // }
+    $file = upload_file($request->file('file'), 'files');
+    if ($file) {
+      $field->file_name = $file['file_name'];
+      $field->file_path = $file['file_path'];
     }
 
 

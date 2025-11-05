@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\admin;
 
+use App\Helpers\CommonHelper;
 use App\Http\Controllers\Controller;
 use App\Models\Blog;
 use App\Models\BlogCategory;
@@ -47,30 +48,20 @@ class BlogC extends Controller
       ]
     );
     $field = new Blog;
-    if ($request->hasFile('thumbnail')) {
-      $fileOriginalName = $request->file('thumbnail')->getClientOriginalName();
-      $fileNameWithoutExtention = pathinfo($fileOriginalName, PATHINFO_FILENAME);
-      $file_name_slug = slugify($fileNameWithoutExtention);
-      $fileExtention = $request->file('thumbnail')->getClientOriginalExtension();
-      $file_name = $file_name_slug . '_' . time() . '.' . $fileExtention;
-      $move = $request->file('thumbnail')->move('uploads/blogs/', $file_name);
-      if ($move) {
-        $field->thumbnail_name = $file_name;
-        $field->thumbnail_path = 'uploads/blogs/' . $file_name;
-      } else {
-        session()->flash('emsg', 'Some problem occured. File not uploaded.');
-      }
-    }
     $field->category_id = $request['category_id'];
     $field->user_id = $request['user_id'];
     $field->title = $request['title'];
     $field->slug = slugify($request['title']);
     $field->description = $request['description'];
-    $field->meta_title = $request['meta_title'];
-    $field->meta_keyword = $request['meta_keyword'];
-    $field->meta_description = $request['meta_description'];
-    $field->page_content = $request['page_content'];
-    $field->seo_rating = $request['seo_rating'];
+
+    CommonHelper::assignSeoFields($field, $request);
+
+    $thumbnail = upload_file($request->file('thumbnail'), 'blogs');
+    if ($thumbnail) {
+      $field->thumbnail_name = $thumbnail['file_name'];
+      $field->thumbnail_path = $thumbnail['file_path'];
+    }
+
     $field->save();
     session()->flash('smsg', 'New record has been added successfully.');
     return redirect('admin/blogs');
@@ -90,30 +81,22 @@ class BlogC extends Controller
       ]
     );
     $field = Blog::find($id);
-    if ($request->hasFile('thumbnail')) {
-      $fileOriginalName = $request->file('thumbnail')->getClientOriginalName();
-      $fileNameWithoutExtention = pathinfo($fileOriginalName, PATHINFO_FILENAME);
-      $file_name_slug = slugify($fileNameWithoutExtention);
-      $fileExtention = $request->file('thumbnail')->getClientOriginalExtension();
-      $file_name = $file_name_slug . '_' . time() . '.' . $fileExtention;
-      $move = $request->file('thumbnail')->move('uploads/blogs/', $file_name);
-      if ($move) {
-        $field->thumbnail_name = $file_name;
-        $field->thumbnail_path = 'uploads/blogs/' . $file_name;
-      } else {
-        session()->flash('emsg', 'Some problem occured. File not uploaded.');
-      }
-    }
+
+
     $field->category_id = $request['category_id'];
     $field->user_id = $request['user_id'];
     $field->title = $request['title'];
     $field->slug = slugify($request['title']);
     $field->description = $request['description'];
-    $field->meta_title = $request['meta_title'];
-    $field->meta_keyword = $request['meta_keyword'];
-    $field->meta_description = $request['meta_description'];
-    $field->page_content = $request['page_content'];
-    $field->seo_rating = $request['seo_rating'];
+
+    CommonHelper::assignSeoFields($field, $request);
+
+    $thumbnail = upload_file($request->file('thumbnail'), 'blogs', $field->thumbnail_path);
+    if ($thumbnail) {
+      $field->thumbnail_name = $thumbnail['file_name'];
+      $field->thumbnail_path = $thumbnail['file_path'];
+    }
+
     $field->save();
     session()->flash('smsg', 'Record has been updated successfully.');
     return redirect('admin/blogs');

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\University;
 use App\Models\UniversityGallery;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class UniversityGalleryC extends Controller
 {
@@ -53,17 +54,13 @@ class UniversityGalleryC extends Controller
         $field = new UniversityGallery;
         $field->university_id = $request['university_id'];
         $field->title = $request['title'];
-        $fileOriginalName = $file->getClientOriginalName();
-        $fileNameWithoutExtention = pathinfo($fileOriginalName, PATHINFO_FILENAME);
-        $file_name_slug = slugify($fileNameWithoutExtention);
-        $file_name = $file_name_slug . '-' . time() . '.' . $file->getClientOriginalExtension();
-        $move = $file->move('uploads/university/', $file_name);
-        if ($move) {
-          $field->image_name = $file_name;
-          $field->image_path = 'uploads/university/' . $file_name;
-        } else {
-          session()->flash('emsg', 'Images not uploaded.');
+
+        $photo = upload_file($file, 'university-photos');
+        if ($photo) {
+          $field->image_name = $photo['file_name'];
+          $field->image_path = $photo['file_path'];
         }
+
         $field->save();
       }
     }
@@ -73,8 +70,20 @@ class UniversityGalleryC extends Controller
   }
   public function delete($id)
   {
-    //echo $id;
-    echo $result = UniversityGallery::find($id)->delete();
+    if ($id) {
+      $row = UniversityGallery::findOrFail($id);
+      $fileFields = ['image_path'];
+
+      foreach ($fileFields as $field) {
+        if (!empty($row->$field) && Storage::disk('public')->exists($row->$field)) {
+          Storage::disk('public')->delete($row->$field);
+        }
+      }
+      $row->delete();
+      return response()->json(['success' => true]);
+    } else {
+      return response()->json(['success' => false]);
+    }
   }
   public function update($university_id, $id, Request $request)
   {
@@ -85,19 +94,10 @@ class UniversityGalleryC extends Controller
       ]
     );
     $field = UniversityGallery::find($id);
-    if ($request->hasFile('photo')) {
-      $fileOriginalName = $request->file('photo')->getClientOriginalName();
-      $fileNameWithoutExtention = pathinfo($fileOriginalName, PATHINFO_FILENAME);
-      $file_name_slug = slugify($fileNameWithoutExtention);
-      $fileExtention = $request->file('photo')->getClientOriginalExtension();
-      $file_name = $file_name_slug . '_' . time() . '.' . $fileExtention;
-      $move = $request->file('photo')->move('uploads/university/', $file_name);
-      if ($move) {
-        $field->image_name = $file_name;
-        $field->image_path = 'uploads/university/' . $file_name;
-      } else {
-        session()->flash('emsg', 'Some problem occured. File not uploaded.');
-      }
+    $photo = upload_file($request->file('photo'), 'university-photos', $field->image_path);
+    if ($photo) {
+      $field->image_name = $photo['file_name'];
+      $field->image_path = $photo['file_path'];
     }
     $field->title = $request['title'];
     $field->save();

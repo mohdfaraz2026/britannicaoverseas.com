@@ -43,19 +43,11 @@ class DefaultOgImageC extends Controller
     );
     $field = new DefaultOgImage;
     $field->page = $request['page'];
-    if ($request->hasFile('file')) {
-      $fileOriginalName = $request->file('file')->getClientOriginalName();
-      $fileNameWithoutExtention = pathinfo($fileOriginalName, PATHINFO_FILENAME);
-      $file_name_slug = slugify($fileNameWithoutExtention);
-      $fileExtention = $request->file('file')->getClientOriginalExtension();
-      $file_name = $file_name_slug . '_' . time() . '.' . $fileExtention;
-      $move = $request->file('file')->move('uploads/seo/', $file_name);
-      if ($move) {
-        $field->file_name = $file_name;
-        $field->file_path = 'uploads/seo/' . $file_name;
-      } else {
-        session()->flash('emsg', 'Some problem occured. File not uploaded.');
-      }
+
+    $file = upload_file($request->file('file'), 'seo');
+    if ($file) {
+      $field->file_name = $file['file_name'];
+      $field->file_path = $file['file_path'];
     }
     $field->save();
     session()->flash('smsg', 'New record has been added successfully.');
@@ -76,19 +68,10 @@ class DefaultOgImageC extends Controller
     );
     $field = DefaultOgImage::find($id);
     $field->page = $request['page'];
-    if ($request->hasFile('file')) {
-      $fileOriginalName = $request->file('file')->getClientOriginalName();
-      $fileNameWithoutExtention = pathinfo($fileOriginalName, PATHINFO_FILENAME);
-      $file_name_slug = slugify($fileNameWithoutExtention);
-      $fileExtention = $request->file('file')->getClientOriginalExtension();
-      $file_name = $file_name_slug . '_' . time() . '.' . $fileExtention;
-      $move = $request->file('file')->move('uploads/seo/', $file_name);
-      if ($move) {
-        $field->file_name = $file_name;
-        $field->file_path = 'uploads/seo/' . $file_name;
-      } else {
-        session()->flash('emsg', 'Some problem occured. File not uploaded.');
-      }
+    $file = upload_file($request->file('file'), 'seo', $field->file_path);
+    if ($file) {
+      $field->file_name = $file['file_name'];
+      $field->file_path = $file['file_path'];
     }
     $field->save();
     session()->flash('smsg', 'Record has been updated successfully.');

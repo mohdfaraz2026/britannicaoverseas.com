@@ -48,18 +48,7 @@ class AuthorC extends Controller
     }
 
     $field = new Author();
-    if ($request->hasFile('profile_pic')) {
-      $fileOriginalName = $request->file('profile_pic')->getClientOriginalName();
-      $fileNameWithoutExtention = pathinfo($fileOriginalName, PATHINFO_FILENAME);
-      $file_name_slug = slugify($fileNameWithoutExtention);
-      $fileExtention = $request->file('profile_pic')->getClientOriginalExtension();
-      $file_name = $file_name_slug . '_' . time() . '.' . $fileExtention;
-      $move = $request->file('profile_pic')->move('uploads/authors/', $file_name);
-      if ($move) {
-        $field->profile_pic = $file_name;
-        $field->profile_pic_path = 'uploads/authors/' . $file_name;
-      }
-    }
+
     $field->name = $request['name'];
     $field->email = $request['email'];
     $field->mobile = $request['mobile'];
@@ -68,6 +57,13 @@ class AuthorC extends Controller
     $field->highlights = $request['highlights'];
     $field->experiance = $request['experiance'];
     $field->education = $request['education'];
+
+    $profile_pic = upload_file($request->file('profile_pic'), 'authors', $field->profile_pic_path);
+    if ($profile_pic) {
+      $field->profile_pic = $profile_pic['file_name'];
+      $field->profile_pic_path = $profile_pic['file_path'];
+    }
+
     $field->save();
     return response()->json(['success' => 'Record hase been added succesfully.']);
   }
@@ -172,18 +168,13 @@ class AuthorC extends Controller
     );
 
     $field = Author::find($id);
-    if ($request->hasFile('profile_pic')) {
-      $fileOriginalName = $request->file('file')->getClientOriginalName();
-      $fileNameWithoutExtention = pathinfo($fileOriginalName, PATHINFO_FILENAME);
-      $file_name_slug = slugify($fileNameWithoutExtention);
-      $fileExtention = $request->file('profile_pic')->getClientOriginalExtension();
-      $file_name = $file_name_slug . '_' . time() . '.' . $fileExtention;
-      $move = $request->file('profile_pic')->move('uploads/authors/', $file_name);
-      if ($move) {
-        $field->profile_pic = $file_name;
-        $field->profile_pic_path = 'uploads/authors/' . $file_name;
-      }
+
+    $profile_pic = upload_file($request->file('profile_pic'), 'authors', $field->profile_pic_path);
+    if ($profile_pic) {
+      $field->profile_pic = $profile_pic['file_name'];
+      $field->profile_pic_path = $profile_pic['file_path'];
     }
+
     $field->name = $request['name'];
     $field->email = $request['email'];
     $field->mobile = $request['mobile'];

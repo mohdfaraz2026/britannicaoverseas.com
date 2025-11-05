@@ -44,23 +44,15 @@ class ExamContentC extends Controller
       ]
     );
     $field = new ExamContent;
-    if ($request->hasFile('thumbnail')) {
-      $fileOriginalName = $request->file('thumbnail')->getClientOriginalName();
-      $fileNameWithoutExtention = pathinfo($fileOriginalName, PATHINFO_FILENAME);
-      $file_name_slug = slugify($fileNameWithoutExtention);
-      $fileExtention = $request->file('thumbnail')->getClientOriginalExtension();
-      $file_name = $file_name_slug . '_' . time() . '.' . $fileExtention;
-      $move = $request->file('thumbnail')->move('uploads/services/', $file_name);
-      if ($move) {
-        $field->thumbnail_name = $file_name;
-        $field->thumbnail_path = 'uploads/services/' . $file_name;
-      } else {
-        session()->flash('emsg', 'Some problem occured. File not uploaded.');
-      }
-    }
     $field->exam_id = $request['exam_id'];
     $field->title = $request['title'];
     $field->description = $request['description'];
+
+    $thumbnail = upload_file($request->file('thumbnail'), 'services');
+    if ($thumbnail) {
+      $field->thumbnail_name = $thumbnail['file_name'];
+      $field->thumbnail_path = $thumbnail['file_path'];
+    }
     $field->save();
     session()->flash('smsg', 'New record has been added successfully.');
     return redirect('admin/exam-content/' . $exam_id);
@@ -79,23 +71,15 @@ class ExamContentC extends Controller
       ]
     );
     $field = ExamContent::find($id);
-    if ($request->hasFile('thumbnail')) {
-      $fileOriginalName = $request->file('thumbnail')->getClientOriginalName();
-      $fileNameWithoutExtention = pathinfo($fileOriginalName, PATHINFO_FILENAME);
-      $file_name_slug = slugify($fileNameWithoutExtention);
-      $fileExtention = $request->file('thumbnail')->getClientOriginalExtension();
-      $file_name = $file_name_slug . '_' . time() . '.' . $fileExtention;
-      $move = $request->file('thumbnail')->move('uploads/services/', $file_name);
-      if ($move) {
-        $field->thumbnail_name = $file_name;
-        $field->thumbnail_path = 'uploads/services/' . $file_name;
-      } else {
-        session()->flash('emsg', 'Some problem occured. File not uploaded.');
-      }
-    }
     $field->exam_id = $request['exam_id'];
     $field->title = $request['title'];
     $field->description = $request['description'];
+
+    $thumbnail = upload_file($request->file('thumbnail'), 'services', $field->thumbnail_path);
+    if ($thumbnail) {
+      $field->thumbnail_name = $thumbnail['file_name'];
+      $field->thumbnail_path = $thumbnail['file_path'];
+    }
     $field->save();
     session()->flash('smsg', 'Record has been updated successfully.');
     return redirect('admin/exam-content/' . $exam_id);

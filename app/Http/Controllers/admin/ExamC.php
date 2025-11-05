@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\admin;
 
+use App\Helpers\CommonHelper;
 use App\Http\Controllers\Controller;
 use App\Models\Exam;
 use Illuminate\Http\Request;
@@ -44,30 +45,19 @@ class ExamC extends Controller
       ]
     );
     $field = new Exam;
-    if ($request->hasFile('thumbnail')) {
-      $fileOriginalName = $request->file('thumbnail')->getClientOriginalName();
-      $fileNameWithoutExtention = pathinfo($fileOriginalName, PATHINFO_FILENAME);
-      $file_name_slug = slugify($fileNameWithoutExtention);
-      $fileExtention = $request->file('thumbnail')->getClientOriginalExtension();
-      $file_name = $file_name_slug . '_' . time() . '.' . $fileExtention;
-      $move = $request->file('thumbnail')->move('uploads/exams/', $file_name);
-      if ($move) {
-        $field->thumbnail_name = $file_name;
-        $field->thumbnail_path = 'uploads/exams/' . $file_name;
-      } else {
-        session()->flash('emsg', 'Some problem occured. File not uploaded.');
-      }
-    }
     $field->exam_name = $request['exam_name'];
     $field->exam_slug = slugify($request['exam_name']);
     $field->title = $request['title'];
     $field->shortnote = $request['shortnote'];
     $field->description = $request['description'];
-    $field->meta_title = $request['meta_title'];
-    $field->meta_keyword = $request['meta_keyword'];
-    $field->meta_description = $request['meta_description'];
-    $field->page_content = $request['page_content'];
-    $field->seo_rating = $request['seo_rating'];
+
+    CommonHelper::assignSeoFields($field, $request);
+
+    $thumbnail = upload_file($request->file('thumbnail'), 'exams');
+    if ($thumbnail) {
+      $field->thumbnail_name = $thumbnail['file_name'];
+      $field->thumbnail_path = $thumbnail['file_path'];
+    }
     $field->save();
     session()->flash('smsg', 'New record has been added successfully.');
     return redirect('admin/exams');
@@ -88,30 +78,21 @@ class ExamC extends Controller
       ]
     );
     $field = Exam::find($id);
-    if ($request->hasFile('thumbnail')) {
-      $fileOriginalName = $request->file('thumbnail')->getClientOriginalName();
-      $fileNameWithoutExtention = pathinfo($fileOriginalName, PATHINFO_FILENAME);
-      $file_name_slug = slugify($fileNameWithoutExtention);
-      $fileExtention = $request->file('thumbnail')->getClientOriginalExtension();
-      $file_name = $file_name_slug . '_' . time() . '.' . $fileExtention;
-      $move = $request->file('thumbnail')->move('uploads/exams/', $file_name);
-      if ($move) {
-        $field->thumbnail_name = $file_name;
-        $field->thumbnail_path = 'uploads/exams/' . $file_name;
-      } else {
-        session()->flash('emsg', 'Some problem occured. File not uploaded.');
-      }
-    }
+
     $field->exam_name = $request['exam_name'];
     $field->exam_slug = slugify($request['exam_name']);
     $field->title = $request['title'];
     $field->shortnote = $request['shortnote'];
     $field->description = $request['description'];
-    $field->meta_title = $request['meta_title'];
-    $field->meta_keyword = $request['meta_keyword'];
-    $field->meta_description = $request['meta_description'];
-    $field->page_content = $request['page_content'];
-    $field->seo_rating = $request['seo_rating'];
+
+    CommonHelper::assignSeoFields($field, $request);
+
+    $thumbnail = upload_file($request->file('thumbnail'), 'exams', $field->thumbnail_path);
+    if ($thumbnail) {
+      $field->thumbnail_name = $thumbnail['file_name'];
+      $field->thumbnail_path = $thumbnail['file_path'];
+    }
+
     $field->save();
     session()->flash('smsg', 'Record has been updated successfully.');
     return redirect('admin/exams');

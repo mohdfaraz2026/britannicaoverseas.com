@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\admin;
 
 use App\Exports\UniversityProgramsExport;
+use App\Helpers\CommonHelper;
 use App\Http\Controllers\Controller;
 use App\Imports\UniversityProgramBulkUpdateImport;
 use App\Imports\UniversityProgramImport;
@@ -104,11 +105,7 @@ class UniversityProgramC extends Controller
     $field->gre = $request['gre'];
     $field->gmat = $request['gmat'];
     $field->sat = $request['sat'];
-    $field->meta_title = $request['meta_title'];
-    $field->meta_keyword = $request['meta_keyword'];
-    $field->meta_description = $request['meta_description'];
-    $field->page_content = $request['page_content'];
-    $field->seo_rating = $request['seo_rating'];
+    CommonHelper::assignSeoFields($field, $request);
     $field->save();
     session()->flash('smsg', 'New record has been added successfully.');
     return redirect('admin/university-programs/' . $university_id);
@@ -163,11 +160,8 @@ class UniversityProgramC extends Controller
     $field->gmat = $request['gmat'];
     $field->sat = $request['sat'];
     $field->tution_fees = $request['tution_fees'];
-    $field->meta_title = $request['meta_title'];
-    $field->meta_keyword = $request['meta_keyword'];
-    $field->meta_description = $request['meta_description'];
-    $field->page_content = $request['page_content'];
-    $field->seo_rating = $request['seo_rating'];
+
+    CommonHelper::assignSeoFields($field, $request);
     $field->save();
     session()->flash('smsg', 'Record has been updated successfully.');
     return redirect('admin/university-programs/' . $university_id);
