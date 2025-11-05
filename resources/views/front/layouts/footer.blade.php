@@ -242,7 +242,7 @@
   });
 </script>
 
-<style>
+<!-- <style>
   .whats-float {
     position: fixed;
     transform: translate(-125px, 0px);
@@ -286,7 +286,7 @@
   .whats-float:hover img {
     transform: rotate(360deg);
   }
-</style>
+</style> -->
 
 <div class="whats-float">
   <a href="https://api.whatsapp.com/send?phone=919818560331&text=Hello there!! I want to get counseling by experts. Want to know more information about Study Abroad Consultants in India - Britannica Overseas Education"

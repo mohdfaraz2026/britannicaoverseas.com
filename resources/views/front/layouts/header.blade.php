@@ -35,7 +35,7 @@
   </style>
 
   <!-- organization schema code -->
-  <script type="application/ld+json"> {"@context":"https://schema.org","@type":"Organization","@id":"https://www.britannicaoverseas.com/#organization","name":"Britannica Overseas Education","url":"https://www.britannicaoverseas.com/","logo":"https://www.britannicaoverseas.com/front/assets/img/logo.png","address":{"@type":"PostalAddress","streetAddress":"B-16 Ground Floor, Mayfield Garden, Sector 50","addressLocality":"Gurugram","addressRegion":"Haryana","postalCode":"122002","addressCountry":"India"},"contactPoint":{"@type":"ContactPoint","contactType":"contact","telephone":"+919818560331","email":"info.britannicaoverseas.com"},"sameAs":["https://www.facebook.com/britannicaoverseasedu","https://twitter.com/BritannicaOEdu","https://in.pinterest.com/Britannicaoverseas/","https://www.linkedin.com/company/britannicaoverseas/","https://www.instagram.com/britannicaoverseas/","https://www.tumblr.com/britannicaoverseas/"]}
+  <script type="application/ld+json"> {"@context":"https://schema.org","@type":"Organization","@id":"https://www.britannicaoverseas.com/#organization","name":"Britannica Overseas Education","url":"https://www.britannicaoverseas.com/","logo":"https://www.britannicaoverseas.com/front/assets/img/logo.png","address":{"@type":"PostalAddress","streetAddress":"B-16 Ground Floor, Mayfield Garden, Sector 50","addressLocality":"Gurugram","addressRegion":"Haryana","postalCode":"122002","addressCountry":"India"},"contactPoint":{"@type":"ContactPoint","contactType":"contact","telephone":"+919818560331","email":"info.britannicaoverseas.com"},"sameAs":["https://www.facebook.com/britannicaoverseasedu","https://twitter.com/BritannicaOEdu","https://www.youtube.com/channel/UCK2eeC1CkS3YkYrGnnzBUEQ","https://in.pinterest.com/Britannicaoverseas/","https://www.linkedin.com/company/britannicaoverseas/","https://www.instagram.com/britannicaoverseas/","https://www.tumblr.com/britannicaoverseas/"]}
 </script>
   <!-- Google Tag Manager -->
   <script>
@@ -225,11 +225,19 @@
                       </div>
                     </div>
 
-                    <div class="col-12 col-sm-12 col-md-12">
+                    <div class="col-12 col-sm-6 col-md-6">
+                      <div class="form-group">
+                        <input type="text" class="form-control" id="city" name="city"
+                          placeholder="City">
+                        <span class="text-danger error-mobile span-bs"></span>
+                      </div>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-md-6">
                       <div class="form-group">
                         <div>
                           <select class="form-control" id="rcountry" name="country">
-                            <option value="">Select</option>
+                            <option value="">Select Country</option>
                             @foreach ($modalPhonecodes as $row)
                               <option value="{{ $row->name }}"
                                 {{ old('country') && old('country') == $row->name ? 'Selected' : '' }}>
@@ -247,7 +255,7 @@
                         <div>
                           <select class="form-control" id="current_qualification_level"
                             name="current_qualification_level">
-                            <option value="">Select</option>
+                            <option value="">Select current qualification level</option>
                             @foreach ($modalLevels as $row)
                               <option value="{{ $row->level }}"
                                 {{ old('current_qualification_level') && old('current_qualification_level') == $row->level ? 'Selected' : '' }}>
