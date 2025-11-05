@@ -116,7 +116,7 @@
                         <x-content-view-modal :row="$row" field="description" title="Description" />
                       </td>
                       <td>
-                        @if ($row->thumbnail_path != null)
+                        @if ($row->thumbnail_path != null && Storage::exists($row->thumbnail_path))
                           <img src="{{ storage_url($row->thumbnail_path) }}" alt="" height="80"
                             width="80">
                         @else

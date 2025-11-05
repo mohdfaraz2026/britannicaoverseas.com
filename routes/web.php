@@ -692,8 +692,6 @@ Route::prefix('book-slot')->group(function () {
   Route::post('save-slot', [BookDemoC::class, 'saveSlot']);
 });
 
-
-
 /* FRONT ROUTES */
 
 Route::get('/', [HomeFc::class, 'index']);
@@ -754,8 +752,6 @@ $destinationsUniversities = University::whereHas('getPrograms', function ($query
 foreach ($destinationsUniversities as $row) {
   Route::get('/' . $row->getDestination->destination_slug . '/universities/', [UniversityProgramListFc::class, 'index']);
 
-  // Route::get('/' . $row->getDestination->destination_slug . '/' . $row->getDestination->destination_slug . '-universities/', [UniversityProgramListFc::class, 'index']);
-
   Route::get('/' . $row->getDestination->destination_slug . '/{filter}', [UniversityProgramListFc::class, 'filterUniversity']);
 }
 Route::prefix('/course-list')->group(function () {
@@ -765,10 +761,7 @@ Route::prefix('/course-list')->group(function () {
 
 Route::get('services', [ServiceFc::class, 'index'])->name('services');
 Route::get('services/{service_slug}', [ServiceFc::class, 'serviceDetail'])->name('service.detail');
-// $services = Service::where(['status' => 1])->get();
-// foreach ($services as $row) {
-//   Route::get('/' . $row->slug, [ServiceFc::class, 'serviceDetail']);
-// }
+
 
 Route::get('jobs', [JobPageFc::class, 'index'])->name('jobs');
 Route::get('jobs/{page_slug}', [JobPageFc::class, 'detailPage'])->name('job.detail');

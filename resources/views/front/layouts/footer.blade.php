@@ -292,7 +292,7 @@
   <a href="https://api.whatsapp.com/send?phone=919818560331&text=Hello there!! I want to get counseling by experts. Want to know more information about Study Abroad Consultants in India - Britannica Overseas Education"
     class="whatspp_britan" onClick="openForm()">
     <span>Need any help<br><small>Chat with us</small></span>
-    <img data-src="https://www.britannicaoverseas.com/front/assets/img/wa.png" width="30" alt="whatsapp"></a>
+    <img data-src="{{ storage_cdn('front/assets/img/wa.png') }}" width="30" alt="whatsapp"></a>
 </div>
 
 <script>

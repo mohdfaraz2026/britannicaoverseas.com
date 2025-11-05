@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Role;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 
@@ -60,7 +61,7 @@ class UserC extends Controller
         <span>' . $row->mobile . '</span>
       </td>
       <td>';
-      if ($row->profile_picture != null) {
+      if ($row->profile_picture != null && Storage::exists($row->profile_picture)) {
         $output .= '<img src="' . storage_url($row->profile_picture) . '" alt="" height="80" width="80">';
       } else {
         $output .= 'N/A';

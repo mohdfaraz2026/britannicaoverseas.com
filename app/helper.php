@@ -172,8 +172,8 @@ if (!function_exists('getPerc')) {
 if (!function_exists('userIcon')) {
   function userIcon($path = null)
   {
-    if ($path != null || $path != '') {
-      return asset($path);
+    if (($path != null || $path != '') && Storage::exists($path)) {
+      return storage_cdn($path);
     } else {
       return storage_cdn('default/user-icon.png');
     }

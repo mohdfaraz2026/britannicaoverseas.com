@@ -131,7 +131,7 @@
               </div>
             </div>
 
-            @if ($article->image_path != null)
+            @if ($article->image_path != null && Storage::exists($article->image_path))
               <img src="{{ storage_cdn($article->image_path) }}" alt="{{ $article->title }}">
             @endif
             <a href="{{ url($article->getDestination->destination_slug) }}" class="big-center-btn text-white">

@@ -8,6 +8,7 @@ use App\Models\Destination;
 use App\Models\DestinationArticle;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
 
 class DestinationArticleC extends Controller
@@ -67,7 +68,7 @@ class DestinationArticleC extends Controller
       </td>
       <td>' . $author . '</td>
       <td>';
-      if ($row->image_path != null) {
+      if ($row->image_path != null && Storage::exists($row->image_path)) {
         $output .= '<img src="' . storage_url($row->image_path) . '" alt="" height="80" width="80">';
       } else {
         $output .= 'N/A';
