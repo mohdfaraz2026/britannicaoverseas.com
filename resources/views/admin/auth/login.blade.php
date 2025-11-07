@@ -7,18 +7,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta content="{{ config('app.name') }}" name="description" />
   <!-- App favicon -->
-  <link rel="shortcut icon" href="{{ url('backend/') }}/assets/images/favicon.ico" />
+  <link rel="shortcut icon" href="{{ storage_url('backend/') }}/assets/images/favicon.ico" />
 
   <!-- preloader css -->
-  <link rel="stylesheet" href="{{ url('backend/') }}/assets/css/preloader.min.css" type="text/css" />
+  <link rel="stylesheet" href="{{ storage_url('backend/') }}/assets/css/preloader.min.css" type="text/css" />
 
   <!-- Bootstrap Css -->
-  <link href="{{ url('backend/') }}/assets/css/bootstrap.min.css" id="bootstrap-style" rel="stylesheet"
+  <link href="{{ storage_url('backend/') }}/assets/css/bootstrap.min.css" id="bootstrap-style" rel="stylesheet"
     type="text/css" />
   <!-- Icons Css -->
-  <link href="{{ url('backend/') }}/assets/css/icons.min.css" rel="stylesheet" type="text/css" />
+  <link href="{{ storage_url('backend/') }}/assets/css/icons.min.css" rel="stylesheet" type="text/css" />
   <!-- App Css-->
-  <link href="{{ url('backend/') }}/assets/css/app.min.css" id="app-style" rel="stylesheet" type="text/css" />
+  <link href="{{ storage_url('backend/') }}/assets/css/app.min.css" id="app-style" rel="stylesheet" type="text/css" />
 </head>
 
 <body>
@@ -33,7 +33,7 @@
               <div class="d-flex flex-column h-100">
                 <div class="mb-4 mb-md-5 text-center">
                   <a href="{{ url('/') }}" class="d-block auth-logo">
-                    <img src="{{ url('backend/') }}/assets/images/logo-sm.svg" alt="" height="28" />
+                    <img src="{{ storage_url('backend/') }}/assets/images/logo-sm.svg" alt="" height="28" />
                     <span class="logo-txt">{{ config('app.name') }}</span>
                   </a>
                 </div>
@@ -112,16 +112,16 @@
   </div>
 
   <!-- JAVASCRIPT -->
-  <script src="{{ url('backend/') }}/assets/libs/jquery/jquery.min.js"></script>
-  <script src="{{ url('backend/') }}/assets/libs/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="{{ url('backend/') }}/assets/libs/metismenu/metisMenu.min.js"></script>
-  <script src="{{ url('backend/') }}/assets/libs/simplebar/simplebar.min.js"></script>
-  <script src="{{ url('backend/') }}/assets/libs/node-waves/waves.min.js"></script>
-  <script src="{{ url('backend/') }}/assets/libs/feather-icons/feather.min.js"></script>
+  <script src="{{ storage_url('backend/') }}/assets/libs/jquery/jquery.min.js"></script>
+  <script src="{{ storage_url('backend/') }}/assets/libs/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="{{ storage_url('backend/') }}/assets/libs/metismenu/metisMenu.min.js"></script>
+  <script src="{{ storage_url('backend/') }}/assets/libs/simplebar/simplebar.min.js"></script>
+  <script src="{{ storage_url('backend/') }}/assets/libs/node-waves/waves.min.js"></script>
+  <script src="{{ storage_url('backend/') }}/assets/libs/feather-icons/feather.min.js"></script>
   <!-- pace js -->
-  <script src="{{ url('backend/') }}/assets/libs/pace-js/pace.min.js"></script>
+  <script src="{{ storage_url('backend/') }}/assets/libs/pace-js/pace.min.js"></script>
   <!-- password addon init -->
-  <script src="{{ url('backend/') }}/assets/js/pages/pass-addon.init.js"></script>
+  <script src="{{ storage_url('backend/') }}/assets/js/pages/pass-addon.init.js"></script>
 </body>
 
 <!-- Mirrored from themesbrand.com/minia/layouts/auth-login.html by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 18 Jan 2022 11:42:20 GMT -->

@@ -25,7 +25,7 @@ class ContactFc extends Controller
     $request->validate(
       [
         'captcha_answer' => ['required', 'numeric', new MathCaptchaValidationRule()],
-        'name' => 'required',
+        'name' => 'required|regex:/^[a-zA-Z ]{2,50}$/',
         'source' => 'required',
         'source_path' => 'required',
         'email' => 'required|email',

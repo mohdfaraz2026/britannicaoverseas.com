@@ -38,7 +38,7 @@ class BookDemoC extends Controller
         'preferred_destination' => 'required',
         'year_planning_to_study' => 'required',
         'intrested_in_paid_counselling' => 'required',
-        'name' => 'required|string|max:255',
+        'name' => 'required|regex:/^[a-zA-Z ]{2,50}$/',
         'email' => 'required|email',
         'c_code' => 'required|string|max:10',
         'mobile' => 'required|string|regex:/^\d{6,15}$/'

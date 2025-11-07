@@ -21,7 +21,7 @@ class InquiryController extends Controller
     $request->validate(
       [
         'captcha_answer' => ['required', 'numeric', new MathCaptchaValidationRule()],
-        'name' => 'required',
+        'name' => 'required|regex:/^[a-zA-Z ]{2,50}$/',
         'source' => 'required',
         'source_path' => 'required',
         'c_code' => 'required|numeric',
@@ -106,7 +106,7 @@ class InquiryController extends Controller
     $request->validate(
       [
         'captcha_answer' => ['required', 'numeric', new MathCaptchaValidationRule()],
-        'name' => 'required',
+        'name' => 'required|regex:/^[a-zA-Z ]{2,50}$/',
         'source' => 'required',
         'source_path' => 'required',
         'mobile' => 'required',
@@ -175,7 +175,7 @@ class InquiryController extends Controller
     $otp_expire_at = date("YmdHis", strtotime("+15 minutes"));
     // Validate and store data
     $request->validate([
-      'name' => 'required|regex:/^[a-zA-Z ]*$/',
+      'name' => 'required|regex:/^[a-zA-Z ]{2,50}$/',
       'email' => 'required|email|unique:students,email',
       'c_code' => 'required|numeric',
       'mobile' => 'required|numeric',

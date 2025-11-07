@@ -8,34 +8,34 @@
   <meta content="Study Abroad Britannica Overseas Education" name="description" />
   <meta content="Themesbrand" name="author" />
   <!-- choices css -->
-  <link href="{{ url('backend/') }}/assets/libs/choices.js/public/assets/styles/choices.min.css" rel="stylesheet"
+  <link href="{{ storage_url('backend/') }}/assets/libs/choices.js/public/assets/styles/choices.min.css" rel="stylesheet"
     type="text/css" />
 
   <!-- DataTables -->
-  <link href="{{ url('backend/') }}/assets/libs/datatables.net-bs4/css/dataTables.bootstrap4.min.css" rel="stylesheet"
-    type="text/css" />
-  <link href="{{ url('backend/') }}/assets/libs/datatables.net-buttons-bs4/css/buttons.bootstrap4.min.css"
+  <link href="{{ storage_url('backend/') }}/assets/libs/datatables.net-bs4/css/dataTables.bootstrap4.min.css"
+    rel="stylesheet" type="text/css" />
+  <link href="{{ storage_url('backend/') }}/assets/libs/datatables.net-buttons-bs4/css/buttons.bootstrap4.min.css"
     rel="stylesheet" type="text/css" />
 
   <!-- Responsive datatable examples -->
-  <link href="{{ url('backend/') }}/assets/libs/datatables.net-responsive-bs4/css/responsive.bootstrap4.min.css"
+  <link href="{{ storage_url('backend/') }}/assets/libs/datatables.net-responsive-bs4/css/responsive.bootstrap4.min.css"
     rel="stylesheet" type="text/css" />
   <!-- App favicon -->
-  <link rel="shortcut icon" href="{{ url('backend/') }}/assets/images/favicon.ico" />
+  <link rel="shortcut icon" href="{{ storage_url('backend/') }}/assets/images/favicon.ico" />
 
   <!-- plugin css -->
-  <link href="{{ url('backend/') }}/assets/libs/admin-resources/jquery.vectormap/jquery-jvectormap-1.2.2.css"
+  <link href="{{ storage_url('backend/') }}/assets/libs/admin-resources/jquery.vectormap/jquery-jvectormap-1.2.2.css"
     rel="stylesheet" type="text/css" />
 
   <!-- Bootstrap Css -->
-  <link href="{{ url('backend/') }}/assets/css/bootstrap.min.css" id="bootstrap-style" rel="stylesheet"
+  <link href="{{ storage_url('backend/') }}/assets/css/bootstrap.min.css" id="bootstrap-style" rel="stylesheet"
     type="text/css" />
   <!-- Icons Css -->
-  <link href="{{ url('backend/') }}/assets/css/icons.min.css" rel="stylesheet" type="text/css" />
+  <link href="{{ storage_url('backend/') }}/assets/css/icons.min.css" rel="stylesheet" type="text/css" />
   <!-- App Css-->
-  <link href="{{ url('backend/') }}/assets/css/app.min.css" id="app-style" rel="stylesheet" type="text/css" />
-  <script src="{{ url('/') }}/ckeditor/ckeditor.js"></script>
-  <script src="{{ url('backend/') }}/assets/libs/jquery/jquery.min.js"></script>
+  <link href="{{ storage_url('backend/') }}/assets/css/app.min.css" id="app-style" rel="stylesheet" type="text/css" />
+  <script src="{{ storage_url('ckeditor/ckeditor.js') }}"></script>
+  <script src="{{ storage_url('backend/') }}/assets/libs/jquery/jquery.min.js"></script>
   <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <style>
@@ -90,11 +90,11 @@
           <div class="navbar-brand-box">
             <a href="{{ url('admin') }}" class="logo logo-dark">
               <span class="logo-sm">
-                <img src="{{ url('backend/') }}/assets/images/logo-sm.svg" alt="{{ Config('app.name') }}"
+                <img src="{{ storage_url('backend/') }}/assets/images/logo-sm.svg" alt="{{ Config('app.name') }}"
                   height="24" />
               </span>
               <span class="logo-lg">
-                <img src="{{ url('backend/') }}/assets/images/logo-sm.svg" alt="{{ Config('app.name') }}"
+                <img src="{{ storage_url('backend/') }}/assets/images/logo-sm.svg" alt="{{ Config('app.name') }}"
                   height="24" />
                 <span class="logo-txt">Study Abroad</span>
               </span>
@@ -102,11 +102,11 @@
 
             <a href="{{ url('admin') }}" class="logo logo-light">
               <span class="logo-sm">
-                <img src="{{ url('backend/') }}/assets/images/logo-sm.svg" alt="{{ Config('app.name') }}"
+                <img src="{{ storage_url('backend/') }}/assets/images/logo-sm.svg" alt="{{ Config('app.name') }}"
                   height="24" />
               </span>
               <span class="logo-lg">
-                <img src="{{ url('backend/') }}/assets/images/logo-sm.svg" alt="{{ Config('app.name') }}"
+                <img src="{{ storage_url('backend/') }}/assets/images/logo-sm.svg" alt="{{ Config('app.name') }}"
                   height="24" />
                 <span class="logo-txt">Study Abroad</span>
               </span>
@@ -129,7 +129,7 @@
             <button type="button" class="btn header-item bg-soft-light border-start border-end"
               id="page-header-user-dropdown" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
               <img class="rounded-circle header-profile-user"
-                src="{{ url('backend/') }}/assets/images/users/avatar-1.jpg" alt="Header Avatar" />
+                src="{{ storage_url('backend/') }}/assets/images/users/avatar-1.jpg" alt="Header Avatar" />
               <span class="d-none d-xl-inline-block ms-1 fw-medium">Admin</span>
               <i class="mdi mdi-chevron-down d-none d-xl-inline-block"></i>
             </button>

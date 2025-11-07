@@ -29,10 +29,7 @@ class CareerFc extends Controller
       [
         'captcha_answer' => ['required', 'numeric', new MathCaptchaValidationRule()],
         'position' => 'required|numeric',
-        'name' => [
-          'required',
-          'regex:/^[a-zA-Z\s]+$/u', // Allow only alphabetic characters and spaces
-        ],
+        'name' => 'required|regex:/^[a-zA-Z ]{2,50}$/',
         'mobile' => 'required|numeric',
         'email' => 'required|email',
         'experience' => 'required',
