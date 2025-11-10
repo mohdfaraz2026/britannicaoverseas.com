@@ -44,13 +44,9 @@
               </div>
             @endif
             <div class="log_wraps booking">
-              @error('g-recaptcha-response')
-                <span class="text-danger">{{ $message }}</span>
-              @enderror
               <form action="{{ url('book-demo/save-info') }}" method="post">
                 @csrf
                 <input type="hidden" name="source_path" value="{{ url()->previous() }}">
-                <input type="hidden" name="g-recaptcha-response" id="g-recaptcha-response">
                 <div class="row align-items-center">
 
                   <div class="col-lg-12">

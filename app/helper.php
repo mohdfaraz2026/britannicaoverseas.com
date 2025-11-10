@@ -253,6 +253,34 @@ if (!function_exists('generateMathQuestion')) {
     ];
   }
 }
+
+use Illuminate\Support\Arr;
+
+if (! function_exists('generateMathQuestion2')) {
+  /**
+   * Generate a random math question and return question + answer.
+   *
+   * @return array ['label' => string, 'answer' => int]
+   */
+  function generateMathQuestion2(): array
+  {
+    $num1 = rand(1, 9);
+    $num2 = rand(1, 9);
+
+    $operations = [
+      '+' => $num1 + $num2,
+      '-' => $num1 - $num2,
+    ];
+
+    $operator = Arr::random(array_keys($operations));
+
+    return [
+      'label'  => "What is {$num1} {$operator} {$num2}?",
+      'answer' => $operations[$operator],
+    ];
+  }
+}
+
 if (!function_exists('getISOFormatTime')) {
   /**
    * Get the ISO 8601 formatted time.

@@ -284,6 +284,14 @@
                         </div>
                       </div>
                     </div>
+                    <div class="col-lg-12">
+                      <div class="form-group">
+                        <label class="form-label">{{ $mathQuestion['label'] ?? 'Solve the math:' }}</label>
+                        <input type="text" name="captcha" class="form-control" inputmode="numeric" required>
+                        <input type="hidden" name="captcha_key" value="{{ $mathCaptchaKey ?? '' }}">
+                        <span class="text-danger error-captcha span-bs"></span>
+                      </div>
+                    </div>
 
                     <div class="col-12">
                       <button type="submit" class="btn btn-primary w-100" id="submitBtn">Submit</button>

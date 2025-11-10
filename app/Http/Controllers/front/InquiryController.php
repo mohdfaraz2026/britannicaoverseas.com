@@ -4,6 +4,7 @@ namespace App\Http\Controllers\front;
 
 use App\Http\Controllers\Controller;
 use App\Models\Student;
+use App\Rules\MathCaptchaRule;
 use App\Rules\MathCaptchaValidationRule;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Config;
@@ -175,6 +176,8 @@ class InquiryController extends Controller
     $otp_expire_at = date("YmdHis", strtotime("+15 minutes"));
     // Validate and store data
     $request->validate([
+      'captcha'     => ['required', new MathCaptchaRule($request->input('captcha_key'))],
+      'captcha_key' => ['required'],
       'name' => 'required|regex:/^[a-zA-Z ]{2,50}$/',
       'email' => 'required|email|unique:students,email',
       'c_code' => 'required|numeric',
