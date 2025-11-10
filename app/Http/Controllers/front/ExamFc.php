@@ -58,10 +58,15 @@ class ExamFc extends Controller
 
     $og_image_path = $examtab->image_path ?? $dogimg->file_path;
 
-    $question = generateMathQuestion();
-    session(['captcha_answer' => $question['answer']]);
+    // $question = generateMathQuestion();
+    // session(['captcha_answer' => $question['answer']]);
 
-    $data = compact('exam', 'examtab', 'exams', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path', 'faqs', 'destinations', 'tab_slug', 'active_tab', 'countries', 'question');
+    // generate a page-specific math captcha
+    $pageQuestion = generateMathQuestion2();
+    $pageCaptchaKey = 'captcha_answer.exam_form.' . uniqid();
+    session([$pageCaptchaKey => $pageQuestion['answer']]);
+
+    $data = compact('exam', 'examtab', 'exams', 'page_url', 'dseo', 'title', 'site', 'meta_title', 'meta_keyword', 'page_content', 'meta_description', 'og_image_path', 'faqs', 'destinations', 'tab_slug', 'active_tab', 'countries', 'pageQuestion', 'pageCaptchaKey');
     return view('front.exam-detail')->with($data);
   }
 }

@@ -286,9 +286,11 @@
                     </div>
                     <div class="col-lg-12">
                       <div class="form-group">
-                        <label class="form-label">{{ $mathQuestion['label'] ?? 'Solve the math:' }}</label>
+                        <label class="form-label"
+                          id="math-label">{{ $mathQuestion['label'] ?? 'Solve the math:' }}</label>
                         <input type="text" name="captcha" class="form-control" inputmode="numeric" required>
-                        <input type="hidden" name="captcha_key" value="{{ $mathCaptchaKey ?? '' }}">
+                        <input type="hidden" name="captcha_key" id="captcha_key"
+                          value="{{ $mathCaptchaKey ?? '' }}">
                         <span class="text-danger error-captcha span-bs"></span>
                       </div>
                     </div>
@@ -307,6 +309,33 @@
       </div>
     </div>
     <!-- Top header-->
+    <script>
+      async function refreshModalCaptcha() {
+        try {
+          const res = await fetch("{{ route('captcha.math') }}", {
+            method: 'POST',
+            headers: {
+              'X-CSRF-TOKEN': "{{ csrf_token() }}",
+              'Accept': 'application/json',
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+              context: 'header_modal'
+            })
+          });
+
+          const data = await res.json();
+          document.getElementById('math-label').textContent = data.label;
+          document.getElementById('captcha_key').value = data.key;
+        } catch (err) {
+          console.error('Captcha refresh failed', err);
+        }
+      }
+
+      // manual refresh click
+      document.getElementById('refresh-math')?.addEventListener('click', refreshModalCaptcha);
+    </script>
+
     <script>
       $(document).ready(function() {
         const studentLoggedIn = {{ session()->has('studentLoggedIn') ? 'true' : 'false' }};
@@ -394,6 +423,8 @@
                 $.each(errors, function(key, val) {
                   $('.error-' + key).text(val[0]);
                 });
+                // 🔄 Always refresh captcha after any error
+                refreshModalCaptcha();
               } else {
                 alert('Something went wrong. Please try again.');
               }

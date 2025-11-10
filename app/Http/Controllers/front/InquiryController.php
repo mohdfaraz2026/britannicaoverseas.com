@@ -21,7 +21,9 @@ class InquiryController extends Controller
     // die;
     $request->validate(
       [
-        'captcha_answer' => ['required', 'numeric', new MathCaptchaValidationRule()],
+        // your other fields...
+        'page_captcha_key' => ['required'],
+        'page_captcha'     => ['required', new MathCaptchaRule($request->input('page_captcha_key'))],
         'name' => 'required|regex:/^[a-zA-Z ]{2,50}$/',
         'source' => 'required',
         'source_path' => 'required',

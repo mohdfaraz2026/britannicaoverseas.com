@@ -361,12 +361,8 @@
           <div class="single_widgets widget_category">
             <h5 class="title mb-3">Get in touch</h5>
             <div class="row align-items-center booking p-0">
-              @error('g-recaptcha-response')
-                <span class="text-danger">{{ $message }}</span>
-              @enderror
               <form action="{{ url('inquiry/exam-page') }}" method="post">
                 @csrf
-                <input type="hidden" name="g-recaptcha-response" id="g-recaptcha-response">
                 <input type="hidden" name="source" value="Exam Detail Page">
                 <input type="hidden" name="source_path" value="{{ URL::full() }}">
 
@@ -440,7 +436,7 @@
                   </div>
                 </div>
 
-                <div class="col-lg-12">
+                {{-- <div class="col-lg-12">
                   <div class="form-group">
                     <label for="captcha_question">{{ $question['text'] }}</label>
                     <div class="input-group">
@@ -452,6 +448,15 @@
                       <span class="text-danger">{{ $message }}</span>
                     @enderror
                   </div>
+                </div> --}}
+
+                <div class="mb-3">
+                  <label class="form-label">{{ $pageQuestion['label'] ?? 'Solve the math:' }}</label>
+                  <input type="text" name="page_captcha" class="form-control" inputmode="numeric" required>
+                  <input type="hidden" name="page_captcha_key" value="{{ $pageCaptchaKey }}">
+                  @error('page_captcha')
+                    <div class="text-danger small">{{ $message }}</div>
+                  @enderror
                 </div>
 
                 <div class="col-lg-12">

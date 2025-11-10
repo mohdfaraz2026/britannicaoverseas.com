@@ -850,13 +850,13 @@ Route::get('{slug}/course/{program_slug}', function ($slug, $program_slug) {
   return redirect($university->getDestination->destination_slug . '/universities/' . $slug . '/courses/' . $program_slug, 301);
 });
 
-
 $customsRedirections = UrlRedirection::all();
 foreach ($customsRedirections as $row) {
   Route::get($row->old_url, function () use ($row) {
     return redirect($row->new_url, 301);
   });
 }
+
 Route::prefix('temp')->group(function () {
   Route::get('/run', [TempController::class, 'index']);
   Route::get('/gallery', [TempController::class, 'moveGalleries']);
@@ -871,3 +871,15 @@ Route::prefix('temp')->group(function () {
   Route::get('/articles', [TempController::class, 'moveDestinationArticleImages']);
   Route::get('/users', [TempController::class, 'moveUserProfilePictures']);
 });
+
+Route::post('/captcha/math', function (Request $request) {
+  $context = $request->input('context', 'header_modal'); // optional
+  $q   = generateMathQuestion2();
+  $key = "captcha_answer.{$context}." . uniqid();
+  session([$key => $q['answer']]);
+
+  return response()->json([
+    'label' => $q['label'],
+    'key'   => $key,
+  ]);
+})->name('captcha.math');
