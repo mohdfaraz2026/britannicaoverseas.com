@@ -93,12 +93,8 @@
         <div class="col-lg-8 col-md-7">
           <div class="prc_wrap bg-light">
             <div class="prc_wrap-body">
-              @error('g-recaptcha-response')
-                <span class="text-danger">{{ $message }}</span>
-              @enderror
               <form action="{{ url('career/apply') }}" method="POST" enctype="multipart/form-data">
                 @csrf
-                <input type="hidden" name="g-recaptcha-response" id="g-recaptcha-response">
                 <div class="row">
                   <div class="col-lg-6 col-md-6">
                     <div class="form-group">
@@ -202,18 +198,13 @@
                       </div>
                     </div>
                   </div>
-                  <div class=" col-12 col-md-12">
-                    <div class="form-group">
-                      <label for="captcha_question">{{ $question['text'] }}</label>
-                      <div class="input-group">
-                        <div class="input-icon"><span class="ti-captcha_answer"></span></div>
-                        <input type="number" name="captcha_answer" class="form-control b-0 pl-0"
-                          placeholder="Enter Captcha Value" required="">
-                      </div>
-                      @error('captcha_answer')
-                        <span class="text-danger">{{ $message }}</span>
-                      @enderror
-                    </div>
+                  <div class="mb-3">
+                    <label class="form-label">{{ $pageQuestion['label'] ?? 'Solve the math:' }}</label>
+                    <input type="text" name="page_captcha" class="form-control" inputmode="numeric" required>
+                    <input type="hidden" name="page_captcha_key" value="{{ $pageCaptchaKey }}">
+                    @error('page_captcha')
+                      <div class="text-danger small">{{ $message }}</div>
+                    @enderror
                   </div>
                 </div>
                 <div class="form-group mb-0">

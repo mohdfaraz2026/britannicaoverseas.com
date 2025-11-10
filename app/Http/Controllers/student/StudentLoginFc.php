@@ -9,6 +9,7 @@ use App\Models\CourseCategory;
 use App\Models\Level;
 use App\Models\Student;
 use App\Models\UniversityProgram;
+use App\Rules\MathCaptchaRule;
 use App\Rules\MathCaptchaValidationRule;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
@@ -24,10 +25,12 @@ class StudentLoginFc extends Controller
     $levels = Level::groupBy('level')->orderBy('level', 'ASC')->get();
     $course_categories = CourseCategory::orderBy('category_name', 'asc')->get();
 
-    $question = generateMathQuestion();
-    session(['captcha_answer' => $question['answer']]);
+    // generate a page-specific math captcha
+    $pageQuestion = generateMathQuestion2();
+    $pageCaptchaKey = 'captcha_answer.page_form.' . uniqid();
+    session([$pageCaptchaKey => $pageQuestion['answer']]);
 
-    $data = compact('url', 'phonecodes', 'levels', 'course_categories', 'question');
+    $data = compact('url', 'phonecodes', 'levels', 'course_categories', 'pageQuestion', 'pageCaptchaKey');
     return view('front.student.sign-up')->with($data);
   }
   public function register(Request $request)
@@ -40,7 +43,8 @@ class StudentLoginFc extends Controller
     $otp_expire_at = date("YmdHis", strtotime("+15 minutes"));
     $request->validate(
       [
-        'captcha_answer' => ['required', 'numeric', new MathCaptchaValidationRule()],
+        'page_captcha_key' => ['required'],
+        'page_captcha'     => ['required', new MathCaptchaRule($request->input('page_captcha_key'))],
         'name' => 'required|regex:/^[a-zA-Z ]*$/',
         'email' => 'required|email|unique:students,email',
         'c_code' => 'required|numeric',

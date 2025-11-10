@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Career;
 use App\Models\JobApplication;
+use App\Rules\MathCaptchaRule;
 use App\Rules\MathCaptchaValidationRule;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
@@ -15,10 +16,12 @@ class CareerFc extends Controller
     $jobs = Career::active()->get();
     $experienceList = ['Less than 1 year', '1-2 Year', '2-3 Year', '3-4 Year', 'More than 5'];
 
-    $question = generateMathQuestion();
-    session(['captcha_answer' => $question['answer']]);
+    // generate a page-specific math captcha
+    $pageQuestion = generateMathQuestion2();
+    $pageCaptchaKey = 'captcha_answer.page_form.' . uniqid();
+    session([$pageCaptchaKey => $pageQuestion['answer']]);
 
-    $data = compact('jobs', 'experienceList', 'question');
+    $data = compact('jobs', 'experienceList', 'pageQuestion', 'pageCaptchaKey');
     return view('front.career')->with($data);
   }
   public function apply(Request $request)
@@ -27,7 +30,8 @@ class CareerFc extends Controller
     // die;
     $request->validate(
       [
-        'captcha_answer' => ['required', 'numeric', new MathCaptchaValidationRule()],
+        'page_captcha_key' => ['required'],
+        'page_captcha'     => ['required', new MathCaptchaRule($request->input('page_captcha_key'))],
         'position' => 'required|numeric',
         'name' => 'required|regex:/^[a-zA-Z ]{2,50}$/',
         'mobile' => 'required|numeric',

@@ -8,6 +8,7 @@ use App\Models\CourseCategory;
 use App\Models\Destination;
 use App\Models\Level;
 use App\Models\Student;
+use App\Rules\MathCaptchaRule;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
 use App\Rules\MathCaptchaValidationRule;
@@ -20,11 +21,12 @@ class BookDemoC extends Controller
     $destinations = Destination::all();
     $countries = Country::where('phonecode', '!=', '0')->orderBy('phonecode')->get();
 
-    $question = generateMathQuestion();
-    //printArray($question);
-    session(['captcha_answer' => $question['answer']]);
+    // generate a page-specific math captcha
+    $pageQuestion = generateMathQuestion2();
+    $pageCaptchaKey = 'captcha_answer.page_form.' . uniqid();
+    session([$pageCaptchaKey => $pageQuestion['answer']]);
 
-    $data = compact('levels', 'countries', 'destinations', 'question');
+    $data = compact('levels', 'countries', 'destinations', 'pageQuestion', 'pageCaptchaKey');
     return view('front.book-demo')->with($data);
   }
   public function saveInfo(Request $request)
@@ -33,7 +35,8 @@ class BookDemoC extends Controller
     // die;
     $request->validate(
       [
-        'captcha_answer' => ['required', 'numeric', new MathCaptchaValidationRule()],
+        'page_captcha_key' => ['required'],
+        'page_captcha'     => ['required', new MathCaptchaRule($request->input('page_captcha_key'))],
         'degree_planning_to_study' => 'required',
         'preferred_destination' => 'required',
         'year_planning_to_study' => 'required',

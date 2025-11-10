@@ -67,12 +67,8 @@
                     {{ session()->get('emsg') }}
                   </div>
                 @endif
-                @error('g-recaptcha-response')
-                  <span class="text-danger">{{ $message }}</span>
-                @enderror
                 <form action="{{ $url }}" method="post" enctype="multipart/form-data">
                   @csrf
-                  <input type="hidden" name="g-recaptcha-response" id="g-recaptcha-response">
                   <input type="hidden" name="return_to" value="{{ $_GET['return_to'] ?? null }}">
                   <input type="hidden" name="program_id" value="{{ $_GET['program_id'] ?? null }}">
                   <div class="log_wraps">
@@ -202,15 +198,12 @@
                         @enderror
                       </span>
                     </div>
-                    <div class="form-group">
-                      <label for="captcha_question">{{ $question['text'] }}</label>
-                      <div class="input-group">
-                        <div class="input-icon"><span class="ti-captcha_answer"></span></div>
-                        <input type="number" name="captcha_answer" class="form-control b-0 pl-0"
-                          placeholder="Enter Captcha Value" required="">
-                      </div>
-                      @error('captcha_answer')
-                        <span class="text-danger">{{ $message }}</span>
+                    <div class="mb-3">
+                      <label class="form-label">{{ $pageQuestion['label'] ?? 'Solve the math:' }}</label>
+                      <input type="text" name="page_captcha" class="form-control" inputmode="numeric" required>
+                      <input type="hidden" name="page_captcha_key" value="{{ $pageCaptchaKey }}">
+                      @error('page_captcha')
+                        <div class="text-danger small">{{ $message }}</div>
                       @enderror
                     </div>
                     <div class="form-group">

@@ -82,13 +82,9 @@
                 <span id="emsg">{{ session()->get('emsg') }}</span>
               </div>
             @endif
-            @error('g-recaptcha-response')
-              <span class="text-danger">{{ $message }}</span>
-            @enderror
             <div class="prc_wrap-body">
               <form action="{{ url('contact') }}" method="post">
                 @csrf
-                <input type="hidden" name="g-recaptcha-response" id="g-recaptcha-response">
                 <input type="hidden" name="source" value="contact-us">
                 <input type="hidden" name="source_path" value="{{ URL::full() }}">
                 <div class="row">
@@ -121,15 +117,12 @@
                     <span class="text-danger">{{ $message }}</span>
                   @enderror
                 </div>
-                <div class="form-group">
-                  <label for="captcha_question">{{ $question['text'] }}</label>
-                  <div class="input-group">
-                    <div class="input-icon"><span class="ti-captcha_answer"></span></div>
-                    <input type="number" name="captcha_answer" class="form-control b-0 pl-0"
-                      placeholder="Enter Captcha Value" required="">
-                  </div>
-                  @error('captcha_answer')
-                    <span class="text-danger">{{ $message }}</span>
+                <div class="mb-3">
+                  <label class="form-label">{{ $pageQuestion['label'] ?? 'Solve the math:' }}</label>
+                  <input type="text" name="page_captcha" class="form-control" inputmode="numeric" required>
+                  <input type="hidden" name="page_captcha_key" value="{{ $pageCaptchaKey }}">
+                  @error('page_captcha')
+                    <div class="text-danger small">{{ $message }}</div>
                   @enderror
                 </div>
                 <div class="form-group mb-0"><button class="btn btn-theme" type="submit">Submit Request</button></div>

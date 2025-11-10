@@ -195,18 +195,13 @@
                     <div class="mini">You will recieve a verification code on this number</div>
                   </div>
 
-                  <div class="col-lg-12">
-                    <div class="form-group">
-                      <label for="captcha_question">{{ $question['text'] }}</label>
-                      <div class="input-group">
-                        <div class="input-icon"><span class="ti-captcha_answer"></span></div>
-                        <input type="number" name="captcha_answer" class="form-control b-0 pl-0"
-                          placeholder="Enter Captcha Value" required="">
-                      </div>
-                      @error('captcha_answer')
-                        <span class="text-danger">{{ $message }}</span>
-                      @enderror
-                    </div>
+                  <div class="mb-3">
+                    <label class="form-label">{{ $pageQuestion['label'] ?? 'Solve the math:' }}</label>
+                    <input type="text" name="page_captcha" class="form-control" inputmode="numeric" required>
+                    <input type="hidden" name="page_captcha_key" value="{{ $pageCaptchaKey }}">
+                    @error('page_captcha')
+                      <div class="text-danger small">{{ $message }}</div>
+                    @enderror
                   </div>
 
                   <div class="col-lg-12">
