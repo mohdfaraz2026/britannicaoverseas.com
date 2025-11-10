@@ -212,6 +212,16 @@ Route::middleware(['adminLoggedIn'])->group(function () {
     return redirect('admin/login');
   });
   Route::prefix('/admin')->group(function () {
+    Route::get('/run-command/{cmd}', function ($cmd) {
+      try {
+        Artisan::call($cmd);
+        return "Command '$cmd' ran successfully.";
+      } catch (\Exception $e) {
+        return "Error: " . $e->getMessage();
+      }
+    });
+  });
+  Route::prefix('/admin')->group(function () {
     Route::get('/', [AdminDashboard::class, 'index']);
     Route::get('/dashboard', [AdminDashboard::class, 'index']);
     Route::get('/profile', [AdminDashboard::class, 'profile']);
@@ -695,13 +705,10 @@ Route::prefix('book-slot')->group(function () {
 /* FRONT ROUTES */
 
 Route::get('/', [HomeFc::class, 'index']);
-Route::get('/home', [HomeFc::class, 'index']);
 Route::get('/career', [CareerFc::class, 'index']);
-Route::post('/career/apply', [CareerFc::class, 'apply']);
 Route::get('career/thank-you', [BookDemoC::class, 'thankYou']);
 Route::get('/about', [AboutFc::class, 'index']);
 Route::get('/contact', [ContactFc::class, 'index']);
-Route::post('/contact', [ContactFc::class, 'submitInquiry']);
 Route::get('/terms-conditions', [HomeFc::class, 'termsConditions']);
 Route::get('/privacy-policy', [HomeFc::class, 'privacyPolicy']);
 Route::get('/faqs', [HomeFc::class, 'faqs']);
@@ -709,24 +716,25 @@ Route::get('/universities', [DestinationFc::class, 'destinationList'])->name('un
 Route::get('compare', [CompareFc::class, 'index']);
 Route::get('compare/get-category-by-level', [CompareFc::class, 'getCategoryByLevel']);
 Route::get('compare/get-spc-by-level-and-category', [CompareFc::class, 'getSpcByLC']);
-
 Route::get('/student-services', [StudentServiceFc::class, 'index']);
 Route::get('/franchise-services', [StudentServiceFc::class, 'franchise']);
 Route::get('/partner-services', [StudentServiceFc::class, 'partner']);
 Route::get('/universities-services', [StudentServiceFc::class, 'university']);
-
 Route::get('/author/{author_slug}', [AuthorFc::class, 'index']);
-
 Route::get('search-university-and-program', [HomeFc::class, 'searchUniversity']);
-
 Route::get('team', [TeamFc::class, 'team']);
 Route::get('team/{slug}', [TeamFc::class, 'userDetail']);
 
+// POST ROUTES START
+Route::post('/career/apply', [CareerFc::class, 'apply']);
+Route::post('/contact', [ContactFc::class, 'submitInquiry']);
 Route::prefix('/inquiry')->group(function () {
   Route::post('/exam-page', [InquiryController::class, 'examPage']);
   Route::post('/job-page', [InquiryController::class, 'jobPage']);
 });
 Route::post('/submit-modal-form', [InquiryController::class, 'submitCounselling'])->name('counselling.submit');
+// POST ROUTES END
+
 Route::get('/test-api', [InquiryController::class, 'testApi']);
 
 $destinations = Destination::where(['status' => 1])->get();
@@ -765,12 +773,13 @@ Route::get('services/{service_slug}', [ServiceFc::class, 'serviceDetail'])->name
 
 Route::get('jobs', [JobPageFc::class, 'index'])->name('jobs');
 Route::get('jobs/{page_slug}', [JobPageFc::class, 'detailPage'])->name('job.detail');
-$jobpages = JobPage::where(['status' => 1])->get();
-foreach ($jobpages as $row) {
-  Route::get($row->page_slug, function () use ($row) {
-    return redirect('jobs/' . $row->page_slug, 301);
-  });
-}
+
+// $jobpages = JobPage::where(['status' => 1])->get();
+// foreach ($jobpages as $row) {
+//   Route::get($row->page_slug, function () use ($row) {
+//     return redirect('jobs/' . $row->page_slug, 301);
+//   });
+// }
 
 Route::get('exams', [ExamFc::class, 'index']);
 Route::get('exam/{exam_slug}/{tab_slug}', [ExamFc::class, 'examDetailPage']);
@@ -827,28 +836,28 @@ Route::prefix('{destination_slug}/universities/')->group(function () {
 });
 Route::post('/university/write-review', [UniversityReviewFc::class, 'addReview']);
 
-$oldUniversities = University::where('status', '1')->get();
-foreach ($oldUniversities as $row) {
-  Route::get($row->slug, function () use ($row) {
-    return redirect($row->getDestination->destination_slug . '/universities/' . $row->slug . '/', 301);
-  });
-  Route::get($row->slug . '/courses/', function () use ($row) {
-    return redirect($row->getDestination->destination_slug . '/universities/' . $row->slug . '/courses/', 301);
-  });
-  Route::get($row->slug . '/write-a-review/', function () use ($row) {
-    return redirect($row->getDestination->destination_slug . '/universities/' . $row->slug . '/write-a-review/', 301);
-  });
-}
+// $oldUniversities = University::where('status', '1')->get();
+// foreach ($oldUniversities as $row) {
+//   Route::get($row->slug, function () use ($row) {
+//     return redirect($row->getDestination->destination_slug . '/universities/' . $row->slug . '/', 301);
+//   });
+//   Route::get($row->slug . '/courses/', function () use ($row) {
+//     return redirect($row->getDestination->destination_slug . '/universities/' . $row->slug . '/courses/', 301);
+//   });
+//   Route::get($row->slug . '/write-a-review/', function () use ($row) {
+//     return redirect($row->getDestination->destination_slug . '/universities/' . $row->slug . '/write-a-review/', 301);
+//   });
+// }
 
-Route::get('{slug}/course/{program_slug}', function ($slug, $program_slug) {
-  $university = University::where('slug', $slug)->where('status', '1')->first();
+// Route::get('{slug}/course/{program_slug}', function ($slug, $program_slug) {
+//   $university = University::where('slug', $slug)->where('status', '1')->first();
 
-  if (!$university || !$university->getDestination) {
-    abort(404);
-  }
+//   if (!$university || !$university->getDestination) {
+//     abort(404);
+//   }
 
-  return redirect($university->getDestination->destination_slug . '/universities/' . $slug . '/courses/' . $program_slug, 301);
-});
+//   return redirect($university->getDestination->destination_slug . '/universities/' . $slug . '/courses/' . $program_slug, 301);
+// });
 
 $customsRedirections = UrlRedirection::all();
 foreach ($customsRedirections as $row) {
@@ -857,20 +866,6 @@ foreach ($customsRedirections as $row) {
   });
 }
 
-Route::prefix('temp')->group(function () {
-  Route::get('/run', [TempController::class, 'index']);
-  Route::get('/gallery', [TempController::class, 'moveGalleries']);
-  Route::get('/overview', [TempController::class, 'moveOverviews']);
-  Route::get('/files', [TempController::class, 'moveUploadFiles']);
-  Route::get('/docs', [TempController::class, 'moveStudentDocuments']);
-  Route::get('/services', [TempController::class, 'moveServiceThumbnails']);
-  Route::get('/exams', [TempController::class, 'moveExamThumbnails']);
-  Route::get('/exam-tabs', [TempController::class, 'moveExamTabImages']);
-  Route::get('/blogs', [TempController::class, 'moveBlogThumbnails']);
-  Route::get('/destinations', [TempController::class, 'moveDestinationImages']);
-  Route::get('/articles', [TempController::class, 'moveDestinationArticleImages']);
-  Route::get('/users', [TempController::class, 'moveUserProfilePictures']);
-});
 
 Route::post('/captcha/math', function (Request $request) {
   $context = $request->input('context', 'header_modal'); // optional
