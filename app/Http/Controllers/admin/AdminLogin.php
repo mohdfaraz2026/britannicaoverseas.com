@@ -5,6 +5,7 @@ namespace App\Http\Controllers\admin;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Validation\Rules\Password;
@@ -33,6 +34,10 @@ class AdminLogin extends Controller
           $field->login_count = $lc;
           $field->last_login = date("Y-m-d H:i:s");
           $field->save();
+          // 🔹 NEW: log in via Laravel Auth
+          Auth::login($field);
+          $request->session()->regenerate(); // recommended for security
+
           session()->flash('smsg', 'Succesfully logged in');
           $request->session()->put('adminLoggedIn', ['user_id' => $field->id, 'user_name' => $field->name, 'username' => $request['username']]);
           return redirect('admin/dashboard');
@@ -79,7 +84,7 @@ class AdminLogin extends Controller
         }
       );
       if ($chk == false) {
-        $emsg = response()->Fail('Sorry! Please try again latter');
+        $emsg = 'Sorry! Please try again latter';
         session()->flash('emsg', $emsg);
         return redirect('admin/account/password/reset');
       } else {

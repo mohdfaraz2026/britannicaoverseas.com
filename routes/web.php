@@ -85,6 +85,9 @@ use App\Http\Controllers\student\StudentFc;
 use App\Http\Controllers\student\StudentLoginFc;
 use App\Http\Controllers\TempController;
 use App\Http\Controllers\TestController;
+use App\Http\Middleware\AdminLoggedIn;
+use App\Http\Middleware\AdminLoggedOut;
+use App\Http\Middleware\StudentLoggedIn;
 use App\Models\Blog;
 use App\Models\BlogCategory;
 use App\Models\Destination;
@@ -96,6 +99,7 @@ use App\Models\UniversityProgram;
 use App\Models\UrlRedirection;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -140,7 +144,7 @@ Route::get('/f/migrate', function () {
 });
 
 /* STUDENT ROUTES BEFORE LOGIN */
-Route::middleware(['studentLoggedOut'])->group(function () {
+Route::middleware([StudentLoggedIn::class])->group(function () {
   Route::get('/sign-up', [StudentLoginFc::class, 'signup']);
   Route::post('/sign-up', [StudentLoginFc::class, 'register']);
   Route::get('/sign-in', [StudentLoginFc::class, 'login']);
@@ -156,7 +160,7 @@ Route::middleware(['studentLoggedOut'])->group(function () {
   Route::get('/account/invalid_link', [StudentLoginFc::class, 'invalidLink']);
 });
 /* STUDENT ROUTES AFTER LOGIN */
-Route::middleware(['studentLoggedIn'])->group(function () {
+Route::middleware([StudentLoggedIn::class])->group(function () {
   Route::prefix('/student')->group(function () {
     Route::get('/delete-school/{id}', [StudentFc::class, 'deleteSchool']);
     Route::prefix('profile')->group(function () {
@@ -192,7 +196,7 @@ Route::middleware(['studentLoggedIn'])->group(function () {
 });
 
 /* ADMIN ROUTES BEFORE LOGIN */
-Route::middleware(['adminLoggedOut'])->group(function () {
+Route::middleware([AdminLoggedOut::class])->group(function () {
   Route::prefix('/admin')->group(function () {
     Route::get('/login/', [AdminLogin::class, 'index']);
     Route::post('/login/', [AdminLogin::class, 'login']);
@@ -206,11 +210,21 @@ Route::middleware(['adminLoggedOut'])->group(function () {
   });
 });
 /* ADMIN ROUTES AFTER LOGIN */
-Route::middleware(['adminLoggedIn'])->group(function () {
+Route::middleware([AdminLoggedIn::class])->group(function () {
   Route::get('/admin/logout/', function () {
+    Auth::logout(); // logout from Laravel auth
+    session()->invalidate();
+    session()->regenerateToken();
+
+    // If you still use it:
     session()->forget('adminLoggedIn');
+
     return redirect('admin/login');
   });
+  // Route::get('/admin/logout/', function () {
+  //   session()->forget('adminLoggedIn');
+  //   return redirect('admin/login');
+  // });
   Route::prefix('/admin')->group(function () {
     Route::get('/run-command/{cmd}', function ($cmd) {
       try {
