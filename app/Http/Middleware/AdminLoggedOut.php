@@ -4,21 +4,25 @@ namespace App\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Symfony\Component\HttpFoundation\Response;
 
 class AdminLoggedOut
 {
   /**
    * Handle an incoming request.
    *
-   * @param  \Illuminate\Http\Request  $request
-   * @param  \Closure(\Illuminate\Http\Request): (\Illuminate\Http\Response|\Illuminate\Http\RedirectResponse)  $next
-   * @return \Illuminate\Http\Response|\Illuminate\Http\RedirectResponse
+   * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
    */
-  public function handle(Request $request, Closure $next)
+  public function handle(Request $request, Closure $next): Response
   {
-    if (session()->has('adminLoggedIn')) {
+    if (Auth::check()) {
       return redirect('admin/dashboard');
     }
+
+    // if (session()->has('adminLoggedIn')) {
+    //   return redirect('admin/dashboard');
+    // }
     return $next($request);
   }
 }

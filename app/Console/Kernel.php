@@ -13,16 +13,6 @@ class Kernel extends ConsoleKernel
     \App\Console\Commands\MakeAdminController::class,
     \App\Console\Commands\MakeCustomImport::class,
   ];
-  /**
-   * Define the application's command schedule.
-   *
-   * @param  \Illuminate\Console\Scheduling\Schedule  $schedule
-   * @return void
-   */
-  protected function schedule(Schedule $schedule)
-  {
-    // $schedule->command('inspire')->hourly();
-  }
 
   /**
    * Register the commands for the application.
@@ -34,5 +24,16 @@ class Kernel extends ConsoleKernel
     $this->load(__DIR__ . '/Commands');
 
     require base_path('routes/console.php');
+  }
+
+  /**
+   * Define the application's command schedule.
+   *
+   * @param \Illuminate\Console\Scheduling\Schedule $schedule
+   * @return void
+   */
+  protected function schedule(Schedule $schedule)
+  {
+    // Define scheduled tasks here
   }
 }
