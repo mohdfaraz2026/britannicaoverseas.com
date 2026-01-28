@@ -80,7 +80,7 @@ class StudentLoginFc extends Controller
       }
     );
     if ($chk == false) {
-      $emsg = response()->Fail('Sorry! Please try again latter');
+      $emsg = 'Sorry! Please try again latter';
       session()->flash('emsg', $emsg);
       return redirect($return_url);
     } else {
@@ -246,7 +246,7 @@ class StudentLoginFc extends Controller
           }
         );
         if ($result == false) {
-          $emsg = response()->Fail('Sorry! Please try again latter');
+          $emsg = 'Sorry! Please try again latter';
           session()->flash('emsg', $emsg);
           return redirect($return_url);
         } else {
@@ -303,7 +303,7 @@ class StudentLoginFc extends Controller
         }
       );
       if ($chk == false) {
-        $emsg = response()->Fail('Sorry! Please try again latter');
+        $emsg = 'Sorry! Please try again latter';
         session()->flash('emsg', $emsg);
         return redirect('account/password/reset');
       } else {

@@ -88,6 +88,7 @@ use App\Http\Controllers\TestController;
 use App\Http\Middleware\AdminLoggedIn;
 use App\Http\Middleware\AdminLoggedOut;
 use App\Http\Middleware\StudentLoggedIn;
+use App\Http\Middleware\StudentLoggedOut;
 use App\Models\Blog;
 use App\Models\BlogCategory;
 use App\Models\Destination;
@@ -144,7 +145,7 @@ Route::get('/f/migrate', function () {
 });
 
 /* STUDENT ROUTES BEFORE LOGIN */
-Route::middleware([StudentLoggedIn::class])->group(function () {
+Route::middleware([StudentLoggedOut::class])->group(function () {
   Route::get('/sign-up', [StudentLoginFc::class, 'signup']);
   Route::post('/sign-up', [StudentLoginFc::class, 'register']);
   Route::get('/sign-in', [StudentLoginFc::class, 'login']);
